@@ -1,0 +1,141 @@
+import concurrent.futures as cf
+import datetime as dt
+import json
+import os
+import sys
+import time
+from pathlib import Path
+
+import tinker
+from tinker_cookbook import renderers, tokenizer_utils
+from tinker_cookbook.completers import TokensWithLogprobs
+from tinker_cookbook.rl.data_processing import trajectory_to_data
+from tinker_cookbook.rl.types import Trajectory, Transition
+
+sys.path.insert(0, str(Path(__file__).parent))
+import harness  # noqa: E402
+import variants  # noqa: E402
+
+C = json.loads((Path(__file__).parent / "grpo.json").read_text())
+C = {k: type(v)(os.environ[k.upper()]) if k.upper() in os.environ and not isinstance(v, dict) else v for k, v in C.items()}
+OUT = Path(sys.argv[1])
+
+
+class Tape:
+    def __init__(self, sampler):
+        self.sampler, self.turns = sampler, []
+
+    def sample(self, prompt, n, params):
+        res = self.sampler.sample(prompt, n, params).result()
+        self.turns.append((prompt, res.sequences[0]))
+        f = cf.Future()
+        f.set_result(res)
+        return f
+
+
+def episode(sampler, cfg, env, out):
+    m = harness.Model.__new__(harness.Model)
+    m.tinker, m.tok, m.renderer, m.client = tinker, TOK, RENDERER, Tape(sampler)
+    try:
+        s = harness.run_episode(cfg, env, out, model=m)
+    except Exception as exc:
+        s = {"env": env, "success": False, "end_reason": f"crash: {exc!r}"[:300]}
+    return s, m.client.turns
+
+
+def rollouts(sampler, cfg, envs, out):
+    with cf.ThreadPoolExecutor(C["parallel"]) as ex:
+        return list(ex.map(lambda ie: episode(sampler, cfg, ie[1], out / f"{ie[0]:03d}"), enumerate(envs)))
+
+
+def to_data(turns, adv):
+    tr = [Transition(ob=p, ac=TokensWithLogprobs(list(s.tokens), list(s.logprobs)), reward=0.0, episode_done=False)
+          for p, s in turns]
+    data = trajectory_to_data(Trajectory(tr, tinker.ModelInput.empty()), adv, include_provenance=False)
+    return [tinker.Datum(model_input=d.model_input, loss_fn_inputs={k: v for k, v in d.loss_fn_inputs.items() if k != "mask"})
+            for d in data]
+
+
+def billing(since):
+    try:
+        ev = tinker.AdminClient().get_billing_usage(since, since + dt.timedelta(hours=24)).result().data
+    except Exception as exc:
+        return {"error": f"{type(exc).__name__}: {str(exc)[:200]}"}
+    out = {}
+    for e in ev:
+        k = f"{e.base_model}/{e.event_info.type}"
+        q = getattr(e.event_info, "token_count", None) or getattr(e.event_info, "gigabyte_hours", None) or getattr(e.event_info, "count", 0)
+        out.setdefault(k, [0, 0.0])
+        out[k][0] += q
+        out[k][1] += e.estimated_cost_usd or 0.0
+    return out
+
+
+def log(name, row):
+    OUT.mkdir(parents=True, exist_ok=True)
+    with open(OUT / name, "a") as f:
+        f.write(json.dumps(row) + "\n")
+    print(json.dumps(row), flush=True)
+    if C.get("push"):
+        os.system(f"cd {OUT} && git add *.json *.jsonl && git commit -qm 'grpo progress' && git push -q origin HEAD:{C['push']}")
+
+
+def main():
+    since = dt.datetime.now(dt.timezone.utc).replace(minute=0, second=0, microsecond=0)
+    cfg = {**variants.get(C["variant"]), "save_frames": False, **C["overrides"]}
+    tasks = [dict(zip(("suite", "task_id", "trial_id"), (t.split(":")[0], *map(int, t.split(":")[1:])))) for t in C["tasks"].split(",")]
+    service = tinker.ServiceClient()
+    trainer = service.create_lora_training_client(base_model=harness.MODEL, rank=C["rank"]).result()
+    sampler = base = trainer.save_weights_and_get_sampling_client().result()
+    log("config.json", {**C, "cfg": cfg, "model": harness.MODEL})
+    for step in range(C["steps"]):
+        t0 = time.time()
+        envs = [t for t in tasks for _ in range(C["group"])]
+        res = rollouts(sampler, cfg, envs, OUT / f"step{step}")
+        t1 = time.time()
+        data, groups = [], []
+        for i, t in enumerate(tasks):
+            g = res[i * C["group"]:(i + 1) * C["group"]]
+            r = [float(s["success"]) for s, _ in g]
+            groups.append(sum(r))
+            b = sum(r) / len(r) if C["baseline"] < 0 else C["baseline"]
+            if C["baseline"] < 0 and min(r) == max(r):
+                continue
+            for (s, turns), ri in zip(g, r):
+                data += to_data(turns, ri - b) if turns else []
+        train_tok = sum(d.model_input.length for d in data)
+        fb = [trainer.forward_backward([d], loss_fn="importance_sampling") for d in data]
+        metrics = [f.result().metrics for f in fb]
+        if data:
+            trainer.optim_step(tinker.AdamParams(learning_rate=C["lr"], beta1=0.9, beta2=0.95, eps=1e-8)).result()
+            sampler = trainer.save_weights_and_get_sampling_client().result()
+        for s, _ in res:
+            log("episodes.jsonl", {"step": step, **{k: v for k, v in s.items() if k != "variant"}})
+        log("steps.jsonl", {
+            "step": step, "success": [g / C["group"] for g in groups], "mean_success": sum(groups) / len(res),
+            "mixed_groups": sum(0 < g < C["group"] for g in groups), "datums": len(data), "train_tokens": train_tok,
+            "gen_tokens": sum(s.get("gen_tokens", 0) for s, _ in res), "prompt_tokens": sum(s.get("prompt_tokens", 0) for s, _ in res),
+            "max_seq": max([d.model_input.length for d in data] or [0]), "context_ends": sum(s.get("end_reason") == "context" for s, _ in res),
+            "rollout_s": round(t1 - t0), "train_s": round(time.time() - t1),
+            "loss": [m.get("loss:sum") for m in metrics][:4], "billing": billing(since)})
+        b = billing(since)
+        if any(isinstance(v, list) and v[1] > 0 and "storage" not in k for k, v in b.items()):
+            log("steps.jsonl", {"abort": "non-zero Tinker cost", "billing": b})
+            return
+    if C["eval"]:
+        for name, smp in (("base", base), ("trained", sampler)):
+            envs = [dict(zip(("suite", "task_id", "trial_id"), (t.split(":")[0], *map(int, t.split(":")[1:])))) for t in C["eval"].split(",")]
+            envs = [{**e, "trial_id": e["trial_id"] + k} for e in envs for k in range(C["eval_trials"])]
+            res = rollouts(smp, cfg, envs, OUT / f"eval_{name}")
+            for s, _ in res:
+                log("eval.jsonl", {"model": name, **{k: v for k, v in s.items() if k != "variant"}})
+            log("steps.jsonl", {"eval": name, "success": sum(s["success"] for s, _ in res), "n": len(res),
+                                "gen_tokens": sum(s.get("gen_tokens", 0) for s, _ in res)})
+    log("steps.jsonl", {"done": True, "billing": billing(since)})
+    service.close("success")
+
+
+TOK = tokenizer_utils.get_tokenizer(harness.TOKENIZER_MODEL)
+RENDERER = renderers.get_renderer("tml_v0", TOK)
+if __name__ == "__main__":
+    main()

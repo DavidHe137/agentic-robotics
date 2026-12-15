@@ -1,0 +1,56 @@
+name: tiny-grpo
+
+on:
+  push:
+    branches: [rl/tiny-grpo]
+    paths: [inkling_harness/grpo.json, inkling_harness/grpo.py, .github/workflows/tiny-grpo.yml]
+
+concurrency: tiny-grpo
+
+permissions:
+  contents: write
+
+jobs:
+  grpo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      PEAR_COMMIT: dfcd661046bc4407b98760c41b2fc4356484fbed
+      PEAR_ROOT: /home/runner/pear
+      LIBERO_PYTHON: /home/runner/pearwork/envs/libero/bin/python
+      LIBERO_MESA_DIR: /home/runner/pearwork/envs/mesa
+      LIBERO_CONFIG_PATH: /home/runner/pearwork/envs/libero/etc/libero
+      TINKER_API_KEY: ${{ secrets.TINKER_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: |
+          git clone https://github.com/mit-han-lab/pear ~/pear
+          git -C ~/pear checkout "$PEAR_COMMIT"
+          cp inkling_harness/harness_env.py ~/pear/pear/envs/libero/
+      - id: cache
+        uses: actions/cache@v4
+        with:
+          path: ~/pearwork
+          key: pearwork-${{ env.PEAR_COMMIT }}-v1
+      - if: steps.cache.outputs.cache-hit != 'true'
+        run: cd ~/pear && WORK_DIR=~/pearwork bash scripts/install.sh libero
+      - run: pip install tinker tinker-cookbook tml-renderers pillow numpy
+      - run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin rl/tiny-grpo-log && git worktree add log origin/rl/tiny-grpo-log || git worktree add --orphan -b rl/tiny-grpo-log log
+          mkdir -p log/runs/${{ github.run_id }}
+      - run: python -u inkling_harness/grpo.py log/runs/${{ github.run_id }}
+      - if: always()
+        run: |
+          cd log/runs/${{ github.run_id }}
+          git add $(find . \( -name '*.jsonl' -o -name summary.json \)) || true
+          git commit -qm "grpo run ${{ github.run_id }} transcripts" && git push -q origin HEAD:rl/tiny-grpo-log || true
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: grpo-${{ github.run_id }}
+          path: log/runs/${{ github.run_id }}
