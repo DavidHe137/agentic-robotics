@@ -1,0 +1,26 @@
+{
+  "variant": "v36_final_eff05",
+  "env": {
+    "suite": "libero_10",
+    "task_id": 9,
+    "trial_id": 0
+  },
+  "instruction": "put the yellow and white mug in the microwave and close it",
+  "success": false,
+  "end_reason": "context",
+  "wall_s": 502.0,
+  "rounds": 32,
+  "gen_tokens": 24612,
+  "think_tokens": 23468,
+  "prompt_tokens": 889539,
+  "cache_hit": 833152,
+  "sample_s": 235.28214836120605,
+  "sim_s": 255.27583384513855,
+  "api_errors": 0,
+  "parse_errors": 1,
+  "actions": 45,
+  "forced": 0,
+  "recovered": 25,
+  "marks": 10,
+  "native_steps": 426
+}

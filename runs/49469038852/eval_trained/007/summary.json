@@ -1,0 +1,26 @@
+{
+  "variant": "v36_final_eff05",
+  "env": {
+    "suite": "libero_10",
+    "task_id": 8,
+    "trial_id": 1
+  },
+  "instruction": "put both moka pots on the stove",
+  "success": false,
+  "end_reason": "budget",
+  "wall_s": 433.1,
+  "rounds": 21,
+  "gen_tokens": 8782,
+  "think_tokens": 0,
+  "prompt_tokens": 365358,
+  "cache_hit": 319360,
+  "sample_s": 156.39712500572205,
+  "sim_s": 270.9235315322876,
+  "api_errors": 0,
+  "parse_errors": 0,
+  "actions": 43,
+  "forced": 0,
+  "recovered": 0,
+  "marks": 1,
+  "native_steps": 520
+}

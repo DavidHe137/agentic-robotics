@@ -1,0 +1,26 @@
+{
+  "variant": "v36_final_eff05",
+  "env": {
+    "suite": "libero_spatial",
+    "task_id": 6,
+    "trial_id": 1
+  },
+  "instruction": "pick up the black bowl next to the cookie box and place it on the plate",
+  "success": false,
+  "end_reason": "budget",
+  "wall_s": 173.9,
+  "rounds": 11,
+  "gen_tokens": 6932,
+  "think_tokens": 332,
+  "prompt_tokens": 121802,
+  "cache_hit": 102272,
+  "sample_s": 70.91150617599487,
+  "sim_s": 96.23410439491272,
+  "api_errors": 0,
+  "parse_errors": 2,
+  "actions": 15,
+  "forced": 0,
+  "recovered": 0,
+  "marks": 4,
+  "native_steps": 220
+}

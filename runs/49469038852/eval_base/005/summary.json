@@ -1,0 +1,26 @@
+{
+  "variant": "v36_final_eff05",
+  "env": {
+    "suite": "libero_10",
+    "task_id": 7,
+    "trial_id": 1
+  },
+  "instruction": "put both the alphabet soup and the cream cheese box in the basket",
+  "success": false,
+  "end_reason": "context",
+  "wall_s": 439.6,
+  "rounds": 24,
+  "gen_tokens": 31852,
+  "think_tokens": 1293,
+  "prompt_tokens": 679414,
+  "cache_hit": 606720,
+  "sample_s": 244.77166748046875,
+  "sim_s": 183.4026083946228,
+  "api_errors": 0,
+  "parse_errors": 2,
+  "actions": 31,
+  "forced": 0,
+  "recovered": 1,
+  "marks": 12,
+  "native_steps": 403
+}
