@@ -1,10 +1,10 @@
 {
-  "variants": "L0_control,X1_abs,L1_bare_prompt,L2_no_proprio,L3_no_wrist,L4_av512,L5_eff01,L7_window3",
+  "variants": "L8_chunk,L9_no_feedback,L10_bare,X2_point_nodepth",
   "episodes": "libero_90:20:0,libero_90:33:0,libero_90:39:0,libero_90:56:0,libero_90:61:0,libero_90:70:0",
   "trials": 1,
   "samples": 8,
   "overrides": "",
   "per_job": 6,
-  "max_parallel": 7,
+  "max_parallel": 12,
   "done": ""
 }
