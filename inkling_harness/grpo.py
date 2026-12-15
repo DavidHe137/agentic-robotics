@@ -139,6 +139,8 @@ def main():
         if any(isinstance(v, list) and v[1] > 0 and "storage" not in k for k, v in b.items()):
             log("steps.jsonl", {"abort": "non-zero Tinker cost", "billing": b})
             return
+    if C["steps"]:
+        log("steps.jsonl", {"checkpoint": trainer.save_weights_for_sampler(name="final", ttl_seconds=7 * 86400).result().path})
     if C["eval"]:
         for name, smp in [m for m in (("base", base), ("trained", sampler)) if m[0] in C["eval_models"]]:
             envs = [dict(zip(("suite", "task_id", "trial_id"), (t.split(":")[0], *map(int, t.split(":")[1:])))) for t in C["eval"].split(",")]

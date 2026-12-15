@@ -1,19 +1,20 @@
 {
-  "variant": "L0_control",
+  "variant": "v36_final_eff05",
   "overrides": {},
-  "tasks": "libero_90:56:0,libero_90:33:0",
+  "tasks": "libero_10:1:0,libero_spatial:1:0",
   "group": 8,
-  "steps": 5,
+  "steps": 6,
   "baseline": -1,
   "lr": 5e-05,
   "rank": 32,
   "parallel": 5,
-  "eval": "libero_90:20:0,libero_90:20:0,libero_90:20:0,libero_90:20:0,libero_90:39:0,libero_90:39:0,libero_90:39:0,libero_90:39:0,libero_90:61:0,libero_90:61:0,libero_90:61:0,libero_90:61:0,libero_90:70:0,libero_90:70:0,libero_90:70:0,libero_90:70:0",
-  "eval_trials": 1,
+  "eval": "libero_10:5:2,libero_10:6:2,libero_10:7:2,libero_10:8:2,libero_10:9:2,libero_spatial:5:2,libero_spatial:6:2,libero_spatial:7:2,libero_spatial:8:2,libero_spatial:9:2",
+  "eval_trials": 2,
   "push": "rl/tiny-grpo-log",
   "debug": false,
   "budget_mult": 1,
   "eval_models": [
+    "base",
     "trained"
   ]
 }
