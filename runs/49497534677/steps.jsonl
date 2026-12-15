@@ -7,3 +7,4 @@
 {"checkpoint": "tinker://609aa450-76bf-5d37-be00-0bfe2b022e40:train:0/sampler_weights/final"}
 {"eval": "base", "success": 3, "n": 20, "gen_tokens": 252555}
 {"eval": "trained", "success": 7, "n": 20, "gen_tokens": 215726}
+{"done": true, "billing": {"thinkingmachines/Inkling-2-Mini:peft:65536:free/sampling_prefill": [964870470, 0.0], "thinkingmachines/Inkling-2-Mini:peft:65536:free/sampling_sample": [30075527, 0.0], "thinkingmachines/Inkling-2-Mini:peft:65536:free/training": [4626735, 0.0], "thinkingmachines/Inkling-2-Mini:peft:65536:free/checkpoint": [32, 0.0]}}
