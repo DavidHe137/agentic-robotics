@@ -1,15 +1,15 @@
 {
-  "variant": "v36_final_eff05",
+  "variant": "L0_control",
   "overrides": {},
   "tasks": "libero_10:1:0,libero_spatial:1:0",
   "group": 8,
-  "steps": 6,
+  "steps": 0,
   "baseline": -1,
   "lr": 5e-05,
   "rank": 32,
   "parallel": 8,
-  "eval": "libero_10:5:0,libero_10:6:0,libero_10:7:0,libero_10:8:0,libero_10:9:0,libero_spatial:5:0,libero_spatial:6:0,libero_spatial:7:0,libero_spatial:8:0,libero_spatial:9:0",
-  "eval_trials": 2,
+  "eval": "libero_object:2:0,libero_object:3:0,libero_object:4:0,libero_goal:2:0,libero_goal:3:0,libero_goal:4:0,libero_spatial:2:0,libero_spatial:3:0,libero_spatial:4:0",
+  "eval_trials": 4,
   "push": "rl/tiny-grpo-log",
   "debug": false
 }
