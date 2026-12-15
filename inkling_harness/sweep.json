@@ -1,10 +1,10 @@
 {
-  "variants": "L0_control,L1_bare_prompt,L2_no_proprio,L3_no_wrist,L4_av512,L5_eff01,L7_window3,L8_chunk,L9_no_feedback,L10_bare,X1_abs,X2_point_nodepth",
+  "variants": "S0_skills_depth,S1_skills_ray,S2_skills_abs,S3_skills_abs_native",
   "episodes": "libero_spatial:0:0,libero_spatial:1:0,libero_object:0:0,libero_object:1:0,libero_goal:0:0,libero_goal:1:0,libero_10:0:0,libero_10:1:0",
   "trials": 1,
   "samples": 8,
   "overrides": "",
   "per_job": 6,
-  "max_parallel": 14,
-  "done": "done_dev.jsonl"
+  "max_parallel": 7,
+  "done": "done_skills.jsonl"
 }
