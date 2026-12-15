@@ -1,0 +1,25 @@
+{
+  "variant": "L0_control",
+  "env": {
+    "suite": "libero_object",
+    "task_id": 4,
+    "trial_id": 0
+  },
+  "instruction": "pick up the ketchup and place it in the basket",
+  "success": false,
+  "end_reason": "max_rounds",
+  "wall_s": 668.5,
+  "rounds": 40,
+  "gen_tokens": 14932,
+  "think_tokens": 11426,
+  "prompt_tokens": 1222866,
+  "cache_hit": 1169280,
+  "sample_s": 233.0757851600647,
+  "sim_s": 414.4554843902588,
+  "api_errors": 0,
+  "parse_errors": 0,
+  "actions": 40,
+  "forced": 0,
+  "recovered": 0,
+  "native_steps": 270
+}

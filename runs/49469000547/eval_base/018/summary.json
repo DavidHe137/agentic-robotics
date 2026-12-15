@@ -1,0 +1,25 @@
+{
+  "variant": "L0_control",
+  "env": {
+    "suite": "libero_goal",
+    "task_id": 3,
+    "trial_id": 2
+  },
+  "instruction": "open the top drawer and put the bowl inside",
+  "success": false,
+  "end_reason": "budget",
+  "wall_s": 520.0,
+  "rounds": 31,
+  "gen_tokens": 14050,
+  "think_tokens": 11698,
+  "prompt_tokens": 650811,
+  "cache_hit": 607744,
+  "sample_s": 154.33558654785156,
+  "sim_s": 348.4058139324188,
+  "api_errors": 0,
+  "parse_errors": 1,
+  "actions": 30,
+  "forced": 0,
+  "recovered": 0,
+  "native_steps": 300
+}
