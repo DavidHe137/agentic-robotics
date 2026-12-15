@@ -1,1 +1,2 @@
 {"eval": "base", "success": 1, "n": 30, "gen_tokens": 689709}
+{"done": true, "billing": {"thinkingmachines/Inkling-2-Mini:peft:65536:free/sampling_prefill": [56497, 0.0], "thinkingmachines/Inkling-2-Mini:peft:65536:free/sampling_sample": [2121, 0.0]}}
