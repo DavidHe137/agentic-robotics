@@ -141,3 +141,8 @@ add("L8_chunk", "L0_control", action_format="chunk", max_chunk=4)  # up to 4 del
 add("L9_no_feedback", "L0_control", done_hint=False, recover_from_thinking=False)  # environment step only
 add("L10_bare", "L0_control", prompt="bare", agent_size=None, cameras=["agentview"], proprio=False, window=3,
     action_format="chunk", max_chunk=4, done_hint=False, recover_from_thinking=False, effort=0.1)
+# diagnosis: what carries the skills probe (v36, 45% held-out)? the same macros, targets with and without the depth map
+add("S0_skills_depth", "v36_final_eff05", mark=False)              # v36 without MARK (MARK reads the depth map)
+add("S1_skills_ray", "S0_skills_depth", action_format="skills_ray")  # pixel + height ray, camera calibration only
+add("S2_skills_abs", "S0_skills_depth", action_format="skills_abs")  # base-frame x y z, no camera geometry at all
+add("S3_skills_abs_native", "S2_skills_abs", **{**NATIVE, "action_format": "skills_abs"})  # and only native observations

@@ -106,6 +106,36 @@ ACTION_TEXT = {
         "or depth instead of repeating it. Each action spends limited motor time, so a PICK then a PLACE is the fastest way "
         "to move an object.\nExample: PICK 240 300 3"
     ),
+    "skills_ray": (
+        "## ACTION\n\nEnd your reply with exactly one action line. Pixels (u, v) are in the agentview image, 0..511 from the "
+        "left / top edge. The camera has no depth: you name a pixel and a height z (cm, base frame, same as the state's z), "
+        "and the robot goes to the spot that is seen at that pixel at that height. Because agentview looks down at an angle, "
+        "a point high above an object appears higher up in the image than the object itself.\n\n"
+        "PICK u v z  - grasp: go over the spot with the gripper open, lower the fingertips to height z there, close, lift 10 cm. "
+        "The fingers open and close along the y axis (left-right in agentview).\n"
+        "PLACE u v z  - carry what you hold over the spot, lower the fingertips to height z, open, go up.\n"
+        "POINT u v z GRIP  - move the tool point to the spot at height z, with GRIP open, close or keep. For drawers, knobs, "
+        "buttons and pushing.\n"
+        "MOVE dx dy dz dyaw GRIP  - move by dx dy dz cm (base frame), turn by dyaw radians; for small corrections, pulling "
+        "a drawer, and closing or opening in place (MOVE 0 0 0 0 close).\n\n"
+        "After each action, check the gripper and the images: if a PICK missed, PICK again with a corrected pixel or height "
+        "instead of repeating it. Each action spends limited motor time, so a PICK then a PLACE is the fastest way to move "
+        "an object.\nExample: PICK 240 300 3"
+    ),
+    "skills_abs": (
+        "## ACTION\n\nEnd your reply with exactly one action line. x y z are absolute tool-point positions in cm, in the base "
+        "frame (the same frame as the state).\n\n"
+        "PICK x y z  - grasp: go over (x, y) with the gripper open, lower the fingertips to height z, close, lift 10 cm. "
+        "The fingers open and close along the y axis.\n"
+        "PLACE x y z  - carry what you hold over (x, y), lower the fingertips to height z, open, go up.\n"
+        "POINT x y z GRIP  - move the tool point to (x, y, z), with GRIP open, close or keep. For drawers, knobs, buttons "
+        "and pushing.\n"
+        "MOVE dx dy dz dyaw GRIP  - move by dx dy dz cm (base frame), turn by dyaw radians; for small corrections, pulling "
+        "a drawer, and closing or opening in place (MOVE 0 0 0 0 close).\n\n"
+        "After each action, check the gripper and the images: if a PICK missed, PICK again with a corrected position "
+        "instead of repeating it. Each action spends limited motor time, so a PICK then a PLACE is the fastest way to move "
+        "an object.\nExample: PICK 52 -4 3"
+    ),
     "point_or_move": (
         "## ACTION\n\nEnd your reply with exactly one line, in either form:\n\n"
         "POINT u v z GRIP  - move the tool point to the spot seen at agentview pixel (u, v) (0..511 from the left / "

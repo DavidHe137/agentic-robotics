@@ -546,6 +546,8 @@ def parse_actions(fmt: str, answer: str, state: dict[str, Any], calib: Calib | N
         return [a]
     if fmt == "skills":
         return parse_skill(answer, state, calib, depth, skill_version, objs, registry)
+    if fmt in ("skills_ray", "skills_abs"):  # the same skills, targets without the depth map
+        return parse_skill(answer, state, calib, depth, skill_version, objs, registry, target=fmt[7:])
     if fmt == "point_or_move":  # pixel target for big moves, MOVE for fine ones
         try:
             return parse_actions("point", answer, state, calib, max_chunk)
@@ -565,7 +567,8 @@ def abs_action(x=None, y=None, z=None, grip=0.0, nostop=True, via=False) -> dict
     return a
 
 
-def parse_skill(answer: str, state, calib, depth, version: int = 1, objs=None, registry=None) -> list[dict[str, Any]]:
+def parse_skill(answer: str, state, calib, depth, version: int = 1, objs=None, registry=None,
+                target: str = "depth") -> list[dict[str, Any]]:
     """PICK u v d | PLACE u v h | POINT u v h GRIP | MOVE dx dy dz dyaw GRIP, the last one in the answer."""
     tops = {}
     if objs is not None:
@@ -598,19 +601,31 @@ def parse_skill(answer: str, state, calib, depth, version: int = 1, objs=None, r
     if name == "MOVE":
         dx, dy, dz, dyaw, g = m.groups()
         return [delta_action(float(dx), float(dy), float(dz), float(dyaw or 0.0), grip_change(g))]
-    if calib is None or depth is None:
-        raise ValueError("no depth available")
-    u, v = float(m.group(1)), float(m.group(2))
-    surf = calib.point_3d(u, v, depth)
-    sx, sy, sz = (float(c) for c in surf)
-    if (round(u), round(v)) in tops:  # an object reference: use the object's top, not the depth at one pixel
-        sz = max(sz, tops[(round(u), round(v))])
+    g3 = m.group(3)
+    if target == "depth":
+        if calib is None or depth is None:
+            raise ValueError("no depth available")
+        u, v = float(m.group(1)), float(m.group(2))
+        surf = calib.point_3d(u, v, depth)
+        sx, sy, sz = (float(c) for c in surf)
+        if (round(u), round(v)) in tops:  # an object reference: use the object's top, not the depth at one pixel
+            sz = max(sz, tops[(round(u), round(v))])
+    else:  # ray: agentview pixel seen at height z; abs: base-frame x y z. z is the fingertip target itself
+        if g3 is None:
+            raise ValueError(f"{name} needs three numbers")
+        sz, g3 = float(g3), "0"
+        if target == "ray":
+            if calib is None:
+                raise ValueError("no calibration")
+            sx, sy, _ = (float(c) for c in calib.unproject(float(m.group(1)), float(m.group(2)), sz))
+        else:
+            sx, sy = float(m.group(1)), float(m.group(2))
     z_now = state["arm"]["z"]
     if name == "POINT":
-        a = abs_action(sx, sy, sz + float(m.group(3)), grip_change(m.group(4)), nostop=False)
+        a = abs_action(sx, sy, sz + float(g3), grip_change(m.group(4)), nostop=False)
         seq = [a]
     elif name == "GRASP":  # PICK without the lift: for handles and knobs, then MOVE to pull or turn
-        d = float(m.group(3)) if m.group(3) else 1.0
+        d = float(g3) if g3 else 1.0
         seq = []
         if z_now < sz + 6.0:
             seq.append(abs_action(None, None, sz + 8.0, 1.0, via=True))
@@ -618,7 +633,7 @@ def parse_skill(answer: str, state, calib, depth, version: int = 1, objs=None, r
                 abs_action(sx, sy, sz - d, 0.0),
                 abs_action(None, None, None, -1.0)]
     elif name == "PICK" and version >= 3:
-        d = float(m.group(3)) if m.group(3) else 3.0
+        d = float(g3) if g3 else 3.0
         seq = []
         if z_now < sz + 6.0:
             seq.append(abs_action(None, None, sz + 8.0, 1.0, via=True))
@@ -631,7 +646,7 @@ def parse_skill(answer: str, state, calib, depth, version: int = 1, objs=None, r
             calib.pick_hang = float(min(15.0, max(0.0, (sz - d) - support)))
     elif name == "PLACE" and version >= 4:
         # h is the gap under the held object's bottom; add how far it hangs below the fingertips (from the PICK)
-        hh = float(m.group(3)) if m.group(3) else 1.0
+        hh = float(g3) if g3 else 1.0
         hang = getattr(calib, "pick_hang", 3.0) if calib is not None else 3.0
         hh = min(max(hh, 0.0), 6.0) + hang
         carry = max(z_now, sz + hh + 8.0)
@@ -640,7 +655,7 @@ def parse_skill(answer: str, state, calib, depth, version: int = 1, objs=None, r
                abs_action(None, None, None, 1.0),
                abs_action(None, None, sz + hh + 8.0, 0.0, via=True)]
     elif name == "PLACE" and version >= 3:
-        hh = float(m.group(3)) if m.group(3) else 4.0
+        hh = float(g3) if g3 else 4.0
         carry = max(z_now, sz + hh + 8.0)
         seq = [abs_action(sx, sy, carry, 0.0, via=True),
                abs_action(sx, sy, sz + hh, 0.0),
@@ -648,7 +663,7 @@ def parse_skill(answer: str, state, calib, depth, version: int = 1, objs=None, r
                abs_action(None, None, sz + hh + 8.0, 0.0, via=True)]
     elif name == "PICK" and version >= 2:
         # fewer, merged moves (each move ends at rest and costs motor steps): lift only when low, travel open
-        d = float(m.group(3)) if m.group(3) else 3.0
+        d = float(g3) if g3 else 3.0
         seq = []
         if z_now < sz + 6.0:
             seq.append(abs_action(None, None, sz + 8.0, 1.0))
@@ -657,14 +672,14 @@ def parse_skill(answer: str, state, calib, depth, version: int = 1, objs=None, r
                 abs_action(None, None, None, -1.0),
                 abs_action(None, None, sz + 10.0, 0.0)]
     elif name == "PLACE" and version >= 2:
-        hh = float(m.group(3)) if m.group(3) else 4.0
+        hh = float(g3) if g3 else 4.0
         carry = max(z_now, sz + hh + 8.0)
         seq = [abs_action(sx, sy, carry, 0.0),
                abs_action(sx, sy, sz + hh, 0.0),
                abs_action(None, None, None, 1.0),
                abs_action(None, None, sz + hh + 8.0, 0.0)]
     elif name == "PICK":
-        d = float(m.group(3)) if m.group(3) else 3.0
+        d = float(g3) if g3 else 3.0
         hover = max(z_now, sz + 10.0)
         seq = [abs_action(None, None, max(z_now, sz + 10.0), 1.0),   # up if needed, open
                abs_action(sx, sy, hover, 0.0),                         # over the object
@@ -672,14 +687,15 @@ def parse_skill(answer: str, state, calib, depth, version: int = 1, objs=None, r
                abs_action(None, None, None, -1.0),                     # close
                abs_action(None, None, sz + 15.0, 0.0)]                 # lift
     else:  # PLACE
-        hh = float(m.group(3)) if m.group(3) else 4.0
+        hh = float(g3) if g3 else 4.0
         carry = max(z_now, sz + 15.0)
         seq = [abs_action(None, None, carry, 0.0),
                abs_action(sx, sy, carry, 0.0),
                abs_action(sx, sy, sz + hh, 0.0),
                abs_action(None, None, None, 1.0),                      # open
                abs_action(None, None, sz + hh + 10.0, 0.0)]
-    seq[0]["_surface"] = [round(sx, 1), round(sy, 1), round(sz, 1)]
+    if target == "depth":
+        seq[0]["_surface"] = [round(sx, 1), round(sy, 1), round(sz, 1)]
     seq[0]["_skill"] = name
     return seq
 
