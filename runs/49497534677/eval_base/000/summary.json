@@ -1,0 +1,26 @@
+{
+  "variant": "v36_final_eff05",
+  "env": {
+    "suite": "libero_10",
+    "task_id": 5,
+    "trial_id": 2
+  },
+  "instruction": "pick up the book and place it in the back compartment of the caddy",
+  "success": false,
+  "end_reason": "context",
+  "wall_s": 663.2,
+  "rounds": 27,
+  "gen_tokens": 27623,
+  "think_tokens": 0,
+  "prompt_tokens": 674710,
+  "cache_hit": 591488,
+  "sample_s": 270.0477373600006,
+  "sim_s": 378.68617963790894,
+  "api_errors": 0,
+  "parse_errors": 0,
+  "actions": 46,
+  "forced": 0,
+  "recovered": 0,
+  "marks": 5,
+  "native_steps": 516
+}

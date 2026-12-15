@@ -1,0 +1,26 @@
+{
+  "variant": "v36_final_eff05",
+  "env": {
+    "suite": "libero_spatial",
+    "task_id": 7,
+    "trial_id": 3
+  },
+  "instruction": "pick up the black bowl on the stove and place it on the plate",
+  "success": true,
+  "end_reason": "success",
+  "wall_s": 91.0,
+  "rounds": 3,
+  "gen_tokens": 962,
+  "think_tokens": 0,
+  "prompt_tokens": 12032,
+  "cache_hit": 7808,
+  "sample_s": 16.035367012023926,
+  "sim_s": 61.40408539772034,
+  "api_errors": 0,
+  "parse_errors": 0,
+  "actions": 7,
+  "forced": 0,
+  "recovered": 0,
+  "marks": 1,
+  "native_steps": 91
+}

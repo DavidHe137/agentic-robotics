@@ -1,0 +1,26 @@
+{
+  "variant": "v36_final_eff05",
+  "env": {
+    "suite": "libero_10",
+    "task_id": 1,
+    "trial_id": 0
+  },
+  "instruction": "put both the cream cheese box and the butter in the basket",
+  "success": false,
+  "end_reason": "context",
+  "wall_s": 894.1,
+  "rounds": 34,
+  "gen_tokens": 21412,
+  "think_tokens": 14474,
+  "prompt_tokens": 919439,
+  "cache_hit": 860928,
+  "sample_s": 335.7938253879547,
+  "sim_s": 539.1292252540588,
+  "api_errors": 0,
+  "parse_errors": 1,
+  "actions": 47,
+  "forced": 0,
+  "recovered": 0,
+  "marks": 7,
+  "native_steps": 459
+}

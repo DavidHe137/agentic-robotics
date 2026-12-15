@@ -1,0 +1,26 @@
+{
+  "variant": "v36_final_eff05",
+  "env": {
+    "suite": "libero_spatial",
+    "task_id": 9,
+    "trial_id": 3
+  },
+  "instruction": "pick up the black bowl on the wooden cabinet and place it on the plate",
+  "success": false,
+  "end_reason": "budget",
+  "wall_s": 238.4,
+  "rounds": 9,
+  "gen_tokens": 5941,
+  "think_tokens": 0,
+  "prompt_tokens": 80708,
+  "cache_hit": 63104,
+  "sample_s": 63.50456476211548,
+  "sim_s": 160.21498942375183,
+  "api_errors": 0,
+  "parse_errors": 0,
+  "actions": 22,
+  "forced": 0,
+  "recovered": 0,
+  "marks": 4,
+  "native_steps": 220
+}

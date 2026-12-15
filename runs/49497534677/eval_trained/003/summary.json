@@ -1,0 +1,26 @@
+{
+  "variant": "v36_final_eff05",
+  "env": {
+    "suite": "libero_10",
+    "task_id": 6,
+    "trial_id": 3
+  },
+  "instruction": "put the white mug on the plate and put the chocolate pudding to the left of the plate",
+  "success": false,
+  "end_reason": "budget",
+  "wall_s": 676.6,
+  "rounds": 31,
+  "gen_tokens": 14146,
+  "think_tokens": 13044,
+  "prompt_tokens": 743578,
+  "cache_hit": 670976,
+  "sample_s": 187.9885392189026,
+  "sim_s": 472.5331439971924,
+  "api_errors": 0,
+  "parse_errors": 1,
+  "actions": 49,
+  "forced": 0,
+  "recovered": 0,
+  "marks": 8,
+  "native_steps": 520
+}
