@@ -1,6 +1,6 @@
 {
-  "variants": "L8_chunk,L9_no_feedback,L10_bare,X2_point_nodepth",
-  "episodes": "libero_90:20:0,libero_90:33:0,libero_90:39:0,libero_90:56:0,libero_90:61:0,libero_90:70:0",
+  "variants": "L11_table_height",
+  "episodes": "libero_spatial:0:0,libero_spatial:1:0,libero_object:0:0,libero_object:1:0,libero_goal:0:0,libero_goal:1:0,libero_10:0:0,libero_10:1:0",
   "trials": 1,
   "samples": 8,
   "overrides": "",

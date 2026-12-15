@@ -146,3 +146,5 @@ add("S0_skills_depth", "v36_final_eff05", mark=False)              # v36 without
 add("S1_skills_ray", "S0_skills_depth", action_format="skills_ray")  # pixel + height ray, camera calibration only
 add("S2_skills_abs", "S0_skills_depth", action_format="skills_abs")  # base-frame x y z, no camera geometry at all
 add("S3_skills_abs_native", "S2_skills_abs", **{**NATIVE, "action_format": "skills_abs"})  # and only native observations
+# failure analysis (2026-12-15): native misses close in the air above the object; give the table height (and px/cm)
+add("L11_table_height", "L0_control", scale=True)
