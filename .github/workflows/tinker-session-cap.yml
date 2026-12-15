@@ -10,7 +10,7 @@ jobs:
     timeout-minutes: 60
     env:
       TINKER_API_KEY: ${{ secrets.TINKER_API_KEY }}
-      LIMIT: "300"
+      LIMIT: "5"
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

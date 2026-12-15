@@ -43,7 +43,7 @@ print("SUMMARY", json.dumps({"opened_ok": len([s for s in log if s.get("sample_o
 closed = 0
 for s in sessions:
     try:
-        s.close(); closed += 1
+        r = s.close("success"); r.result() if hasattr(r, "result") else None; closed += 1
     except Exception as exc:
         print("close failed:", type(exc).__name__, str(exc)[:200])
 print(f"closed {closed}/{len(sessions)} service clients", flush=True)
