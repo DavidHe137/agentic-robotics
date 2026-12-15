@@ -36,12 +36,13 @@ jobs:
       - if: steps.cache.outputs.cache-hit != 'true'
         run: cd ~/pear && WORK_DIR=~/pearwork bash scripts/install.sh libero
       - run: pip install tinker tinker-cookbook tml-renderers pillow numpy
+      - run: sudo fallocate -l 10G /swap2 && sudo chmod 600 /swap2 && sudo mkswap /swap2 && sudo swapon /swap2 && free -g
       - run: |
           git config --global user.name "github-actions[bot]"
           git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git fetch origin rl/tiny-grpo-log && git worktree add log origin/rl/tiny-grpo-log || git worktree add --orphan -b rl/tiny-grpo-log log
           mkdir -p log/runs/${{ github.run_id }}
-      - run: python -u inkling_harness/grpo.py log/runs/${{ github.run_id }}
+      - run: (while sleep 30; do free -m | awk 'NR==2{print "MEM used", $3, "avail", $7}'; done) & python -u inkling_harness/grpo.py log/runs/${{ github.run_id }}
       - if: always()
         run: |
           cd log/runs/${{ github.run_id }}
