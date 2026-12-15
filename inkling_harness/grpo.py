@@ -140,7 +140,7 @@ def main():
             log("steps.jsonl", {"abort": "non-zero Tinker cost", "billing": b})
             return
     if C["eval"]:
-        for name, smp in (("base", base), ("trained", sampler))[:1 + (C["steps"] > 0)]:
+        for name, smp in [m for m in (("base", base), ("trained", sampler)) if m[0] in C["eval_models"]]:
             envs = [dict(zip(("suite", "task_id", "trial_id"), (t.split(":")[0], *map(int, t.split(":")[1:])))) for t in C["eval"].split(",")]
             envs = [{**e, "trial_id": e["trial_id"] + k} for e in envs for k in range(C["eval_trials"])]
             res = rollouts(smp, cfg, envs, OUT / f"eval_{name}")
