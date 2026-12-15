@@ -1,9 +1,9 @@
 {
-  "variants": "L0_control,L1_bare_prompt,L2_no_proprio,L3_no_wrist,L4_av512,L5_eff01,L7_window3,L8_chunk,L9_no_feedback,L10_bare,X1_abs,X2_point_nodepth",
-  "episodes": "libero_goal:0:0",
+  "variants": "L0_control",
+  "episodes": "libero_90:0:0,libero_90:6:0,libero_90:9:0,libero_90:13:0,libero_90:18:0,libero_90:20:0,libero_90:22:0,libero_90:27:0,libero_90:28:0,libero_90:30:0,libero_90:33:0,libero_90:36:0,libero_90:39:0,libero_90:47:0,libero_90:56:0,libero_90:61:0,libero_90:66:0,libero_90:70:0,libero_90:74:0,libero_90:85:0",
   "trials": 1,
-  "samples": 1,
+  "samples": 8,
   "overrides": "",
-  "per_job": 6,
-  "max_parallel": 2
+  "per_job": 8,
+  "max_parallel": 4
 }

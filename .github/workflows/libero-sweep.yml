@@ -2,7 +2,7 @@ name: libero-sweep
 
 on:
   push:
-    branches: [ci/libero-sweep]
+    branches: [ci/libero-sweep, bench/libero90-step0]
   workflow_dispatch:
     inputs:
       variants:
