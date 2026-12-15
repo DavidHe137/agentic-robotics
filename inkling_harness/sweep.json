@@ -1,10 +1,10 @@
 {
-  "variants": "S0_skills_depth,S1_skills_ray,S2_skills_abs,S3_skills_abs_native",
-  "episodes": "libero_spatial:0:0,libero_spatial:1:0,libero_object:0:0,libero_object:1:0,libero_goal:0:0,libero_goal:1:0,libero_10:0:0,libero_10:1:0",
+  "variants": "L0_control,X1_abs,S0_skills_depth,S1_skills_ray,S2_skills_abs,S3_skills_abs_native",
+  "episodes": "libero_spatial:5:0,libero_spatial:6:0,libero_spatial:7:0,libero_spatial:8:0,libero_spatial:9:0,libero_object:5:0,libero_object:6:0,libero_object:7:0,libero_object:8:0,libero_object:9:0,libero_goal:5:0,libero_goal:6:0,libero_goal:7:0,libero_goal:8:0,libero_goal:9:0,libero_10:5:0,libero_10:6:0,libero_10:7:0,libero_10:8:0,libero_10:9:0",
   "trials": 1,
-  "samples": 8,
+  "samples": 4,
   "overrides": "",
   "per_job": 6,
   "max_parallel": 7,
-  "done": "done_skills.jsonl"
+  "done": ""
 }
