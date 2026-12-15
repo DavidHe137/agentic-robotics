@@ -17,7 +17,13 @@ def wilson(k, n, z=1.96):
     return max(0.0, c - h), min(1.0, c + h)
 
 
-rows = [json.loads(l) for f in sys.argv[1:] for l in open(f) if l.strip()]
+rows, seen = [], set()
+for r in (json.loads(l) for f in sys.argv[1:] for l in open(f) if l.strip()):
+    e = r["env"]
+    key = (r["variant"], e["suite"], e["task_id"], e["trial_id"], r.get("sample", 0))
+    if key not in seen and not r["end_reason"].startswith(("crash", "api")):
+        seen.add(key)
+        rows.append(r)
 by = collections.defaultdict(list)
 for r in rows:
     by[r["variant"]].append(r)
