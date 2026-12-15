@@ -94,6 +94,10 @@ def log(name, row):
 
 
 def main():
+    if C.get("budget_mult", 1) != 1:
+        f = Path(os.environ["PEAR_ROOT"]) / "pear/envs/libero/env.py"
+        old = '{"libero_spatial": 220, "libero_object": 280, "libero_goal": 300, "libero_10": 520}'
+        f.write_text(f.read_text().replace(old, "{k: v * %d for k, v in %s.items()}" % (C["budget_mult"], old)))
     since = dt.datetime.now(dt.timezone.utc).replace(hour=0, minute=0, second=0, microsecond=0)
     cfg = {**variants.get(C["variant"]), "save_frames": False, **C["overrides"]}
     tasks = [dict(zip(("suite", "task_id", "trial_id"), (t.split(":")[0], *map(int, t.split(":")[1:])))) for t in C["tasks"].split(",")]
