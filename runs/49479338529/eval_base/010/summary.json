@@ -1,0 +1,25 @@
+{
+  "variant": "L0_control",
+  "env": {
+    "suite": "libero_object",
+    "task_id": 3,
+    "trial_id": 1
+  },
+  "instruction": "pick up the bbq sauce and place it in the basket",
+  "success": false,
+  "end_reason": "context",
+  "wall_s": 520.0,
+  "rounds": 37,
+  "gen_tokens": 21077,
+  "think_tokens": 17656,
+  "prompt_tokens": 1066754,
+  "cache_hit": 1010560,
+  "sample_s": 233.72288870811462,
+  "sim_s": 272.81316804885864,
+  "api_errors": 0,
+  "parse_errors": 0,
+  "actions": 37,
+  "forced": 0,
+  "recovered": 0,
+  "native_steps": 448
+}

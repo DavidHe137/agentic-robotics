@@ -1,0 +1,25 @@
+{
+  "variant": "L0_control",
+  "env": {
+    "suite": "libero_goal",
+    "task_id": 0,
+    "trial_id": 1
+  },
+  "instruction": "open the middle drawer of the cabinet",
+  "success": false,
+  "end_reason": "context",
+  "wall_s": 609.0,
+  "rounds": 37,
+  "gen_tokens": 23142,
+  "think_tokens": 19475,
+  "prompt_tokens": 1077935,
+  "cache_hit": 1021952,
+  "sample_s": 249.9690477848053,
+  "sim_s": 342.48124074935913,
+  "api_errors": 0,
+  "parse_errors": 0,
+  "actions": 37,
+  "forced": 0,
+  "recovered": 0,
+  "native_steps": 419
+}

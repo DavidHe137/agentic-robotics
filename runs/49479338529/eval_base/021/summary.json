@@ -1,0 +1,25 @@
+{
+  "variant": "L0_control",
+  "env": {
+    "suite": "libero_goal",
+    "task_id": 2,
+    "trial_id": 0
+  },
+  "instruction": "put the wine bottle on top of the cabinet",
+  "success": false,
+  "end_reason": "context",
+  "wall_s": 546.0,
+  "rounds": 33,
+  "gen_tokens": 25135,
+  "think_tokens": 22119,
+  "prompt_tokens": 940080,
+  "cache_hit": 882816,
+  "sample_s": 263.6657221317291,
+  "sim_s": 267.61954832077026,
+  "api_errors": 0,
+  "parse_errors": 0,
+  "actions": 33,
+  "forced": 0,
+  "recovered": 0,
+  "native_steps": 331
+}

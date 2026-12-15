@@ -1,0 +1,25 @@
+{
+  "variant": "L0_control",
+  "env": {
+    "suite": "libero_goal",
+    "task_id": 1,
+    "trial_id": 2
+  },
+  "instruction": "put the bowl on the stove",
+  "success": false,
+  "end_reason": "max_rounds",
+  "wall_s": 522.0,
+  "rounds": 40,
+  "gen_tokens": 9114,
+  "think_tokens": 5579,
+  "prompt_tokens": 972569,
+  "cache_hit": 925952,
+  "sample_s": 179.70604467391968,
+  "sim_s": 327.2422180175781,
+  "api_errors": 0,
+  "parse_errors": 1,
+  "actions": 39,
+  "forced": 0,
+  "recovered": 0,
+  "native_steps": 259
+}

@@ -1,0 +1,25 @@
+{
+  "variant": "L0_control",
+  "env": {
+    "suite": "libero_object",
+    "task_id": 0,
+    "trial_id": 0
+  },
+  "instruction": "pick up the alphabet soup and place it in the basket",
+  "success": false,
+  "end_reason": "context",
+  "wall_s": 506.0,
+  "rounds": 33,
+  "gen_tokens": 24691,
+  "think_tokens": 21574,
+  "prompt_tokens": 997608,
+  "cache_hit": 941824,
+  "sample_s": 267.6391441822052,
+  "sim_s": 220.07335805892944,
+  "api_errors": 0,
+  "parse_errors": 0,
+  "actions": 33,
+  "forced": 0,
+  "recovered": 0,
+  "native_steps": 330
+}

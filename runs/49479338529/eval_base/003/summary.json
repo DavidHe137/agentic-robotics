@@ -1,0 +1,25 @@
+{
+  "variant": "L0_control",
+  "env": {
+    "suite": "libero_object",
+    "task_id": 1,
+    "trial_id": 0
+  },
+  "instruction": "pick up the cream cheese and place it in the basket",
+  "success": false,
+  "end_reason": "context",
+  "wall_s": 546.0,
+  "rounds": 40,
+  "gen_tokens": 18110,
+  "think_tokens": 14216,
+  "prompt_tokens": 1150105,
+  "cache_hit": 1094144,
+  "sample_s": 220.85820865631104,
+  "sim_s": 304.2085511684418,
+  "api_errors": 0,
+  "parse_errors": 0,
+  "actions": 40,
+  "forced": 0,
+  "recovered": 0,
+  "native_steps": 444
+}

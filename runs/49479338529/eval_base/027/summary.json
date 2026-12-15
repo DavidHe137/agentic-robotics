@@ -1,0 +1,25 @@
+{
+  "variant": "L0_control",
+  "env": {
+    "suite": "libero_goal",
+    "task_id": 4,
+    "trial_id": 0
+  },
+  "instruction": "put the bowl on top of the cabinet",
+  "success": false,
+  "end_reason": "context",
+  "wall_s": 553.4,
+  "rounds": 38,
+  "gen_tokens": 20769,
+  "think_tokens": 17353,
+  "prompt_tokens": 1015005,
+  "cache_hit": 959104,
+  "sample_s": 244.77820014953613,
+  "sim_s": 294.542179107666,
+  "api_errors": 0,
+  "parse_errors": 0,
+  "actions": 38,
+  "forced": 0,
+  "recovered": 0,
+  "native_steps": 406
+}
