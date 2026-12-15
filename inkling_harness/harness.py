@@ -140,6 +140,7 @@ class Calib:
 
     def unproject(self, u_disp: float, v_disp: float, z_cm: float) -> np.ndarray:
         """displayed agentview pixel + a base-frame height (cm) -> base-frame point (cm) on that horizontal plane."""
+        u_disp, v_disp = u_disp / self.display_scale, v_disp / self.display_scale
         u, v = FRAME - 1 - u_disp, v_disp
         d_cam = np.linalg.inv(self.K) @ np.array([u, v, 1.0])
         R, o = self.cam_pose[:3, :3], self.cam_pose[:3, 3]
@@ -714,9 +715,11 @@ class Model:
 
     def close(self) -> None:
         try:
-            self.service.close()
-        except Exception:
-            pass
+            fut = self.service.close("success")
+            if hasattr(fut, "result"):
+                fut.result()
+        except Exception as exc:
+            print(f"[model] session close failed: {type(exc).__name__}: {str(exc)[:160]}", flush=True)
 
     def count(self, text: str) -> int:
         try:
@@ -924,7 +927,8 @@ def run_episode(cfg: dict[str, Any], env_args: dict[str, Any], out: Path, fake: 
         stats["rounds"] += 1
         rnd = stats["rounds"]
         if history_mode == "full":
-            messages = base_msgs + turns
+            window = turns[-(2 * cfg["window"] + 1):] if cfg.get("window") else turns
+            messages = base_msgs + window
         else:  # stateless: system + a log of past actions + the current observation
             cur = turns[-1]
             log_text = prompts.action_log_text(action_log, cfg)

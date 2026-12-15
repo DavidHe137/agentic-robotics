@@ -125,3 +125,19 @@ add("n6_done_drop", "n3_done", drop_line=True)              # red line from the 
 # the model picks each camera's resolution, and can ask for a magnified crop of a patch (David's suggestion)
 add("n7_done_view", "n3_done", agent_size=None, dynamic_res=True)
 add("n8_done_view_drop", "n7_done_view", drop_line=True)
+
+# native ablation ladder (2026-12-15): one change at a time against n3_done (images + PEAR state, delta actions, effort 0.5)
+add("L0_control", "n3_done")
+add("X1_abs", "L0_control", action_format="abs_json")              # absolute tool-point targets instead of deltas
+add("L2_no_proprio", "L0_control", proprio=False)                  # no tool pose or gripper width in the text
+add("L3_no_wrist", "L0_control", cameras=["agentview"])            # agentview only
+add("L4_av512", "L0_control", agent_size=None)                     # agentview at its native 512 px, not upscaled
+add("L5_eff01", "L0_control", effort=0.1)                          # less reasoning
+add("X2_point_nodepth", "L0_control", action_format="point_or_move")  # pixel + height ray (camera calibration, no depth)
+# aligned with the Research Plan ladder: strip one component of n3 at a time, plus the fully bare config
+add("L1_bare_prompt", "L0_control", prompt="bare")                 # task, action spec, one line on units
+add("L7_window3", "L0_control", window=3)                          # only the last 3 turns of history
+add("L8_chunk", "L0_control", action_format="chunk", max_chunk=4)  # up to 4 deltas per call, one MOVE line each
+add("L9_no_feedback", "L0_control", done_hint=False, recover_from_thinking=False)  # environment step only
+add("L10_bare", "L0_control", prompt="bare", agent_size=None, cameras=["agentview"], proprio=False, window=3,
+    action_format="chunk", max_chunk=4, done_hint=False, recover_from_thinking=False, effort=0.1)

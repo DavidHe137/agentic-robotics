@@ -250,6 +250,12 @@ def system_prompt(cfg: dict[str, Any], instruction: str, calib, first: dict[str,
             text = head + action_text(cfg) + "\n\n" + tail
         return text
 
+    if style == "bare":
+        return ("You control a Franka Panda robot arm with a parallel gripper. Each turn you get "
+                + ("the tool point's position, the gripper width and " if cfg.get("proprio", True) else "")
+                + "camera images, and you reply with one action. Positions are in cm in the robot's base frame: "
+                "+x forward, +y left, +z up; yaw is in radians.\n\n" + action_text(cfg) + f"\n\n## TASK\n\n{instruction}\n")
+
     scale = ""
     if cfg.get("scale") and calib is not None and calib.table_z_cm is not None:
         ppc = calib.px_per_cm([first["state"]["arm"][k] for k in ("x", "y", "z")])
@@ -262,8 +268,9 @@ def system_prompt(cfg: dict[str, Any], instruction: str, calib, first: dict[str,
         scale += GRID_TEXT
     parts = [
         "You control a Franka Panda robot arm with a parallel gripper, in a tabletop simulator, to do one task. "
-        "Each turn you get the robot's state and its camera images, and you reply with one action. "
-        "The episode ends by itself the moment the task is done; while observations keep coming, it is not done.",
+        + ("Each turn you get the robot's state and its camera images, and you reply with one action. " if cfg.get("proprio", True) else
+         "Each turn you get the robot's camera images (no joint or tool-point readings), and you reply with one action. ")
+        + "The episode ends by itself the moment the task is done; while observations keep coming, it is not done.",
         FRAMES.format(scale=scale).replace(WRIST_OLD, WRIST_NEW) if cfg.get("wrist_fix") else FRAMES.format(scale=scale),
         GRIPPER.format(grasp=GRASP_TEXT if cfg.get("grasp_signal") else ""),
     ]
@@ -305,16 +312,19 @@ def observation_text(cfg, state, extras, calib, outcome, note) -> tuple[str, tup
     lines = []
     if outcome:
         lines.append(f"Last action: {outcome}" + (" (the arm touched something)" if outcome == "stopped" else ""))
-    lines.append(f"Tool point: x={a['x']:.1f} y={a['y']:.1f} z={a['z']:.1f} cm, yaw={a['yaw']:.2f} rad")
-    if cfg.get("scale") and calib is not None and calib.table_z_cm is not None:
-        lines[-1] += f" ({a['z'] - calib.table_z_cm:.1f} cm above the table)"
-    w = state["gripper"]["width"]
-    g = "open" if w > 7.0 else ("closed" if w < 0.3 else "partly closed")
-    gl = f"Gripper: {g}, {w:.1f} cm wide"
-    if cfg.get("grasp_signal"):
-        held = extras.get("held")
-        gl += f"; holding: {'yes' if held else 'no'}"
-    lines.append(gl)
+    if cfg.get("proprio", True):
+        lines.append(f"Tool point: x={a['x']:.1f} y={a['y']:.1f} z={a['z']:.1f} cm, yaw={a['yaw']:.2f} rad")
+        if cfg.get("scale") and calib is not None and calib.table_z_cm is not None:
+            lines[-1] += f" ({a['z'] - calib.table_z_cm:.1f} cm above the table)"
+        w = state["gripper"]["width"]
+        g = "open" if w > 7.0 else ("closed" if w < 0.3 else "partly closed")
+        gl = f"Gripper: {g}, {w:.1f} cm wide"
+        if cfg.get("grasp_signal"):
+            held = extras.get("held")
+            gl += f"; holding: {'yes' if held else 'no'}"
+        lines.append(gl)
+    if not lines:
+        lines.append("New camera frames:")
     if uv is not None and cfg.get("agent_size"):
         uv = (uv[0] * cfg["agent_size"] / 512, uv[1] * cfg["agent_size"] / 512)
     if cfg.get("drop_line") and uv is not None:

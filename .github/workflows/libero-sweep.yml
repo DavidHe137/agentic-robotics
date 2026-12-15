@@ -11,6 +11,8 @@ on:
         default: libero_goal:1:0
       trials:
         default: "1"
+      samples:
+        default: "1"
       overrides:
         default: ""
       per_job:
@@ -23,11 +25,13 @@ on:
 
 env:
   PEAR_COMMIT: dfcd661046bc4407b98760c41b2fc4356484fbed
-  VARIANTS: ${{ inputs.variants || 'v36_final_eff05' }}
-  EPISODES: ${{ inputs.episodes || 'libero_goal:1:0,libero_spatial:0:0' }}
-  TRIALS: ${{ inputs.trials || '1' }}
+  VARIANTS: ${{ inputs.variants }}
+  EPISODES: ${{ inputs.episodes }}
+  TRIALS: ${{ inputs.trials }}
+  SAMPLES: ${{ inputs.samples }}
   OVERRIDES: ${{ inputs.overrides }}
-  PER_JOB: ${{ inputs.per_job || '8' }}
+  PER_JOB: ${{ inputs.per_job }}
+  MAX_PARALLEL: ${{ inputs.max_parallel }}
   RUN: ${{ github.run_id }}
 
 jobs:
@@ -35,14 +39,14 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       chunks: ${{ steps.plan.outputs.chunks }}
+      max_parallel: ${{ steps.plan.outputs.max_parallel }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install tinker tinker-cookbook tml-renderers pillow numpy
       - id: plan
-        run: echo "chunks=$(python inkling_harness/sweep.py plan)" >> "$GITHUB_OUTPUT"
+        run: python inkling_harness/sweep.py plan >> "$GITHUB_OUTPUT"
 
   run:
     needs: plan
@@ -50,7 +54,7 @@ jobs:
     timeout-minutes: 300
     strategy:
       fail-fast: false
-      max-parallel: ${{ fromJSON(inputs.max_parallel || '8') }}
+      max-parallel: ${{ fromJSON(needs.plan.outputs.max_parallel) }}
       matrix:
         chunk: ${{ fromJSON(needs.plan.outputs.chunks) }}
     env:
