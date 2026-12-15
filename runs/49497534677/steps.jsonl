@@ -6,3 +6,4 @@
 {"step": 5, "success": [0.5, 0.875], "mean_success": 0.6875, "mixed_groups": 2, "datums": 16, "train_tokens": 330839, "gen_tokens": 106486, "prompt_tokens": 3807577, "max_seq": 58607, "context_ends": 1, "rollout_s": 1390, "train_s": 58, "loss": [10355.5, 8227.5, -782.0, 3755.0], "billing": {"thinkingmachines/Inkling-2-Mini:peft:65536:free/sampling_prefill": [436910156, 0.0], "thinkingmachines/Inkling-2-Mini:peft:65536:free/sampling_sample": [14502623, 0.0], "thinkingmachines/Inkling-2-Mini:peft:65536:free/training": [1283096, 0.0], "thinkingmachines/Inkling-2-Mini:peft:65536:free/checkpoint": [19, 0.0]}}
 {"checkpoint": "tinker://609aa450-76bf-5d37-be00-0bfe2b022e40:train:0/sampler_weights/final"}
 {"eval": "base", "success": 3, "n": 20, "gen_tokens": 252555}
+{"eval": "trained", "success": 7, "n": 20, "gen_tokens": 215726}
