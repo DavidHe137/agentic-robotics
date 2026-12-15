@@ -5,8 +5,6 @@ on:
     branches: [rl/tiny-grpo]
     paths: [inkling_harness/grpo.json, inkling_harness/grpo.py, .github/workflows/tiny-grpo.yml]
 
-concurrency: tiny-grpo
-
 permissions:
   contents: write
 
@@ -48,7 +46,7 @@ jobs:
         run: |
           cd log/runs/${{ github.run_id }}
           git add $(find . \( -name '*.jsonl' -o -name summary.json \)) || true
-          git commit -qm "grpo run ${{ github.run_id }} transcripts" && git push -q origin HEAD:rl/tiny-grpo-log || true
+          git commit -qm "grpo run ${{ github.run_id }} transcripts" && (git push -q origin HEAD:rl/tiny-grpo-log || (git pull -q --rebase origin rl/tiny-grpo-log && git push -q origin HEAD:rl/tiny-grpo-log)) || true
       - if: always()
         uses: actions/upload-artifact@v4
         with:

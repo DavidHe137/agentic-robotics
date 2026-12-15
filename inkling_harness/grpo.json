@@ -1,17 +1,15 @@
 {
   "variant": "v36_final_eff05",
-  "overrides": {
-    "max_rounds": 4
-  },
-  "tasks": "libero_goal:1:0",
-  "group": 2,
-  "steps": 1,
-  "baseline": 0.5,
+  "overrides": {},
+  "tasks": "libero_10:1:0,libero_spatial:1:0",
+  "group": 8,
+  "steps": 6,
+  "baseline": -1,
   "lr": 5e-05,
   "rank": 32,
   "parallel": 8,
-  "eval": "",
-  "eval_trials": 1,
+  "eval": "libero_10:5:0,libero_10:6:0,libero_10:7:0,libero_10:8:0,libero_10:9:0,libero_spatial:5:0,libero_spatial:6:0,libero_spatial:7:0,libero_spatial:8:0,libero_spatial:9:0",
+  "eval_trials": 2,
   "push": "rl/tiny-grpo-log",
-  "debug": true
+  "debug": false
 }

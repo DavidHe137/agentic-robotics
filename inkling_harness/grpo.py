@@ -90,7 +90,7 @@ def log(name, row):
         f.write(json.dumps(row) + "\n")
     print(json.dumps(row), flush=True)
     if C.get("push"):
-        os.system(f"cd {OUT} && git add *.json *.jsonl && git commit -qm 'grpo progress' && git push -q origin HEAD:{C['push']}")
+        os.system(f"cd {OUT} && git add *.json *.jsonl && git commit -qm 'grpo progress' && (git push -q origin HEAD:{C['push']} || (git pull -q --rebase origin {C['push']} && git push -q origin HEAD:{C['push']}))")
 
 
 def main():
@@ -136,7 +136,7 @@ def main():
             log("steps.jsonl", {"abort": "non-zero Tinker cost", "billing": b})
             return
     if C["eval"]:
-        for name, smp in (("base", base), ("trained", sampler)):
+        for name, smp in (("base", base), ("trained", sampler))[:1 + (C["steps"] > 0)]:
             envs = [dict(zip(("suite", "task_id", "trial_id"), (t.split(":")[0], *map(int, t.split(":")[1:])))) for t in C["eval"].split(",")]
             envs = [{**e, "trial_id": e["trial_id"] + k} for e in envs for k in range(C["eval_trials"])]
             res = rollouts(smp, cfg, envs, OUT / f"eval_{name}")
