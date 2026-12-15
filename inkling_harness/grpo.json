@@ -1,14 +1,17 @@
 {
   "variant": "v36_final_eff05",
-  "overrides": {"max_rounds": 4},
+  "overrides": {
+    "max_rounds": 4
+  },
   "tasks": "libero_goal:1:0",
   "group": 2,
   "steps": 1,
   "baseline": 0.5,
-  "lr": 5e-5,
+  "lr": 5e-05,
   "rank": 32,
   "parallel": 8,
   "eval": "",
   "eval_trials": 1,
-  "push": "rl/tiny-grpo-log"
+  "push": "rl/tiny-grpo-log",
+  "debug": true
 }

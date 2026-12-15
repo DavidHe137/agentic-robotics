@@ -9,7 +9,7 @@ from pathlib import Path
 import tinker
 from tinker_cookbook import renderers, tokenizer_utils
 from tinker_cookbook.completers import TokensWithLogprobs
-from tinker_cookbook.rl.data_processing import trajectory_to_data
+from tinker_cookbook.rl.data_processing import _flat_ob_to_model_input, _flatten_chunks, trajectory_to_data
 from tinker_cookbook.rl.types import Trajectory, Transition
 
 sys.path.insert(0, str(Path(__file__).parent))
@@ -19,6 +19,7 @@ import variants  # noqa: E402
 C = json.loads((Path(__file__).parent / "grpo.json").read_text())
 C = {k: type(v)(os.environ[k.upper()]) if k.upper() in os.environ and not isinstance(v, dict) else v for k, v in C.items()}
 OUT = Path(sys.argv[1])
+END = 200006  # tml_v0: closes a sampled model turn; the re-rendered history keeps one per past turn
 
 
 class Tape:
@@ -26,6 +27,18 @@ class Tape:
         self.sampler, self.turns = sampler, []
 
     def sample(self, prompt, n, params):
+        if C.get("debug") and self.turns:
+            p, s = self.turns[-1]
+            a, b = _flatten_chunks(p.chunks) + list(s.tokens), _flatten_chunks(prompt.chunks)
+            i = next((k for k, (x, y) in enumerate(zip(a, b)) if x != y), min(len(a), len(b)))
+            dec = lambda xs: TOK.decode([x for x in xs if isinstance(x, int)])
+            print("DEBUG", s.stop_reason, list(s.tokens[-4:]), len(a), i, repr(dec(a[i - 5:i + 15])), repr(dec(b[i - 5:i + 15])), flush=True)
+        if self.turns and self.turns[-1][1].tokens[-1] == END:
+            new = _flatten_chunks(prompt.chunks)
+            ends = [i for i, x in enumerate(new) if x == END]
+            if len(ends) >= len(self.turns):
+                p, s = self.turns[-1]
+                prompt = _flat_ob_to_model_input(_flatten_chunks(p.chunks) + list(s.tokens) + new[ends[len(self.turns) - 1] + 1:])
         res = self.sampler.sample(prompt, n, params).result()
         self.turns.append((prompt, res.sequences[0]))
         f = cf.Future()
@@ -81,7 +94,7 @@ def log(name, row):
 
 
 def main():
-    since = dt.datetime.now(dt.timezone.utc).replace(minute=0, second=0, microsecond=0)
+    since = dt.datetime.now(dt.timezone.utc).replace(hour=0, minute=0, second=0, microsecond=0)
     cfg = {**variants.get(C["variant"]), "save_frames": False, **C["overrides"]}
     tasks = [dict(zip(("suite", "task_id", "trial_id"), (t.split(":")[0], *map(int, t.split(":")[1:])))) for t in C["tasks"].split(",")]
     service = tinker.ServiceClient()
