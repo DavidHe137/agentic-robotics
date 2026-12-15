@@ -80,6 +80,7 @@ jobs:
       - if: steps.cache.outputs.cache-hit != 'true'
         run: cd ~/pear && WORK_DIR=~/pearwork bash scripts/install.sh libero
       - run: pip install tinker tinker-cookbook tml-renderers pillow numpy
+      - run: sudo fallocate -l 10G /swap2 && sudo chmod 600 /swap2 && sudo mkswap /swap2 && sudo swapon /swap2 && free -g
       - run: python inkling_harness/sweep.py run ${{ matrix.chunk }} out
       - if: ${{ !inputs.frames }}
         run: find out -name '*.png' -delete
