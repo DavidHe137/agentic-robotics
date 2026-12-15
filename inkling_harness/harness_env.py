@@ -29,6 +29,8 @@ class ViaController(MotionController):
 class HarnessLiberoEnv(LiberoEnv):
     # camera resolution; the harness sets HARNESS_FRAME (inherited by the sim's server process) to render natively larger
     FRAME_SIZE = int(os.environ.get("HARNESS_FRAME", LiberoEnv.FRAME_SIZE))
+    # LIBERO-90 is not in PEAR's table; 400 native steps is the budget the common LIBERO eval scripts use for it
+    MAX_STEP_N_BY_SUITE = {**LiberoEnv.MAX_STEP_N_BY_SUITE, "libero_90": 400}
 
     def rollout(self, history, action):
         import pear.envs.libero.env as env_module
