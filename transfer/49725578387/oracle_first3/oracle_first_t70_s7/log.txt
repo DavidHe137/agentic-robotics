@@ -1,0 +1,13 @@
+[05:23:55] {'suite': 'libero_90', 'task_id': 70, 'trial_id': 0} 'put the chocolate pudding to the left of the plate' variant=O2_oracle_first
+[05:23:55] table_z_cm=None eef_px=(np.float64(254.998967907767), np.float64(155.78527336389507), 0.7132945106535746)
+[05:24:26] r1: prompt 2164 (cached 1024) gen 1431 (1280 think) 18.8s -> ['reached'] steps [8] state {'x': 43.5, 'y': 7.4, 'z': 26.1, 'roll': 3.14, 'pitch': 0.06, 'yaw': 0.0} w=7.9 held=[]
+[05:24:43] r2: prompt 4506 (cached 2048) gen 211 (123 think) 5.3s -> ['reached'] steps [18] state {'x': 43.5, 'y': 7.4, 'z': 5.6, 'roll': 3.14, 'pitch': 0.05, 'yaw': 0.0} w=7.9 held=[]
+[05:25:00] r3: prompt 5628 (cached 4480) gen 206 (116 think) 4.2s -> ['reached'] steps [12] state {'x': 43.5, 'y': 7.5, 'z': 5.6, 'roll': 3.14, 'pitch': 0.05, 'yaw': 0.0} w=0.4 held=[]
+[05:25:10] r4: prompt 6746 (cached 5504) gen 117 (32 think) 2.6s -> ['reached'] steps [15] state {'x': 43.5, 'y': 7.5, 'z': 21.6, 'roll': 3.14, 'pitch': 0.06, 'yaw': 0.0} w=0.1 held=[]
+[05:25:54] r5: prompt 7774 (cached 6656) gen 3029 (2920 think) 31.1s -> ['reached'] steps [12] state {'x': 43.5, 'y': 7.5, 'z': 19.6, 'roll': 3.14, 'pitch': 0.06, 'yaw': 0.0} w=7.6 held=[]
+[05:26:13] r6: prompt 11714 (cached 7680) gen 563 (457 think) 7.4s -> ['reached'] steps [14] state {'x': 43.4, 'y': 7.5, 'z': 3.7, 'roll': 3.14, 'pitch': 0.05, 'yaw': 0.0} w=7.9 held=[]
+[05:26:32] r7: prompt 13188 (cached 11648) gen 122 (32 think) 9.9s -> ['reached'] steps [8] state {'x': 43.4, 'y': 7.5, 'z': 3.7, 'roll': 3.14, 'pitch': 0.05, 'yaw': 0.0} w=4.6 held=['chocolate_pudding_1']
+[05:26:51] r8: prompt 14222 (cached 13184) gen 136 (44 think) 4.5s -> ['reached'] steps [15] state {'x': 43.4, 'y': 7.5, 'z': 19.6, 'roll': 3.14, 'pitch': 0.05, 'yaw': 0.0} w=4.6 held=['chocolate_pudding_1']
+[05:27:13] r9: prompt 15270 (cached 14208) gen 441 (332 think) 6.8s -> ['reached'] steps [22] state {'x': 65.5, 'y': 12.5, 'z': 19.6, 'roll': 3.13, 'pitch': 0.07, 'yaw': 0.0} w=4.6 held=['chocolate_pudding_1']
+[05:27:46] r10: prompt 16623 (cached 15232) gen 1339 (1251 think) 16.2s -> ['done'] steps [8] state {'x': 65.5, 'y': 12.5, 'z': 10.3, 'roll': 3.13, 'pitch': 0.07, 'yaw': 0.0} w=4.6 held=['chocolate_pudding_1']
+[05:27:55] END {'variant': 'O2_oracle_first', 'env': {'suite': 'libero_90', 'task_id': 70, 'trial_id': 0}, 'instruction': 'put the chocolate pudding to the left of the plate', 'success': True, 'end_reason': 'success', 'wall_s': 306.4, 'rounds': 10, 'gen_tokens': 7595, 'think_tokens': 6587, 'prompt_tokens': 97835, 'cache_hit': 81664, 'sample_s': 106.66930890083313, 'sim_s': 122.50022459030151, 'api_errors': 0, 'parse_errors': 0, 'actions': 10, 'forced': 0, 'recovered': 0, 'native_steps': 132}
