@@ -281,11 +281,15 @@ def main():
     if C.get("shuffle"):
         random.Random(5).shuffle(labels)
     service = None if FAKE else tinker.ServiceClient()
-    trainer = None if FAKE else service.create_lora_training_client(base_model=H.MODEL, rank=C["rank"]).result()
-    sampler = None if FAKE else trainer.save_weights_and_get_sampling_client().result()
+    sampler = None if FAKE else service.create_sampling_client(base_model=H.MODEL)
     evaluate(sampler, "base", sets, C["eval_base"])
     if C["eval_base"] and C["reach_samples"]:
         reach(sampler, "base")
+    if pairs and not FAKE:
+        t = time.time()
+        log({"trainer": "requested"})
+        trainer = service.create_lora_training_client(base_model=H.MODEL, rank=C["rank"]).result()
+        log({"trainer": "ready", "waited_s": round(time.time() - t)})
 
     def datum(i):
         mi, w = RENDERER.build_supervised_example(messages(*pairs[i], label=labels[i]), effort=0)
@@ -313,8 +317,11 @@ def main():
             sampler = trainer.save_weights_and_get_sampling_client().result()
             evaluate(sampler, f"n{seen}", sets, False)
     if n and not FAKE:
-        sampler = trainer.save_weights_and_get_sampling_client().result()
-        log({"checkpoint": trainer.save_weights_for_sampler(name="final", ttl_seconds=7 * 86400).result().path, "seen": seen})
+        path = trainer.save_weights_for_sampler(name="final", ttl_seconds=7 * 86400).result().path
+        log({"checkpoint": path, "seen": seen})
+        service.close("success")
+        service = tinker.ServiceClient()
+        sampler = service.create_sampling_client(model_path=path)
         evaluate(sampler, "trained", sets, True)
     while not POOL.empty():
         POOL.get().close()

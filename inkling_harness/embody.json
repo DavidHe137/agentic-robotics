@@ -32,37 +32,9 @@
  "seed": 0,
  "push": "exp/goal-reach-log",
  "arms": {
-  "smoke": {
-   "n_train": 32,
-   "trials": 1,
-   "frames": 3,
-   "eval_frames": 3,
-   "n_eval": 16,
-   "n_closed": 4,
-   "n_think": 4,
-   "n_think_closed": 2,
-   "reach_samples": 0,
-   "eval_base": true,
-   "eval_at": [
-    0.5
-   ]
-  },
-  "base": {
+  "base2": {
    "n_train": 0,
    "eval_base": true
-  },
-  "sft2k": {},
-  "placebo2k": {
-   "shuffle": true,
-   "reach_samples": 0
-  },
-  "sft500": {
-   "n_train": 500,
-   "reach_samples": 0
-  },
-  "sft2k_lr1e-4": {
-   "lr": 0.0001,
-   "reach_samples": 0
   }
  }
 }
