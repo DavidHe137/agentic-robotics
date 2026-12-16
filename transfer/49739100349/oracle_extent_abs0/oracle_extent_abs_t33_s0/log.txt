@@ -1,0 +1,6 @@
+[07:11:48] {'suite': 'libero_90', 'task_id': 33, 'trial_id': 0} 'close the microwave' variant=O5_oracle_extent_abs
+[07:11:48] table_z_cm=-1.200000000000001 eef_px=(np.float64(253.0091169999036), np.float64(119.7132604423951), 0.9313427000788512)
+[07:11:57] r1: prompt 2302 (cached 1024) gen 323 (253 think) 4.4s -> ['reached'] steps [22] state {'x': 42.0, 'y': 25.0, 'z': 12.1, 'roll': 3.14, 'pitch': 0.06, 'yaw': 0.0} w=7.9 held=[]
+[07:12:07] r2: prompt 3536 (cached 2176) gen 537 (460 think) 5.7s -> ['reached'] steps [16] state {'x': 42.0, 'y': 41.9, 'z': 12.0, 'roll': 3.13, 'pitch': 0.06, 'yaw': 0.0} w=0.2 held=[]
+[07:12:26] r3: prompt 4984 (cached 3456) gen 1374 (1297 think) 11.5s -> ['done'] steps [35] state {'x': 44.9, 'y': 25.2, 'z': 6.0, 'roll': 3.13, 'pitch': 0.06, 'yaw': 0.0} w=0.1 held=[]
+[07:12:29] END {'variant': 'O5_oracle_extent_abs', 'env': {'suite': 'libero_90', 'task_id': 33, 'trial_id': 0}, 'instruction': 'close the microwave', 'success': True, 'end_reason': 'success', 'wall_s': 78.8, 'rounds': 3, 'gen_tokens': 2234, 'think_tokens': 2010, 'prompt_tokens': 10822, 'cache_hit': 6656, 'sample_s': 21.61142659187317, 'sim_s': 16.681013345718384, 'api_errors': 0, 'parse_errors': 0, 'actions': 3, 'forced': 0, 'recovered': 0, 'native_steps': 73}
