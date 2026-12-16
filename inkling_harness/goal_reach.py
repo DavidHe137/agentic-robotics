@@ -30,7 +30,10 @@ The first message shows two GOAL images: the same scene from the same two camera
 """
 
 
-def episodes():
+def episodes(kind="sweep"):
+    if kind == "groups":
+        return [{"suite": suite, "task_id": task, "trial_id": 0, "dist": 10 + 5 * (i // 2 % 2), "dz_sign": 1 - 2 * (i % 2),
+                 "seed": 7000 + i, "sample": j} for j in range(8) for i, (suite, task) in enumerate(SCENES)]
     out = []
     for i, (suite, task) in enumerate(SCENES):
         for d in DISTS:
@@ -38,8 +41,13 @@ def episodes():
     return out
 
 
-def goal_delta(d, seed):
+def goal_delta(d, seed, dz_sign=0):
     rng = random.Random(seed)
+    if dz_sign:
+        dz = dz_sign * rng.uniform(3, 7)
+        a = rng.uniform(0, 2 * math.pi)
+        h = math.sqrt(d * d - dz * dz)
+        return np.array([h * math.cos(a), h * math.sin(a), dz])
     while True:
         v = np.array([rng.gauss(0, 1) for _ in range(3)])
         v = d * v / np.linalg.norm(v)
@@ -81,7 +89,7 @@ def run_episode(ep, out, model):
     sim = H.Sim(env_args, out / "sim_log")
     first = sim.call(None)
     start = xyz(first["state"])
-    dv = goal_delta(ep["dist"], ep["seed"])
+    dv = goal_delta(ep["dist"], ep["seed"], ep.get("dz_sign", 0))
     g = sim.call({"arm": {"x": dv[0], "y": dv[1], "z": dv[2], "roll": 0, "pitch": 0, "yaw": 0}, "gripper": {"width": 0}})
     goal = xyz(g["state"])
     goal_av, goal_wr = imgs(g)
@@ -166,14 +174,14 @@ def run_episode(ep, out, model):
     return summary
 
 
-def run(index, n, out, fake):
-    mine = episodes()[index::n]
+def run(index, n, out, fake, kind):
+    mine = episodes(kind)[index::n]
     model = None if fake else H.Model()
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
 
     def one(ep):
-        name = f"{ep['suite']}_t{ep['task_id']}_d{ep['dist']}"
+        name = f"{ep['suite']}_t{ep['task_id']}_d{ep['dist']}" + (f"_s{ep['sample']}" if "sample" in ep else "")
         try:
             return run_episode(ep, out / name, model)
         except Exception as exc:
@@ -208,6 +216,6 @@ def report(paths):
 
 if __name__ == "__main__":
     if sys.argv[1] == "run":
-        run(int(sys.argv[2]), int(sys.argv[3]), sys.argv[4], "--fake" in sys.argv)
+        run(int(sys.argv[2]), int(sys.argv[3]), sys.argv[4], "--fake" in sys.argv, sys.argv[5] if len(sys.argv) > 5 and sys.argv[5] != "--fake" else "sweep")
     else:
         report(sys.argv[2:])
