@@ -150,6 +150,11 @@ def ask(sampler, msgs, state, direct, oracle):
     return None, len(toks)
 
 
+def sampling(service, **kw):
+    c = service.create_sampling_client(**kw)
+    return c.result() if hasattr(c, "result") else c
+
+
 def log(row, name="steps.jsonl"):
     OUT.mkdir(parents=True, exist_ok=True)
     with open(OUT / name, "a") as f:
@@ -281,7 +286,7 @@ def main():
     if C.get("shuffle"):
         random.Random(5).shuffle(labels)
     service = None if FAKE else tinker.ServiceClient()
-    sampler = None if FAKE else service.create_sampling_client(base_model=H.MODEL)
+    sampler = None if FAKE else sampling(service, base_model=H.MODEL)
     evaluate(sampler, "base", sets, C["eval_base"])
     if C["eval_base"] and C["reach_samples"]:
         reach(sampler, "base")
@@ -321,7 +326,7 @@ def main():
         log({"checkpoint": path, "seen": seen})
         service.close("success")
         service = tinker.ServiceClient()
-        sampler = service.create_sampling_client(model_path=path)
+        sampler = sampling(service, model_path=path)
         evaluate(sampler, "trained", sets, True)
     while not POOL.empty():
         POOL.get().close()
