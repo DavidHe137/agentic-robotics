@@ -1,0 +1,25 @@
+{
+  "variant": "O7_oracle_noise5",
+  "env": {
+    "suite": "libero_90",
+    "task_id": 0,
+    "trial_id": 0
+  },
+  "instruction": "close the top drawer of the cabinet",
+  "success": false,
+  "end_reason": "budget",
+  "wall_s": 437.5,
+  "rounds": 26,
+  "gen_tokens": 18827,
+  "think_tokens": 16358,
+  "prompt_tokens": 615535,
+  "cache_hit": 570624,
+  "sample_s": 192.40878415107727,
+  "sim_s": 201.04531598091125,
+  "api_errors": 0,
+  "parse_errors": 0,
+  "actions": 26,
+  "forced": 0,
+  "recovered": 0,
+  "native_steps": 400
+}
