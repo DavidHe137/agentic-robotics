@@ -1,0 +1,25 @@
+{
+  "variant": "O3_self_localize",
+  "env": {
+    "suite": "libero_90",
+    "task_id": 33,
+    "trial_id": 0
+  },
+  "instruction": "close the microwave",
+  "success": false,
+  "end_reason": "context",
+  "wall_s": 598.8,
+  "rounds": 33,
+  "gen_tokens": 24072,
+  "think_tokens": 20766,
+  "prompt_tokens": 968034,
+  "cache_hit": 911744,
+  "sample_s": 276.1508331298828,
+  "sim_s": 260.1956217288971,
+  "api_errors": 0,
+  "parse_errors": 0,
+  "actions": 33,
+  "forced": 0,
+  "recovered": 0,
+  "native_steps": 372
+}
