@@ -1,0 +1,10 @@
+[06:34:36] {'suite': 'libero_90', 'task_id': 36, 'trial_id': 0} 'put the white bowl on the plate' variant=O4_oracle_extent
+[06:34:36] table_z_cm=-1.200000000000001 eef_px=(np.float64(248.50027061999305), np.float64(124.79008337884882), 0.9508806729390405)
+[06:34:44] r1: prompt 2310 (cached 1024) gen 403 (281 think) 5.7s -> ['reached'] steps [23] state {'x': 63.7, 'y': -26.3, 'z': 25.8, 'roll': -3.13, 'pitch': 0.07, 'yaw': 0.0} w=7.9 held=[]
+[06:34:52] r2: prompt 3625 (cached 2304) gen 258 (167 think) 4.2s -> ['reached'] steps [6] state {'x': 63.7, 'y': -26.3, 'z': 22.4, 'roll': -3.13, 'pitch': 0.07, 'yaw': 0.0} w=8.0 held=[]
+[06:35:00] r3: prompt 4795 (cached 3584) gen 105 (11 think) 2.2s -> ['reached'] steps [11] state {'x': 63.7, 'y': -26.3, 'z': 22.4, 'roll': -3.13, 'pitch': 0.07, 'yaw': 0.0} w=0.9 held=[]
+[06:35:09] r4: prompt 5813 (cached 4736) gen 163 (74 think) 3.6s -> ['reached'] steps [7] state {'x': 63.8, 'y': -26.4, 'z': 28.3, 'roll': -3.13, 'pitch': 0.07, 'yaw': 0.0} w=0.9 held=[]
+[06:35:18] r5: prompt 6889 (cached 5760) gen 287 (197 think) 4.6s -> ['reached'] steps [22] state {'x': 66.2, 'y': -2.1, 'z': 28.3, 'roll': -3.14, 'pitch': 0.06, 'yaw': 0.0} w=0.8 held=[]
+[06:35:25] r6: prompt 8089 (cached 6784) gen 244 (160 think) 4.0s -> ['reached'] steps [19] state {'x': 66.2, 'y': -2.1, 'z': 6.9, 'roll': -3.14, 'pitch': 0.06, 'yaw': 0.0} w=0.7 held=[]
+[06:35:35] r7: prompt 9246 (cached 8064) gen 162 (68 think) 3.5s -> ['done'] steps [4] state {'x': 66.2, 'y': -2.1, 'z': 6.4, 'roll': -3.14, 'pitch': 0.06, 'yaw': 0.0} w=2.2 held=[]
+[06:35:37] END {'variant': 'O4_oracle_extent', 'env': {'suite': 'libero_90', 'task_id': 36, 'trial_id': 0}, 'instruction': 'put the white bowl on the plate', 'success': True, 'end_reason': 'success', 'wall_s': 97.6, 'rounds': 7, 'gen_tokens': 1622, 'think_tokens': 958, 'prompt_tokens': 40767, 'cache_hit': 32256, 'sample_s': 27.77185297012329, 'sim_s': 31.48108196258545, 'api_errors': 0, 'parse_errors': 0, 'actions': 7, 'forced': 0, 'recovered': 0, 'native_steps': 92}
