@@ -1,0 +1,10 @@
+[06:58:58] {'suite': 'libero_90', 'task_id': 70, 'trial_id': 0} 'put the chocolate pudding to the left of the plate' variant=O4_oracle_extent
+[06:58:58] table_z_cm=None eef_px=(np.float64(254.998967907767), np.float64(155.78527336389524), 0.7132945106535746)
+[06:59:06] r1: parse error: 'arm' must give exactly its quantities x, y, z, roll, pitch, yaw (gen 1015, stop_sequence)
+[06:59:16] r2: prompt 3515 (cached 2304) gen 92 (11 think) 3.5s -> ['reached'] steps [14] state {'x': 43.6, 'y': 7.5, 'z': 12.0, 'roll': -3.14, 'pitch': 0.05, 'yaw': 0.0} w=7.9 held=[]
+[06:59:28] r3: prompt 4518 (cached 3456) gen 209 (132 think) 3.0s -> ['reached'] steps [9] state {'x': 43.6, 'y': 7.6, 'z': 3.6, 'roll': 3.14, 'pitch': 0.05, 'yaw': 0.0} w=7.9 held=[]
+[06:59:39] r4: prompt 5638 (cached 4480) gen 84 (9 think) 3.0s -> ['reached'] steps [8] state {'x': 43.6, 'y': 7.6, 'z': 3.6, 'roll': 3.14, 'pitch': 0.05, 'yaw': 0.0} w=4.6 held=['chocolate_pudding_1']
+[06:59:52] r5: prompt 6634 (cached 5632) gen 111 (36 think) 2.9s -> ['reached'] steps [12] state {'x': 43.6, 'y': 7.6, 'z': 15.5, 'roll': 3.14, 'pitch': 0.05, 'yaw': 0.0} w=4.6 held=['chocolate_pudding_1']
+[07:00:05] r6: prompt 7657 (cached 6528) gen 189 (110 think) 3.7s -> ['reached'] steps [21] state {'x': 65.4, 'y': 13.3, 'z': 15.5, 'roll': 3.14, 'pitch': 0.07, 'yaw': 0.0} w=4.6 held=['chocolate_pudding_1']
+[07:00:20] r7: prompt 8758 (cached 7552) gen 227 (150 think) 4.0s -> ['done'] steps [6] state {'x': 65.4, 'y': 13.3, 'z': 9.1, 'roll': 3.14, 'pitch': 0.07, 'yaw': 0.0} w=4.6 held=['chocolate_pudding_1']
+[07:00:24] END {'variant': 'O4_oracle_extent', 'env': {'suite': 'libero_90', 'task_id': 70, 'trial_id': 0}, 'instruction': 'put the chocolate pudding to the left of the plate', 'success': True, 'end_reason': 'success', 'wall_s': 130.3, 'rounds': 7, 'gen_tokens': 1927, 'think_tokens': 1299, 'prompt_tokens': 39112, 'cache_hit': 30976, 'sample_s': 28.388101816177368, 'sim_s': 53.459985971450806, 'api_errors': 0, 'parse_errors': 1, 'actions': 6, 'forced': 0, 'recovered': 0, 'native_steps': 70}

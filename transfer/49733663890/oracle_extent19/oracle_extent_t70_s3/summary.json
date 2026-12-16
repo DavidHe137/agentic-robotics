@@ -1,0 +1,25 @@
+{
+  "variant": "O4_oracle_extent",
+  "env": {
+    "suite": "libero_90",
+    "task_id": 70,
+    "trial_id": 0
+  },
+  "instruction": "put the chocolate pudding to the left of the plate",
+  "success": true,
+  "end_reason": "success",
+  "wall_s": 130.3,
+  "rounds": 7,
+  "gen_tokens": 1927,
+  "think_tokens": 1299,
+  "prompt_tokens": 39112,
+  "cache_hit": 30976,
+  "sample_s": 28.388101816177368,
+  "sim_s": 53.459985971450806,
+  "api_errors": 0,
+  "parse_errors": 1,
+  "actions": 6,
+  "forced": 0,
+  "recovered": 0,
+  "native_steps": 70
+}
