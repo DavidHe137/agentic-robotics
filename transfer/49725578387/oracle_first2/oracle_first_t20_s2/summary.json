@@ -1,0 +1,25 @@
+{
+  "variant": "O2_oracle_first",
+  "env": {
+    "suite": "libero_90",
+    "task_id": 20,
+    "trial_id": 0
+  },
+  "instruction": "turn on the stove",
+  "success": true,
+  "end_reason": "success",
+  "wall_s": 73.0,
+  "rounds": 4,
+  "gen_tokens": 1347,
+  "think_tokens": 961,
+  "prompt_tokens": 16862,
+  "cache_hit": 11648,
+  "sample_s": 29.882320880889893,
+  "sim_s": 24.34901237487793,
+  "api_errors": 0,
+  "parse_errors": 0,
+  "actions": 4,
+  "forced": 0,
+  "recovered": 0,
+  "native_steps": 53
+}
