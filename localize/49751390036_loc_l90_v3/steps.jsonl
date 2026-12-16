@@ -2,3 +2,4 @@
 {"frames": {"eval": 80, "heldout_classic": 32, "train": 695}, "gen_s": 973, "objects_per_frame": 4.0, "label_mean": [54.1, -1.4, 1.0]}
 {"eval": "base/l90eval/think", "direct": false, "frames": 40, "objects": 152, "missing": 0, "mae_xyz": [15.97, 5.83, 5.03], "bias_xyz": [-15.51, 0.43, 4.69], "median_3d": 18.24, "within3": 0.007, "within5": 0.066, "predict_mean_mae_xyz": [9.61, 16.82, 2.2], "predict_mean_median_3d": 23.34, "gen_tokens": 3438}
 {"eval": "base/l90eval/direct", "direct": true, "frames": 80, "objects": 316, "missing": 2, "mae_xyz": [17.21, 13.02, 5.46], "bias_xyz": [-12.76, 1.31, 4.64], "median_3d": 21.81, "within3": 0.0, "within5": 0.013, "predict_mean_mae_xyz": [10.37, 15.51, 2.52], "predict_mean_median_3d": 21.91, "gen_tokens": 100}
+{"trainer": "requested"}
