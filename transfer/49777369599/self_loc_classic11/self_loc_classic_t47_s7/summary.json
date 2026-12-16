@@ -1,0 +1,25 @@
+{
+  "variant": "O3_self_localize",
+  "env": {
+    "suite": "libero_90",
+    "task_id": 47,
+    "trial_id": 0
+  },
+  "instruction": "pick up the cream cheese box and put it in the basket",
+  "success": true,
+  "end_reason": "success",
+  "wall_s": 250.6,
+  "rounds": 13,
+  "gen_tokens": 11462,
+  "think_tokens": 10176,
+  "prompt_tokens": 172809,
+  "cache_hit": 150016,
+  "sample_s": 124.72997665405273,
+  "sim_s": 95.16751909255981,
+  "api_errors": 0,
+  "parse_errors": 0,
+  "actions": 13,
+  "forced": 0,
+  "recovered": 0,
+  "native_steps": 166
+}

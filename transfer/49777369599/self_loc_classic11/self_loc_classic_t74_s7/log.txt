@@ -1,0 +1,26 @@
+[11:29:38] {'suite': 'libero_90', 'task_id': 74, 'trial_id': 0} 'pick up the book and place it in the right compartment of the caddy' variant=O3_self_localize
+[11:29:38] table_z_cm=None eef_px=(np.float64(252.135597175074), np.float64(156.68868458788535), 0.8630872648235599)
+[11:29:59] self-localized {'black book 1': [52.9, 16.5, -2.9], 'white yellow mug 1': [63.2, -0.9, -2.7], 'desk caddy 1': [35.4, -13.4, -2.5]} truth {'black book 1': [56.9, 12.6, -2.9], 'white yellow mug 1': [65.7, -1.8, -2.7], 'desk caddy 1': [35.4, -13.4, -2.5]}
+[11:30:12] r1: prompt 2159 (cached 1024) gen 579 (430 think) 11.3s -> ['reached'] steps [15] state {'x': 52.0, 'y': 16.3, 'z': 26.4, 'roll': 3.14, 'pitch': 0.06, 'yaw': 0.0} w=7.9 held=[]
+[11:30:20] r2: prompt 3649 (cached 2048) gen 122 (35 think) 3.1s -> ['stopped'] steps [18] state {'x': 52.2, 'y': 16.6, 'z': 7.2, 'roll': 3.14, 'pitch': 0.05, 'yaw': 0.0} w=7.9 held=[]
+[11:30:27] r3: prompt 4688 (cached 3584) gen 129 (32 think) 3.5s -> ['stopped'] steps [11] state {'x': 52.3, 'y': 16.7, 'z': 7.6, 'roll': 3.14, 'pitch': 0.05, 'yaw': 0.0} w=4.0 held=['black_book_1']
+[11:30:35] r4: prompt 5735 (cached 4608) gen 186 (92 think) 3.2s -> ['reached'] steps [1] state {'x': 52.3, 'y': 16.7, 'z': 7.6, 'roll': 3.14, 'pitch': 0.05, 'yaw': 0.0} w=4.0 held=['black_book_1']
+[11:30:45] r5: prompt 6833 (cached 5632) gen 186 (95 think) 4.0s -> ['reached'] steps [12] state {'x': 52.3, 'y': 16.7, 'z': 19.5, 'roll': 3.14, 'pitch': 0.05, 'yaw': 0.0} w=3.9 held=['black_book_1']
+[11:30:53] r6: prompt 7931 (cached 6784) gen 238 (146 think) 3.8s -> ['reached'] steps [29] state {'x': 36.4, 'y': -16.2, 'z': 19.5, 'roll': 3.14, 'pitch': 0.06, 'yaw': 0.0} w=0.1 held=[]
+[11:31:03] r7: prompt 9081 (cached 7808) gen 428 (317 think) 4.5s -> ['stopped'] steps [12] state {'x': 36.9, 'y': -9.6, 'z': 11.2, 'roll': -3.14, 'pitch': 0.05, 'yaw': -0.02} w=0.1 held=[]
+[11:31:12] r8: prompt 10428 (cached 8960) gen 261 (167 think) 3.4s -> ['reached'] steps [12] state {'x': 36.9, 'y': -3.6, 'z': 17.2, 'roll': -3.14, 'pitch': 0.05, 'yaw': -0.01} w=7.6 held=[]
+[11:31:21] r9: prompt 11602 (cached 10368) gen 467 (368 think) 4.6s -> ['stopped'] steps [15] state {'x': 39.0, 'y': 5.4, 'z': 11.1, 'roll': -3.14, 'pitch': 0.02, 'yaw': -0.01} w=7.9 held=[]
+[11:31:35] r10: prompt 12987 (cached 11520) gen 452 (361 think) 5.8s -> ['reached'] steps [13] state {'x': 39.0, 'y': 5.6, 'z': 11.1, 'roll': -3.14, 'pitch': 0.02, 'yaw': -0.01} w=2.8 held=[]
+[11:31:52] r11: prompt 14352 (cached 12928) gen 496 (394 think) 8.8s -> ['stopped'] steps [68] state {'x': 44.7, 'y': 11.2, 'z': 12.7, 'roll': 3.07, 'pitch': -0.64, 'yaw': 0.01} w=3.7 held=[]
+[11:32:01] r12: prompt 15766 (cached 14336) gen 280 (189 think) 4.4s -> ['stopped'] steps [26] state {'x': 45.6, 'y': 11.3, 'z': 24.0, 'roll': 3.07, 'pitch': -0.61, 'yaw': 0.01} w=0.1 held=[]
+[11:32:18] r13: prompt 16963 (cached 15744) gen 512 (409 think) 4.5s -> ['stopped'] steps [32] state {'x': 45.4, 'y': 10.8, 'z': 17.6, 'roll': 3.08, 'pitch': -0.61, 'yaw': 0.01} w=7.9 held=[]
+[11:32:32] r14: prompt 18392 (cached 16896) gen 134 (44 think) 3.4s -> ['stopped'] steps [12] state {'x': 44.9, 'y': 10.3, 'z': 17.1, 'roll': 3.09, 'pitch': -0.63, 'yaw': 0.02} w=0.4 held=[]
+[11:32:47] r15: prompt 19444 (cached 18304) gen 174 (91 think) 2.7s -> ['stopped'] steps [17] state {'x': 44.9, 'y': 10.2, 'z': 25.0, 'roll': 3.14, 'pitch': -0.7, 'yaw': 0.02} w=0.1 held=[]
+[11:33:07] r16: prompt 20535 (cached 19328) gen 511 (415 think) 6.1s -> ['reached'] steps [6] state {'x': 40.0, 'y': 10.2, 'z': 25.0, 'roll': 3.13, 'pitch': -0.69, 'yaw': 0.02} w=0.1 held=[]
+[11:33:26] r17: prompt 21957 (cached 20480) gen 488 (400 think) 5.9s -> ['stopped'] steps [9] state {'x': 38.1, 'y': 5.7, 'z': 25.4, 'roll': -3.14, 'pitch': -0.68, 'yaw': 0.02} w=0.1 held=[]
+[11:33:42] r18: prompt 23362 (cached 21888) gen 584 (495 think) 5.4s -> ['stopped'] steps [18] state {'x': 39.8, 'y': 7.1, 'z': 22.2, 'roll': 3.14, 'pitch': -0.63, 'yaw': 0.01} w=0.1 held=[]
+[11:33:59] r19: prompt 24863 (cached 23296) gen 313 (223 think) 4.9s -> ['stopped'] steps [26] state {'x': 39.6, 'y': 7.0, 'z': 31.8, 'roll': 3.14, 'pitch': -0.64, 'yaw': 0.01} w=0.1 held=[]
+[11:34:17] r20: prompt 26093 (cached 24832) gen 977 (878 think) 7.3s -> ['stopped'] steps [23] state {'x': 39.4, 'y': 8.9, 'z': 17.1, 'roll': 3.11, 'pitch': -0.67, 'yaw': -0.01} w=7.8 held=[]
+[11:34:31] r21: prompt 27988 (cached 25984) gen 618 (514 think) 5.5s -> ['stopped'] steps [12] state {'x': 39.6, 'y': 9.0, 'z': 17.3, 'roll': 3.11, 'pitch': -0.66, 'yaw': -0.01} w=0.4 held=[]
+[11:34:40] r22: prompt 29525 (cached 27904) gen 384 (293 think) 3.7s -> ['budget'] steps [13] state {'x': 39.4, 'y': 4.3, 'z': 17.3, 'roll': 3.12, 'pitch': -0.66, 'yaw': 0.01} w=0.1 held=[]
+[11:34:41] END {'variant': 'O3_self_localize', 'env': {'suite': 'libero_90', 'task_id': 74, 'trial_id': 0}, 'instruction': 'pick up the book and place it in the right compartment of the caddy', 'success': False, 'end_reason': 'budget', 'wall_s': 321.4, 'rounds': 22, 'gen_tokens': 8519, 'think_tokens': 6388, 'prompt_tokens': 334333, 'cache_hit': 304256, 'sample_s': 110.10633325576782, 'sim_s': 169.4059019088745, 'api_errors': 0, 'parse_errors': 0, 'actions': 22, 'forced': 0, 'recovered': 0, 'native_steps': 400}
