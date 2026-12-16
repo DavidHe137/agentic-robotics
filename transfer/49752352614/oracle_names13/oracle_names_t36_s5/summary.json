@@ -1,0 +1,25 @@
+{
+  "variant": "O8_oracle_names",
+  "env": {
+    "suite": "libero_90",
+    "task_id": 36,
+    "trial_id": 0
+  },
+  "instruction": "put the white bowl on the plate",
+  "success": false,
+  "end_reason": "context",
+  "wall_s": 521.3,
+  "rounds": 37,
+  "gen_tokens": 24227,
+  "think_tokens": 20849,
+  "prompt_tokens": 1105974,
+  "cache_hit": 1048192,
+  "sample_s": 275.2918848991394,
+  "sim_s": 201.12985014915466,
+  "api_errors": 0,
+  "parse_errors": 2,
+  "actions": 35,
+  "forced": 0,
+  "recovered": 0,
+  "native_steps": 337
+}
