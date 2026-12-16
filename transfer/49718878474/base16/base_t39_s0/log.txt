@@ -1,0 +1,15 @@
+[05:09:20] {'suite': 'libero_90', 'task_id': 39, 'trial_id': 0} 'turn off the stove' variant=L0_control
+[05:09:20] table_z_cm=-1.200000000000001 eef_px=(np.float64(256.3037009003227), np.float64(124.20562006984372), 0.9480681453760893)
+[05:09:42] r1: prompt 2050 (cached 1024) gen 735 (613 think) 16.1s -> ['reached'] steps [14] state {'x': 40.4, 'y': -14.2, 'z': 12.0, 'roll': 3.14, 'pitch': 0.06, 'yaw': 0.0} w=7.9 held=[]
+[05:09:52] r2: prompt 3697 (cached 2048) gen 297 (207 think) 6.5s -> ['reached'] steps [8] state {'x': 42.3, 'y': -10.2, 'z': 4.1, 'roll': -3.14, 'pitch': 0.05, 'yaw': 0.0} w=7.9 held=[]
+[05:10:03] r3: prompt 4906 (cached 3584) gen 294 (192 think) 4.7s -> ['reached'] steps [7] state {'x': 42.3, 'y': -16.1, 'z': 2.6, 'roll': -3.13, 'pitch': 0.05, 'yaw': 0.0} w=7.9 held=[]
+[05:10:27] r4: prompt 6112 (cached 4864) gen 545 (448 think) 15.2s -> ['reached'] steps [12] state {'x': 42.3, 'y': -16.1, 'z': 2.6, 'roll': -3.13, 'pitch': 0.05, 'yaw': 0.0} w=0.4 held=[]
+[05:10:40] r5: prompt 7570 (cached 6016) gen 545 (442 think) 6.2s -> ['reached'] steps [13] state {'x': 42.2, 'y': -18.9, 'z': 4.6, 'roll': -3.13, 'pitch': 0.05, 'yaw': 0.0} w=6.4 held=[]
+[05:10:49] r6: prompt 9028 (cached 7552) gen 142 (50 think) 2.5s -> ['reached'] steps [10] state {'x': 42.0, 'y': -19.1, 'z': 2.4, 'roll': -3.13, 'pitch': 0.04, 'yaw': 0.0} w=7.7 held=[]
+[05:11:03] r7: prompt 10082 (cached 8960) gen 303 (218 think) 7.0s -> ['reached'] steps [12] state {'x': 42.0, 'y': -19.1, 'z': 2.4, 'roll': -3.13, 'pitch': 0.04, 'yaw': 0.0} w=0.4 held=[]
+[05:11:14] r8: prompt 11298 (cached 9984) gen 542 (434 think) 6.5s -> ['stopped'] steps [9] state {'x': 43.5, 'y': -19.2, 'z': 1.6, 'roll': -3.1, 'pitch': 0.1, 'yaw': -0.01} w=0.1 held=[]
+[05:11:25] r9: prompt 12759 (cached 11264) gen 194 (96 think) 3.2s -> ['reached'] steps [6] state {'x': 43.5, 'y': -19.2, 'z': 5.6, 'roll': -3.1, 'pitch': 0.1, 'yaw': -0.01} w=0.1 held=[]
+[05:11:43] r10: prompt 13866 (cached 12672) gen 460 (353 think) 8.7s -> ['reached'] steps [18] state {'x': 43.5, 'y': -19.2, 'z': 5.6, 'roll': -3.1, 'pitch': 0.1, 'yaw': 0.98} w=0.1 held=[]
+[05:12:05] r11: prompt 15238 (cached 13824) gen 275 (177 think) 11.1s -> ['stopped'] steps [29] state {'x': 43.5, 'y': -19.3, 'z': 5.6, 'roll': -3.12, 'pitch': 0.08, 'yaw': 2.48} w=0.1 held=[]
+[05:12:23] r12: prompt 16431 (cached 15232) gen 479 (379 think) 5.7s -> ['done'] steps [39] state {'x': 44.6, 'y': -16.3, 'z': 2.1, 'roll': -3.09, 'pitch': 0.08, 'yaw': 0.49} w=0.1 held=[]
+[05:12:25] END {'variant': 'L0_control', 'env': {'suite': 'libero_90', 'task_id': 39, 'trial_id': 0}, 'instruction': 'turn off the stove', 'success': True, 'end_reason': 'success', 'wall_s': 225.1, 'rounds': 12, 'gen_tokens': 4811, 'think_tokens': 3609, 'prompt_tokens': 113037, 'cache_hit': 97024, 'sample_s': 93.35379004478455, 'sim_s': 88.0888421535492, 'api_errors': 0, 'parse_errors': 0, 'actions': 12, 'forced': 0, 'recovered': 0, 'native_steps': 177}
