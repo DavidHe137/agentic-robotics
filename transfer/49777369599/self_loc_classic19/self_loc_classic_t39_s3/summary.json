@@ -1,0 +1,25 @@
+{
+  "variant": "O3_self_localize",
+  "env": {
+    "suite": "libero_90",
+    "task_id": 39,
+    "trial_id": 0
+  },
+  "instruction": "turn off the stove",
+  "success": true,
+  "end_reason": "success",
+  "wall_s": 326.1,
+  "rounds": 24,
+  "gen_tokens": 10378,
+  "think_tokens": 7965,
+  "prompt_tokens": 438888,
+  "cache_hit": 405376,
+  "sample_s": 145.4845540523529,
+  "sim_s": 140.4076910018921,
+  "api_errors": 0,
+  "parse_errors": 0,
+  "actions": 24,
+  "forced": 0,
+  "recovered": 0,
+  "native_steps": 348
+}

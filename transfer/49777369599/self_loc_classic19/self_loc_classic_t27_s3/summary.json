@@ -1,0 +1,25 @@
+{
+  "variant": "O3_self_localize",
+  "env": {
+    "suite": "libero_90",
+    "task_id": 27,
+    "trial_id": 0
+  },
+  "instruction": "put the wine bottle on the wine rack",
+  "success": true,
+  "end_reason": "success",
+  "wall_s": 442.7,
+  "rounds": 33,
+  "gen_tokens": 17994,
+  "think_tokens": 15134,
+  "prompt_tokens": 814656,
+  "cache_hit": 764160,
+  "sample_s": 228.6730978488922,
+  "sim_s": 171.81438899040222,
+  "api_errors": 0,
+  "parse_errors": 0,
+  "actions": 33,
+  "forced": 0,
+  "recovered": 0,
+  "native_steps": 392
+}
