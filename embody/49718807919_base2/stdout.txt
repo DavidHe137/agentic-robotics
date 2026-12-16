@@ -1,0 +1,225 @@
+{"config": {"cams": ["agentview", "wrist"], "effort": 0.5, "temperature": 1.0, "sims": 4, "streams": 32, "trials": 2, "frames": 12, "eval_frames": 6, "n_train": 0, "n_eval": 200, "n_closed": 40, "moves": 4, "n_think": 64, "n_think_closed": 24, "think_evals": true, "reach_samples": 2, "eval_base": true, "lr": 0.0005, "rank": 32, "batch": 16, "epochs": 1, "decay": true, "eval_at": [0.125, 0.25, 0.5], "seed": 0, "push": "exp/goal-reach-log"}, "model": "thinkingmachines/Inkling-2-Mini:peft:65536:free"}
+{"frames": {"heldout": 118, "l90": 58, "train": 0}, "gen_s": 381}
+To https://github.com/DavidHe137/agentic-robotics
+ ! [rejected]        HEAD -> exp/goal-reach-log (fetch first)
+error: failed to push some refs to 'https://github.com/DavidHe137/agentic-robotics'
+hint: Updates were rejected because the remote contains work that you do not
+hint: have locally. This is usually caused by another repository pushing to
+hint: the same ref. If you want to integrate the remote changes, use
+hint: 'git pull' before pushing again.
+hint: See the 'Note about fast-forwards' in 'git push --help' for details.
+/home/runner/work/agentic-robotics/agentic-robotics/inkling_harness/embody.py:130: FutureWarning: Using the future as the SamplingClient is deprecated; call .result() on it, or await it, to get the SamplingClient first
+  toks = list(sampler.sample(p, 1, params).result().sequences[0].tokens)
+{"eval": "base/heldout/direct", "kind": "openloop", "direct": true, "n": 200, "parse_fail": 174, "sign_x": 0.026, "mae_x": 7.05, "gain_x": 0.006, "corr_x": 0.019, "sign_y": 0.018, "mae_y": 7.6, "gain_y": 0.008, "corr_y": 0.138, "sign_z": 0.013, "mae_z": 5.83, "gain_z": 0.024, "corr_z": 0.043, "d_start": 13.04, "d_after": 13.44, "d_after_median": 13.26, "closed": -0.047, "within2": 0.01, "gen_tokens": 118}
+{"eval": "base/l90/direct", "kind": "openloop", "direct": true, "n": 100, "parse_fail": 82, "sign_x": 0.041, "mae_x": 6.26, "gain_x": 0.101, "corr_x": 0.273, "sign_y": 0.057, "mae_y": 7.48, "gain_y": 0.035, "corr_y": 0.232, "sign_z": 0.056, "mae_z": 6.02, "gain_z": 0.075, "corr_z": 0.102, "d_start": 12.75, "d_after": 12.95, "d_after_median": 12.39, "closed": -0.045, "within2": 0.01, "gen_tokens": 116}
+{"eval": "base/train/direct", "kind": "openloop", "direct": true, "n": 4, "parse_fail": 4, "sign_x": 0.0, "mae_x": 2.12, "gain_x": 0.0, "corr_x": 0.0, "sign_y": 0.0, "mae_y": 7.58, "gain_y": 0.0, "corr_y": 0.0, "sign_z": 0.0, "mae_z": 7.58, "gain_z": 0.0, "corr_z": 0.0, "d_start": 11.29, "d_after": 11.29, "d_after_median": 12.31, "closed": 0.0, "within2": 0.0, "gen_tokens": 120}
+{"eval": "base/heldout/think", "kind": "openloop", "direct": false, "n": 64, "parse_fail": 0, "sign_x": 0.848, "mae_x": 4.0, "gain_x": 0.447, "corr_x": 0.79, "sign_y": 0.852, "mae_y": 4.05, "gain_y": 0.616, "corr_y": 0.829, "sign_z": 0.577, "mae_z": 5.31, "gain_z": 0.37, "corr_z": 0.567, "d_start": 12.97, "d_after": 8.88, "d_after_median": 7.74, "closed": 0.271, "within2": 0.078, "gen_tokens": 3355}
+To https://github.com/DavidHe137/agentic-robotics
+ ! [rejected]        HEAD -> exp/goal-reach-log (fetch first)
+error: failed to push some refs to 'https://github.com/DavidHe137/agentic-robotics'
+hint: Updates were rejected because the remote contains work that you do not
+hint: have locally. This is usually caused by another repository pushing to
+hint: the same ref. If you want to integrate the remote changes, use
+hint: 'git pull' before pushing again.
+hint: See the 'Note about fast-forwards' in 'git push --help' for details.
+{"eval": "base/heldout/direct", "kind": "closedloop", "direct": true, "n": 40, "d_by_move": [10.63, 10.89, 11.41, 12.46, 12.49], "d_median_by_move": [11.95, 11.95, 12.29, 12.9, 12.9], "within2_by_move": [0.025, 0.025, 0.025, 0.025, 0.025], "closed": -0.411, "gen_tokens": 463}
+To https://github.com/DavidHe137/agentic-robotics
+ ! [rejected]        HEAD -> exp/goal-reach-log (fetch first)
+error: failed to push some refs to 'https://github.com/DavidHe137/agentic-robotics'
+hint: Updates were rejected because the remote contains work that you do not
+hint: have locally. This is usually caused by another repository pushing to
+hint: the same ref. If you want to integrate the remote changes, use
+hint: 'git pull' before pushing again.
+hint: See the 'Note about fast-forwards' in 'git push --help' for details.
+{"eval": "base/heldout/think", "kind": "closedloop", "direct": false, "n": 24, "d_by_move": [11.62, 9.14, 7.91, 7.08, 7.52], "d_median_by_move": [13.47, 7.44, 7.62, 6.92, 6.36], "within2_by_move": [0.0, 0.042, 0.0, 0.125, 0.167], "closed": -0.006, "gen_tokens": 13109}
+To https://github.com/DavidHe137/agentic-robotics
+ ! [rejected]        HEAD -> exp/goal-reach-log (fetch first)
+error: failed to push some refs to 'https://github.com/DavidHe137/agentic-robotics'
+hint: Updates were rejected because the remote contains work that you do not
+hint: have locally. This is usually caused by another repository pushing to
+hint: the same ref. If you want to integrate the remote changes, use
+hint: 'git pull' before pushing again.
+hint: See the 'Note about fast-forwards' in 'git push --help' for details.
+/home/runner/work/agentic-robotics/agentic-robotics/inkling_harness/harness.py:760: FutureWarning: Using the future as the SamplingClient is deprecated; call .result() on it, or await it, to get the SamplingClient first
+  res = self.client.sample(prompt, 1, params).result()
+005 r1: reached dist 7.9 cm (gen 1859)
+004 r1: reached dist 6.4 cm (gen 2760)
+002 r1: reached dist 10.3 cm (gen 2092)
+001 r1: reached dist 8.6 cm (gen 1812)
+005 r2: reached dist 4.6 cm (gen 675)
+004 r2: reached dist 7.2 cm (gen 1063)
+000 r1: reached dist 7.4 cm (gen 2112)
+003 r1: reached dist 8.0 cm (gen 4811)
+001 r2: reached dist 7.6 cm (gen 842)
+005 r3: reached dist 4.5 cm (gen 970)
+004 r3: reached dist 7.4 cm (gen 635)
+000 r2: reached dist 5.5 cm (gen 665)
+005 r4: reached dist 4.9 cm (gen 548)
+003 r2: reached dist 6.2 cm (gen 1220)
+002 r2: reached dist 6.3 cm (gen 2035)
+003 r3: reached dist 7.3 cm (gen 314)
+000 r3: reached dist 5.9 cm (gen 458)
+003 r4: reached dist 6.2 cm (gen 534)
+000 r4: reached dist 6.7 cm (gen 573)
+002 r3: reached dist 4.4 cm (gen 2085)
+007 r1: reached dist 10.9 cm (gen 2104)
+006 r1: reached dist 11.0 cm (gen 2571)
+000 r5: reached dist 6.3 cm (gen 863)
+002 r4: reached dist 4.4 cm (gen 516)
+006 r2: reached dist 10.2 cm (gen 329)
+002 r5: reached dist 4.1 cm (gen 294)
+007 r2: reached dist 12.7 cm (gen 1486)
+006 r3: reached dist 5.7 cm (gen 787)
+008 r1: reached dist 11.3 cm (gen 2975)
+008 r2: reached dist 6.7 cm (gen 1778)
+009 r1: reached dist 7.3 cm (gen 2598)
+010 r1: reached dist 8.3 cm (gen 2694)
+008 r3: reached dist 3.7 cm (gen 540)
+012 r1: reached dist 5.3 cm (gen 1943)
+011 r1: reached dist 5.4 cm (gen 2852)
+008 r4: reached dist 2.1 cm (gen 433)
+010 r2: reached dist 9.7 cm (gen 1724)
+009 r2: reached dist 4.7 cm (gen 1438)
+012 r2: reached dist 4.1 cm (gen 802)
+010 r3: reached dist 12.3 cm (gen 497)
+011 r2: reached dist 3.5 cm (gen 1419)
+009 r3: reached dist 4.2 cm (gen 1060)
+008 r5: reached dist 1.2 cm (gen 1106)
+013 r1: reached dist 10.3 cm (gen 4477)
+008 r6: reached dist 1.9 cm (gen 388)
+013 r2: reached dist 11.4 cm (gen 802)
+009 r4: reached dist 3.6 cm (gen 868)
+010 r4: reached dist 10.7 cm (gen 3685)
+013 r3: reached dist 12.7 cm (gen 1626)
+010 r5: reached dist 9.4 cm (gen 719)
+014 r1: reached dist 7.7 cm (gen 2614)
+010 r6: reached dist 9.6 cm (gen 2279)
+014 r2: reached dist 7.5 cm (gen 830)
+013 r4: reached dist 11.3 cm (gen 3077)
+014 r3: reached dist 4.0 cm (gen 692)
+016 r1: reached dist 10.7 cm (gen 2398)
+017 r1: reached dist 5.7 cm (gen 2654)
+016 r2: reached dist 6.8 cm (gen 594)
+017 r2: reached dist 3.6 cm (gen 979)
+018 r1: reached dist 8.5 cm (gen 2002)
+013 r5: reached dist 9.6 cm (gen 3857)
+017 r3: reached dist 3.1 cm (gen 704)
+016 r3: reached dist 8.3 cm (gen 1434)
+015 r1: reached dist 4.4 cm (gen 4330)
+018 r2: reached dist 10.1 cm (gen 1061)
+016 r4: reached dist 6.9 cm (gen 856)
+013 r6: reached dist 6.4 cm (gen 3297)
+018 r3: reached dist 12.4 cm (gen 679)
+015 r2: reached dist 3.7 cm (gen 1507)
+016 r5: reached dist 8.2 cm (gen 854)
+019 r1: reached dist 19.8 cm (gen 2536)
+013 r7: reached dist 4.3 cm (gen 680)
+018 r4: reached dist 14.1 cm (gen 474)
+018 r5: reached dist 11.1 cm (gen 864)
+013 r8: reached dist 4.0 cm (gen 578)
+016 r6: reached dist 6.7 cm (gen 2422)
+020 r1: reached dist 8.8 cm (gen 3472)
+019 r2: reached dist 22.1 cm (gen 1797)
+015 r3: reached dist 5.2 cm (gen 3619)
+013 r9: reached dist 5.4 cm (gen 266)
+018 r6: reached dist 11.8 cm (gen 692)
+016 r7: reached dist 8.2 cm (gen 399)
+020 r2: reached dist 6.9 cm (gen 782)
+019 r3: reached dist 18.5 cm (gen 1783)
+015 r4: reached dist 4.4 cm (gen 441)
+013 r10: reached dist 6.8 cm (gen 1064)
+016 r8: reached dist 8.1 cm (gen 254)
+019 r4: reached dist 20.0 cm (gen 1946)
+019 r5: reached dist 17.5 cm (gen 1113)
+021 r1: reached dist 9.4 cm (gen 2849)
+023 r1: reached dist 7.6 cm (gen 2032)
+019 r6: reached dist 16.6 cm (gen 877)
+022 r1: reached dist 6.6 cm (gen 2088)
+025 r1: reached dist 13.1 cm (gen 2147)
+021 r2: reached dist 7.5 cm (gen 589)
+023 r2: reached dist 6.1 cm (gen 1103)
+024 r1: reached dist 5.4 cm (gen 2311)
+025 r2: reached dist 11.1 cm (gen 901)
+022 r2: reached dist 5.5 cm (gen 1867)
+023 r3: reached dist 8.6 cm (gen 1441)
+025 r3: reached dist 10.6 cm (gen 1137)
+022 r3: reached dist 4.7 cm (gen 1368)
+023 r4: reached dist 9.2 cm (gen 910)
+026 r1: reached dist 11.5 cm (gen 2725)
+025 r4: reached dist 9.0 cm (gen 645)
+022 r4: reached dist 4.9 cm (gen 1310)
+023 r5: reached dist 7.1 cm (gen 340)
+027 r1: reached dist 11.9 cm (gen 1911)
+026 r2: reached dist 9.6 cm (gen 1450)
+023 r6: reached dist 9.2 cm (gen 382)
+027 r2: reached dist 10.5 cm (gen 730)
+026 r3: reached dist 7.7 cm (gen 621)
+023 r7: reached dist 8.8 cm (gen 416)
+023 r8: reached dist 7.5 cm (gen 233)
+026 r4: reached dist 5.0 cm (gen 650)
+023 r9: reached dist 8.4 cm (gen 381)
+028 r1: reached dist 6.4 cm (gen 4428)
+026 r5: reached dist 4.4 cm (gen 815)
+027 r3: reached dist 11.3 cm (gen 3429)
+030 r1: reached dist 14.6 cm (gen 2986)
+029 r1: reached dist 8.1 cm (gen 1771)
+027 r4: reached dist 6.2 cm (gen 942)
+028 r2: reached dist 6.1 cm (gen 2015)
+029 r2: reached dist 6.9 cm (gen 456)
+030 r2: reached dist 14.3 cm (gen 1407)
+027 r5: reached dist 3.3 cm (gen 881)
+029 r3: reached dist 6.0 cm (gen 780)
+027 r6: reached dist 2.3 cm (gen 538)
+031 r1: reached dist 9.5 cm (gen 2340)
+030 r3: reached dist 16.2 cm (gen 1219)
+029 r4: reached dist 5.6 cm (gen 1010)
+029 r5: reached dist 5.4 cm (gen 721)
+031 r2: reached dist 7.6 cm (gen 1325)
+030 r4: reached dist 21.1 cm (gen 1168)
+032 r1: reached dist 5.8 cm (gen 3868)
+033 r1: reached dist 7.8 cm (gen 1647)
+031 r3: reached dist 5.3 cm (gen 939)
+030 r5: reached dist 26.2 cm (gen 369)
+033 r2: reached dist 5.6 cm (gen 821)
+032 r2: reached dist 3.9 cm (gen 1080)
+030 r6: reached dist 31.0 cm (gen 675)
+030 r7: reached dist 33.2 cm (gen 970)
+034 r1: reached dist 16.7 cm (gen 3141)
+032 r3: reached dist 3.8 cm (gen 2258)
+035 r1: reached dist 7.8 cm (gen 3544)
+030 r8: reached dist 18.5 cm (gen 1159)
+032 r4: reached dist 2.9 cm (gen 661)
+035 r2: reached dist 6.3 cm (gen 723)
+032 r5: reached dist 3.5 cm (gen 379)
+037 r1: reached dist 7.3 cm (gen 2060)
+034 r2: reached dist 16.2 cm (gen 2431)
+035 r3: reached dist 6.3 cm (gen 789)
+037 r2: reached dist 5.6 cm (gen 867)
+036 r1: reached dist 9.0 cm (gen 5691)
+037 r3: reached dist 4.8 cm (gen 406)
+037 r4: reached dist 4.4 cm (gen 327)
+034 r3: reached dist 10.9 cm (gen 3958)
+039 r1: reached dist 12.8 cm (gen 2933)
+034 r4: reached dist 7.6 cm (gen 826)
+039 r2: reached dist 11.8 cm (gen 398)
+039 r3: reached dist 10.4 cm (gen 402)
+034 r5: reached dist 4.2 cm (gen 805)
+039 r4: reached dist 10.1 cm (gen 264)
+038 r1: reached dist 6.8 cm (gen 1979)
+039 r5: reached dist 9.4 cm (gen 749)
+039 r6: reached dist 9.5 cm (gen 246)
+038 r2: reached dist 5.9 cm (gen 717)
+039 r7: reached dist 9.9 cm (gen 1058)
+038 r3: reached dist 6.5 cm (gen 404)
+039 r8: reached dist 10.9 cm (gen 152)
+039 r9: reached dist 10.2 cm (gen 274)
+{"eval": "base", "kind": "reach", "n": 40, "success": 1, "closed": 0.467, "d_final_median": 5.9, "z_sign": 0.5, "z_moved_abs_median": 3.0, "moves": 4.275, "done": 39, "gen_tokens": 6642}
+To https://github.com/DavidHe137/agentic-robotics
+ ! [rejected]        HEAD -> exp/goal-reach-log (fetch first)
+error: failed to push some refs to 'https://github.com/DavidHe137/agentic-robotics'
+hint: Updates were rejected because the remote contains work that you do not
+hint: have locally. This is usually caused by another repository pushing to
+hint: the same ref. If you want to integrate the remote changes, use
+hint: 'git pull' before pushing again.
+hint: See the 'Note about fast-forwards' in 'git push --help' for details.
+{"done": true, "wall_s": 2248}
