@@ -1,0 +1,27 @@
+[06:03:46] {'suite': 'libero_90', 'task_id': 85, 'trial_id': 0} 'pick up the white mug and place it to the left of the caddy' variant=O2_oracle_first
+[06:03:46] table_z_cm=None eef_px=(np.float64(264.9962527272107), np.float64(154.62375677096293), 0.8655709940862503)
+[06:03:54] r1: parse error: 'arm' must give exactly its quantities x, y, z, roll, pitch, yaw (gen 639, stop_sequence)
+[06:04:01] r2: prompt 2922 (cached 2048) gen 105 (26 think) 3.3s -> ['reached'] steps [12] state {'x': 55.0, 'y': 2.2, 'z': 12.6, 'roll': 3.14, 'pitch': 0.06, 'yaw': 0.0} w=7.9 held=[]
+[06:04:13] r3: prompt 3938 (cached 2816) gen 225 (150 think) 4.3s -> ['stopped'] steps [8] state {'x': 55.1, 'y': 2.4, 'z': 6.8, 'roll': 3.14, 'pitch': 0.06, 'yaw': 0.0} w=7.7 held=[]
+[06:04:22] r4: prompt 5080 (cached 3840) gen 99 (24 think) 2.3s -> ['stopped'] steps [14] state {'x': 55.5, 'y': 3.2, 'z': 7.3, 'roll': -3.14, 'pitch': 0.05, 'yaw': 0.01} w=2.5 held=[]
+[06:04:34] r5: prompt 6097 (cached 4992) gen 166 (91 think) 4.4s -> ['reached'] steps [10] state {'x': 55.5, 'y': 3.2, 'z': 17.2, 'roll': -3.14, 'pitch': 0.06, 'yaw': 0.01} w=1.2 held=['porcelain_mug_1']
+[06:04:49] r6: prompt 7175 (cached 6016) gen 478 (401 think) 6.8s -> ['stopped'] steps [34] state {'x': 39.7, 'y': 6.0, 'z': 20.2, 'roll': 3.12, 'pitch': -0.65, 'yaw': 0.0} w=0.3 held=[]
+[06:05:03] r7: prompt 8571 (cached 7168) gen 380 (305 think) 5.2s -> ['stopped'] steps [23] state {'x': 40.0, 'y': 6.2, 'z': 28.7, 'roll': 3.11, 'pitch': -0.64, 'yaw': 0.0} w=0.1 held=[]
+[06:05:16] r8: prompt 9868 (cached 8448) gen 322 (226 think) 5.1s -> ['stopped'] steps [24] state {'x': 43.5, 'y': 4.0, 'z': 15.1, 'roll': 3.11, 'pitch': -0.63, 'yaw': -0.01} w=7.9 held=[]
+[06:05:30] r9: prompt 11108 (cached 9856) gen 378 (303 think) 5.5s -> ['stopped'] steps [16] state {'x': 55.4, 'y': 3.9, 'z': 25.0, 'roll': -3.09, 'pitch': -0.67, 'yaw': -0.01} w=8.0 held=[]
+[06:05:41] r10: prompt 12404 (cached 11008) gen 383 (308 think) 5.5s -> ['stopped'] steps [16] state {'x': 55.3, 'y': 3.3, 'z': 14.9, 'roll': -3.08, 'pitch': -0.67, 'yaw': -0.01} w=8.0 held=[]
+[06:05:55] r11: prompt 13705 (cached 12288) gen 167 (92 think) 4.0s -> ['stopped'] steps [16] state {'x': 55.4, 'y': 3.6, 'z': 11.0, 'roll': -3.09, 'pitch': -0.67, 'yaw': -0.01} w=8.0 held=[]
+[06:06:05] r12: prompt 14790 (cached 13696) gen 97 (22 think) 2.4s -> ['reached'] steps [12] state {'x': 55.4, 'y': 3.6, 'z': 11.0, 'roll': -3.09, 'pitch': -0.67, 'yaw': -0.01} w=0.4 held=[]
+[06:06:17] r13: prompt 15800 (cached 14720) gen 129 (54 think) 3.5s -> ['reached'] steps [13] state {'x': 55.4, 'y': 3.6, 'z': 23.0, 'roll': -3.09, 'pitch': -0.66, 'yaw': -0.01} w=0.1 held=[]
+[06:06:32] r14: prompt 16841 (cached 15744) gen 465 (390 think) 6.2s -> ['reached'] steps [12] state {'x': 55.3, 'y': 3.6, 'z': 14.8, 'roll': -3.09, 'pitch': -0.67, 'yaw': -0.01} w=7.6 held=[]
+[06:06:48] r15: prompt 18218 (cached 16768) gen 169 (94 think) 3.8s -> ['stopped'] steps [11] state {'x': 54.9, 'y': 3.6, 'z': 9.3, 'roll': -3.09, 'pitch': -0.69, 'yaw': -0.01} w=7.8 held=[]
+[06:07:00] r16: prompt 19305 (cached 18176) gen 105 (30 think) 3.2s -> ['reached'] steps [12] state {'x': 54.9, 'y': 3.6, 'z': 9.3, 'roll': -3.09, 'pitch': -0.69, 'yaw': -0.01} w=0.4 held=[]
+[06:07:12] r17: prompt 20323 (cached 19200) gen 99 (24 think) 4.5s -> ['reached'] steps [14] state {'x': 54.9, 'y': 3.6, 'z': 17.2, 'roll': -3.09, 'pitch': -0.69, 'yaw': -0.01} w=0.1 held=[]
+[06:07:30] r18: prompt 21334 (cached 20224) gen 587 (512 think) 5.9s -> ['stopped'] steps [12] state {'x': 54.6, 'y': 3.5, 'z': 12.8, 'roll': -3.09, 'pitch': -0.7, 'yaw': -0.01} w=7.6 held=[]
+[06:07:45] r19: prompt 22839 (cached 21248) gen 107 (32 think) 3.2s -> ['reached'] steps [8] state {'x': 54.5, 'y': 3.5, 'z': 9.7, 'roll': -3.09, 'pitch': -0.71, 'yaw': -0.01} w=7.8 held=[]
+[06:08:02] r20: prompt 23858 (cached 22784) gen 94 (19 think) 3.2s -> ['reached'] steps [12] state {'x': 54.5, 'y': 3.5, 'z': 9.6, 'roll': -3.09, 'pitch': -0.71, 'yaw': -0.01} w=0.4 held=[]
+[06:08:15] r21: prompt 24865 (cached 23808) gen 83 (8 think) 3.0s -> ['stopped'] steps [10] state {'x': 54.9, 'y': 3.6, 'z': 15.3, 'roll': -3.09, 'pitch': -0.69, 'yaw': -0.01} w=0.2 held=[]
+[06:08:49] r22: prompt 25866 (cached 24832) gen 2687 (2591 think) 23.4s -> ['stopped'] steps [46] state {'x': 34.5, 'y': 16.8, 'z': 16.9, 'roll': 3.04, 'pitch': -0.56, 'yaw': 1.55} w=8.0 held=[]
+[06:09:01] r23: prompt 29470 (cached 25856) gen 258 (181 think) 4.1s -> ['stopped'] steps [36] state {'x': 34.8, 'y': 16.2, 'z': 17.9, 'roll': 3.07, 'pitch': -0.58, 'yaw': 0.02} w=8.0 held=[]
+[06:09:14] r24: prompt 30645 (cached 29440) gen 167 (92 think) 3.7s -> ['budget'] steps [29] state {'x': 54.7, 'y': 4.1, 'z': 17.7, 'roll': 3.08, 'pitch': -0.63, 'yaw': 0.02} w=8.0 held=[]
+[06:09:15] END {'variant': 'O2_oracle_first', 'env': {'suite': 'libero_90', 'task_id': 85, 'trial_id': 0}, 'instruction': 'pick up the white mug and place it to the left of the caddy', 'success': False, 'end_reason': 'budget', 'wall_s': 377.2, 'rounds': 24, 'gen_tokens': 8389, 'think_tokens': 6506, 'prompt_tokens': 367197, 'cache_hit': 334976, 'sample_s': 124.45091462135315, 'sim_s': 201.2169487476349, 'api_errors': 0, 'parse_errors': 1, 'actions': 23, 'forced': 0, 'recovered': 0, 'native_steps': 400}
