@@ -1,0 +1,14 @@
+[11:26:29] {'suite': 'libero_90', 'task_id': 28, 'trial_id': 0} 'close the top drawer of the cabinet' variant=O3_self_localize
+[11:26:29] table_z_cm=-1.200000000000001 eef_px=(np.float64(257.6121860229505), np.float64(125.70706031306554), 0.9463624173994607)
+[11:26:33] self-localized {'akita black bowl 1': [68.9, -4.4, -1.4], 'plate 1': [65.4, 19.4, -1.0], 'ketchup 1': [49.2, -7.1, -1.3], 'white cabinet 1': [65.9, 26.9, -0.7]} truth {'akita black bowl 1': [67.8, -3.0, -1.4], 'plate 1': [63.4, -24.7, -1.0], 'ketchup 1': [57.9, -8.1, 6.0], 'white cabinet 1': [65.9, 30.9, -0.7]}
+[11:27:00] r1: prompt 2173 (cached 1024) gen 1448 (1310 think) 19.3s -> ['stopped'] steps [50] state {'x': 58.8, 'y': 4.4, 'z': 19.4, 'roll': -2.91, 'pitch': -0.83, 'yaw': -0.06} w=8.2 held=[]
+[11:27:15] r2: prompt 4539 (cached 2048) gen 826 (702 think) 8.1s -> ['stopped'] steps [15] state {'x': 58.9, 'y': 4.1, 'z': 23.5, 'roll': -2.9, 'pitch': -0.83, 'yaw': -0.05} w=8.0 held=[]
+[11:27:28] r3: prompt 6283 (cached 4480) gen 607 (506 think) 6.4s -> ['stopped'] steps [13] state {'x': 59.1, 'y': 0.0, 'z': 18.1, 'roll': -2.9, 'pitch': -0.82, 'yaw': -0.05} w=8.0 held=[]
+[11:27:41] r4: prompt 7808 (cached 6272) gen 365 (266 think) 5.4s -> ['stopped'] steps [9] state {'x': 59.4, 'y': 4.3, 'z': 18.1, 'roll': -2.88, 'pitch': -0.85, 'yaw': -0.05} w=8.0 held=[]
+[11:27:55] r5: prompt 9091 (cached 7808) gen 992 (884 think) 7.8s -> ['stopped'] steps [12] state {'x': 59.7, 'y': 0.8, 'z': 18.4, 'roll': -2.87, 'pitch': -0.85, 'yaw': -0.04} w=8.0 held=[]
+[11:28:09] r6: prompt 11001 (cached 9088) gen 156 (63 think) 4.1s -> ['stopped'] steps [11] state {'x': 60.6, 'y': 0.9, 'z': 13.4, 'roll': -2.9, 'pitch': -0.81, 'yaw': -0.02} w=8.0 held=[]
+[11:28:25] r7: prompt 12075 (cached 10880) gen 659 (557 think) 6.5s -> ['stopped'] steps [12] state {'x': 60.8, 'y': 1.0, 'z': 13.8, 'roll': -2.91, 'pitch': -0.81, 'yaw': -0.02} w=0.4 held=[]
+[11:28:41] r8: prompt 13653 (cached 12032) gen 499 (405 think) 5.1s -> ['stopped'] steps [14] state {'x': 60.6, 'y': 6.8, 'z': 13.8, 'roll': -2.92, 'pitch': -0.82, 'yaw': -0.02} w=0.1 held=[]
+[11:28:53] r9: prompt 15070 (cached 13568) gen 591 (489 think) 8.0s -> ['stopped'] steps [12] state {'x': 60.8, 'y': 10.8, 'z': 12.4, 'roll': -2.93, 'pitch': -0.82, 'yaw': -0.02} w=7.6 held=[]
+[11:29:07] r10: prompt 16579 (cached 14976) gen 541 (423 think) 6.6s -> ['done'] steps [7] state {'x': 64.7, 'y': 14.1, 'z': 10.4, 'roll': -2.94, 'pitch': -0.82, 'yaw': -0.02} w=7.8 held=[]
+[11:29:08] END {'variant': 'O3_self_localize', 'env': {'suite': 'libero_90', 'task_id': 28, 'trial_id': 0}, 'instruction': 'close the top drawer of the cabinet', 'success': True, 'end_reason': 'success', 'wall_s': 175.6, 'rounds': 10, 'gen_tokens': 6684, 'think_tokens': 5605, 'prompt_tokens': 98272, 'cache_hit': 82176, 'sample_s': 77.17507243156433, 'sim_s': 75.1328239440918, 'api_errors': 0, 'parse_errors': 0, 'actions': 10, 'forced': 0, 'recovered': 0, 'native_steps': 155}
