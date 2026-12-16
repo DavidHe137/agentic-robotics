@@ -1,0 +1,10 @@
+[06:21:03] {'suite': 'libero_90', 'task_id': 47, 'trial_id': 0} 'pick up the cream cheese box and put it in the basket' variant=O4_oracle_extent
+[06:21:03] table_z_cm=None eef_px=(np.float64(254.99897196199555), np.float64(160.9676215640988), 0.7231460302297348)
+[06:21:12] r1: prompt 2471 (cached 1024) gen 264 (151 think) 6.5s -> ['reached'] steps [11] state {'x': 34.3, 'y': 4.4, 'z': 25.2, 'roll': -3.14, 'pitch': 0.05, 'yaw': 0.0} w=7.9 held=[]
+[06:21:21] r2: prompt 3646 (cached 2432) gen 127 (40 think) 3.7s -> ['reached'] steps [16] state {'x': 34.3, 'y': 4.4, 'z': 7.3, 'roll': -3.14, 'pitch': 0.04, 'yaw': 0.0} w=7.9 held=[]
+[06:21:29] r3: prompt 4684 (cached 3584) gen 321 (236 think) 4.4s -> ['reached'] steps [6] state {'x': 34.2, 'y': 4.6, 'z': 3.3, 'roll': 3.13, 'pitch': 0.04, 'yaw': 0.0} w=8.0 held=[]
+[06:21:40] r4: prompt 5916 (cached 4608) gen 109 (21 think) 2.9s -> ['stopped'] steps [8] state {'x': 34.2, 'y': 4.6, 'z': 3.2, 'roll': 3.11, 'pitch': 0.02, 'yaw': 0.0} w=4.2 held=['cream_cheese_1']
+[06:21:53] r5: prompt 6943 (cached 5888) gen 213 (108 think) 8.8s -> ['reached'] steps [18] state {'x': 34.2, 'y': 4.6, 'z': 21.1, 'roll': 3.11, 'pitch': 0.02, 'yaw': 0.0} w=4.2 held=['cream_cheese_1']
+[06:22:01] r6: prompt 8068 (cached 6912) gen 141 (51 think) 5.0s -> ['reached'] steps [18] state {'x': 50.2, 'y': 25.4, 'z': 21.1, 'roll': 3.1, 'pitch': 0.03, 'yaw': 0.0} w=4.2 held=['cream_cheese_1']
+[06:22:13] r7: prompt 9121 (cached 8064) gen 277 (193 think) 5.2s -> ['done'] steps [5] state {'x': 50.2, 'y': 25.4, 'z': 15.7, 'roll': 3.1, 'pitch': 0.03, 'yaw': 0.0} w=4.2 held=['cream_cheese_1']
+[06:22:15] END {'variant': 'O4_oracle_extent', 'env': {'suite': 'libero_90', 'task_id': 47, 'trial_id': 0}, 'instruction': 'pick up the cream cheese box and put it in the basket', 'success': True, 'end_reason': 'success', 'wall_s': 107.7, 'rounds': 7, 'gen_tokens': 1452, 'think_tokens': 800, 'prompt_tokens': 40849, 'cache_hit': 32512, 'sample_s': 36.6066529750824, 'sim_s': 33.382065534591675, 'api_errors': 0, 'parse_errors': 0, 'actions': 7, 'forced': 0, 'recovered': 0, 'native_steps': 82}
