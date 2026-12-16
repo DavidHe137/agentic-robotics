@@ -1,0 +1,25 @@
+{
+  "variant": "O6_oracle_noise2",
+  "env": {
+    "suite": "libero_90",
+    "task_id": 6,
+    "trial_id": 0
+  },
+  "instruction": "open the bottom drawer of the cabinet",
+  "success": false,
+  "end_reason": "context",
+  "wall_s": 653.4,
+  "rounds": 31,
+  "gen_tokens": 37589,
+  "think_tokens": 24751,
+  "prompt_tokens": 818322,
+  "cache_hit": 754176,
+  "sample_s": 375.41512632369995,
+  "sim_s": 222.03403067588806,
+  "api_errors": 0,
+  "parse_errors": 2,
+  "actions": 28,
+  "forced": 0,
+  "recovered": 0,
+  "native_steps": 257
+}

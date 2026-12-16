@@ -1,0 +1,25 @@
+{
+  "variant": "O6_oracle_noise2",
+  "env": {
+    "suite": "libero_90",
+    "task_id": 66,
+    "trial_id": 0
+  },
+  "instruction": "put the red mug on the left plate",
+  "success": false,
+  "end_reason": "budget",
+  "wall_s": 638.4,
+  "rounds": 25,
+  "gen_tokens": 23968,
+  "think_tokens": 21527,
+  "prompt_tokens": 609909,
+  "cache_hit": 561920,
+  "sample_s": 318.162766456604,
+  "sim_s": 266.1814112663269,
+  "api_errors": 0,
+  "parse_errors": 0,
+  "actions": 25,
+  "forced": 0,
+  "recovered": 0,
+  "native_steps": 400
+}
