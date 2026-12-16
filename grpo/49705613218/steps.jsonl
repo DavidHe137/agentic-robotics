@@ -2,3 +2,4 @@
 {"step": 0, "mean_reward": 0.7108594270486341, "group_means": [0.7108594270486341], "group_spread": [0.32111925383077955], "success": 1, "n": 2, "mean_d_final": 4.34, "datums": 2, "train_tokens": 32383, "gen_tokens": 15779, "rollout_s": 140, "train_s": 38, "billing": {}}
 {"checkpoint": "tinker://cbba32a4-339b-5989-b13e-c7571d422721:train:0/sampler_weights/final"}
 {"eval": "trained", "n": 1, "success": 0, "mean_reward": 0.5547808764940239, "mean_d_final": 4.47, "gen_tokens": 7831}
+{"done": true, "billing": {}}
