@@ -1,0 +1,25 @@
+[11:43:14] {'suite': 'libero_90', 'task_id': 56, 'trial_id': 0} 'pick up the butter and put it in the tray' variant=O3_self_localize
+[11:43:14] table_z_cm=None eef_px=(np.float64(254.99895906461182), np.float64(144.48144362703533), 0.697515302500927)
+[11:43:18] self-localized {'alphabet soup 1': [41.8, -15.0, 5.5], 'cream cheese 1': [61.3, -25.3, 2.6], 'tomato sauce 1': [35.5, 4.1, 5.5], 'ketchup 1': [28.4, -18.8, 8.9], 'butter 1': [53.2, 5.6, 2.5], 'wooden tray 1': [50.7, 25.4, 1.3]} truth {'alphabet soup 1': [39.9, -16.2, 5.5], 'cream cheese 1': [62.6, -22.0, 2.6], 'tomato sauce 1': [39.1, 4.4, 5.5], 'ketchup 1': [28.3, -17.4, 8.9], 'butter 1': [54.5, 5.7, 2.5], 'wooden tray 1': [50.9, 26.1, 1.7]}
+[11:43:25] r1: parse error: 'arm' must give exactly its quantities x, y, z, roll, pitch, yaw (gen 608, stop_sequence)
+[11:43:35] r2: prompt 2928 (cached 2176) gen 88 (9 think) 2.1s -> ['reached'] steps [9] state {'x': 53.2, 'y': 5.6, 'z': 27.8, 'roll': 3.14, 'pitch': 0.07, 'yaw': 0.0} w=7.9 held=[]
+[11:43:48] r3: prompt 3927 (cached 2816) gen 123 (37 think) 3.6s -> ['reached'] steps [19] state {'x': 53.2, 'y': 5.6, 'z': 5.9, 'roll': 3.14, 'pitch': 0.06, 'yaw': 0.0} w=7.9 held=[]
+[11:44:02] r4: prompt 4961 (cached 3840) gen 120 (33 think) 4.0s -> ['reached'] steps [12] state {'x': 53.2, 'y': 5.6, 'z': 5.9, 'roll': 3.14, 'pitch': 0.06, 'yaw': 0.0} w=0.4 held=[]
+[11:44:14] r5: prompt 5993 (cached 4864) gen 111 (22 think) 3.3s -> ['reached'] steps [16] state {'x': 53.2, 'y': 5.6, 'z': 23.8, 'roll': 3.14, 'pitch': 0.07, 'yaw': 0.0} w=0.1 held=[]
+[11:44:33] r6: prompt 7015 (cached 5888) gen 1162 (1061 think) 10.1s -> ['reached'] steps [14] state {'x': 53.2, 'y': 5.6, 'z': 8.9, 'roll': 3.14, 'pitch': 0.06, 'yaw': 0.0} w=0.1 held=[]
+[11:44:47] r7: prompt 9088 (cached 6912) gen 122 (30 think) 3.2s -> ['reached'] steps [15] state {'x': 53.2, 'y': 5.6, 'z': 24.8, 'roll': 3.14, 'pitch': 0.07, 'yaw': 0.0} w=0.1 held=[]
+[11:45:03] r8: prompt 10121 (cached 9088) gen 1218 (1116 think) 10.0s -> ['reached'] steps [7] state {'x': 53.2, 'y': 5.6, 'z': 19.4, 'roll': 3.14, 'pitch': 0.06, 'yaw': 0.0} w=0.1 held=[]
+[11:45:16] r9: prompt 12250 (cached 10112) gen 909 (825 think) 7.5s -> ['reached'] steps [13] state {'x': 53.2, 'y': 5.6, 'z': 5.5, 'roll': 3.14, 'pitch': 0.06, 'yaw': 0.0} w=0.1 held=[]
+[11:45:28] r10: prompt 14070 (cached 12160) gen 196 (99 think) 3.2s -> ['reached'] steps [14] state {'x': 53.2, 'y': 5.6, 'z': 20.4, 'roll': 3.14, 'pitch': 0.06, 'yaw': 0.0} w=0.1 held=[]
+[11:45:45] r11: prompt 15177 (cached 13952) gen 1065 (969 think) 8.6s -> ['reached'] steps [12] state {'x': 53.2, 'y': 5.6, 'z': 32.3, 'roll': 3.14, 'pitch': 0.07, 'yaw': 0.0} w=7.6 held=[]
+[11:45:54] r12: prompt 17153 (cached 15104) gen 171 (85 think) 3.4s -> ['reached'] steps [24] state {'x': 53.2, 'y': 5.6, 'z': 4.4, 'roll': 3.14, 'pitch': 0.06, 'yaw': 0.0} w=7.9 held=[]
+[11:46:03] r13: prompt 18235 (cached 17152) gen 113 (24 think) 2.9s -> ['reached'] steps [12] state {'x': 53.2, 'y': 5.6, 'z': 4.4, 'roll': 3.14, 'pitch': 0.06, 'yaw': 0.0} w=0.4 held=[]
+[11:46:16] r14: prompt 19260 (cached 18176) gen 269 (189 think) 3.8s -> ['reached'] steps [16] state {'x': 53.2, 'y': 5.6, 'z': 22.3, 'roll': 3.14, 'pitch': 0.07, 'yaw': 0.0} w=0.1 held=[]
+[11:46:35] r15: prompt 20440 (cached 19200) gen 1858 (1746 think) 13.1s -> ['reached'] steps [27] state {'x': 53.2, 'y': 5.6, 'z': 22.3, 'roll': 3.14, 'pitch': 0.06, 'yaw': 1.57} w=7.9 held=[]
+[11:47:00] r16: prompt 23209 (cached 20352) gen 1552 (1439 think) 14.1s -> ['reached'] steps [27] state {'x': 53.2, 'y': 5.6, 'z': 22.3, 'roll': 3.14, 'pitch': 0.06, 'yaw': 0.0} w=8.0 held=[]
+[11:47:16] r17: prompt 25672 (cached 23168) gen 108 (16 think) 3.3s -> ['stopped'] steps [19] state {'x': 53.2, 'y': 5.7, 'z': 2.6, 'roll': 3.14, 'pitch': 0.06, 'yaw': 0.0} w=7.9 held=[]
+[11:47:30] r18: prompt 26697 (cached 25600) gen 116 (30 think) 3.7s -> ['reached'] steps [8] state {'x': 53.2, 'y': 5.7, 'z': 2.7, 'roll': 3.14, 'pitch': 0.06, 'yaw': 0.0} w=3.9 held=['butter_1']
+[11:47:41] r19: prompt 27725 (cached 26624) gen 132 (33 think) 2.4s -> ['reached'] steps [16] state {'x': 53.2, 'y': 5.7, 'z': 20.5, 'roll': 3.14, 'pitch': 0.07, 'yaw': 0.0} w=3.9 held=['butter_1']
+[11:47:56] r20: prompt 28769 (cached 27648) gen 301 (208 think) 4.0s -> ['reached'] steps [18] state {'x': 50.7, 'y': 25.3, 'z': 20.5, 'roll': 3.13, 'pitch': 0.07, 'yaw': 0.0} w=3.9 held=['butter_1']
+[11:48:10] r21: prompt 29982 (cached 28672) gen 249 (160 think) 3.4s -> ['done'] steps [9] state {'x': 50.7, 'y': 25.3, 'z': 9.9, 'roll': 3.13, 'pitch': 0.07, 'yaw': 0.0} w=3.9 held=['butter_1']
+[11:48:12] END {'variant': 'O3_self_localize', 'env': {'suite': 'libero_90', 'task_id': 56, 'trial_id': 0}, 'instruction': 'pick up the butter and put it in the tray', 'success': True, 'end_reason': 'success', 'wall_s': 345.2, 'rounds': 21, 'gen_tokens': 10591, 'think_tokens': 8627, 'prompt_tokens': 324884, 'cache_hit': 294528, 'sample_s': 116.40728950500488, 'sim_s': 173.43653964996338, 'api_errors': 0, 'parse_errors': 1, 'actions': 20, 'forced': 0, 'recovered': 0, 'native_steps': 307}
