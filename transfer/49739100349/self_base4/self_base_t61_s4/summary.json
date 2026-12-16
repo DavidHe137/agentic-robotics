@@ -1,0 +1,25 @@
+{
+  "variant": "O3_self_localize",
+  "env": {
+    "suite": "libero_90",
+    "task_id": 61,
+    "trial_id": 0
+  },
+  "instruction": "pick up the chocolate pudding and put it in the tray",
+  "success": false,
+  "end_reason": "budget",
+  "wall_s": 533.9,
+  "rounds": 33,
+  "gen_tokens": 12833,
+  "think_tokens": 9830,
+  "prompt_tokens": 749577,
+  "cache_hit": 705280,
+  "sample_s": 203.33327269554138,
+  "sim_s": 278.9173004627228,
+  "api_errors": 0,
+  "parse_errors": 0,
+  "actions": 33,
+  "forced": 0,
+  "recovered": 0,
+  "native_steps": 400
+}
