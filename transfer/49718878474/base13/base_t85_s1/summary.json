@@ -1,0 +1,25 @@
+{
+  "variant": "L0_control",
+  "env": {
+    "suite": "libero_90",
+    "task_id": 85,
+    "trial_id": 0
+  },
+  "instruction": "pick up the white mug and place it to the left of the caddy",
+  "success": false,
+  "end_reason": "budget",
+  "wall_s": 557.6,
+  "rounds": 33,
+  "gen_tokens": 14831,
+  "think_tokens": 11973,
+  "prompt_tokens": 753702,
+  "cache_hit": 708608,
+  "sample_s": 211.25596165657043,
+  "sim_s": 292.7124083042145,
+  "api_errors": 0,
+  "parse_errors": 1,
+  "actions": 32,
+  "forced": 0,
+  "recovered": 0,
+  "native_steps": 400
+}

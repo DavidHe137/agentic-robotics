@@ -1,0 +1,25 @@
+{
+  "variant": "L0_control",
+  "env": {
+    "suite": "libero_90",
+    "task_id": 56,
+    "trial_id": 0
+  },
+  "instruction": "pick up the butter and put it in the tray",
+  "success": true,
+  "end_reason": "success",
+  "wall_s": 498.0,
+  "rounds": 28,
+  "gen_tokens": 14069,
+  "think_tokens": 11948,
+  "prompt_tokens": 582213,
+  "cache_hit": 541952,
+  "sample_s": 199.32886695861816,
+  "sim_s": 244.38611936569214,
+  "api_errors": 0,
+  "parse_errors": 1,
+  "actions": 27,
+  "forced": 0,
+  "recovered": 0,
+  "native_steps": 301
+}
