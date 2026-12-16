@@ -1,0 +1,10 @@
+[06:46:32] {'suite': 'libero_90', 'task_id': 36, 'trial_id': 0} 'put the white bowl on the plate' variant=O4_oracle_extent
+[06:46:32] table_z_cm=-1.200000000000001 eef_px=(np.float64(248.50027061999305), np.float64(124.79008337884882), 0.9508806729390405)
+[06:46:40] r1: prompt 2310 (cached 1024) gen 568 (432 think) 5.3s -> ['reached'] steps [23] state {'x': 63.7, 'y': -26.3, 'z': 26.8, 'roll': -3.13, 'pitch': 0.07, 'yaw': 0.0} w=7.9 held=[]
+[06:46:48] r2: prompt 3790 (cached 2304) gen 337 (247 think) 4.2s -> ['reached'] steps [7] state {'x': 63.7, 'y': -26.3, 'z': 22.4, 'roll': -3.14, 'pitch': 0.06, 'yaw': 0.0} w=8.0 held=[]
+[06:46:57] r3: prompt 5039 (cached 3712) gen 137 (48 think) 2.9s -> ['reached'] steps [11] state {'x': 63.7, 'y': -26.3, 'z': 22.4, 'roll': -3.14, 'pitch': 0.06, 'yaw': 0.0} w=1.0 held=[]
+[06:47:08] r4: prompt 6089 (cached 4992) gen 188 (94 think) 3.7s -> ['reached'] steps [7] state {'x': 63.8, 'y': -26.3, 'z': 28.3, 'roll': -3.14, 'pitch': 0.06, 'yaw': 0.0} w=1.0 held=[]
+[06:47:20] r5: prompt 7190 (cached 6016) gen 478 (381 think) 6.7s -> ['reached'] steps [22] state {'x': 66.3, 'y': -2.2, 'z': 28.3, 'roll': -3.14, 'pitch': 0.06, 'yaw': 0.0} w=0.9 held=['white_bowl_1']
+[06:47:41] r6: prompt 8581 (cached 7168) gen 627 (538 think) 9.5s -> ['reached'] steps [18] state {'x': 66.3, 'y': -2.2, 'z': 8.6, 'roll': -3.14, 'pitch': 0.06, 'yaw': 0.0} w=0.8 held=['white_bowl_1']
+[06:47:54] r7: prompt 10121 (cached 8576) gen 416 (325 think) 5.5s -> ['done'] steps [4] state {'x': 66.3, 'y': -2.2, 'z': 8.6, 'roll': -3.14, 'pitch': 0.06, 'yaw': 0.0} w=2.2 held=[]
+[06:47:57] END {'variant': 'O4_oracle_extent', 'env': {'suite': 'libero_90', 'task_id': 36, 'trial_id': 0}, 'instruction': 'put the white bowl on the plate', 'success': True, 'end_reason': 'success', 'wall_s': 101.3, 'rounds': 7, 'gen_tokens': 2751, 'think_tokens': 2065, 'prompt_tokens': 43120, 'cache_hit': 33792, 'sample_s': 37.78800129890442, 'sim_s': 44.524330615997314, 'api_errors': 0, 'parse_errors': 0, 'actions': 7, 'forced': 0, 'recovered': 0, 'native_steps': 92}

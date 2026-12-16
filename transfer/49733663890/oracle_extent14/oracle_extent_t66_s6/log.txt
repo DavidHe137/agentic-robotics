@@ -1,0 +1,25 @@
+[06:46:33] {'suite': 'libero_90', 'task_id': 66, 'trial_id': 0} 'put the red mug on the left plate' variant=O4_oracle_extent
+[06:46:33] table_z_cm=None eef_px=(np.float64(247.1776647093094), np.float64(152.5368128577794), 0.7111794177915001)
+[06:46:38] r1: parse error: 'arm' must give exactly its quantities x, y, z, roll, pitch, yaw (gen 379, stop_sequence)
+[06:46:46] r2: prompt 2954 (cached 2432) gen 91 (14 think) 2.1s -> ['reached'] steps [13] state {'x': 32.9, 'y': 0.4, 'z': 26.4, 'roll': 3.14, 'pitch': 0.05, 'yaw': 0.0} w=7.9 held=[]
+[06:46:59] r3: prompt 3956 (cached 2944) gen 209 (130 think) 3.9s -> ['stopped'] steps [19] state {'x': 34.3, 'y': 0.9, 'z': 15.6, 'roll': -3.14, 'pitch': 0.06, 'yaw': 0.0} w=8.0 held=[]
+[06:47:11] r4: prompt 5082 (cached 3840) gen 120 (45 think) 3.2s -> ['stopped'] steps [12] state {'x': 35.3, 'y': 0.9, 'z': 16.4, 'roll': -3.14, 'pitch': 0.04, 'yaw': 0.0} w=1.6 held=[]
+[06:47:25] r5: prompt 6120 (cached 4992) gen 540 (465 think) 6.8s -> ['reached'] steps [10] state {'x': 35.3, 'y': 0.9, 'z': 26.3, 'roll': -3.14, 'pitch': 0.05, 'yaw': 0.0} w=0.2 held=[]
+[06:47:43] r6: prompt 7571 (cached 6016) gen 265 (163 think) 4.1s -> ['reached'] steps [12] state {'x': 35.3, 'y': 0.9, 'z': 26.3, 'roll': -3.14, 'pitch': 0.05, 'yaw': 0.0} w=7.6 held=[]
+[06:47:59] r7: prompt 8747 (cached 7552) gen 764 (685 think) 6.3s -> ['stopped'] steps [19] state {'x': 32.9, 'y': 1.6, 'z': 15.8, 'roll': -3.13, 'pitch': -0.21, 'yaw': -0.01} w=8.2 held=['red_coffee_mug_1']
+[06:48:26] r8: prompt 10429 (cached 8704) gen 2385 (2275 think) 20.8s -> ['reached'] steps [8] state {'x': 33.0, 'y': 1.6, 'z': 15.9, 'roll': -3.13, 'pitch': -0.2, 'yaw': -0.01} w=7.9 held=[]
+[06:48:39] r9: prompt 13726 (cached 10368) gen 511 (436 think) 5.8s -> ['reached'] steps [1] state {'x': 33.0, 'y': 1.6, 'z': 16.0, 'roll': -3.13, 'pitch': -0.2, 'yaw': -0.01} w=7.9 held=[]
+[06:49:35] r10: prompt 15149 (cached 13696) gen 5893 (5798 think) 48.1s -> ['stopped'] steps [8] state {'x': 31.4, 'y': -2.0, 'z': 20.2, 'roll': -3.13, 'pitch': -0.17, 'yaw': -0.01} w=0.4 held=[]
+[06:49:45] r11: prompt 21962 (cached 15104) gen 328 (253 think) 3.2s -> ['reached'] steps [12] state {'x': 31.4, 'y': -2.0, 'z': 20.3, 'roll': -3.13, 'pitch': -0.17, 'yaw': -0.01} w=7.6 held=[]
+[06:50:31] r12: parse error: no ```json block (gen 8192, malformed)
+[06:51:14] r13: prompt 31503 (cached 23168) gen 4947 (4872 think) 34.3s -> ['reached'] steps [12] state {'x': 31.4, 'y': -2.0, 'z': 20.3, 'roll': -3.13, 'pitch': -0.17, 'yaw': -0.01} w=0.4 held=[]
+[06:51:30] r14: prompt 37364 (cached 31488) gen 119 (40 think) 3.1s -> ['reached'] steps [7] state {'x': 30.3, 'y': -7.9, 'z': 20.2, 'roll': -3.13, 'pitch': -0.17, 'yaw': 0.0} w=0.2 held=[]
+[06:51:51] r15: prompt 38395 (cached 37248) gen 2408 (2333 think) 16.3s -> ['stopped'] steps [21] state {'x': 32.0, 'y': -9.9, 'z': 11.9, 'roll': 3.03, 'pitch': -0.29, 'yaw': 0.06} w=0.1 held=[]
+[06:52:04] r16: prompt 41721 (cached 38272) gen 263 (188 think) 4.2s -> ['stopped'] steps [13] state {'x': 32.6, 'y': -10.4, 'z': 12.5, 'roll': 3.03, 'pitch': -0.29, 'yaw': 0.07} w=3.8 held=[]
+[06:52:17] r17: prompt 42903 (cached 41600) gen 377 (302 think) 5.3s -> ['stopped'] steps [22] state {'x': 32.7, 'y': -10.4, 'z': 27.4, 'roll': 3.04, 'pitch': -0.28, 'yaw': 0.07} w=7.9 held=[]
+[06:53:11] r18: parse error: no ```json block (gen 8192, malformed)
+[06:53:28] r19: prompt 52498 (cached 44160) gen 484 (409 think) 5.2s -> ['reached'] steps [12] state {'x': 32.7, 'y': -10.4, 'z': 27.4, 'roll': 3.04, 'pitch': -0.28, 'yaw': 0.07} w=0.4 held=[]
+[06:53:43] r20: prompt 53895 (cached 52480) gen 110 (31 think) 2.8s -> ['stopped'] steps [13] state {'x': 31.4, 'y': -7.3, 'z': 23.7, 'roll': 3.04, 'pitch': -0.25, 'yaw': 0.06} w=0.1 held=[]
+[06:53:59] r21: prompt 54923 (cached 53888) gen 338 (263 think) 4.5s -> ['stopped'] steps [17] state {'x': 32.5, 'y': -7.6, 'z': 15.4, 'roll': 3.04, 'pitch': -0.24, 'yaw': 0.06} w=0.1 held=[]
+[06:54:18] r22: prompt 56179 (cached 54912) gen 995 (920 think) 8.8s -> ['reached'] steps [15] state {'x': 32.7, 'y': -7.7, 'z': 15.5, 'roll': 3.04, 'pitch': -0.24, 'yaw': 0.06} w=6.9 held=[]
+[06:54:19] END {'variant': 'O4_oracle_extent', 'env': {'suite': 'libero_90', 'task_id': 66, 'trial_id': 0}, 'instruction': 'put the red mug on the left plate', 'success': False, 'end_reason': 'context', 'wall_s': 483.2, 'rounds': 22, 'gen_tokens': 37910, 'think_tokens': 19889, 'prompt_tokens': 574945, 'cache_hit': 518656, 'sample_s': 292.67355608940125, 'sim_s': 169.97671031951904, 'api_errors': 0, 'parse_errors': 3, 'actions': 19, 'forced': 0, 'recovered': 0, 'native_steps': 246}
