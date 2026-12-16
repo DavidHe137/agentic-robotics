@@ -2,3 +2,4 @@
 {"frames": {"heldout": 118, "l90": 58, "train": 469}, "gen_s": 1199}
 {"eval": "base/heldout/direct", "kind": "openloop", "direct": true, "n": 200, "parse_fail": 170, "sign_x": 0.033, "mae_x": 7.02, "gain_x": -0.032, "corr_x": -0.113, "sign_y": 0.024, "mae_y": 7.64, "gain_y": -0.001, "corr_y": -0.019, "sign_z": 0.007, "mae_z": 5.75, "gain_z": -0.011, "corr_z": -0.036, "d_start": 13.04, "d_after": 13.39, "d_after_median": 12.99, "closed": -0.028, "within2": 0.015, "gen_tokens": 116}
 {"trainer": "requested"}
+{"trainer": "ready", "waited_s": 2}
