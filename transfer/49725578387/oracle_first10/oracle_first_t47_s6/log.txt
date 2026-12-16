@@ -1,0 +1,15 @@
+[05:38:30] {'suite': 'libero_90', 'task_id': 47, 'trial_id': 0} 'pick up the cream cheese box and put it in the basket' variant=O2_oracle_first
+[05:38:30] table_z_cm=None eef_px=(np.float64(254.99897196199555), np.float64(160.96762156409866), 0.7231460302297348)
+[05:38:39] r1: prompt 2186 (cached 1024) gen 410 (262 think) 4.0s -> ['reached'] steps [11] state {'x': 34.4, 'y': 4.4, 'z': 25.2, 'roll': -3.14, 'pitch': 0.05, 'yaw': 0.0} w=7.9 held=[]
+[05:38:55] r2: prompt 3507 (cached 2176) gen 155 (68 think) 3.5s -> ['reached'] steps [18] state {'x': 34.4, 'y': 4.4, 'z': 5.2, 'roll': 3.14, 'pitch': 0.04, 'yaw': 0.0} w=7.9 held=[]
+[05:39:08] r3: prompt 4573 (cached 3456) gen 105 (16 think) 2.5s -> ['reached'] steps [12] state {'x': 34.4, 'y': 4.5, 'z': 5.2, 'roll': 3.14, 'pitch': 0.04, 'yaw': 0.0} w=0.4 held=[]
+[05:39:23] r4: prompt 5590 (cached 4480) gen 108 (18 think) 3.0s -> ['reached'] steps [17] state {'x': 34.4, 'y': 4.5, 'z': 23.1, 'roll': 3.14, 'pitch': 0.04, 'yaw': 0.0} w=0.1 held=[]
+[05:39:44] r5: prompt 6609 (cached 5504) gen 1092 (1001 think) 9.8s -> ['reached'] steps [18] state {'x': 50.2, 'y': 25.4, 'z': 23.1, 'roll': 3.13, 'pitch': 0.05, 'yaw': 0.0} w=0.1 held=[]
+[05:40:01] r6: prompt 8612 (cached 6528) gen 911 (816 think) 6.1s -> ['reached'] steps [20] state {'x': 34.4, 'y': 4.5, 'z': 23.1, 'roll': 3.13, 'pitch': 0.05, 'yaw': 0.0} w=0.1 held=[]
+[05:40:19] r7: prompt 10434 (cached 8576) gen 168 (76 think) 5.6s -> ['reached'] steps [16] state {'x': 34.3, 'y': 4.6, 'z': 5.1, 'roll': 3.12, 'pitch': 0.05, 'yaw': 0.0} w=7.8 held=[]
+[05:40:31] r8: prompt 11513 (cached 10368) gen 268 (177 think) 4.0s -> ['reached'] steps [4] state {'x': 34.2, 'y': 4.7, 'z': 3.6, 'roll': 3.12, 'pitch': 0.04, 'yaw': 0.0} w=7.8 held=[]
+[05:40:46] r9: prompt 12692 (cached 11392) gen 211 (127 think) 4.1s -> ['stopped'] steps [8] state {'x': 34.2, 'y': 4.7, 'z': 3.6, 'roll': 3.1, 'pitch': 0.03, 'yaw': 0.0} w=4.2 held=['cream_cheese_1']
+[05:40:59] r10: prompt 13821 (cached 12672) gen 107 (21 think) 2.7s -> ['reached'] steps [18] state {'x': 34.2, 'y': 4.7, 'z': 21.5, 'roll': 3.1, 'pitch': 0.03, 'yaw': 0.0} w=4.2 held=['cream_cheese_1']
+[05:41:14] r11: prompt 14840 (cached 13696) gen 120 (28 think) 2.5s -> ['reached'] steps [18] state {'x': 50.1, 'y': 25.6, 'z': 21.5, 'roll': 3.09, 'pitch': 0.04, 'yaw': 0.0} w=4.2 held=['cream_cheese_1']
+[05:41:28] r12: prompt 15872 (cached 14720) gen 157 (70 think) 4.7s -> ['done'] steps [5] state {'x': 50.1, 'y': 25.5, 'z': 16.1, 'roll': 3.09, 'pitch': 0.04, 'yaw': 0.0} w=4.2 held=['cream_cheese_1']
+[05:41:33] END {'variant': 'O2_oracle_first', 'env': {'suite': 'libero_90', 'task_id': 47, 'trial_id': 0}, 'instruction': 'pick up the cream cheese box and put it in the basket', 'success': True, 'end_reason': 'success', 'wall_s': 230.4, 'rounds': 12, 'gen_tokens': 3812, 'think_tokens': 2680, 'prompt_tokens': 110249, 'cache_hit': 94592, 'sample_s': 52.427161693573, 'sim_s': 123.62091612815857, 'api_errors': 0, 'parse_errors': 0, 'actions': 12, 'forced': 0, 'recovered': 0, 'native_steps': 165}
