@@ -1,0 +1,25 @@
+{
+  "variant": "O3_self_localize",
+  "env": {
+    "suite": "libero_90",
+    "task_id": 18,
+    "trial_id": 0
+  },
+  "instruction": "put the frying pan on the stove",
+  "success": false,
+  "end_reason": "budget",
+  "wall_s": 513.8,
+  "rounds": 31,
+  "gen_tokens": 15507,
+  "think_tokens": 12780,
+  "prompt_tokens": 736257,
+  "cache_hit": 690560,
+  "sample_s": 189.43928956985474,
+  "sim_s": 296.22453474998474,
+  "api_errors": 0,
+  "parse_errors": 0,
+  "actions": 31,
+  "forced": 0,
+  "recovered": 0,
+  "native_steps": 400
+}
