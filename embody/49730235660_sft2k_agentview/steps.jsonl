@@ -13,3 +13,4 @@
 {"eval": "trained/heldout/think", "kind": "openloop", "direct": false, "n": 64, "parse_fail": 0, "sign_x": 0.826, "mae_x": 6.47, "gain_x": 0.587, "corr_x": 0.494, "sign_y": 0.963, "mae_y": 2.19, "gain_y": 0.92, "corr_y": 0.955, "sign_z": 0.942, "mae_z": 2.69, "gain_z": 0.945, "corr_z": 0.903, "d_start": 12.97, "d_after": 7.99, "d_after_median": 5.61, "closed": 0.3, "within2": 0.078, "gen_tokens": 78}
 {"eval": "trained/heldout/direct", "kind": "closedloop", "direct": true, "n": 40, "d_by_move": [10.63, 7.6, 7.74, 7.66, 8.59], "d_median_by_move": [11.95, 6.14, 5.45, 5.91, 5.8], "within2_by_move": [0.025, 0.05, 0.05, 0.05, 0.075], "closed": 0.077, "gen_tokens": 304}
 {"eval": "trained/heldout/think", "kind": "closedloop", "direct": false, "n": 24, "d_by_move": [11.62, 9.53, 7.8, 8.6, 9.99], "d_median_by_move": [13.47, 7.93, 7.7, 7.0, 8.38], "within2_by_move": [0.0, 0.083, 0.042, 0.083, 0.042], "closed": 0.081, "gen_tokens": 312}
+{"done": true, "wall_s": 18957}
