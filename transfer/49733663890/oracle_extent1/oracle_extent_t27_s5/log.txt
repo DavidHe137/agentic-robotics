@@ -1,0 +1,11 @@
+[06:20:44] {'suite': 'libero_90', 'task_id': 27, 'trial_id': 0} 'put the wine bottle on the wine rack' variant=O4_oracle_extent
+[06:20:44] table_z_cm=-1.200000000000001 eef_px=(np.float64(245.34402935932496), np.float64(126.22340140005231), 0.9600962585872244)
+[06:20:50] r1: prompt 2393 (cached 1024) gen 243 (103 think) 3.5s -> ['reached'] steps [9] state {'x': 51.1, 'y': 6.5, 'z': 20.2, 'roll': 3.14, 'pitch': 0.07, 'yaw': 0.0} w=7.9 held=[]
+[06:20:59] r2: prompt 3547 (cached 2304) gen 197 (110 think) 3.9s -> ['stopped'] steps [12] state {'x': 52.5, 'y': 6.6, 'z': 10.8, 'roll': -3.14, 'pitch': 0.05, 'yaw': 0.0} w=7.9 held=[]
+[06:21:11] r3: prompt 4661 (cached 3456) gen 361 (260 think) 4.6s -> ['stopped'] steps [10] state {'x': 52.8, 'y': 6.6, 'z': 11.3, 'roll': -3.14, 'pitch': 0.04, 'yaw': 0.0} w=1.5 held=['wine_bottle_1']
+[06:21:25] r4: prompt 5940 (cached 4608) gen 220 (116 think) 4.6s -> ['reached'] steps [7] state {'x': 52.8, 'y': 6.6, 'z': 17.2, 'roll': -3.14, 'pitch': 0.05, 'yaw': 0.0} w=1.5 held=['wine_bottle_1']
+[06:21:38] r5: prompt 7072 (cached 5888) gen 702 (593 think) 7.3s -> ['reached'] steps [14] state {'x': 52.8, 'y': 6.6, 'z': 32.1, 'roll': 3.14, 'pitch': 0.05, 'yaw': 0.0} w=1.5 held=['wine_bottle_1']
+[06:21:51] r6: prompt 8686 (cached 7040) gen 424 (318 think) 9.4s -> ['reached'] steps [18] state {'x': 52.9, 'y': 6.6, 'z': 52.0, 'roll': 3.14, 'pitch': 0.06, 'yaw': 0.0} w=1.5 held=['wine_bottle_1']
+[06:22:05] r7: prompt 10022 (cached 8576) gen 149 (62 think) 3.2s -> ['stopped'] steps [34] state {'x': 56.3, 'y': -29.1, 'z': 52.1, 'roll': -3.12, 'pitch': 0.09, 'yaw': 0.0} w=1.5 held=['wine_bottle_1']
+[06:22:17] r8: prompt 11090 (cached 9984) gen 377 (286 think) 6.8s -> ['done'] steps [14] state {'x': 56.4, 'y': -29.0, 'z': 40.1, 'roll': -3.14, 'pitch': 0.07, 'yaw': 0.0} w=1.5 held=['wine_bottle_1']
+[06:22:17] END {'variant': 'O4_oracle_extent', 'env': {'suite': 'libero_90', 'task_id': 27, 'trial_id': 0}, 'instruction': 'put the wine bottle on the wine rack', 'success': True, 'end_reason': 'success', 'wall_s': 110.6, 'rounds': 8, 'gen_tokens': 2673, 'think_tokens': 1848, 'prompt_tokens': 53411, 'cache_hit': 42880, 'sample_s': 43.34762001037598, 'sim_s': 49.28576636314392, 'api_errors': 0, 'parse_errors': 0, 'actions': 8, 'forced': 0, 'recovered': 0, 'native_steps': 118}

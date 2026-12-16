@@ -1,0 +1,11 @@
+[06:20:44] {'suite': 'libero_90', 'task_id': 39, 'trial_id': 0} 'turn off the stove' variant=O4_oracle_extent
+[06:20:44] table_z_cm=-1.200000000000001 eef_px=(np.float64(256.3037009003227), np.float64(124.20562006984372), 0.9480681453760893)
+[06:21:00] r1: prompt 2311 (cached 1024) gen 1007 (889 think) 9.1s -> ['reached'] steps [18] state {'x': 44.0, 'y': -19.9, 'z': 10.0, 'roll': -3.14, 'pitch': 0.06, 'yaw': 0.0} w=7.9 held=[]
+[06:21:11] r2: prompt 4230 (cached 2304) gen 250 (157 think) 4.1s -> ['reached'] steps [12] state {'x': 44.0, 'y': -19.9, 'z': 6.5, 'roll': -3.14, 'pitch': 0.06, 'yaw': 0.0} w=0.4 held=[]
+[06:21:25] r3: prompt 5393 (cached 4224) gen 237 (147 think) 3.5s -> ['reached'] steps [22] state {'x': 44.1, 'y': -19.9, 'z': 6.5, 'roll': 3.14, 'pitch': 0.06, 'yaw': -1.2} w=0.1 held=[]
+[06:21:33] r4: prompt 6543 (cached 5376) gen 225 (132 think) 2.9s -> ['reached'] steps [23] state {'x': 44.1, 'y': -19.9, 'z': 6.5, 'roll': 3.13, 'pitch': 0.04, 'yaw': -2.4} w=0.1 held=[]
+[06:21:43] r5: prompt 7681 (cached 6528) gen 246 (158 think) 3.6s -> ['reached'] steps [40] state {'x': 44.1, 'y': -19.9, 'z': 6.5, 'roll': 3.14, 'pitch': 0.04, 'yaw': 0.0} w=0.1 held=[]
+[06:22:03] r6: prompt 8839 (cached 7680) gen 800 (708 think) 8.2s -> ['reached'] steps [3] state {'x': 44.1, 'y': -19.9, 'z': 5.6, 'roll': 3.14, 'pitch': 0.04, 'yaw': 0.0} w=0.1 held=[]
+[06:22:10] r7: prompt 10551 (cached 8832) gen 87 (10 think) 2.6s -> ['reached'] steps [28] state {'x': 44.1, 'y': -19.9, 'z': 5.6, 'roll': 3.13, 'pitch': 0.04, 'yaw': -1.5} w=0.1 held=[]
+[06:22:22] r8: prompt 11551 (cached 10496) gen 346 (269 think) 5.5s -> ['done'] steps [13] state {'x': 43.4, 'y': -20.1, 'z': 5.3, 'roll': 3.14, 'pitch': 0.06, 'yaw': -2.2} w=0.2 held=[]
+[06:22:22] END {'variant': 'O4_oracle_extent', 'env': {'suite': 'libero_90', 'task_id': 39, 'trial_id': 0}, 'instruction': 'turn off the stove', 'success': True, 'end_reason': 'success', 'wall_s': 115.0, 'rounds': 8, 'gen_tokens': 3198, 'think_tokens': 2470, 'prompt_tokens': 57099, 'cache_hit': 46464, 'sample_s': 39.571059465408325, 'sim_s': 57.063655376434326, 'api_errors': 0, 'parse_errors': 0, 'actions': 8, 'forced': 0, 'recovered': 0, 'native_steps': 159}
