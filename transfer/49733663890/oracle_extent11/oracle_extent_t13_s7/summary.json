@@ -1,0 +1,25 @@
+{
+  "variant": "O4_oracle_extent",
+  "env": {
+    "suite": "libero_90",
+    "task_id": 13,
+    "trial_id": 0
+  },
+  "instruction": "put the black bowl at the front on the plate",
+  "success": false,
+  "end_reason": "context",
+  "wall_s": 663.1,
+  "rounds": 26,
+  "gen_tokens": 32536,
+  "think_tokens": 29943,
+  "prompt_tokens": 721773,
+  "cache_hit": 665600,
+  "sample_s": 232.34678101539612,
+  "sim_s": 374.90812492370605,
+  "api_errors": 0,
+  "parse_errors": 0,
+  "actions": 26,
+  "forced": 0,
+  "recovered": 0,
+  "native_steps": 302
+}
