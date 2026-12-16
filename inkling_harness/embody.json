@@ -32,9 +32,23 @@
  "seed": 0,
  "push": "exp/goal-reach-log",
  "arms": {
-  "base2": {
+  "icl": {
+   "icl": true,
+   "star": 6,
    "n_train": 0,
-   "eval_base": true
+   "n_closed": 80
+  },
+  "probe": {
+   "probe": true,
+   "n_train": 1,
+   "trials": 1
+  },
+  "base_direct600": {
+   "n_train": 0,
+   "eval_base": true,
+   "direct_tokens": 600,
+   "think_evals": false,
+   "reach_samples": 0
   }
  }
 }

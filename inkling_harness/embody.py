@@ -75,8 +75,12 @@ def make_frames(split, trials, per_group, seed):
                 sc = 0.3 if k % 2 else 1.0
                 jobs.append((env, [sc * rng.uniform(-b, b) for b in BOX]))
 
+    if split != "train" and C.get("star"):
+        for env in [dict(e) for e in {json.dumps(j[0]): j[0] for j in jobs}.values()]:
+            jobs += [(env, [C["star"] * (i == k) * sgn for i in range(3)], True) for k in range(3) for sgn in (1, -1)]
+
     def one(j):
-        env, d = j
+        env, d = j[:2]
         try:
             r, hist = sim(env, [], None if d is None else act(d))
         except Exception as exc:
@@ -84,7 +88,7 @@ def make_frames(split, trials, per_group, seed):
             return None
         if r["images"] is None or (d is not None and r["outcome"] != "reached"):
             return None
-        return frame(env, r, hist)
+        return {**frame(env, r, hist), "star": len(j) > 2}
 
     with cf.ThreadPoolExecutor(C["sims"]) as ex:
         fs = [f for f in ex.map(one, jobs) if f is not None]
@@ -96,15 +100,24 @@ def make_frames(split, trials, per_group, seed):
 
 def make_pairs(groups, n, seed, from_reset=False):
     rng = random.Random(seed)
+    groups = [[f for f in g if not f.get("star")] for g in groups]
     allp = [(a, b) for g in groups for a in (g[:1] if from_reset else g) for b in g if a is not b
             and np.linalg.norm(a["pos"] - b["pos"]) > 1.0 and not (from_reset and a["hist"])]
     rng.shuffle(allp)
     return allp[:n]
 
 
-def messages(a, b, label=None):
+def messages(a, b, label=None, refs=()):
     cams = C["cams"]
-    user = [{"type": "text", "text": "GOAL (the robot at the target position):"}]
+    user = []
+    if refs:
+        user.append({"type": "text", "text": "REFERENCE frames: the same scene from the same cameras, with the tool point at known positions."})
+        for i, f in enumerate(refs):
+            user.append({"type": "text", "text": f"Reference {i + 1}: tool point at x={f['pos'][0]:.1f} y={f['pos'][1]:.1f} z={f['pos'][2]:.1f} cm"})
+            for cam, key, size in (("agentview", "av", 1024), ("wrist", "wr", 512)):
+                if cam in cams:
+                    user += [{"type": "text", "text": f"[reference {i + 1} {cam}]"}, {"type": "image", "image": f[key].resize((size, size), Image.BICUBIC)}]
+    user.append({"type": "text", "text": "GOAL (the robot at the target position):"})
     for cam, key, size in (("agentview", "av", 1024), ("wrist", "wr", 512)):
         if cam in cams:
             user += [{"type": "text", "text": f"[goal {cam}]"}, {"type": "image", "image": b[key].resize((size, size), Image.BICUBIC)}]
@@ -124,7 +137,7 @@ def ask(sampler, msgs, state, direct, oracle):
     p = RENDERER.build_generation_prompt(msgs, effort=0 if direct else C["effort"])
     if direct:
         p = tinker.ModelInput(chunks=[*p.chunks, tinker.types.EncodedTextChunk(tokens=MODEL_TEXT)])
-    params = tinker.SamplingParams(max_tokens=120 if direct else 8192, temperature=C["temperature"], stop=RENDERER.get_stop_sequences())
+    params = tinker.SamplingParams(max_tokens=C.get("direct_tokens", 120) if direct else 8192, temperature=C["temperature"], stop=RENDERER.get_stop_sequences())
     for attempt in range(6):
         try:
             toks = list(sampler.sample(p, 1, params).result().sequences[0].tokens)
@@ -182,10 +195,10 @@ def score(true, pred):
     return out
 
 
-def openloop(sampler, pairs, direct, name):
+def openloop(sampler, pairs, direct, name, refs=None):
     def one(ab):
         a, b = ab
-        return ask(sampler, messages(a, b), a["state"], direct, b["pos"] - a["pos"])
+        return ask(sampler, messages(a, b, refs=refs(a, b) if refs else ()), a["state"], direct, b["pos"] - a["pos"])
 
     with cf.ThreadPoolExecutor(C["streams"]) as ex:
         res = list(ex.map(one, pairs))
@@ -257,6 +270,40 @@ def reach(sampler, name):
          "done": sum(s["end"] == "done" for s in ok), "gen_tokens": int(np.mean([s["gen_tokens"] for s in ok]))})
 
 
+def icl(sampler, held, pairs):
+    by = {json.dumps(g[0]["env"]): g for g in held}
+
+    def pick(kind, k):
+        def f(a, b):
+            g = by[json.dumps(a["env"])]
+            if kind == "star":
+                return [x for x in g if x.get("star")]
+            cand = [x for x in g if not x.get("star") and x is not a and x is not b]
+            return random.Random(int(abs(b["pos"][0]) * 1000)).sample(cand, min(k, len(cand)))
+        return f
+
+    openloop(sampler, pairs, False, "icl/none")
+    openloop(sampler, pairs, False, "icl/random2", pick("random", 2))
+    openloop(sampler, pairs, False, "icl/random4", pick("random", 4))
+    openloop(sampler, pairs, False, "icl/star6", pick("star", 6))
+
+
+def probe(train, tests):
+    def feats(fs):
+        return np.array([np.concatenate([np.asarray(f[k].convert("L").resize((24, 24), Image.BILINEAR), dtype=np.float32).ravel() / 255
+                                         for k in ("av", "wr")] + [[1.0]]) for f in fs])
+
+    X, Y = feats([f for g in train for f in g]), np.array([f["pos"] for g in train for f in g])
+    for lam in (1.0, 10.0, 100.0):
+        W = np.linalg.solve(X.T @ X + lam * np.eye(X.shape[1]), X.T @ Y)
+        for name, groups in tests.items():
+            fs = [f for g in groups for f in g if not f.get("star")]
+            pred, true = feats(fs) @ W, np.array([f["pos"] for f in fs])
+            log({"probe": "ridge on 24x24 gray agentview+wrist -> tool xyz", "lambda": lam, "test": name, "n_train": len(X), "n": len(fs),
+                 "mae_xyz": np.abs(pred - true).mean(0).round(2).tolist(), "mae_predict_mean": np.abs(true - Y.mean(0)).mean(0).round(2).tolist(),
+                 "corr_xyz": [round(float(np.corrcoef(pred[:, i], true[:, i])[0, 1]), 3) for i in range(3)]})
+
+
 def evaluate(sampler, name, sets, full):
     openloop(sampler, sets["heldout"], True, f"{name}/heldout/direct")
     if not full:
@@ -287,6 +334,13 @@ def main():
         random.Random(5).shuffle(labels)
     service = None if FAKE else tinker.ServiceClient()
     sampler = None if FAKE else sampling(service, base_model=H.MODEL)
+    if C.get("probe"):
+        probe(train, {"heldout": held, "l90": l90})
+    if C.get("icl"):
+        icl(sampler, held, sets["closed"])
+    if C.get("probe") or C.get("icl"):
+        log({"done": True})
+        return
     evaluate(sampler, "base", sets, C["eval_base"])
     if C["eval_base"] and C["reach_samples"]:
         reach(sampler, "base")
