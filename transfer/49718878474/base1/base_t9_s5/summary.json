@@ -1,0 +1,25 @@
+{
+  "variant": "L0_control",
+  "env": {
+    "suite": "libero_90",
+    "task_id": 9,
+    "trial_id": 0
+  },
+  "instruction": "put the black bowl on the plate",
+  "success": false,
+  "end_reason": "context",
+  "wall_s": 734.8,
+  "rounds": 29,
+  "gen_tokens": 29074,
+  "think_tokens": 26328,
+  "prompt_tokens": 750130,
+  "cache_hit": 693632,
+  "sample_s": 292.4146497249603,
+  "sim_s": 374.5063443183899,
+  "api_errors": 0,
+  "parse_errors": 1,
+  "actions": 28,
+  "forced": 0,
+  "recovered": 0,
+  "native_steps": 311
+}

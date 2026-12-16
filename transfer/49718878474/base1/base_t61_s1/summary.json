@@ -1,0 +1,25 @@
+{
+  "variant": "L0_control",
+  "env": {
+    "suite": "libero_90",
+    "task_id": 61,
+    "trial_id": 0
+  },
+  "instruction": "pick up the chocolate pudding and put it in the tray",
+  "success": false,
+  "end_reason": "budget",
+  "wall_s": 759.0,
+  "rounds": 28,
+  "gen_tokens": 20127,
+  "think_tokens": 17598,
+  "prompt_tokens": 598415,
+  "cache_hit": 552576,
+  "sample_s": 228.8127589225769,
+  "sim_s": 463.18377923965454,
+  "api_errors": 0,
+  "parse_errors": 0,
+  "actions": 28,
+  "forced": 0,
+  "recovered": 0,
+  "native_steps": 400
+}

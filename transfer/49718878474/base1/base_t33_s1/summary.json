@@ -1,0 +1,25 @@
+{
+  "variant": "L0_control",
+  "env": {
+    "suite": "libero_90",
+    "task_id": 33,
+    "trial_id": 0
+  },
+  "instruction": "close the microwave",
+  "success": true,
+  "end_reason": "success",
+  "wall_s": 336.4,
+  "rounds": 13,
+  "gen_tokens": 9122,
+  "think_tokens": 7856,
+  "prompt_tokens": 154163,
+  "cache_hit": 132736,
+  "sample_s": 108.9245023727417,
+  "sim_s": 156.7044084072113,
+  "api_errors": 0,
+  "parse_errors": 0,
+  "actions": 13,
+  "forced": 0,
+  "recovered": 0,
+  "native_steps": 200
+}
