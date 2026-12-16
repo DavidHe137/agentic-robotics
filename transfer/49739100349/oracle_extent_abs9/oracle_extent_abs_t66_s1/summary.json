@@ -1,0 +1,25 @@
+{
+  "variant": "O5_oracle_extent_abs",
+  "env": {
+    "suite": "libero_90",
+    "task_id": 66,
+    "trial_id": 0
+  },
+  "instruction": "put the red mug on the left plate",
+  "success": false,
+  "end_reason": "budget",
+  "wall_s": 566.1,
+  "rounds": 23,
+  "gen_tokens": 16354,
+  "think_tokens": 14514,
+  "prompt_tokens": 475364,
+  "cache_hit": 436352,
+  "sample_s": 167.97221302986145,
+  "sim_s": 333.8066966533661,
+  "api_errors": 0,
+  "parse_errors": 0,
+  "actions": 23,
+  "forced": 0,
+  "recovered": 0,
+  "native_steps": 400
+}

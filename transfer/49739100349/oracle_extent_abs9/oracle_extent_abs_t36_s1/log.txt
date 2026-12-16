@@ -1,0 +1,17 @@
+[07:25:13] {'suite': 'libero_90', 'task_id': 36, 'trial_id': 0} 'put the white bowl on the plate' variant=O5_oracle_extent_abs
+[07:25:13] table_z_cm=-1.200000000000001 eef_px=(np.float64(248.50027061999305), np.float64(124.79008337884882), 0.9508806729390405)
+[07:25:29] r1: prompt 2302 (cached 1024) gen 1344 (1247 think) 9.6s -> ['reached'] steps [23] state {'x': 63.8, 'y': -26.3, 'z': 28.0, 'roll': -3.13, 'pitch': 0.07, 'yaw': 0.0} w=7.9 held=[]
+[07:25:40] r2: prompt 4558 (cached 2176) gen 247 (186 think) 2.9s -> ['reached'] steps [12] state {'x': 63.7, 'y': -26.4, 'z': 22.3, 'roll': -3.13, 'pitch': 0.07, 'yaw': 0.0} w=0.5 held=[]
+[07:25:52] r3: prompt 5718 (cached 4480) gen 169 (105 think) 3.4s -> ['reached'] steps [9] state {'x': 63.7, 'y': -26.4, 'z': 30.0, 'roll': -3.13, 'pitch': 0.07, 'yaw': 0.0} w=0.2 held=[]
+[07:26:23] r4: prompt 6799 (cached 5632) gen 2057 (1977 think) 19.7s -> ['reached'] steps [12] state {'x': 63.7, 'y': -26.4, 'z': 30.0, 'roll': -3.13, 'pitch': 0.07, 'yaw': 0.0} w=7.6 held=[]
+[07:26:45] r5: prompt 9768 (cached 6784) gen 1502 (1403 think) 13.7s -> ['reached'] steps [27] state {'x': 63.7, 'y': -26.4, 'z': 23.0, 'roll': -3.14, 'pitch': 0.07, 'yaw': 1.57} w=8.0 held=[]
+[07:27:00] r6: prompt 12182 (cached 9728) gen 139 (81 think) 3.6s -> ['reached'] steps [13] state {'x': 63.7, 'y': -26.4, 'z': 22.7, 'roll': -3.14, 'pitch': 0.07, 'yaw': 1.57} w=0.5 held=['white_bowl_1']
+[07:27:18] r7: prompt 13234 (cached 12160) gen 998 (904 think) 10.6s -> ['reached'] steps [27] state {'x': 60.8, 'y': -26.4, 'z': 22.7, 'roll': -3.14, 'pitch': 0.07, 'yaw': 0.0} w=7.9 held=[]
+[07:27:43] r8: prompt 15144 (cached 13184) gen 1408 (1333 think) 14.3s -> ['reached'] steps [12] state {'x': 63.7, 'y': -26.4, 'z': 20.7, 'roll': -3.14, 'pitch': 0.07, 'yaw': 0.0} w=1.7 held=[]
+[07:27:59] r9: prompt 17465 (cached 15104) gen 165 (91 think) 3.7s -> ['reached'] steps [10] state {'x': 63.7, 'y': -26.4, 'z': 29.9, 'roll': -3.14, 'pitch': 0.08, 'yaw': 0.0} w=1.5 held=[]
+[07:28:14] r10: prompt 18543 (cached 17408) gen 340 (279 think) 5.4s -> ['reached'] steps [22] state {'x': 66.3, 'y': -2.2, 'z': 25.0, 'roll': -3.14, 'pitch': 0.07, 'yaw': 0.0} w=1.2 held=[]
+[07:28:33] r11: prompt 19796 (cached 18432) gen 1069 (1007 think) 8.3s -> ['reached'] steps [19] state {'x': 66.3, 'y': -2.1, 'z': 3.1, 'roll': -3.14, 'pitch': 0.07, 'yaw': 0.0} w=1.0 held=['white_bowl_1']
+[07:28:53] r12: prompt 21778 (cached 19712) gen 604 (531 think) 7.2s -> ['reached'] steps [10] state {'x': 66.3, 'y': 0.0, 'z': 12.0, 'roll': -3.14, 'pitch': 0.07, 'yaw': 0.0} w=0.9 held=['white_bowl_1']
+[07:29:11] r13: prompt 23294 (cached 21760) gen 217 (152 think) 4.1s -> ['reached'] steps [8] state {'x': 66.3, 'y': 0.0, 'z': 4.3, 'roll': -3.14, 'pitch': 0.07, 'yaw': 0.0} w=0.9 held=['white_bowl_1']
+[07:29:31] r14: prompt 24423 (cached 23168) gen 131 (63 think) 4.3s -> ['done'] steps [4] state {'x': 66.3, 'y': 0.0, 'z': 4.3, 'roll': -3.14, 'pitch': 0.07, 'yaw': 0.0} w=2.2 held=[]
+[07:29:32] END {'variant': 'O5_oracle_extent_abs', 'env': {'suite': 'libero_90', 'task_id': 36, 'trial_id': 0}, 'instruction': 'put the white bowl on the plate', 'success': True, 'end_reason': 'success', 'wall_s': 319.9, 'rounds': 14, 'gen_tokens': 10390, 'think_tokens': 9359, 'prompt_tokens': 195004, 'cache_hit': 170752, 'sample_s': 110.79955291748047, 'sim_s': 145.4340798854828, 'api_errors': 0, 'parse_errors': 0, 'actions': 14, 'forced': 0, 'recovered': 0, 'native_steps': 208}
