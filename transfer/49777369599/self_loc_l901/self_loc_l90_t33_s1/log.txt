@@ -1,0 +1,33 @@
+[10:43:19] {'suite': 'libero_90', 'task_id': 33, 'trial_id': 0} 'close the microwave' variant=O3_self_localize
+[10:43:19] table_z_cm=-1.200000000000001 eef_px=(np.float64(253.0091169999036), np.float64(119.7132604423951), 0.9313427000788512)
+[10:43:23] self-localized {'porcelain mug 1': [57.4, -22.4, -1.4], 'white yellow mug 1': [64.5, -0.2, -1.2], 'microwave 1': [65.9, 35.9, 0.8]} truth {'porcelain mug 1': [57.6, -24.3, -1.4], 'white yellow mug 1': [67.0, -0.7, -1.2], 'microwave 1': [65.9, 35.9, 0.8]}
+[10:43:38] r1: prompt 2146 (cached 0) gen 669 (539 think) 7.5s -> ['reached'] steps [16] state {'x': 54.5, 'y': 18.2, 'z': 19.4, 'roll': 3.14, 'pitch': 0.06, 'yaw': 0.0} w=7.9 held=[]
+[10:43:57] r2: prompt 3726 (cached 2048) gen 735 (622 think) 6.9s -> ['stopped'] steps [16] state {'x': 54.8, 'y': 26.2, 'z': 19.5, 'roll': 3.07, 'pitch': 0.15, 'yaw': -0.01} w=0.1 held=[]
+[10:44:15] r3: prompt 5379 (cached 3712) gen 405 (300 think) 6.2s -> ['stopped'] steps [3] state {'x': 54.8, 'y': 26.4, 'z': 19.5, 'roll': 3.06, 'pitch': 0.15, 'yaw': -0.02} w=0.1 held=[]
+[10:44:44] r4: prompt 6702 (cached 5376) gen 2316 (2185 think) 18.2s -> ['stopped'] steps [21] state {'x': 59.3, 'y': 27.2, 'z': 20.7, 'roll': 2.79, 'pitch': 0.6, 'yaw': -0.1} w=0.1 held=[]
+[10:45:09] r5: prompt 9936 (cached 6656) gen 709 (607 think) 12.2s -> ['stopped'] steps [15] state {'x': 55.7, 'y': 27.4, 'z': 28.8, 'roll': 2.77, 'pitch': 0.63, 'yaw': -0.11} w=7.8 held=[]
+[10:45:24] r6: prompt 11563 (cached 9856) gen 462 (338 think) 6.8s -> ['stopped'] steps [9] state {'x': 58.8, 'y': 20.4, 'z': 21.0, 'roll': 2.75, 'pitch': 0.69, 'yaw': -0.12} w=7.9 held=[]
+[10:45:38] r7: prompt 12943 (cached 11520) gen 223 (132 think) 5.3s -> ['stopped'] steps [12] state {'x': 58.8, 'y': 20.4, 'z': 20.8, 'roll': 2.77, 'pitch': 0.7, 'yaw': -0.1} w=0.4 held=[]
+[10:45:53] r8: prompt 14085 (cached 12928) gen 507 (403 think) 7.8s -> ['stopped'] steps [18] state {'x': 55.1, 'y': 29.5, 'z': 30.2, 'roll': 2.85, 'pitch': 0.61, 'yaw': -0.06} w=0.1 held=[]
+[10:46:10] r9: prompt 15510 (cached 14080) gen 667 (573 think) 7.2s -> ['reached'] steps [16] state {'x': 53.2, 'y': 27.5, 'z': 38.2, 'roll': 2.84, 'pitch': 0.62, 'yaw': -0.06} w=7.8 held=[]
+[10:46:39] r10: prompt 17089 (cached 15488) gen 2440 (2345 think) 18.1s -> ['stopped'] steps [21] state {'x': 52.8, 'y': 18.5, 'z': 28.2, 'roll': 2.83, 'pitch': 0.63, 'yaw': -0.07} w=7.9 held=[]
+[10:46:54] r11: prompt 20447 (cached 17024) gen 488 (381 think) 6.5s -> ['reached'] steps [12] state {'x': 52.8, 'y': 15.5, 'z': 19.2, 'roll': 2.83, 'pitch': 0.64, 'yaw': -0.07} w=0.4 held=[]
+[10:47:10] r12: prompt 21848 (cached 20352) gen 168 (77 think) 3.0s -> ['reached'] steps [11] state {'x': 52.9, 'y': 25.5, 'z': 27.2, 'roll': 2.82, 'pitch': 0.65, 'yaw': -0.07} w=0.2 held=[]
+[10:47:26] r13: prompt 22928 (cached 21760) gen 248 (159 think) 4.2s -> ['stopped'] steps [14] state {'x': 52.6, 'y': 35.3, 'z': 33.1, 'roll': 2.86, 'pitch': 0.6, 'yaw': -0.05} w=0.1 held=[]
+[10:47:36] r14: parse error: 'arm' must give exactly its quantities x, y, z, roll, pitch, yaw (gen 749, stop_sequence)
+[10:47:50] r15: prompt 24951 (cached 24064) gen 86 (11 think) 2.1s -> ['reached'] steps [12] state {'x': 48.7, 'y': 35.4, 'z': 39.2, 'roll': 2.85, 'pitch': 0.61, 'yaw': -0.06} w=7.6 held=[]
+[10:48:20] r16: prompt 25949 (cached 24832) gen 2134 (2034 think) 16.6s -> ['stopped'] steps [20] state {'x': 45.4, 'y': 36.2, 'z': 49.8, 'roll': 2.96, 'pitch': 0.52, 'yaw': -0.03} w=7.9 held=[]
+[10:48:42] r17: prompt 29001 (cached 25856) gen 997 (895 think) 7.7s -> ['stopped'] steps [26] state {'x': 56.5, 'y': 26.9, 'z': 30.2, 'roll': 2.89, 'pitch': 0.62, 'yaw': -0.05} w=0.1 held=[]
+[10:49:02] r18: prompt 30916 (cached 28928) gen 669 (553 think) 9.6s -> ['reached'] steps [13] state {'x': 48.4, 'y': 34.8, 'z': 42.1, 'roll': 2.9, 'pitch': 0.61, 'yaw': -0.05} w=0.1 held=[]
+[10:49:24] r19: prompt 32497 (cached 30848) gen 1036 (941 think) 10.6s -> ['stopped'] steps [20] state {'x': 47.4, 'y': 46.0, 'z': 35.6, 'roll': 3.0, 'pitch': 0.53, 'yaw': -0.03} w=0.1 held=[]
+[10:49:47] r20: prompt 34451 (cached 32384) gen 951 (852 think) 9.6s -> ['stopped'] steps [17] state {'x': 43.0, 'y': 39.8, 'z': 43.5, 'roll': 3.04, 'pitch': 0.51, 'yaw': -0.03} w=7.8 held=[]
+[10:50:07] r21: prompt 36320 (cached 34432) gen 806 (731 think) 7.7s -> ['reached'] steps [13] state {'x': 43.0, 'y': 35.9, 'z': 39.5, 'roll': 3.03, 'pitch': 0.51, 'yaw': -0.03} w=0.3 held=[]
+[10:50:28] r22: prompt 38039 (cached 36224) gen 1138 (1063 think) 9.5s -> ['reached'] steps [10] state {'x': 37.1, 'y': 43.9, 'z': 43.5, 'roll': 3.03, 'pitch': 0.51, 'yaw': -0.03} w=0.2 held=[]
+[10:50:53] r23: prompt 40089 (cached 38016) gen 1087 (991 think) 11.0s -> ['reached'] steps [18] state {'x': 45.1, 'y': 29.9, 'z': 25.6, 'roll': 3.03, 'pitch': 0.51, 'yaw': -0.03} w=0.1 held=[]
+[10:51:08] r24: prompt 42088 (cached 40064) gen 379 (290 think) 5.2s -> ['stopped'] steps [14] state {'x': 50.4, 'y': 40.1, 'z': 27.6, 'roll': 2.99, 'pitch': 0.55, 'yaw': -0.03} w=0.1 held=[]
+[10:51:24] r25: prompt 43385 (cached 41984) gen 395 (320 think) 6.7s -> ['reached'] steps [16] state {'x': 46.4, 'y': 36.1, 'z': 35.6, 'roll': 2.98, 'pitch': 0.55, 'yaw': -0.03} w=7.8 held=[]
+[10:51:44] r26: prompt 44692 (cached 43264) gen 973 (898 think) 7.9s -> ['reached'] steps [18] state {'x': 46.4, 'y': 18.2, 'z': 20.7, 'roll': 2.99, 'pitch': 0.55, 'yaw': -0.03} w=0.2 held=[]
+[10:51:50] r27: parse error: 'arm' must give exactly its quantities x, y, z, roll, pitch, yaw (gen 573, stop_sequence)
+[10:52:05] r28: prompt 47258 (cached 46464) gen 86 (11 think) 3.6s -> ['stopped'] steps [15] state {'x': 56.9, 'y': 18.2, 'z': 32.7, 'roll': 2.97, 'pitch': 0.57, 'yaw': -0.04} w=0.1 held=[]
+[10:52:21] r29: prompt 48262 (cached 47232) gen 375 (288 think) 5.2s -> ['budget'] steps [4] state {'x': 56.8, 'y': 14.4, 'z': 37.0, 'roll': 2.98, 'pitch': 0.57, 'yaw': -0.04} w=0.1 held=[]
+[10:52:22] END {'variant': 'O3_self_localize', 'env': {'suite': 'libero_90', 'task_id': 33, 'trial_id': 0}, 'instruction': 'close the microwave', 'success': False, 'end_reason': 'budget', 'wall_s': 600.4, 'rounds': 29, 'gen_tokens': 22471, 'think_tokens': 19677, 'prompt_tokens': 752871, 'cache_hit': 702976, 'sample_s': 238.73451471328735, 'sim_s': 294.6717143058777, 'api_errors': 0, 'parse_errors': 2, 'actions': 27, 'forced': 0, 'recovered': 0, 'native_steps': 400}
