@@ -1,0 +1,25 @@
+{
+  "variant": "O6_oracle_noise2",
+  "env": {
+    "suite": "libero_90",
+    "task_id": 13,
+    "trial_id": 0
+  },
+  "instruction": "put the black bowl at the front on the plate",
+  "success": false,
+  "end_reason": "budget",
+  "wall_s": 813.5,
+  "rounds": 31,
+  "gen_tokens": 21052,
+  "think_tokens": 18055,
+  "prompt_tokens": 759186,
+  "cache_hit": 709760,
+  "sample_s": 256.2036509513855,
+  "sim_s": 493.44768500328064,
+  "api_errors": 0,
+  "parse_errors": 0,
+  "actions": 31,
+  "forced": 0,
+  "recovered": 0,
+  "native_steps": 400
+}

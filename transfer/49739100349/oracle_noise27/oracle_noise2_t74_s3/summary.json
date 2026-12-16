@@ -1,0 +1,25 @@
+{
+  "variant": "O6_oracle_noise2",
+  "env": {
+    "suite": "libero_90",
+    "task_id": 74,
+    "trial_id": 0
+  },
+  "instruction": "pick up the book and place it in the right compartment of the caddy",
+  "success": true,
+  "end_reason": "success",
+  "wall_s": 399.2,
+  "rounds": 20,
+  "gen_tokens": 8771,
+  "think_tokens": 6908,
+  "prompt_tokens": 298552,
+  "cache_hit": 270336,
+  "sample_s": 118.77744936943054,
+  "sim_s": 218.58317923545837,
+  "api_errors": 0,
+  "parse_errors": 0,
+  "actions": 20,
+  "forced": 0,
+  "recovered": 0,
+  "native_steps": 208
+}
