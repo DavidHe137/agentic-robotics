@@ -1,0 +1,28 @@
+[10:43:14] {'suite': 'libero_90', 'task_id': 39, 'trial_id': 0} 'turn off the stove' variant=O3_self_localize
+[10:43:14] table_z_cm=-1.200000000000001 eef_px=(np.float64(256.3037009003227), np.float64(124.20562006984372), 0.9480681453760893)
+[10:43:21] self-localized {'moka pot 1': [59.0, 26.9, 5.4], 'moka pot 2': [67.1, 6.5, 5.4], 'flat stove 1': [46.6, -20.2, -0.7]} truth {'moka pot 1': [60.6, 26.8, 5.4], 'moka pot 2': [68.5, 6.0, 5.4], 'flat stove 1': [46.6, -20.2, -0.7]}
+[10:43:42] r1: prompt 2147 (cached 1024) gen 1466 (1364 think) 16.7s -> ['reached'] steps [17] state {'x': 41.0, 'y': -18.9, 'z': 10.0, 'roll': -3.14, 'pitch': 0.06, 'yaw': 0.0} w=7.9 held=[]
+[10:43:54] r2: prompt 4525 (cached 2048) gen 399 (303 think) 7.3s -> ['reached'] steps [6] state {'x': 41.0, 'y': -18.9, 'z': 6.0, 'roll': -3.14, 'pitch': 0.05, 'yaw': 0.0} w=7.9 held=[]
+[10:44:03] r3: prompt 5836 (cached 4480) gen 123 (31 think) 3.5s -> ['reached'] steps [12] state {'x': 41.0, 'y': -18.9, 'z': 6.0, 'roll': -3.14, 'pitch': 0.05, 'yaw': 0.0} w=0.4 held=[]
+[10:44:21] r4: prompt 6872 (cached 5760) gen 1128 (1022 think) 11.1s -> ['reached'] steps [6] state {'x': 45.0, 'y': -20.4, 'z': 6.1, 'roll': -3.14, 'pitch': 0.06, 'yaw': 0.0} w=0.2 held=[]
+[10:44:30] r5: prompt 8912 (cached 6784) gen 286 (192 think) 5.5s -> ['reached'] steps [22] state {'x': 45.0, 'y': -20.3, 'z': 6.1, 'roll': -3.14, 'pitch': 0.05, 'yaw': 1.2} w=0.1 held=[]
+[10:44:41] r6: prompt 10110 (cached 8832) gen 581 (489 think) 8.4s -> ['reached'] steps [25] state {'x': 45.0, 'y': -20.4, 'z': 6.1, 'roll': 3.14, 'pitch': 0.05, 'yaw': 2.6} w=0.1 held=[]
+[10:44:55] r7: prompt 11603 (cached 9984) gen 860 (768 think) 10.3s -> ['reached'] steps [31] state {'x': 45.0, 'y': -20.4, 'z': 6.1, 'roll': 3.14, 'pitch': 0.06, 'yaw': 0.8} w=0.1 held=[]
+[10:45:10] r8: prompt 13375 (cached 11520) gen 797 (699 think) 12.0s -> ['reached'] steps [12] state {'x': 45.0, 'y': -20.4, 'z': 6.1, 'roll': 3.14, 'pitch': 0.06, 'yaw': 0.8} w=7.6 held=[]
+[10:45:17] r9: prompt 15084 (cached 13312) gen 134 (36 think) 3.0s -> ['reached'] steps [9] state {'x': 45.0, 'y': -20.4, 'z': 14.0, 'roll': 3.14, 'pitch': 0.06, 'yaw': 0.8} w=7.8 held=[]
+[10:45:30] r10: prompt 16130 (cached 14976) gen 524 (429 think) 7.0s -> ['reached'] steps [18] state {'x': 45.4, 'y': -0.5, 'z': 26.0, 'roll': 3.14, 'pitch': 0.06, 'yaw': 0.8} w=7.9 held=[]
+[10:45:50] r11: prompt 17566 (cached 16128) gen 1635 (1523 think) 15.3s -> ['stopped'] steps [20] state {'x': 44.9, 'y': -21.1, 'z': 5.2, 'roll': 3.14, 'pitch': 0.05, 'yaw': 0.0} w=7.2 held=[]
+[10:46:01] r12: prompt 20119 (cached 17536) gen 335 (243 think) 5.1s -> ['reached'] steps [15] state {'x': 45.0, 'y': -20.9, 'z': 5.2, 'roll': 3.14, 'pitch': 0.05, 'yaw': 0.0} w=1.6 held=[]
+[10:46:11] r13: prompt 21367 (cached 20096) gen 257 (168 think) 3.7s -> ['reached'] steps [22] state {'x': 45.0, 'y': -20.9, 'z': 5.2, 'roll': 3.14, 'pitch': 0.04, 'yaw': 1.19} w=0.1 held=[]
+[10:46:22] r14: prompt 22536 (cached 21248) gen 222 (128 think) 4.8s -> ['reached'] steps [23] state {'x': 45.0, 'y': -20.9, 'z': 5.3, 'roll': 3.13, 'pitch': 0.04, 'yaw': 2.39} w=0.2 held=[]
+[10:46:51] r15: prompt 23670 (cached 22528) gen 1815 (1718 think) 22.5s -> ['reached'] steps [12] state {'x': 45.0, 'y': -20.9, 'z': 5.3, 'roll': 3.13, 'pitch': 0.04, 'yaw': 2.39} w=7.6 held=[]
+[10:47:06] r16: prompt 26397 (cached 23552) gen 184 (94 think) 8.7s -> ['reached'] steps [10] state {'x': 45.0, 'y': -20.9, 'z': 15.2, 'roll': 3.13, 'pitch': 0.03, 'yaw': 2.39} w=7.8 held=[]
+[10:47:15] r17: prompt 27493 (cached 26368) gen 166 (72 think) 3.9s -> ['reached'] steps [18] state {'x': 45.4, 'y': -0.6, 'z': 26.0, 'roll': 3.13, 'pitch': 0.04, 'yaw': 2.39} w=7.9 held=[]
+[10:47:28] r18: prompt 28571 (cached 27392) gen 411 (306 think) 5.9s -> ['reached'] steps [1] state {'x': 45.4, 'y': -0.6, 'z': 26.0, 'roll': 3.13, 'pitch': 0.04, 'yaw': 2.39} w=7.9 held=[]
+[10:47:32] r19: parse error: no ```json block (gen 176, stop_sequence)
+[10:47:43] r20: prompt 30162 (cached 29824) gen 683 (586 think) 6.2s -> ['reached'] steps [40] state {'x': 45.0, 'y': -20.9, 'z': 7.2, 'roll': 3.13, 'pitch': 0.04, 'yaw': 0.0} w=8.0 held=[]
+[10:47:52] r21: prompt 31757 (cached 30080) gen 156 (64 think) 3.4s -> ['reached'] steps [12] state {'x': 45.0, 'y': -20.9, 'z': 7.2, 'roll': 3.13, 'pitch': 0.04, 'yaw': 0.0} w=0.4 held=[]
+[10:48:00] r22: prompt 32826 (cached 31744) gen 160 (67 think) 3.0s -> ['reached'] steps [34] state {'x': 45.0, 'y': -20.9, 'z': 7.3, 'roll': 3.12, 'pitch': 0.03, 'yaw': -2.0} w=0.1 held=[]
+[10:48:23] r23: prompt 33899 (cached 32768) gen 1538 (1444 think) 16.2s -> ['stopped'] steps [30] state {'x': 39.4, 'y': -21.3, 'z': 6.4, 'roll': 3.12, 'pitch': 0.07, 'yaw': 3.13} w=0.1 held=[]
+[10:48:34] r24: prompt 36355 (cached 33792) gen 340 (244 think) 6.0s -> ['budget'] steps [5] state {'x': 37.8, 'y': -21.6, 'z': 9.1, 'roll': 3.13, 'pitch': 0.1, 'yaw': -3.1} w=2.9 held=[]
+[10:48:35] END {'variant': 'O3_self_localize', 'env': {'suite': 'libero_90', 'task_id': 39, 'trial_id': 0}, 'instruction': 'turn off the stove', 'success': False, 'end_reason': 'budget', 'wall_s': 360.3, 'rounds': 24, 'gen_tokens': 14376, 'think_tokens': 12118, 'prompt_tokens': 477206, 'cache_hit': 440320, 'sample_s': 193.10676765441895, 'sim_s': 117.7626702785492, 'api_errors': 0, 'parse_errors': 1, 'actions': 23, 'forced': 0, 'recovered': 0, 'native_steps': 400}
