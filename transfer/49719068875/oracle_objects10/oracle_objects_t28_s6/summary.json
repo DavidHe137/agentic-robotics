@@ -1,0 +1,25 @@
+{
+  "variant": "O1_oracle_objects",
+  "env": {
+    "suite": "libero_90",
+    "task_id": 28,
+    "trial_id": 0
+  },
+  "instruction": "close the top drawer of the cabinet",
+  "success": false,
+  "end_reason": "context",
+  "wall_s": 559.3,
+  "rounds": 34,
+  "gen_tokens": 20775,
+  "think_tokens": 18225,
+  "prompt_tokens": 1059410,
+  "cache_hit": 1002880,
+  "sample_s": 257.71668457984924,
+  "sim_s": 279.54631662368774,
+  "api_errors": 0,
+  "parse_errors": 0,
+  "actions": 34,
+  "forced": 0,
+  "recovered": 0,
+  "native_steps": 358
+}
