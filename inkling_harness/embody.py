@@ -371,7 +371,7 @@ def main():
             break
         fbs = [trainer.forward_backward([d], loss_fn="cross_entropy") for d in batch]
         op = trainer.optim_step(tinker.AdamParams(learning_rate=C["lr"] * (1 - s / n if C["decay"] else 1), beta1=0.9, beta2=0.95, eps=1e-8))
-        ms = [f.result(timeout=900).metrics for f in fbs]
+        ms = [f.result(timeout=18000).metrics for f in fbs]
         m = {"loss:sum": sum(x.get("loss:sum", 0) for x in ms)}
         op.result()
         seen = s + len(batch)
