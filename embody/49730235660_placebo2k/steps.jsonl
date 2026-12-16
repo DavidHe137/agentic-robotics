@@ -3,3 +3,4 @@
 {"eval": "base/heldout/direct", "kind": "openloop", "direct": true, "n": 200, "parse_fail": 171, "sign_x": 0.013, "mae_x": 7.04, "gain_x": 0.003, "corr_x": 0.015, "sign_y": 0.024, "mae_y": 7.67, "gain_y": -0.006, "corr_y": -0.04, "sign_z": 0.026, "mae_z": 5.6, "gain_z": 0.029, "corr_z": 0.068, "d_start": 13.04, "d_after": 13.27, "d_after_median": 12.82, "closed": -0.031, "within2": 0.015, "gen_tokens": 116}
 {"trainer": "requested"}
 {"trainer": "ready", "waited_s": 2}
+{"eval": "n240/heldout/direct", "kind": "openloop", "direct": true, "n": 200, "parse_fail": 0, "sign_x": 0.471, "mae_x": 11.01, "gain_x": -0.121, "corr_x": -0.112, "sign_y": 0.585, "mae_y": 9.64, "gain_y": 0.085, "corr_y": 0.094, "sign_z": 0.51, "mae_z": 9.15, "gain_z": -0.071, "corr_z": -0.059, "d_start": 13.04, "d_after": 19.66, "d_after_median": 18.09, "closed": -0.936, "within2": 0.0, "gen_tokens": 76}
