@@ -7,3 +7,4 @@
 {"eval": "base/heldout/direct", "kind": "closedloop", "direct": true, "n": 40, "d_by_move": [10.63, 10.89, 11.41, 12.46, 12.49], "d_median_by_move": [11.95, 11.95, 12.29, 12.9, 12.9], "within2_by_move": [0.025, 0.025, 0.025, 0.025, 0.025], "closed": -0.411, "gen_tokens": 463}
 {"eval": "base/heldout/think", "kind": "closedloop", "direct": false, "n": 24, "d_by_move": [11.62, 9.14, 7.91, 7.08, 7.52], "d_median_by_move": [13.47, 7.44, 7.62, 6.92, 6.36], "within2_by_move": [0.0, 0.042, 0.0, 0.125, 0.167], "closed": -0.006, "gen_tokens": 13109}
 {"eval": "base", "kind": "reach", "n": 40, "success": 1, "closed": 0.467, "d_final_median": 5.9, "z_sign": 0.5, "z_moved_abs_median": 3.0, "moves": 4.275, "done": 39, "gen_tokens": 6642}
+{"done": true, "wall_s": 2248}
