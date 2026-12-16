@@ -1,0 +1,25 @@
+{
+  "variant": "O1_oracle_objects",
+  "env": {
+    "suite": "libero_90",
+    "task_id": 56,
+    "trial_id": 0
+  },
+  "instruction": "pick up the butter and put it in the tray",
+  "success": true,
+  "end_reason": "success",
+  "wall_s": 307.8,
+  "rounds": 18,
+  "gen_tokens": 4770,
+  "think_tokens": 3081,
+  "prompt_tokens": 247306,
+  "cache_hit": 222592,
+  "sample_s": 79.16163372993469,
+  "sim_s": 177.05965065956116,
+  "api_errors": 0,
+  "parse_errors": 0,
+  "actions": 18,
+  "forced": 0,
+  "recovered": 0,
+  "native_steps": 235
+}

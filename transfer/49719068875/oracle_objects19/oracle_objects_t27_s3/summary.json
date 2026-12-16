@@ -1,0 +1,25 @@
+{
+  "variant": "O1_oracle_objects",
+  "env": {
+    "suite": "libero_90",
+    "task_id": 27,
+    "trial_id": 0
+  },
+  "instruction": "put the wine bottle on the wine rack",
+  "success": false,
+  "end_reason": "context",
+  "wall_s": 613.1,
+  "rounds": 36,
+  "gen_tokens": 18709,
+  "think_tokens": 15252,
+  "prompt_tokens": 985268,
+  "cache_hit": 928512,
+  "sample_s": 278.80129194259644,
+  "sim_s": 280.0901925563812,
+  "api_errors": 0,
+  "parse_errors": 0,
+  "actions": 36,
+  "forced": 0,
+  "recovered": 0,
+  "native_steps": 370
+}
