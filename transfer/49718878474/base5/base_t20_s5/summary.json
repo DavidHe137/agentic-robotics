@@ -1,0 +1,25 @@
+{
+  "variant": "L0_control",
+  "env": {
+    "suite": "libero_90",
+    "task_id": 20,
+    "trial_id": 0
+  },
+  "instruction": "turn on the stove",
+  "success": true,
+  "end_reason": "success",
+  "wall_s": 289.4,
+  "rounds": 16,
+  "gen_tokens": 7032,
+  "think_tokens": 5570,
+  "prompt_tokens": 207855,
+  "cache_hit": 185984,
+  "sample_s": 94.17550110816956,
+  "sim_s": 137.0199453830719,
+  "api_errors": 0,
+  "parse_errors": 0,
+  "actions": 16,
+  "forced": 0,
+  "recovered": 0,
+  "native_steps": 131
+}
