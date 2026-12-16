@@ -1,0 +1,10 @@
+[06:46:51] {'suite': 'libero_90', 'task_id': 56, 'trial_id': 0} 'pick up the butter and put it in the tray' variant=O4_oracle_extent
+[06:46:51] table_z_cm=None eef_px=(np.float64(254.99895906461182), np.float64(144.48144362703533), 0.697515302500927)
+[06:46:56] r1: parse error: 'arm' must give exactly its quantities x, y, z, roll, pitch, yaw (gen 373, stop_sequence)
+[06:47:03] r2: prompt 3028 (cached 2432) gen 92 (11 think) 3.2s -> ['reached'] steps [16] state {'x': 54.5, 'y': 5.7, 'z': 10.1, 'roll': -3.14, 'pitch': 0.05, 'yaw': 0.0} w=7.9 held=[]
+[06:47:15] r3: prompt 4031 (cached 2944) gen 283 (190 think) 6.6s -> ['reached'] steps [7] state {'x': 54.5, 'y': 5.7, 'z': 3.7, 'roll': 3.14, 'pitch': 0.05, 'yaw': 0.0} w=7.9 held=[]
+[06:47:24] r4: prompt 5225 (cached 3968) gen 106 (14 think) 3.5s -> ['reached'] steps [8] state {'x': 54.5, 'y': 5.7, 'z': 3.7, 'roll': 3.14, 'pitch': 0.05, 'yaw': 0.0} w=3.9 held=['butter_1']
+[06:47:36] r5: prompt 6243 (cached 5120) gen 188 (88 think) 4.3s -> ['reached'] steps [12] state {'x': 54.5, 'y': 5.7, 'z': 15.6, 'roll': 3.14, 'pitch': 0.05, 'yaw': 0.0} w=3.9 held=['butter_1']
+[06:47:44] r6: prompt 7343 (cached 6144) gen 174 (84 think) 3.1s -> ['reached'] steps [18] state {'x': 50.9, 'y': 26.0, 'z': 15.6, 'roll': 3.14, 'pitch': 0.05, 'yaw': 0.0} w=3.9 held=['butter_1']
+[06:47:52] r7: prompt 8429 (cached 7296) gen 359 (273 think) 4.3s -> ['done'] steps [5] state {'x': 50.9, 'y': 25.9, 'z': 10.3, 'roll': 3.13, 'pitch': 0.05, 'yaw': 0.0} w=3.9 held=['butter_1']
+[06:47:53] END {'variant': 'O4_oracle_extent', 'env': {'suite': 'libero_90', 'task_id': 56, 'trial_id': 0}, 'instruction': 'pick up the butter and put it in the tray', 'success': True, 'end_reason': 'success', 'wall_s': 79.0, 'rounds': 7, 'gen_tokens': 1575, 'think_tokens': 923, 'prompt_tokens': 36846, 'cache_hit': 27904, 'sample_s': 29.61546802520752, 'sim_s': 31.47973608970642, 'api_errors': 0, 'parse_errors': 1, 'actions': 6, 'forced': 0, 'recovered': 0, 'native_steps': 66}

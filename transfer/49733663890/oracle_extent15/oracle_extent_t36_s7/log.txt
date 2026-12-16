@@ -1,0 +1,22 @@
+[06:46:51] {'suite': 'libero_90', 'task_id': 36, 'trial_id': 0} 'put the white bowl on the plate' variant=O4_oracle_extent
+[06:46:51] table_z_cm=-1.200000000000001 eef_px=(np.float64(248.50027061999305), np.float64(124.79008337884882), 0.9508806729390405)
+[06:46:59] r1: prompt 2310 (cached 1024) gen 262 (147 think) 4.5s -> ['reached'] steps [23] state {'x': 63.2, 'y': -25.9, 'z': 20.8, 'roll': -3.14, 'pitch': 0.06, 'yaw': 0.0} w=7.9 held=[]
+[06:47:06] r2: prompt 3484 (cached 2304) gen 498 (391 think) 5.1s -> ['stopped'] steps [6] state {'x': 63.5, 'y': -27.1, 'z': 20.1, 'roll': -3.13, 'pitch': 0.08, 'yaw': -0.01} w=7.0 held=[]
+[06:47:21] r3: prompt 4902 (cached 3456) gen 923 (829 think) 8.4s -> ['reached'] steps [12] state {'x': 63.5, 'y': -27.1, 'z': 20.1, 'roll': -3.13, 'pitch': 0.08, 'yaw': -0.01} w=0.4 held=[]
+[06:47:39] r4: prompt 6739 (cached 4864) gen 1368 (1273 think) 11.3s -> ['reached'] steps [6] state {'x': 63.6, 'y': -27.1, 'z': 24.1, 'roll': -3.13, 'pitch': 0.08, 'yaw': -0.01} w=0.2 held=[]
+[06:47:49] r5: prompt 9020 (cached 6656) gen 255 (153 think) 3.5s -> ['reached'] steps [12] state {'x': 63.7, 'y': -26.4, 'z': 27.1, 'roll': -3.13, 'pitch': 0.08, 'yaw': -0.01} w=7.6 held=[]
+[06:48:32] r6: parse error: no ```json block (gen 8192, malformed)
+[06:48:46] r7: prompt 18488 (cached 10112) gen 1470 (1380 think) 10.3s -> ['reached'] steps [6] state {'x': 63.6, 'y': -26.4, 'z': 23.1, 'roll': -3.13, 'pitch': 0.08, 'yaw': -0.01} w=7.8 held=[]
+[06:49:04] r8: prompt 20871 (cached 18432) gen 606 (500 think) 9.4s -> ['reached'] steps [4] state {'x': 63.6, 'y': -28.3, 'z': 23.2, 'roll': -3.14, 'pitch': 0.07, 'yaw': -0.01} w=7.8 held=[]
+[06:49:20] r9: prompt 22390 (cached 20864) gen 914 (819 think) 7.8s -> ['reached'] steps [12] state {'x': 63.6, 'y': -28.3, 'z': 22.2, 'roll': -3.14, 'pitch': 0.07, 'yaw': -0.01} w=0.4 held=[]
+[06:49:32] r10: prompt 24218 (cached 22272) gen 126 (39 think) 3.2s -> ['reached'] steps [7] state {'x': 63.7, 'y': -28.3, 'z': 27.2, 'roll': -3.13, 'pitch': 0.07, 'yaw': -0.01} w=0.2 held=[]
+[06:49:59] r11: prompt 25257 (cached 24192) gen 4042 (3913 think) 18.9s -> ['reached'] steps [12] state {'x': 63.8, 'y': -26.4, 'z': 29.7, 'roll': -3.14, 'pitch': 0.07, 'yaw': -0.01} w=7.6 held=[]
+[06:50:22] r12: prompt 30212 (cached 25216) gen 3362 (3270 think) 16.7s -> ['reached'] steps [12] state {'x': 63.8, 'y': -26.4, 'z': 23.2, 'roll': -3.14, 'pitch': 0.07, 'yaw': -0.01} w=0.4 held=[]
+[06:50:33] r13: prompt 34488 (cached 30208) gen 172 (97 think) 3.5s -> ['reached'] steps [7] state {'x': 63.8, 'y': -26.4, 'z': 29.1, 'roll': -3.14, 'pitch': 0.07, 'yaw': -0.01} w=0.2 held=[]
+[06:51:10] r14: prompt 35573 (cached 34432) gen 6299 (6198 think) 26.5s -> ['reached'] steps [12] state {'x': 65.3, 'y': -26.9, 'z': 24.1, 'roll': -3.14, 'pitch': 0.06, 'yaw': -0.01} w=7.6 held=[]
+[06:51:26] r15: prompt 42785 (cached 35456) gen 778 (694 think) 6.7s -> ['reached'] steps [12] state {'x': 65.3, 'y': -26.9, 'z': 24.1, 'roll': -3.14, 'pitch': 0.06, 'yaw': -0.01} w=0.4 held=[]
+[06:51:38] r16: prompt 44477 (cached 42752) gen 93 (18 think) 3.7s -> ['reached'] steps [8] state {'x': 65.4, 'y': -27.0, 'z': 30.1, 'roll': -3.14, 'pitch': 0.06, 'yaw': -0.01} w=0.2 held=[]
+[06:52:02] r17: prompt 45483 (cached 44416) gen 3853 (3739 think) 16.4s -> ['reached'] steps [5] state {'x': 65.4, 'y': -29.9, 'z': 30.2, 'roll': -3.14, 'pitch': 0.06, 'yaw': -0.01} w=0.1 held=[]
+[06:52:28] r18: prompt 50249 (cached 45440) gen 3700 (3596 think) 20.4s -> ['stopped'] steps [10] state {'x': 65.5, 'y': -34.0, 'z': 30.2, 'roll': -3.12, 'pitch': 0.09, 'yaw': 0.0} w=0.1 held=[]
+[06:52:47] r19: prompt 54867 (cached 50176) gen 1937 (1843 think) 13.4s -> ['reached'] steps [12] state {'x': 65.5, 'y': -34.0, 'z': 34.2, 'roll': -3.12, 'pitch': 0.1, 'yaw': 0.0} w=7.6 held=[]
+[06:52:48] END {'variant': 'O4_oracle_extent', 'env': {'suite': 'libero_90', 'task_id': 36, 'trial_id': 0}, 'instruction': 'put the white bowl on the plate', 'success': False, 'end_reason': 'context', 'wall_s': 373.7, 'rounds': 19, 'gen_tokens': 38850, 'think_tokens': 28899, 'prompt_tokens': 486001, 'cache_hit': 431232, 'sample_s': 231.9400978088379, 'sim_s': 121.87870740890503, 'api_errors': 0, 'parse_errors': 1, 'actions': 18, 'forced': 0, 'recovered': 0, 'native_steps': 178}
