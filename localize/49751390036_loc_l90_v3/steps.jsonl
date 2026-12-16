@@ -6,3 +6,4 @@
 {"trainer": "ready", "waited_s": 2}
 {"progress": 8, "of": 1390, "loss": 1.0046, "s_per_batch": 11521.2}
 {"progress": 88, "of": 1390, "loss": 0.534, "s_per_batch": 34.6}
+{"progress": 168, "of": 1390, "loss": 0.376, "s_per_batch": 13.5}
