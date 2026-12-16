@@ -1,0 +1,16 @@
+[07:24:37] {'suite': 'libero_90', 'task_id': 6, 'trial_id': 0} 'open the bottom drawer of the cabinet' variant=O5_oracle_extent_abs
+[07:24:37] table_z_cm=-1.200000000000001 eef_px=(np.float64(254.34757076131172), np.float64(119.42961367598568), 0.9474105391923053)
+[07:24:59] r1: prompt 2305 (cached 1024) gen 1749 (1636 think) 15.2s -> ['stopped'] steps [42] state {'x': 67.7, 'y': -9.2, 'z': 11.4, 'roll': 2.96, 'pitch': 0.54, 'yaw': -0.42} w=8.0 held=[]
+[07:25:10] r2: prompt 4973 (cached 2304) gen 522 (441 think) 5.1s -> ['stopped'] steps [9] state {'x': 65.6, 'y': -9.1, 'z': 14.2, 'roll': 2.96, 'pitch': 0.63, 'yaw': -0.41} w=8.0 held=[]
+[07:25:24] r3: prompt 6414 (cached 4864) gen 749 (678 think) 7.9s -> ['reached'] steps [10] state {'x': 65.0, 'y': -9.9, 'z': 23.4, 'roll': 2.96, 'pitch': 0.62, 'yaw': -0.4} w=8.0 held=[]
+[07:25:38] r4: prompt 8076 (cached 6400) gen 931 (863 think) 8.1s -> ['stopped'] steps [7] state {'x': 64.9, 'y': -14.2, 'z': 18.8, 'roll': 2.97, 'pitch': 0.61, 'yaw': -0.4} w=8.0 held=[]
+[07:25:49] r5: prompt 9926 (cached 8064) gen 521 (443 think) 5.3s -> ['stopped'] steps [7] state {'x': 64.9, 'y': -16.0, 'z': 23.0, 'roll': 2.98, 'pitch': 0.58, 'yaw': -0.39} w=8.0 held=[]
+[07:26:04] r6: prompt 11366 (cached 9856) gen 117 (55 think) 3.9s -> ['stopped'] steps [7] state {'x': 65.1, 'y': -15.8, 'z': 19.0, 'roll': 2.97, 'pitch': 0.6, 'yaw': -0.4} w=7.7 held=[]
+[07:26:55] r7: parse error: no ```json block (gen 8192, malformed)
+[07:27:34] r8: parse error: no ```json block (gen 8192, malformed)
+[07:27:54] r9: prompt 29002 (cached 20608) gen 2592 (2515 think) 13.5s -> ['stopped'] steps [5] state {'x': 65.2, 'y': -14.2, 'z': 19.0, 'roll': 2.96, 'pitch': 0.61, 'yaw': -0.41} w=8.0 held=[]
+[07:28:37] r10: parse error: no ```json block (gen 8192, malformed)
+[07:28:57] r11: prompt 40813 (cached 32512) gen 1908 (1825 think) 13.6s -> ['stopped'] steps [6] state {'x': 65.7, 'y': -15.9, 'z': 19.0, 'roll': 2.96, 'pitch': 0.57, 'yaw': -0.4} w=7.7 held=[]
+[07:29:35] r12: prompt 43640 (cached 40704) gen 7145 (7060 think) 32.8s -> ['stopped'] steps [6] state {'x': 65.7, 'y': -13.6, 'z': 19.0, 'roll': 2.96, 'pitch': 0.59, 'yaw': -0.4} w=7.7 held=[]
+[07:30:11] r13: prompt 51704 (cached 43520) gen 5019 (4923 think) 25.1s -> ['stopped'] steps [10] state {'x': 65.6, 'y': -11.4, 'z': 18.4, 'roll': 2.8, 'pitch': 0.57, 'yaw': -0.47} w=8.0 held=[]
+[07:30:12] END {'variant': 'O5_oracle_extent_abs', 'env': {'suite': 'libero_90', 'task_id': 6, 'trial_id': 0}, 'instruction': 'open the bottom drawer of the cabinet', 'success': False, 'end_reason': 'context', 'wall_s': 353.0, 'rounds': 13, 'gen_tokens': 45829, 'think_tokens': 20439, 'prompt_tokens': 273836, 'cache_hit': 222336, 'sample_s': 263.47015285491943, 'sim_s': 69.59233665466309, 'api_errors': 0, 'parse_errors': 3, 'actions': 10, 'forced': 0, 'recovered': 0, 'native_steps': 109}

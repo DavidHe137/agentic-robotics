@@ -1,0 +1,25 @@
+{
+  "variant": "O5_oracle_extent_abs",
+  "env": {
+    "suite": "libero_90",
+    "task_id": 22,
+    "trial_id": 0
+  },
+  "instruction": "close the bottom drawer of the cabinet",
+  "success": false,
+  "end_reason": "context",
+  "wall_s": 374.4,
+  "rounds": 17,
+  "gen_tokens": 38695,
+  "think_tokens": 37370,
+  "prompt_tokens": 482732,
+  "cache_hit": 428928,
+  "sample_s": 237.6362819671631,
+  "sim_s": 116.03572702407837,
+  "api_errors": 0,
+  "parse_errors": 0,
+  "actions": 17,
+  "forced": 0,
+  "recovered": 0,
+  "native_steps": 169
+}
