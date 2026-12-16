@@ -298,3 +298,7 @@
 {"eval": "base/l90/direct", "env": {"suite": "libero_90", "task_id": 66, "trial_id": 0}, "now": [34.7, -8.5, 31.0], "true": [10.299999999999997, 9.4, -4.5], "pred": null, "tok": 600}
 {"eval": "base/l90/direct", "env": {"suite": "libero_90", "task_id": 9, "trial_id": 0}, "now": [59.7, 14.0, 27.0], "true": [-16.0, -10.1, -0.8999999999999986], "pred": null, "tok": 600}
 {"eval": "base/l90/direct", "env": {"suite": "libero_90", "task_id": 47, "trial_id": 0}, "now": [44.5, 3.8, 26.1], "true": [2.5, -9.399999999999999, -7.800000000000001], "pred": null, "tok": 600}
+{"eval": "base/train/direct", "env": {"suite": "libero_object", "task_id": 6, "trial_id": 0}, "now": [47.7, -3.2, 17.8], "true": [-4.0, -3.7, 9.0], "pred": null, "tok": 600}
+{"eval": "base/train/direct", "env": {"suite": "libero_spatial", "task_id": 9, "trial_id": 0}, "now": [45.8, 1.9, 25.8], "true": [1.1000000000000014, -10.700000000000001, -9.100000000000001], "pred": null, "tok": 600}
+{"eval": "base/train/direct", "env": {"suite": "libero_spatial", "task_id": 9, "trial_id": 0}, "now": [46.9, -8.8, 16.7], "true": [-1.1000000000000014, 10.700000000000001, 9.100000000000001], "pred": null, "tok": 600}
+{"eval": "base/train/direct", "env": {"suite": "libero_10", "task_id": 7, "trial_id": 0}, "now": [46.8, -4.1, 27.9], "true": [-2.299999999999997, 5.199999999999999, -3.099999999999998], "pred": null, "tok": 600}
