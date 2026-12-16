@@ -1,0 +1,20 @@
+[04:35:07] {'suite': 'libero_90', 'task_id': 27, 'trial_id': 0} 'put the wine bottle on the wine rack' variant=O1_oracle_objects
+[04:35:07] table_z_cm=-1.200000000000001 eef_px=(np.float64(245.34402935932496), np.float64(126.22340140005231), 0.9600962585872244)
+[04:35:19] r1: prompt 2162 (cached 1024) gen 389 (275 think) 6.5s -> ['reached'] steps [9] state {'x': 51.2, 'y': 6.5, 'z': 25.2, 'roll': 3.14, 'pitch': 0.07, 'yaw': 0.0} w=7.9 held=[]
+[04:35:31] r2: prompt 3572 (cached 2048) gen 228 (133 think) 4.0s -> ['stopped'] steps [17] state {'x': 52.4, 'y': 6.6, 'z': 10.8, 'roll': -3.14, 'pitch': 0.05, 'yaw': 0.0} w=7.9 held=[]
+[04:35:47] r3: prompt 4827 (cached 3456) gen 322 (218 think) 6.7s -> ['stopped'] steps [10] state {'x': 52.7, 'y': 6.6, 'z': 11.3, 'roll': 3.14, 'pitch': 0.05, 'yaw': 0.0} w=1.5 held=['wine_bottle_1']
+[04:35:58] r4: prompt 6177 (cached 4736) gen 222 (119 think) 3.3s -> ['reached'] steps [12] state {'x': 52.8, 'y': 6.6, 'z': 23.2, 'roll': 3.14, 'pitch': 0.05, 'yaw': 0.0} w=1.5 held=['wine_bottle_1']
+[04:36:09] r5: prompt 7420 (cached 6144) gen 227 (131 think) 3.9s -> ['stopped'] steps [23] state {'x': 56.2, 'y': -19.0, 'z': 23.4, 'roll': -3.13, 'pitch': 0.06, 'yaw': 0.0} w=1.9 held=[]
+[04:36:27] r6: prompt 8676 (cached 7296) gen 1492 (1387 think) 15.1s -> ['reached'] steps [9] state {'x': 56.2, 'y': -19.0, 'z': 31.3, 'roll': -3.13, 'pitch': 0.07, 'yaw': 0.0} w=1.5 held=['wine_bottle_1']
+[04:36:33] r7: prompt 11191 (cached 8576) gen 134 (46 think) 2.9s -> ['reached'] steps [13] state {'x': 56.3, 'y': -28.9, 'z': 31.3, 'roll': -3.12, 'pitch': 0.07, 'yaw': 0.0} w=3.5 held=[]
+[04:36:45] r8: prompt 12348 (cached 11136) gen 656 (551 think) 7.9s -> ['stopped'] steps [4] state {'x': 56.4, 'y': -29.0, 'z': 30.6, 'roll': -3.12, 'pitch': 0.07, 'yaw': 0.0} w=3.5 held=[]
+[04:36:56] r9: prompt 14033 (cached 12288) gen 683 (579 think) 6.8s -> ['reached'] steps [13] state {'x': 56.4, 'y': -28.7, 'z': 30.7, 'roll': -3.12, 'pitch': 0.07, 'yaw': 0.0} w=5.9 held=[]
+[04:37:11] r10: prompt 15739 (cached 13952) gen 757 (646 think) 10.9s -> ['reached'] steps [12] state {'x': 56.4, 'y': -28.7, 'z': 30.7, 'roll': -3.12, 'pitch': 0.07, 'yaw': 0.0} w=0.4 held=[]
+[04:37:21] r11: prompt 17520 (cached 15616) gen 651 (532 think) 4.6s -> ['reached'] steps [21] state {'x': 54.5, 'y': -6.7, 'z': 30.7, 'roll': -3.12, 'pitch': 0.07, 'yaw': 0.0} w=7.8 held=[]
+[04:37:42] r12: prompt 19194 (cached 17408) gen 1149 (1060 think) 16.8s -> ['reached'] steps [17] state {'x': 54.5, 'y': -6.7, 'z': 11.3, 'roll': -3.12, 'pitch': 0.06, 'yaw': 0.0} w=7.9 held=[]
+[04:37:51] r13: prompt 21366 (cached 19072) gen 106 (18 think) 2.9s -> ['reached'] steps [10] state {'x': 54.6, 'y': -6.7, 'z': 11.3, 'roll': -3.12, 'pitch': 0.06, 'yaw': 0.0} w=1.5 held=['wine_bottle_1']
+[04:38:02] r14: prompt 22496 (cached 21248) gen 112 (24 think) 4.6s -> ['reached'] steps [17] state {'x': 54.6, 'y': -6.7, 'z': 30.3, 'roll': -3.12, 'pitch': 0.07, 'yaw': 0.0} w=1.5 held=['wine_bottle_1']
+[04:38:13] r15: prompt 23631 (cached 22400) gen 219 (123 think) 5.6s -> ['stopped'] steps [18] state {'x': 56.1, 'y': -23.5, 'z': 30.4, 'roll': -3.1, 'pitch': 0.09, 'yaw': 0.0} w=2.6 held=[]
+[04:38:30] r16: prompt 24879 (cached 23552) gen 811 (704 think) 11.9s -> ['reached'] steps [10] state {'x': 56.2, 'y': -18.5, 'z': 38.4, 'roll': -3.1, 'pitch': 0.09, 'yaw': 0.0} w=1.6 held=['wine_bottle_1']
+[04:38:40] r17: prompt 26713 (cached 24832) gen 178 (84 think) 4.4s -> ['done'] steps [8] state {'x': 56.2, 'y': -27.0, 'z': 38.4, 'roll': -3.1, 'pitch': 0.09, 'yaw': 0.01} w=1.9 held=['wine_bottle_1']
+[04:38:41] END {'variant': 'O1_oracle_objects', 'env': {'suite': 'libero_90', 'task_id': 27, 'trial_id': 0}, 'instruction': 'put the wine bottle on the wine rack', 'success': True, 'end_reason': 'success', 'wall_s': 231.9, 'rounds': 17, 'gen_tokens': 8336, 'think_tokens': 6630, 'prompt_tokens': 241944, 'cache_hit': 214784, 'sample_s': 118.84007596969604, 'sim_s': 93.68278813362122, 'api_errors': 0, 'parse_errors': 0, 'actions': 17, 'forced': 0, 'recovered': 0, 'native_steps': 223}
