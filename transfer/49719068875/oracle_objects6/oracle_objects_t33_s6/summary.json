@@ -1,0 +1,25 @@
+{
+  "variant": "O1_oracle_objects",
+  "env": {
+    "suite": "libero_90",
+    "task_id": 33,
+    "trial_id": 0
+  },
+  "instruction": "close the microwave",
+  "success": false,
+  "end_reason": "context",
+  "wall_s": 635.9,
+  "rounds": 27,
+  "gen_tokens": 30307,
+  "think_tokens": 27591,
+  "prompt_tokens": 750341,
+  "cache_hit": 694144,
+  "sample_s": 291.018105506897,
+  "sim_s": 278.17507100105286,
+  "api_errors": 0,
+  "parse_errors": 0,
+  "actions": 27,
+  "forced": 0,
+  "recovered": 0,
+  "native_steps": 325
+}
