@@ -1,0 +1,25 @@
+{
+  "variant": "O7_oracle_noise5",
+  "env": {
+    "suite": "libero_90",
+    "task_id": 33,
+    "trial_id": 0
+  },
+  "instruction": "close the microwave",
+  "success": false,
+  "end_reason": "context",
+  "wall_s": 603.3,
+  "rounds": 29,
+  "gen_tokens": 27883,
+  "think_tokens": 25141,
+  "prompt_tokens": 732252,
+  "cache_hit": 676352,
+  "sample_s": 301.54212403297424,
+  "sim_s": 279.4971172809601,
+  "api_errors": 0,
+  "parse_errors": 0,
+  "actions": 29,
+  "forced": 0,
+  "recovered": 0,
+  "native_steps": 375
+}
