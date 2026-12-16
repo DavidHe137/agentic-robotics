@@ -1,0 +1,25 @@
+{
+  "variant": "O5_oracle_extent_abs",
+  "env": {
+    "suite": "libero_90",
+    "task_id": 9,
+    "trial_id": 0
+  },
+  "instruction": "put the black bowl on the plate",
+  "success": false,
+  "end_reason": "context",
+  "wall_s": 458.7,
+  "rounds": 29,
+  "gen_tokens": 27528,
+  "think_tokens": 25582,
+  "prompt_tokens": 704745,
+  "cache_hit": 650240,
+  "sample_s": 254.15064477920532,
+  "sim_s": 184.9076635837555,
+  "api_errors": 0,
+  "parse_errors": 0,
+  "actions": 29,
+  "forced": 0,
+  "recovered": 0,
+  "native_steps": 397
+}
