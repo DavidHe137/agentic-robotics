@@ -1,0 +1,25 @@
+{
+  "variant": "O2_oracle_first",
+  "env": {
+    "suite": "libero_90",
+    "task_id": 61,
+    "trial_id": 0
+  },
+  "instruction": "pick up the chocolate pudding and put it in the tray",
+  "success": true,
+  "end_reason": "success",
+  "wall_s": 265.1,
+  "rounds": 13,
+  "gen_tokens": 4358,
+  "think_tokens": 3086,
+  "prompt_tokens": 129536,
+  "cache_hit": 111488,
+  "sample_s": 71.20752596855164,
+  "sim_s": 142.41888809204102,
+  "api_errors": 0,
+  "parse_errors": 0,
+  "actions": 13,
+  "forced": 0,
+  "recovered": 0,
+  "native_steps": 256
+}
