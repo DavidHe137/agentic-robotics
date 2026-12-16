@@ -1,0 +1,25 @@
+{
+  "variant": "O6_oracle_noise2",
+  "env": {
+    "suite": "libero_90",
+    "task_id": 20,
+    "trial_id": 0
+  },
+  "instruction": "turn on the stove",
+  "success": true,
+  "end_reason": "success",
+  "wall_s": 131.3,
+  "rounds": 4,
+  "gen_tokens": 1310,
+  "think_tokens": 922,
+  "prompt_tokens": 16949,
+  "cache_hit": 11776,
+  "sample_s": 22.904326677322388,
+  "sim_s": 40.638715505599976,
+  "api_errors": 0,
+  "parse_errors": 0,
+  "actions": 4,
+  "forced": 0,
+  "recovered": 0,
+  "native_steps": 60
+}

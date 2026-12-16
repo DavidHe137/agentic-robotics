@@ -1,0 +1,25 @@
+{
+  "variant": "O6_oracle_noise2",
+  "env": {
+    "suite": "libero_90",
+    "task_id": 47,
+    "trial_id": 0
+  },
+  "instruction": "pick up the cream cheese box and put it in the basket",
+  "success": true,
+  "end_reason": "success",
+  "wall_s": 200.2,
+  "rounds": 10,
+  "gen_tokens": 1763,
+  "think_tokens": 775,
+  "prompt_tokens": 71459,
+  "cache_hit": 58880,
+  "sample_s": 37.199941873550415,
+  "sim_s": 97.01955199241638,
+  "api_errors": 0,
+  "parse_errors": 0,
+  "actions": 10,
+  "forced": 0,
+  "recovered": 0,
+  "native_steps": 106
+}
