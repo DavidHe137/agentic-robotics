@@ -1,0 +1,25 @@
+{
+  "variant": "L0_control",
+  "env": {
+    "suite": "libero_90",
+    "task_id": 27,
+    "trial_id": 0
+  },
+  "instruction": "put the wine bottle on the wine rack",
+  "success": false,
+  "end_reason": "context",
+  "wall_s": 816.5,
+  "rounds": 32,
+  "gen_tokens": 27155,
+  "think_tokens": 24145,
+  "prompt_tokens": 897207,
+  "cache_hit": 841344,
+  "sample_s": 324.58226108551025,
+  "sim_s": 424.1055624485016,
+  "api_errors": 0,
+  "parse_errors": 0,
+  "actions": 32,
+  "forced": 0,
+  "recovered": 0,
+  "native_steps": 390
+}
