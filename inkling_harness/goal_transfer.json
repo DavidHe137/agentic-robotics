@@ -33,13 +33,11 @@
   "oracle_extent_abs": null,
   "oracle_noise2": null,
   "oracle_noise5": null,
-  "self_base": null
+  "self_base": null,
+  "oracle_names": null
  },
  "run": [
-  "oracle_noise5",
-  "oracle_extent_abs",
-  "oracle_noise2",
-  "self_base"
+  "oracle_names"
  ],
  "variants": {
   "oracle_objects": "O1_oracle_objects",
@@ -48,7 +46,8 @@
   "oracle_extent_abs": "O5_oracle_extent_abs",
   "oracle_noise2": "O6_oracle_noise2",
   "oracle_noise5": "O7_oracle_noise5",
-  "self_base": "O3_self_localize"
+  "self_base": "O3_self_localize",
+  "oracle_names": "O8_oracle_names"
  },
- "only": 10
+ "only": 20
 }

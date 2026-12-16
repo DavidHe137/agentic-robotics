@@ -892,6 +892,9 @@ def run_episode(cfg: dict[str, Any], env_args: dict[str, Any], out: Path, fake: 
             if cfg.get("oracle_extent") and ex.get("objects_extent"):
                 size = {loc_prompt.display(k): f", size {hi[0] - lo[0]:.1f} x {hi[1] - lo[1]:.1f} x {hi[2] - lo[2]:.1f} cm along x, y, z, "
                         f"spanning x {lo[0]} to {hi[0]}, y {lo[1]} to {hi[1]}, z {lo[2]} to {hi[2]}" for k, (lo, hi) in ex["objects_extent"].items()}
+            if cfg["oracle_objects"] == "names":
+                note = "Objects in the scene: " + ", ".join(pos) + ("\n" + note if note else "")
+                pos = {}
             if pos:
                 note = head + "; ".join(f"{k}: x={p[0]} y={p[1]} z={p[2]}" + size.get(k, "") for k, p in pos.items()) + ("\n" + note if note else "")
         text, uv = prompts.observation_text(cfg, state, ex, calib, result.get("outcome"), note)
