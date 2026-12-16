@@ -882,7 +882,7 @@ def run_episode(cfg: dict[str, Any], env_args: dict[str, Any], out: Path, fake: 
             if cfg["oracle_objects"] == "self":
                 head = "Object positions at the start (your own estimate from the images; each object's origin, same frame as the tool point, cm): "
                 try:
-                    pos = loc_prompt.estimate(model.tinker, model.renderer, model.tok, model.client, state, result["images"][0], result["images"][1],
+                    pos = loc_prompt.estimate(model.tinker, model.renderer, model.tok, getattr(model, "loc_client", model.client), state, result["images"][0], result["images"][1],
                                               list(pos), cfg.get("loc_temperature", 1.0))
                     log(f"self-localized {pos} truth {loc_prompt.base_frame(ex)}")
                 except Exception as exc:

@@ -34,10 +34,13 @@
   "oracle_noise2": null,
   "oracle_noise5": null,
   "self_base": null,
-  "oracle_names": null
+  "oracle_names": null,
+  "self_loc_l90": null,
+  "self_loc_classic": null
  },
  "run": [
-  "oracle_names"
+  "self_loc_l90",
+  "self_loc_classic"
  ],
  "variants": {
   "oracle_objects": "O1_oracle_objects",
@@ -47,7 +50,13 @@
   "oracle_noise2": "O6_oracle_noise2",
   "oracle_noise5": "O7_oracle_noise5",
   "self_base": "O3_self_localize",
-  "oracle_names": "O8_oracle_names"
+  "oracle_names": "O8_oracle_names",
+  "self_loc_l90": "O3_self_localize",
+  "self_loc_classic": "O3_self_localize"
  },
- "only": 20
+ "only": 20,
+ "localizers": {
+  "self_loc_l90": "tinker://6a6a375e-389b-5dae-9631-460328c7c99c:train:0/sampler_weights/final",
+  "self_loc_classic": "tinker://0604b766-2b94-5c97-be72-aedf3caa25c0:train:0/sampler_weights/final"
+ }
 }

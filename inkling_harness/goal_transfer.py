@@ -21,6 +21,9 @@ def main(model_name, index, out):
     client = client.result() if hasattr(client, "result") else client
     m = harness.Model.__new__(harness.Model)
     m.tinker, m.service, m.client = tinker, service, client
+    if C.get("localizers", {}).get(model_name):
+        m.loc_client = service.create_sampling_client(model_path=C["localizers"][model_name])
+        m.loc_client = m.loc_client.result() if hasattr(m.loc_client, "result") else m.loc_client
     from tinker_cookbook import renderers, tokenizer_utils
     m.tok = tokenizer_utils.get_tokenizer(harness.TOKENIZER_MODEL)
     m.renderer = renderers.get_renderer("tml_v0", m.tok)
