@@ -1,0 +1,27 @@
+[05:23:25] {'suite': 'libero_90', 'task_id': 28, 'trial_id': 0} 'close the top drawer of the cabinet' variant=O2_oracle_first
+[05:23:25] table_z_cm=-1.200000000000001 eef_px=(np.float64(257.6121860229505), np.float64(125.70706031306554), 0.9463624173994607)
+[05:23:56] r1: prompt 2166 (cached 1024) gen 958 (835 think) 18.2s -> ['stopped'] steps [51] state {'x': 57.0, 'y': 13.2, 'z': 20.6, 'roll': -3.11, 'pitch': -0.48, 'yaw': 0.0} w=8.0 held=[]
+[05:24:00] r2: parse error: 'arm' must give exactly its quantities x, y, z, roll, pitch, yaw (gen 378, stop_sequence)
+[05:24:12] r3: prompt 4527 (cached 3968) gen 85 (10 think) 3.0s -> ['stopped'] steps [14] state {'x': 58.0, 'y': 12.8, 'z': 18.9, 'roll': -3.05, 'pitch': -0.44, 'yaw': -0.01} w=1.6 held=[]
+[05:24:33] r4: prompt 5531 (cached 4480) gen 589 (476 think) 7.1s -> ['stopped'] steps [7] state {'x': 58.0, 'y': 17.1, 'z': 18.9, 'roll': -2.98, 'pitch': -0.43, 'yaw': 0.0} w=1.7 held=[]
+[05:24:58] r5: prompt 7038 (cached 5504) gen 701 (588 think) 10.9s -> ['reached'] steps [14] state {'x': 58.0, 'y': 17.0, 'z': 24.9, 'roll': -2.97, 'pitch': -0.43, 'yaw': 0.01} w=0.2 held=[]
+[05:25:16] r6: prompt 8650 (cached 6912) gen 467 (371 think) 9.1s -> ['reached'] steps [8] state {'x': 52.1, 'y': 17.0, 'z': 20.9, 'roll': -2.97, 'pitch': -0.44, 'yaw': 0.01} w=0.1 held=[]
+[05:25:34] r7: prompt 10028 (cached 8576) gen 449 (348 think) 7.5s -> ['stopped'] steps [11] state {'x': 49.1, 'y': 20.0, 'z': 13.9, 'roll': -2.92, 'pitch': -0.44, 'yaw': 0.01} w=0.1 held=[]
+[05:25:55] r8: prompt 11394 (cached 9984) gen 929 (829 think) 10.6s -> ['stopped'] steps [32] state {'x': 52.6, 'y': 21.5, 'z': 21.0, 'roll': -2.97, 'pitch': 0.1, 'yaw': 0.07} w=0.1 held=[]
+[05:26:16] r9: prompt 13240 (cached 11392) gen 573 (483 think) 8.5s -> ['reached'] steps [8] state {'x': 48.6, 'y': 21.5, 'z': 15.1, 'roll': -2.96, 'pitch': 0.09, 'yaw': 0.07} w=0.1 held=[]
+[05:26:49] r10: prompt 14724 (cached 13184) gen 1159 (1054 think) 20.8s -> ['reached'] steps [12] state {'x': 50.6, 'y': 16.5, 'z': 10.1, 'roll': -2.96, 'pitch': 0.09, 'yaw': 0.07} w=7.6 held=[]
+[05:27:02] r11: prompt 16794 (cached 14720) gen 247 (162 think) 4.1s -> ['reached'] steps [12] state {'x': 50.6, 'y': 16.5, 'z': 10.1, 'roll': -2.96, 'pitch': 0.09, 'yaw': 0.07} w=0.4 held=[]
+[05:27:21] r12: prompt 17953 (cached 16768) gen 372 (280 think) 4.4s -> ['stopped'] steps [99] state {'x': 53.0, 'y': 15.7, 'z': 20.0, 'roll': -2.89, 'pitch': 0.72, 'yaw': 0.16} w=8.0 held=[]
+[05:27:37] r13: prompt 19242 (cached 17920) gen 121 (36 think) 2.9s -> ['reached'] steps [12] state {'x': 53.0, 'y': 15.7, 'z': 20.0, 'roll': -2.89, 'pitch': 0.72, 'yaw': 0.16} w=0.4 held=[]
+[05:28:02] r14: prompt 20275 (cached 19200) gen 406 (316 think) 6.2s -> ['reached'] steps [13] state {'x': 45.0, 'y': 15.7, 'z': 20.0, 'roll': -2.89, 'pitch': 0.72, 'yaw': 0.16} w=0.1 held=[]
+[05:28:24] r15: prompt 21592 (cached 20224) gen 1105 (1008 think) 10.7s -> ['stopped'] steps [13] state {'x': 53.8, 'y': 15.5, 'z': 20.2, 'roll': -2.84, 'pitch': 0.95, 'yaw': 0.25} w=7.7 held=[]
+[05:28:47] r16: prompt 23614 (cached 21504) gen 332 (240 think) 5.4s -> ['stopped'] steps [14] state {'x': 53.8, 'y': 15.9, 'z': 20.6, 'roll': -2.82, 'pitch': 0.94, 'yaw': 0.28} w=1.1 held=[]
+[05:29:05] r17: prompt 24864 (cached 23552) gen 337 (245 think) 5.3s -> ['stopped'] steps [10] state {'x': 57.8, 'y': 11.6, 'z': 21.9, 'roll': -2.79, 'pitch': 1.1, 'yaw': 0.08} w=0.8 held=[]
+[05:29:28] r18: prompt 26119 (cached 24832) gen 263 (169 think) 4.7s -> ['stopped'] steps [7] state {'x': 56.5, 'y': 11.8, 'z': 21.9, 'roll': -2.76, 'pitch': 1.19, 'yaw': 0.15} w=0.7 held=[]
+[05:30:22] r19: prompt 27300 (cached 26112) gen 4752 (4664 think) 40.6s -> ['reached'] steps [1] state {'x': 56.5, 'y': 11.8, 'z': 21.9, 'roll': -2.76, 'pitch': 1.19, 'yaw': 0.15} w=0.7 held=[]
+[05:30:51] r20: prompt 32964 (cached 27264) gen 1433 (1338 think) 12.8s -> ['stopped'] steps [16] state {'x': 58.2, 'y': 16.5, 'z': 21.0, 'roll': -2.77, 'pitch': 1.09, 'yaw': 0.07} w=7.8 held=[]
+[05:31:14] r21: prompt 35314 (cached 32896) gen 262 (179 think) 3.6s -> ['stopped'] steps [10] state {'x': 58.2, 'y': 16.6, 'z': 21.1, 'roll': -2.77, 'pitch': 1.09, 'yaw': 0.07} w=2.0 held=[]
+[05:31:38] r22: prompt 36494 (cached 35200) gen 196 (113 think) 5.4s -> ['stopped'] steps [9] state {'x': 56.2, 'y': 17.0, 'z': 21.3, 'roll': -2.77, 'pitch': 1.15, 'yaw': 0.12} w=1.7 held=[]
+[05:32:09] r23: prompt 37608 (cached 36480) gen 2228 (2121 think) 19.1s -> ['stopped'] steps [26] state {'x': 52.7, 'y': 16.8, 'z': 21.3, 'roll': 2.96, 'pitch': 0.63, 'yaw': 0.08} w=0.1 held=[]
+[05:32:29] r24: prompt 40753 (cached 37504) gen 608 (518 think) 7.6s -> ['budget'] steps [1] state {'x': 52.7, 'y': 16.8, 'z': 21.3, 'roll': 2.96, 'pitch': 0.64, 'yaw': 0.08} w=0.2 held=[]
+[05:32:31] END {'variant': 'O2_oracle_first', 'env': {'suite': 'libero_90', 'task_id': 28, 'trial_id': 0}, 'instruction': 'close the top drawer of the cabinet', 'success': False, 'end_reason': 'budget', 'wall_s': 606.4, 'rounds': 24, 'gen_tokens': 18950, 'think_tokens': 16677, 'prompt_tokens': 462225, 'cache_hit': 421248, 'sample_s': 232.20378589630127, 'sim_s': 309.44674134254456, 'api_errors': 0, 'parse_errors': 1, 'actions': 23, 'forced': 0, 'recovered': 0, 'native_steps': 400}
