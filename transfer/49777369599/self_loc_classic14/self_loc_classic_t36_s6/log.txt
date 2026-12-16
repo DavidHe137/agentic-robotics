@@ -1,0 +1,12 @@
+[11:39:54] {'suite': 'libero_90', 'task_id': 36, 'trial_id': 0} 'put the white bowl on the plate' variant=O3_self_localize
+[11:39:54] table_z_cm=-1.200000000000001 eef_px=(np.float64(248.50027061999305), np.float64(124.79008337884882), 0.9508806729390405)
+[11:39:59] self-localized {'white bowl 1': [66.4, -23.9, 21.4], 'plate 1': [70.3, 1.0, -1.4], 'microwave 1': [68.0, -26.8, 0.8]} truth {'white bowl 1': [63.7, -26.4, 19.5], 'plate 1': [66.3, -2.1, -1.0], 'microwave 1': [66.6, -25.2, 0.8]}
+[11:40:08] r1: prompt 2145 (cached 0) gen 345 (216 think) 6.5s -> ['stopped'] steps [24] state {'x': 66.6, 'y': -24.0, 'z': 26.1, 'roll': -3.12, 'pitch': 0.09, 'yaw': 0.0} w=7.9 held=[]
+[11:40:18] r2: prompt 3408 (cached 2048) gen 169 (52 think) 3.2s -> ['stopped'] steps [19] state {'x': 66.8, 'y': -24.2, 'z': 20.6, 'roll': -3.13, 'pitch': 0.09, 'yaw': 0.0} w=8.0 held=[]
+[11:40:32] r3: prompt 4495 (cached 3328) gen 197 (104 think) 4.7s -> ['stopped'] steps [15] state {'x': 66.9, 'y': -24.5, 'z': 21.0, 'roll': -3.13, 'pitch': 0.09, 'yaw': 0.0} w=1.9 held=['white_bowl_1']
+[11:40:41] r4: prompt 5611 (cached 4480) gen 132 (30 think) 3.2s -> ['reached'] steps [7] state {'x': 66.9, 'y': -24.5, 'z': 27.0, 'roll': -3.13, 'pitch': 0.09, 'yaw': 0.0} w=1.2 held=['white_bowl_1']
+[11:40:51] r5: prompt 6656 (cached 5504) gen 272 (174 think) 3.7s -> ['reached'] steps [23] state {'x': 70.3, 'y': 0.9, 'z': 27.0, 'roll': -3.13, 'pitch': 0.09, 'yaw': 0.0} w=0.7 held=['white_bowl_1']
+[11:41:00] r6: prompt 7840 (cached 6656) gen 154 (63 think) 3.2s -> ['reached'] steps [14] state {'x': 70.3, 'y': 0.9, 'z': 13.0, 'roll': -3.13, 'pitch': 0.09, 'yaw': 0.0} w=0.7 held=['white_bowl_1']
+[11:41:10] r7: prompt 8906 (cached 7808) gen 235 (136 think) 3.5s -> ['reached'] steps [5] state {'x': 70.3, 'y': 0.9, 'z': 9.1, 'roll': -3.13, 'pitch': 0.09, 'yaw': 0.0} w=0.7 held=['white_bowl_1']
+[11:41:23] r8: prompt 10053 (cached 8832) gen 378 (278 think) 4.9s -> ['done'] steps [4] state {'x': 70.3, 'y': 0.9, 'z': 9.1, 'roll': -3.13, 'pitch': 0.09, 'yaw': 0.0} w=2.1 held=[]
+[11:41:26] END {'variant': 'O3_self_localize', 'env': {'suite': 'libero_90', 'task_id': 36, 'trial_id': 0}, 'instruction': 'put the white bowl on the plate', 'success': True, 'end_reason': 'success', 'wall_s': 138.2, 'rounds': 8, 'gen_tokens': 1882, 'think_tokens': 1053, 'prompt_tokens': 49114, 'cache_hit': 38656, 'sample_s': 32.943116664886475, 'sim_s': 50.54180312156677, 'api_errors': 0, 'parse_errors': 0, 'actions': 8, 'forced': 0, 'recovered': 0, 'native_steps': 111}

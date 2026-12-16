@@ -1,0 +1,25 @@
+{
+  "variant": "O3_self_localize",
+  "env": {
+    "suite": "libero_90",
+    "task_id": 85,
+    "trial_id": 0
+  },
+  "instruction": "pick up the white mug and place it to the left of the caddy",
+  "success": false,
+  "end_reason": "budget",
+  "wall_s": 497.9,
+  "rounds": 28,
+  "gen_tokens": 17719,
+  "think_tokens": 15046,
+  "prompt_tokens": 646495,
+  "cache_hit": 601472,
+  "sample_s": 192.6252362728119,
+  "sim_s": 249.66011500358582,
+  "api_errors": 0,
+  "parse_errors": 0,
+  "actions": 28,
+  "forced": 0,
+  "recovered": 0,
+  "native_steps": 400
+}
