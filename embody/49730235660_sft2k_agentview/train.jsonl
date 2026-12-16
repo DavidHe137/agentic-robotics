@@ -1,0 +1,15 @@
+{"train": 16, "loss": 0.6327, "tokens": 32583, "s": 15596.4}
+{"train": 32, "loss": 0.3884, "tokens": 32583, "s": 10.2}
+{"train": 48, "loss": 0.2541, "tokens": 32582, "s": 11.1}
+{"train": 64, "loss": 0.229, "tokens": 32584, "s": 9.3}
+{"train": 80, "loss": 0.2064, "tokens": 32583, "s": 10.0}
+{"train": 96, "loss": 0.2197, "tokens": 32587, "s": 9.2}
+{"train": 112, "loss": 0.2121, "tokens": 32584, "s": 11.1}
+{"train": 128, "loss": 0.2223, "tokens": 32582, "s": 10.0}
+{"train": 144, "loss": 0.213, "tokens": 32583, "s": 10.1}
+{"train": 160, "loss": 0.218, "tokens": 32585, "s": 10.2}
+{"train": 176, "loss": 0.22, "tokens": 32582, "s": 11.9}
+{"train": 192, "loss": 0.2209, "tokens": 32583, "s": 11.8}
+{"train": 208, "loss": 0.2112, "tokens": 32581, "s": 10.9}
+{"train": 224, "loss": 0.2147, "tokens": 32583, "s": 11.0}
+{"train": 240, "loss": 0.2179, "tokens": 32586, "s": 11.8}
