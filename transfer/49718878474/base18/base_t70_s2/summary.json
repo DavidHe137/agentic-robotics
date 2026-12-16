@@ -1,0 +1,25 @@
+{
+  "variant": "L0_control",
+  "env": {
+    "suite": "libero_90",
+    "task_id": 70,
+    "trial_id": 0
+  },
+  "instruction": "put the chocolate pudding to the left of the plate",
+  "success": false,
+  "end_reason": "context",
+  "wall_s": 666.6,
+  "rounds": 40,
+  "gen_tokens": 20277,
+  "think_tokens": 16576,
+  "prompt_tokens": 1172454,
+  "cache_hit": 1115264,
+  "sample_s": 308.07720613479614,
+  "sim_s": 333.9871988296509,
+  "api_errors": 0,
+  "parse_errors": 2,
+  "actions": 38,
+  "forced": 0,
+  "recovered": 0,
+  "native_steps": 396
+}

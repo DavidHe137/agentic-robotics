@@ -1,0 +1,25 @@
+{
+  "variant": "L0_control",
+  "env": {
+    "suite": "libero_90",
+    "task_id": 18,
+    "trial_id": 0
+  },
+  "instruction": "put the frying pan on the stove",
+  "success": false,
+  "end_reason": "context",
+  "wall_s": 579.6,
+  "rounds": 31,
+  "gen_tokens": 26408,
+  "think_tokens": 23554,
+  "prompt_tokens": 821493,
+  "cache_hit": 765184,
+  "sample_s": 295.2188620567322,
+  "sim_s": 261.6438524723053,
+  "api_errors": 0,
+  "parse_errors": 0,
+  "actions": 31,
+  "forced": 0,
+  "recovered": 0,
+  "native_steps": 333
+}
