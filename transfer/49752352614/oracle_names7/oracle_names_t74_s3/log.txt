@@ -1,0 +1,6 @@
+[08:23:42] {'suite': 'libero_90', 'task_id': 74, 'trial_id': 0} 'pick up the book and place it in the right compartment of the caddy' variant=O8_oracle_names
+[08:23:42] table_z_cm=None eef_px=(np.float64(252.135597175074), np.float64(156.68868458788535), 0.8630872648235599)
+[08:23:55] r1: parse error: no ```json block (gen 1388, stop_sequence)
+[08:23:58] r2: parse error: no ```json block (gen 37, stop_sequence)
+[08:24:00] r3: parse error: no ```json block (gen 33, stop_sequence)
+[08:24:01] END {'variant': 'O8_oracle_names', 'env': {'suite': 'libero_90', 'task_id': 74, 'trial_id': 0}, 'instruction': 'pick up the book and place it in the right compartment of the caddy', 'success': False, 'end_reason': 'parse: no ```json block', 'wall_s': 36.2, 'rounds': 3, 'gen_tokens': 1458, 'think_tokens': 1391, 'prompt_tokens': 9335, 'cache_hit': 6528, 'sample_s': 17.546083450317383, 'sim_s': 0.0, 'api_errors': 0, 'parse_errors': 3, 'actions': 0, 'forced': 0, 'recovered': 0, 'native_steps': 0}

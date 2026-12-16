@@ -1,0 +1,25 @@
+{
+  "variant": "O8_oracle_names",
+  "env": {
+    "suite": "libero_90",
+    "task_id": 20,
+    "trial_id": 0
+  },
+  "instruction": "turn on the stove",
+  "success": false,
+  "end_reason": "budget",
+  "wall_s": 487.2,
+  "rounds": 30,
+  "gen_tokens": 21218,
+  "think_tokens": 18461,
+  "prompt_tokens": 717240,
+  "cache_hit": 668672,
+  "sample_s": 223.67368245124817,
+  "sim_s": 241.36412048339844,
+  "api_errors": 0,
+  "parse_errors": 0,
+  "actions": 30,
+  "forced": 0,
+  "recovered": 0,
+  "native_steps": 400
+}

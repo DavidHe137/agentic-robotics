@@ -1,0 +1,21 @@
+[08:23:43] {'suite': 'libero_90', 'task_id': 47, 'trial_id': 0} 'pick up the cream cheese box and put it in the basket' variant=O8_oracle_names
+[08:23:43] table_z_cm=None eef_px=(np.float64(254.99897196199555), np.float64(160.9676215640988), 0.7231460302297348)
+[08:23:57] r1: prompt 2086 (cached 1024) gen 628 (512 think) 7.3s -> ['reached'] steps [15] state {'x': 38.4, 'y': 5.0, 'z': 10.3, 'roll': -3.14, 'pitch': 0.06, 'yaw': 0.0} w=7.9 held=[]
+[08:24:10] r2: prompt 3625 (cached 2048) gen 336 (241 think) 5.9s -> ['reached'] steps [12] state {'x': 38.4, 'y': 5.0, 'z': 10.3, 'roll': -3.14, 'pitch': 0.06, 'yaw': 0.0} w=0.4 held=[]
+[08:24:18] r3: prompt 4873 (cached 3584) gen 161 (60 think) 3.1s -> ['reached'] steps [12] state {'x': 38.4, 'y': 5.0, 'z': 22.2, 'roll': 3.14, 'pitch': 0.06, 'yaw': 0.0} w=0.2 held=[]
+[08:24:34] r4: prompt 5945 (cached 4864) gen 718 (617 think) 7.4s -> ['reached'] steps [12] state {'x': 38.4, 'y': 5.0, 'z': 17.2, 'roll': 3.14, 'pitch': 0.06, 'yaw': 0.0} w=7.6 held=[]
+[08:24:46] r5: prompt 7574 (cached 5888) gen 161 (71 think) 4.1s -> ['reached'] steps [11] state {'x': 38.3, 'y': 5.0, 'z': 6.3, 'roll': 3.14, 'pitch': 0.05, 'yaw': 0.0} w=7.8 held=[]
+[08:24:57] r6: prompt 8646 (cached 7552) gen 130 (41 think) 2.7s -> ['reached'] steps [12] state {'x': 38.3, 'y': 5.0, 'z': 6.3, 'roll': 3.14, 'pitch': 0.05, 'yaw': 0.0} w=0.4 held=[]
+[08:25:04] r7: prompt 9688 (cached 8576) gen 113 (22 think) 2.8s -> ['reached'] steps [17] state {'x': 38.3, 'y': 5.0, 'z': 24.2, 'roll': 3.14, 'pitch': 0.06, 'yaw': 0.0} w=0.1 held=[]
+[08:25:49] r8: prompt 10712 (cached 9600) gen 3858 (3757 think) 38.2s -> ['reached'] steps [12] state {'x': 38.3, 'y': 5.0, 'z': 21.2, 'roll': 3.14, 'pitch': 0.06, 'yaw': 0.0} w=7.6 held=[]
+[08:25:59] r9: prompt 15481 (cached 10624) gen 340 (248 think) 5.3s -> ['stopped'] steps [18] state {'x': 38.3, 'y': 5.2, 'z': 2.7, 'roll': 3.13, 'pitch': 0.04, 'yaw': 0.0} w=7.8 held=[]
+[08:26:11] r10: prompt 16738 (cached 15360) gen 148 (52 think) 2.7s -> ['reached'] steps [8] state {'x': 38.3, 'y': 5.2, 'z': 2.7, 'roll': 3.13, 'pitch': 0.04, 'yaw': 0.0} w=4.3 held=['cream_cheese_1']
+[08:26:22] r11: prompt 17798 (cached 16640) gen 158 (57 think) 3.4s -> ['reached'] steps [15] state {'x': 38.3, 'y': 5.2, 'z': 17.6, 'roll': 3.13, 'pitch': 0.05, 'yaw': 0.0} w=4.3 held=['cream_cheese_1']
+[08:26:35] r12: prompt 18868 (cached 17792) gen 622 (524 think) 7.3s -> ['reached'] steps [9] state {'x': 38.3, 'y': 5.2, 'z': 25.6, 'roll': 3.13, 'pitch': 0.05, 'yaw': 0.0} w=4.3 held=['cream_cheese_1']
+[08:26:46] r13: prompt 20402 (cached 18816) gen 247 (156 think) 3.7s -> ['reached'] steps [18] state {'x': 35.3, 'y': 25.1, 'z': 25.6, 'roll': 3.13, 'pitch': 0.05, 'yaw': 0.0} w=4.3 held=['cream_cheese_1']
+[08:27:01] r14: prompt 21561 (cached 20352) gen 779 (680 think) 8.0s -> ['reached'] steps [9] state {'x': 42.3, 'y': 25.2, 'z': 25.6, 'roll': 3.12, 'pitch': 0.06, 'yaw': 0.0} w=4.2 held=['cream_cheese_1']
+[08:27:14] r15: prompt 23252 (cached 21504) gen 388 (298 think) 5.3s -> ['reached'] steps [8] state {'x': 48.3, 'y': 25.2, 'z': 25.6, 'roll': 3.11, 'pitch': 0.07, 'yaw': 0.0} w=4.3 held=['cream_cheese_1']
+[08:27:26] r16: prompt 24552 (cached 23168) gen 431 (338 think) 5.2s -> ['stopped'] steps [13] state {'x': 48.4, 'y': 25.3, 'z': 15.9, 'roll': 3.11, 'pitch': 0.07, 'yaw': 0.0} w=4.2 held=['cream_cheese_1']
+[08:27:40] r17: prompt 25901 (cached 24448) gen 552 (454 think) 6.4s -> ['reached'] steps [6] state {'x': 51.3, 'y': 25.4, 'z': 15.9, 'roll': 3.11, 'pitch': 0.08, 'yaw': 0.0} w=4.2 held=['cream_cheese_1']
+[08:27:54] r18: prompt 27365 (cached 25856) gen 128 (44 think) 3.8s -> ['done'] steps [4] state {'x': 51.4, 'y': 25.6, 'z': 13.0, 'roll': 3.1, 'pitch': 0.09, 'yaw': 0.0} w=4.3 held=['cream_cheese_1']
+[08:27:55] END {'variant': 'O8_oracle_names', 'env': {'suite': 'libero_90', 'task_id': 47, 'trial_id': 0}, 'instruction': 'pick up the cream cheese box and put it in the basket', 'success': True, 'end_reason': 'success', 'wall_s': 270.3, 'rounds': 18, 'gen_tokens': 9898, 'think_tokens': 8172, 'prompt_tokens': 265067, 'cache_hit': 237696, 'sample_s': 122.41124081611633, 'sim_s': 127.21705532073975, 'api_errors': 0, 'parse_errors': 0, 'actions': 18, 'forced': 0, 'recovered': 0, 'native_steps': 211}
