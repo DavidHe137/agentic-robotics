@@ -5,3 +5,11 @@
 {"train": 80, "loss": 0.2311, "tokens": 38315, "s": 10.9}
 {"train": 96, "loss": 0.2247, "tokens": 38313, "s": 10.5}
 {"train": 112, "loss": 0.2193, "tokens": 38310, "s": 10.4}
+{"train": 128, "loss": 0.2114, "tokens": 38314, "s": 10.1}
+{"train": 144, "loss": 0.2103, "tokens": 38311, "s": 10.1}
+{"train": 160, "loss": 0.2109, "tokens": 38313, "s": 9.3}
+{"train": 176, "loss": 0.2166, "tokens": 38312, "s": 11.0}
+{"train": 192, "loss": 0.2112, "tokens": 38313, "s": 10.8}
+{"train": 208, "loss": 0.215, "tokens": 38309, "s": 10.4}
+{"train": 224, "loss": 0.2156, "tokens": 38308, "s": 10.9}
+{"train": 240, "loss": 0.2075, "tokens": 38313, "s": 10.8}
