@@ -1,0 +1,25 @@
+{
+  "variant": "O6_oracle_noise2",
+  "env": {
+    "suite": "libero_90",
+    "task_id": 27,
+    "trial_id": 0
+  },
+  "instruction": "put the wine bottle on the wine rack",
+  "success": false,
+  "end_reason": "max_rounds",
+  "wall_s": 650.5,
+  "rounds": 40,
+  "gen_tokens": 8820,
+  "think_tokens": 5296,
+  "prompt_tokens": 987650,
+  "cache_hit": 940800,
+  "sample_s": 157.50397419929504,
+  "sim_s": 423.6076920032501,
+  "api_errors": 0,
+  "parse_errors": 1,
+  "actions": 39,
+  "forced": 0,
+  "recovered": 0,
+  "native_steps": 180
+}
