@@ -1,0 +1,10 @@
+[06:49:14] {'suite': 'libero_90', 'task_id': 27, 'trial_id': 0} 'put the wine bottle on the wine rack' variant=O4_oracle_extent
+[06:49:14] table_z_cm=-1.200000000000001 eef_px=(np.float64(245.34402935932496), np.float64(126.22340140005231), 0.9600962585872244)
+[06:49:22] r1: prompt 2393 (cached 1024) gen 262 (117 think) 4.0s -> ['reached'] steps [9] state {'x': 51.2, 'y': 6.5, 'z': 25.2, 'roll': 3.14, 'pitch': 0.07, 'yaw': 0.0} w=7.9 held=[]
+[06:49:33] r2: prompt 3566 (cached 2304) gen 133 (48 think) 3.7s -> ['stopped'] steps [17] state {'x': 52.4, 'y': 6.6, 'z': 10.8, 'roll': -3.14, 'pitch': 0.05, 'yaw': 0.0} w=7.9 held=[]
+[06:49:42] r3: prompt 4616 (cached 3456) gen 376 (289 think) 4.5s -> ['stopped'] steps [10] state {'x': 52.7, 'y': 6.6, 'z': 11.3, 'roll': 3.14, 'pitch': 0.05, 'yaw': 0.0} w=1.5 held=['wine_bottle_1']
+[06:49:54] r4: prompt 5910 (cached 4608) gen 181 (94 think) 3.6s -> ['reached'] steps [14] state {'x': 52.8, 'y': 6.6, 'z': 26.2, 'roll': 3.14, 'pitch': 0.05, 'yaw': 0.0} w=1.5 held=['wine_bottle_1']
+[06:50:08] r5: prompt 7003 (cached 5888) gen 260 (169 think) 3.4s -> ['stopped'] steps [27] state {'x': 56.2, 'y': -22.5, 'z': 26.5, 'roll': -3.12, 'pitch': 0.07, 'yaw': 0.0} w=2.5 held=[]
+[06:50:20] r6: prompt 8182 (cached 6912) gen 386 (290 think) 4.1s -> ['reached'] steps [15] state {'x': 56.2, 'y': -22.5, 'z': 41.4, 'roll': -3.12, 'pitch': 0.08, 'yaw': 0.0} w=1.7 held=['wine_bottle_1']
+[06:50:34] r7: prompt 9481 (cached 8064) gen 141 (58 think) 2.6s -> ['done'] steps [8] state {'x': 56.3, 'y': -30.2, 'z': 41.5, 'roll': -3.12, 'pitch': 0.08, 'yaw': 0.0} w=1.7 held=['wine_bottle_1']
+[06:50:36] END {'variant': 'O4_oracle_extent', 'env': {'suite': 'libero_90', 'task_id': 27, 'trial_id': 0}, 'instruction': 'put the wine bottle on the wine rack', 'success': True, 'end_reason': 'success', 'wall_s': 127.2, 'rounds': 7, 'gen_tokens': 1739, 'think_tokens': 1065, 'prompt_tokens': 41151, 'cache_hit': 32256, 'sample_s': 25.89281702041626, 'sim_s': 53.44222068786621, 'api_errors': 0, 'parse_errors': 0, 'actions': 7, 'forced': 0, 'recovered': 0, 'native_steps': 100}

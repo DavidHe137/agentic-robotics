@@ -1,0 +1,25 @@
+{
+  "variant": "O4_oracle_extent",
+  "env": {
+    "suite": "libero_90",
+    "task_id": 18,
+    "trial_id": 0
+  },
+  "instruction": "put the frying pan on the stove",
+  "success": false,
+  "end_reason": "context",
+  "wall_s": 559.0,
+  "rounds": 36,
+  "gen_tokens": 21293,
+  "think_tokens": 17677,
+  "prompt_tokens": 1108764,
+  "cache_hit": 1052288,
+  "sample_s": 201.86220598220825,
+  "sim_s": 305.2980089187622,
+  "api_errors": 0,
+  "parse_errors": 0,
+  "actions": 36,
+  "forced": 0,
+  "recovered": 0,
+  "native_steps": 369
+}

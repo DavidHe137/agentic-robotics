@@ -1,0 +1,25 @@
+{
+  "variant": "O4_oracle_extent",
+  "env": {
+    "suite": "libero_90",
+    "task_id": 39,
+    "trial_id": 0
+  },
+  "instruction": "turn off the stove",
+  "success": false,
+  "end_reason": "budget",
+  "wall_s": 323.7,
+  "rounds": 19,
+  "gen_tokens": 7707,
+  "think_tokens": 5812,
+  "prompt_tokens": 285359,
+  "cache_hit": 259328,
+  "sample_s": 97.97997188568115,
+  "sim_s": 175.68636775016785,
+  "api_errors": 0,
+  "parse_errors": 0,
+  "actions": 19,
+  "forced": 0,
+  "recovered": 0,
+  "native_steps": 400
+}
