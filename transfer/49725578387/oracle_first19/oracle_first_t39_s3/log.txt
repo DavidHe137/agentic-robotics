@@ -1,0 +1,7 @@
+[06:06:32] {'suite': 'libero_90', 'task_id': 39, 'trial_id': 0} 'turn off the stove' variant=O2_oracle_first
+[06:06:32] table_z_cm=-1.200000000000001 eef_px=(np.float64(256.3037009003227), np.float64(124.20562006984372), 0.9480681453760893)
+[06:06:58] r1: prompt 2140 (cached 1024) gen 922 (811 think) 13.1s -> ['reached'] steps [18] state {'x': 45.0, 'y': -19.9, 'z': 10.0, 'roll': -3.14, 'pitch': 0.06, 'yaw': 0.0} w=7.9 held=[]
+[06:07:17] r2: prompt 3974 (cached 2048) gen 224 (127 think) 3.1s -> ['stopped'] steps [8] state {'x': 45.0, 'y': -20.4, 'z': 5.2, 'roll': -3.14, 'pitch': 0.05, 'yaw': 0.0} w=7.4 held=[]
+[06:07:34] r3: prompt 5116 (cached 3968) gen 160 (73 think) 3.7s -> ['reached'] steps [14] state {'x': 45.0, 'y': -20.5, 'z': 5.3, 'roll': -3.14, 'pitch': 0.05, 'yaw': 0.0} w=0.5 held=[]
+[06:07:51] r4: prompt 6189 (cached 4992) gen 165 (71 think) 3.6s -> ['done'] steps [21] state {'x': 44.8, 'y': -21.2, 'z': 5.3, 'roll': -3.13, 'pitch': 0.06, 'yaw': -1.11} w=0.1 held=[]
+[06:07:55] END {'variant': 'O2_oracle_first', 'env': {'suite': 'libero_90', 'task_id': 39, 'trial_id': 0}, 'instruction': 'turn off the stove', 'success': True, 'end_reason': 'success', 'wall_s': 143.2, 'rounds': 4, 'gen_tokens': 1471, 'think_tokens': 1082, 'prompt_tokens': 17419, 'cache_hit': 12032, 'sample_s': 23.457064628601074, 'sim_s': 55.6743438243866, 'api_errors': 0, 'parse_errors': 0, 'actions': 4, 'forced': 0, 'recovered': 0, 'native_steps': 61}
