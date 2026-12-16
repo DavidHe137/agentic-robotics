@@ -1,0 +1,14 @@
+[06:50:22] {'suite': 'libero_90', 'task_id': 85, 'trial_id': 0} 'pick up the white mug and place it to the left of the caddy' variant=O4_oracle_extent
+[06:50:22] table_z_cm=None eef_px=(np.float64(264.9962527272107), np.float64(154.62375677096293), 0.8655709940862503)
+[06:50:33] r1: parse error: 'arm' must give exactly its quantities x, y, z, roll, pitch, yaw (gen 1263, stop_sequence)
+[06:50:39] r2: prompt 3774 (cached 2304) gen 86 (7 think) 2.1s -> ['reached'] steps [12] state {'x': 55.1, 'y': 2.2, 'z': 26.5, 'roll': 3.14, 'pitch': 0.07, 'yaw': 0.0} w=7.9 held=[]
+[06:50:48] r3: prompt 4771 (cached 3712) gen 239 (162 think) 2.9s -> ['stopped'] steps [20] state {'x': 55.7, 'y': 3.2, 'z': 6.2, 'roll': -3.14, 'pitch': 0.06, 'yaw': 0.01} w=7.1 held=[]
+[06:51:01] r4: prompt 5927 (cached 4736) gen 180 (92 think) 5.1s -> ['stopped'] steps [14] state {'x': 56.0, 'y': 4.0, 'z': 6.7, 'roll': -3.14, 'pitch': 0.06, 'yaw': 0.01} w=2.6 held=[]
+[06:51:12] r5: prompt 7025 (cached 5888) gen 121 (19 think) 3.3s -> ['reached'] steps [16] state {'x': 56.1, 'y': 4.0, 'z': 24.6, 'roll': -3.14, 'pitch': 0.06, 'yaw': 0.01} w=1.7 held=[]
+[06:51:24] r6: prompt 8058 (cached 6912) gen 348 (249 think) 3.2s -> ['reached'] steps [20] state {'x': 35.0, 'y': 13.9, 'z': 24.6, 'roll': -3.13, 'pitch': 0.06, 'yaw': 0.01} w=1.6 held=[]
+[06:51:36] r7: prompt 9318 (cached 7936) gen 215 (140 think) 2.8s -> ['stopped'] steps [6] state {'x': 35.8, 'y': 14.7, 'z': 21.9, 'roll': -3.14, 'pitch': 0.05, 'yaw': 0.01} w=1.9 held=['porcelain_mug_1']
+[06:51:50] r8: prompt 10451 (cached 9216) gen 470 (375 think) 6.9s -> ['reached'] steps [9] state {'x': 43.8, 'y': 11.7, 'z': 23.9, 'roll': -3.14, 'pitch': 0.06, 'yaw': 0.01} w=1.8 held=[]
+[06:52:02] r9: prompt 11833 (cached 10368) gen 787 (712 think) 5.1s -> ['stopped'] steps [5] state {'x': 44.4, 'y': 12.2, 'z': 22.4, 'roll': -3.14, 'pitch': 0.05, 'yaw': 0.01} w=1.9 held=['porcelain_mug_1']
+[06:52:16] r10: prompt 13538 (cached 11776) gen 548 (448 think) 5.1s -> ['reached'] steps [7] state {'x': 40.4, 'y': 18.1, 'z': 24.4, 'roll': -3.14, 'pitch': 0.05, 'yaw': 0.01} w=0.2 held=[]
+[06:52:30] r11: prompt 14997 (cached 13440) gen 379 (285 think) 5.7s -> ['done'] steps [5] state {'x': 40.4, 'y': 18.1, 'z': 29.6, 'roll': -3.14, 'pitch': 0.05, 'yaw': 0.01} w=0.2 held=[]
+[06:52:32] END {'variant': 'O4_oracle_extent', 'env': {'suite': 'libero_90', 'task_id': 85, 'trial_id': 0}, 'instruction': 'pick up the white mug and place it to the left of the caddy', 'success': True, 'end_reason': 'success', 'wall_s': 145.7, 'rounds': 11, 'gen_tokens': 4636, 'think_tokens': 3595, 'prompt_tokens': 92095, 'cache_hit': 76288, 'sample_s': 52.35622835159302, 'sim_s': 74.51575183868408, 'api_errors': 0, 'parse_errors': 1, 'actions': 10, 'forced': 0, 'recovered': 0, 'native_steps': 114}
