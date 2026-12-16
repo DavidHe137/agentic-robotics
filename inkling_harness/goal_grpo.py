@@ -18,6 +18,7 @@ import goal_reach as G  # noqa: E402
 import harness  # noqa: E402
 
 C = json.loads((Path(__file__).parent / "goal_grpo.json").read_text())
+C.update(json.loads(os.environ.get("ARM") or "{}"))
 OUT = Path(sys.argv[1])
 END = 200006
 TRAIN_SCENES = G.SCENES
@@ -122,7 +123,7 @@ def main():
         evaluate("base", base, eval_eps)
     for step in range(C["steps"]):
         t0 = time.time()
-        gs = goals(TRAIN_SCENES, C["goals"], step)
+        gs = goals(TRAIN_SCENES, C["goals"], 1000 * C.get("seed", 0) + step)
         eps = [{**g, "sample": j} for g in gs for j in range(C["group"])]
         res = rollouts(sampler, eps, OUT / f"step{step}")
         t1 = time.time()
