@@ -16,7 +16,7 @@ def main(model_name, index, out):
     eps = [(t, j) for t in C["tasks"] for j in range(C["samples"])]
     mine = eps[index::C["chunks"]]
     service = tinker.ServiceClient()
-    path = C["checkpoint"] if model_name == "trained" else None
+    path = C["models"][model_name]
     client = service.create_sampling_client(model_path=path) if path else service.create_sampling_client(base_model=harness.MODEL)
     client = client.result() if hasattr(client, "result") else client
     m = harness.Model.__new__(harness.Model)

@@ -9,15 +9,28 @@ permissions:
   contents: write
 
 jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      models: ${{ steps.plan.outputs.models }}
+      chunks: ${{ steps.plan.outputs.chunks }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: plan
+        run: |
+          echo "models=$(jq -c '.run' inkling_harness/goal_transfer.json)" >> "$GITHUB_OUTPUT"
+          echo "chunks=$(jq -c '[range(.chunks)]' inkling_harness/goal_transfer.json)" >> "$GITHUB_OUTPUT"
+
   run:
+    needs: plan
     runs-on: ubuntu-latest
     timeout-minutes: 300
     strategy:
       fail-fast: false
-      max-parallel: 12
+      max-parallel: 6
       matrix:
-        model: [base, trained]
-        chunk: [0, 1, 2, 3, 4, 5]
+        model: ${{ fromJSON(needs.plan.outputs.models) }}
+        chunk: ${{ fromJSON(needs.plan.outputs.chunks) }}
     env:
       PEAR_COMMIT: dfcd661046bc4407b98760c41b2fc4356484fbed
       PEAR_ROOT: /home/runner/pear

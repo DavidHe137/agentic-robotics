@@ -1,0 +1,2 @@
+{"suite": "libero_90", "tasks": [0, 6, 9, 13, 18, 20, 22, 27, 28, 30, 33, 36, 39, 47, 56, 61, 66, 70, 74, 85], "samples": 8, "chunks": 20,
+ "variant": "L0_control", "models": {"base": null}, "run": ["base"]}
