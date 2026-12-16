@@ -1,0 +1,25 @@
+{
+  "variant": "O8_oracle_names",
+  "env": {
+    "suite": "libero_90",
+    "task_id": 47,
+    "trial_id": 0
+  },
+  "instruction": "pick up the cream cheese box and put it in the basket",
+  "success": false,
+  "end_reason": "budget",
+  "wall_s": 591.3,
+  "rounds": 32,
+  "gen_tokens": 22340,
+  "think_tokens": 19215,
+  "prompt_tokens": 889068,
+  "cache_hit": 835968,
+  "sample_s": 255.7907874584198,
+  "sim_s": 312.2655665874481,
+  "api_errors": 0,
+  "parse_errors": 0,
+  "actions": 32,
+  "forced": 0,
+  "recovered": 0,
+  "native_steps": 400
+}
