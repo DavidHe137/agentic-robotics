@@ -27,12 +27,14 @@
  "variant": "L0_control",
  "models": {
   "base": null,
-  "oracle_objects": null
+  "oracle_objects": null,
+  "oracle_first": null
  },
  "run": [
-  "oracle_objects"
+  "oracle_first"
  ],
  "variants": {
-  "oracle_objects": "O1_oracle_objects"
+  "oracle_objects": "O1_oracle_objects",
+  "oracle_first": "O2_oracle_first"
  }
 }

@@ -871,10 +871,23 @@ def run_episode(cfg: dict[str, Any], env_args: dict[str, Any], out: Path, fake: 
                     result["_objs"] = []
                     log(f"proposals failed: {exc!r}")
             note = (proposals_text(result["_objs"]) + ("\n" + note if note else ""))
-        if cfg.get("oracle_objects") and calib is not None and ex.get("objects_world"):
-            pos = {k: (calib.base_rot.T @ (np.array(v) - calib.base_pos) * 100).round(1) for k, v in ex["objects_world"].items()}
-            note = ("Object positions (each object's origin, same frame as the tool point, cm): "
-                    + "; ".join(f"{k.replace('_', ' ')}: x={p[0]} y={p[1]} z={p[2]}" for k, p in pos.items()) + ("\n" + note if note else ""))
+        if cfg.get("oracle_objects") and ex.get("objects_world") and (cfg["oracle_objects"] is True or result is first):
+            import loc_prompt
+            pos = loc_prompt.base_frame(ex)
+            head = "Object positions (each object's origin, same frame as the tool point, cm): "
+            if cfg["oracle_objects"] == "first":
+                head = "Object positions at the start (each object's origin, same frame as the tool point, cm): "
+            if cfg["oracle_objects"] == "self":
+                head = "Object positions at the start (your own estimate from the images; each object's origin, same frame as the tool point, cm): "
+                try:
+                    pos = loc_prompt.estimate(model.tinker, model.renderer, model.tok, model.client, state, result["images"][0], result["images"][1],
+                                              list(pos), cfg.get("loc_temperature", 1.0))
+                    log(f"self-localized {pos} truth {loc_prompt.base_frame(ex)}")
+                except Exception as exc:
+                    pos = {}
+                    log(f"self-localize failed: {exc!r}")
+            if pos:
+                note = head + "; ".join(f"{k}: x={p[0]} y={p[1]} z={p[2]}" for k, p in pos.items()) + ("\n" + note if note else "")
         text, uv = prompts.observation_text(cfg, state, ex, calib, result.get("outcome"), note)
         if cfg.get("drop_line") and calib is not None:
             ex_w2p = (result.get("extras") or {}).get("wrist_world_to_pixel")

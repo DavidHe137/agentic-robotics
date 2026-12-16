@@ -151,3 +151,5 @@ add("L11_table_height", "L0_control", scale=True)
 
 # oracle control (2026-12-16): the simulator's object positions as text every turn; separates "cannot perceive" from "cannot act"
 add("O1_oracle_objects", "L0_control", oracle_objects=True)
+add("O2_oracle_first", "L0_control", oracle_objects="first")   # positions once, in the first observation
+add("O3_self_localize", "L0_control", oracle_objects="self")   # the model's own direct estimate, first observation (needs the localize LoRA)
