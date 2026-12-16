@@ -1,0 +1,24 @@
+[05:00:14] {'suite': 'libero_90', 'task_id': 30, 'trial_id': 0} 'put the black bowl on the plate' variant=O1_oracle_objects
+[05:00:14] table_z_cm=-1.200000000000001 eef_px=(np.float64(256.29731305445057), np.float64(122.4060210659956), 0.9527361348386285)
+[05:00:22] r1: prompt 2162 (cached 1024) gen 251 (123 think) 4.2s -> ['stopped'] steps [27] state {'x': 71.7, 'y': -5.5, 'z': 26.2, 'roll': -3.14, 'pitch': 0.09, 'yaw': 0.0} w=7.9 held=[]
+[05:00:31] r2: prompt 3441 (cached 2048) gen 312 (212 think) 4.2s -> ['stopped'] steps [21] state {'x': 71.8, 'y': -5.5, 'z': 4.5, 'roll': -3.14, 'pitch': 0.09, 'yaw': 0.0} w=8.0 held=[]
+[05:00:40] r3: prompt 4781 (cached 3328) gen 139 (51 think) 3.3s -> ['reached'] steps [12] state {'x': 71.8, 'y': -5.5, 'z': 4.5, 'roll': -3.14, 'pitch': 0.09, 'yaw': 0.0} w=0.4 held=[]
+[05:00:53] r4: prompt 5943 (cached 4736) gen 147 (62 think) 3.2s -> ['reached'] steps [17] state {'x': 71.9, 'y': -5.5, 'z': 22.5, 'roll': -3.14, 'pitch': 0.09, 'yaw': 0.0} w=0.1 held=[]
+[05:01:21] r5: prompt 7112 (cached 5888) gen 1616 (1514 think) 18.6s -> ['reached'] steps [19] state {'x': 62.6, 'y': -25.7, 'z': 22.5, 'roll': -3.13, 'pitch': 0.11, 'yaw': 0.0} w=0.1 held=[]
+[05:01:36] r6: prompt 9750 (cached 7040) gen 537 (438 think) 6.8s -> ['reached'] steps [12] state {'x': 62.6, 'y': -25.7, 'z': 22.5, 'roll': -3.13, 'pitch': 0.11, 'yaw': 0.0} w=7.6 held=[]
+[05:01:49] r7: prompt 11309 (cached 9728) gen 103 (18 think) 2.9s -> ['stopped'] steps [22] state {'x': 71.3, 'y': -5.5, 'z': 22.5, 'roll': -3.13, 'pitch': 0.08, 'yaw': 0.0} w=7.9 held=[]
+[05:02:06] r8: prompt 12440 (cached 11264) gen 277 (189 think) 3.8s -> ['reached'] steps [18] state {'x': 71.3, 'y': -5.5, 'z': 3.0, 'roll': -3.13, 'pitch': 0.09, 'yaw': 0.0} w=0.2 held=[]
+[05:02:18] r9: prompt 13739 (cached 12416) gen 105 (18 think) 3.4s -> ['reached'] steps [18] state {'x': 71.3, 'y': -5.5, 'z': 22.0, 'roll': -3.13, 'pitch': 0.09, 'yaw': 0.0} w=0.1 held=[]
+[05:02:35] r10: prompt 14866 (cached 13696) gen 939 (844 think) 7.6s -> ['reached'] steps [12] state {'x': 71.3, 'y': -5.5, 'z': 22.0, 'roll': -3.13, 'pitch': 0.09, 'yaw': 0.0} w=7.6 held=[]
+[05:02:51] r11: prompt 16827 (cached 14848) gen 419 (323 think) 4.8s -> ['stopped'] steps [17] state {'x': 71.7, 'y': -5.6, 'z': 4.2, 'roll': -3.13, 'pitch': 0.09, 'yaw': 0.0} w=7.9 held=[]
+[05:03:03] r12: prompt 18274 (cached 16768) gen 103 (16 think) 3.7s -> ['stopped'] steps [12] state {'x': 71.8, 'y': -5.6, 'z': 4.5, 'roll': -3.13, 'pitch': 0.09, 'yaw': 0.0} w=0.5 held=[]
+[05:03:18] r13: prompt 19406 (cached 18176) gen 300 (213 think) 5.4s -> ['reached'] steps [18] state {'x': 71.9, 'y': -5.6, 'z': 23.4, 'roll': -3.13, 'pitch': 0.1, 'yaw': 0.0} w=0.1 held=[]
+[05:03:45] r14: prompt 20728 (cached 19328) gen 1472 (1369 think) 13.8s -> ['reached'] steps [1] state {'x': 71.9, 'y': -5.6, 'z': 23.4, 'roll': -3.13, 'pitch': 0.1, 'yaw': 0.0} w=0.1 held=[]
+[05:04:44] r15: parse error: no ```json block (gen 8192, malformed)
+[05:05:13] r16: prompt 31522 (cached 23168) gen 2039 (1919 think) 16.4s -> ['reached'] steps [12] state {'x': 71.9, 'y': -5.6, 'z': 23.5, 'roll': -3.13, 'pitch': 0.1, 'yaw': 0.0} w=7.6 held=[]
+[05:05:34] r17: prompt 34583 (cached 31488) gen 1186 (1063 think) 8.6s -> ['reached'] steps [13] state {'x': 71.9, 'y': 7.9, 'z': 22.0, 'roll': -3.13, 'pitch': 0.1, 'yaw': 0.0} w=7.8 held=[]
+[05:05:54] r18: prompt 36790 (cached 34560) gen 797 (682 think) 7.8s -> ['stopped'] steps [8] state {'x': 72.1, 'y': 4.4, 'z': 18.0, 'roll': -3.13, 'pitch': 0.1, 'yaw': 0.01} w=8.0 held=[]
+[05:06:48] r19: parse error: no ```json block (gen 8192, malformed)
+[05:07:37] r20: prompt 46914 (cached 38528) gen 5138 (5020 think) 40.9s -> ['stopped'] steps [14] state {'x': 71.9, 'y': 4.2, 'z': 18.5, 'roll': -3.13, 'pitch': 0.32, 'yaw': 0.01} w=8.2 held=[]
+[05:08:07] r21: prompt 53079 (cached 46848) gen 2779 (2666 think) 21.8s -> ['stopped'] steps [3] state {'x': 71.9, 'y': 4.2, 'z': 18.5, 'roll': -3.13, 'pitch': 0.33, 'yaw': 0.01} w=8.2 held=[]
+[05:08:08] END {'variant': 'O1_oracle_objects', 'env': {'suite': 'libero_90', 'task_id': 30, 'trial_id': 0}, 'instruction': 'put the black bowl on the plate', 'success': False, 'end_reason': 'context', 'wall_s': 491.2, 'rounds': 21, 'gen_tokens': 35043, 'think_tokens': 16740, 'prompt_tokens': 425502, 'cache_hit': 372224, 'sample_s': 293.9218854904175, 'sim_s': 176.29174613952637, 'api_errors': 0, 'parse_errors': 2, 'actions': 19, 'forced': 0, 'recovered': 0, 'native_steps': 276}

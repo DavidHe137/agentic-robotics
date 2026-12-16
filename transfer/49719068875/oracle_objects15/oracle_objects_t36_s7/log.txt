@@ -1,0 +1,12 @@
+[05:00:14] {'suite': 'libero_90', 'task_id': 36, 'trial_id': 0} 'put the white bowl on the plate' variant=O1_oracle_objects
+[05:00:14] table_z_cm=-1.200000000000001 eef_px=(np.float64(248.50027061999305), np.float64(124.79008337884882), 0.9508806729390405)
+[05:00:26] r1: prompt 2136 (cached 0) gen 454 (349 think) 6.7s -> ['reached'] steps [23] state {'x': 63.2, 'y': -24.0, 'z': 27.8, 'roll': -3.13, 'pitch': 0.07, 'yaw': 0.0} w=7.9 held=[]
+[05:00:38] r2: prompt 3587 (cached 2048) gen 301 (201 think) 4.8s -> ['reached'] steps [8] state {'x': 63.7, 'y': -25.7, 'z': 22.0, 'roll': -3.14, 'pitch': 0.07, 'yaw': 0.0} w=8.0 held=[]
+[05:00:50] r3: prompt 4885 (cached 3584) gen 105 (14 think) 3.2s -> ['reached'] steps [11] state {'x': 63.7, 'y': -25.7, 'z': 22.0, 'roll': -3.13, 'pitch': 0.07, 'yaw': 0.0} w=1.0 held=[]
+[05:01:01] r4: prompt 5988 (cached 4864) gen 181 (88 think) 3.6s -> ['reached'] steps [11] state {'x': 63.8, 'y': -25.7, 'z': 32.0, 'roll': -3.13, 'pitch': 0.08, 'yaw': 0.0} w=0.9 held=[]
+[05:01:10] r5: prompt 7167 (cached 5888) gen 386 (288 think) 4.2s -> ['reached'] steps [21] state {'x': 66.3, 'y': -2.3, 'z': 31.9, 'roll': -3.13, 'pitch': 0.08, 'yaw': 0.0} w=0.8 held=[]
+[05:01:22] r6: prompt 8551 (cached 7040) gen 377 (287 think) 4.6s -> ['reached'] steps [23] state {'x': 66.3, 'y': -2.3, 'z': 5.5, 'roll': -3.13, 'pitch': 0.08, 'yaw': 0.0} w=0.8 held=[]
+[05:01:39] r7: prompt 9926 (cached 8448) gen 503 (409 think) 10.8s -> ['reached'] steps [5] state {'x': 66.3, 'y': 0.1, 'z': 8.0, 'roll': -3.14, 'pitch': 0.08, 'yaw': 0.0} w=0.7 held=[]
+[05:01:50] r8: prompt 11426 (cached 9856) gen 185 (92 think) 2.5s -> ['reached'] steps [5] state {'x': 66.2, 'y': 0.1, 'z': 4.1, 'roll': -3.14, 'pitch': 0.08, 'yaw': 0.0} w=0.7 held=[]
+[05:02:06] r9: prompt 12608 (cached 11392) gen 135 (41 think) 3.5s -> ['done'] steps [3] state {'x': 66.2, 'y': 0.1, 'z': 4.1, 'roll': -3.14, 'pitch': 0.07, 'yaw': 0.0} w=1.5 held=[]
+[05:02:09] END {'variant': 'O1_oracle_objects', 'env': {'suite': 'libero_90', 'task_id': 36, 'trial_id': 0}, 'instruction': 'put the white bowl on the plate', 'success': True, 'end_reason': 'success', 'wall_s': 131.9, 'rounds': 9, 'gen_tokens': 2627, 'think_tokens': 1769, 'prompt_tokens': 66274, 'cache_hit': 53120, 'sample_s': 43.90832018852234, 'sim_s': 68.11182737350464, 'api_errors': 0, 'parse_errors': 0, 'actions': 9, 'forced': 0, 'recovered': 0, 'native_steps': 110}
