@@ -1,0 +1,25 @@
+{
+  "variant": "O3_self_localize",
+  "env": {
+    "suite": "libero_90",
+    "task_id": 66,
+    "trial_id": 0
+  },
+  "instruction": "put the red mug on the left plate",
+  "success": false,
+  "end_reason": "max_rounds",
+  "wall_s": 779.6,
+  "rounds": 40,
+  "gen_tokens": 7898,
+  "think_tokens": 4355,
+  "prompt_tokens": 1006673,
+  "cache_hit": 959488,
+  "sample_s": 162.75831079483032,
+  "sim_s": 551.3925251960754,
+  "api_errors": 0,
+  "parse_errors": 0,
+  "actions": 40,
+  "forced": 0,
+  "recovered": 0,
+  "native_steps": 271
+}
