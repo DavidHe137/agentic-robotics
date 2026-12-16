@@ -1,0 +1,12 @@
+[07:14:08] {'suite': 'libero_90', 'task_id': 27, 'trial_id': 0} 'put the wine bottle on the wine rack' variant=O5_oracle_extent_abs
+[07:14:08] table_z_cm=-1.200000000000001 eef_px=(np.float64(245.34402935932496), np.float64(126.22340140005231), 0.9600962585872244)
+[07:14:21] r1: prompt 2385 (cached 1024) gen 358 (248 think) 5.7s -> ['reached'] steps [9] state {'x': 51.2, 'y': 6.5, 'z': 17.5, 'roll': 3.14, 'pitch': 0.06, 'yaw': 0.0} w=7.9 held=[]
+[07:14:35] r2: prompt 3654 (cached 2304) gen 220 (154 think) 2.6s -> ['stopped'] steps [10] state {'x': 52.5, 'y': 6.6, 'z': 10.8, 'roll': -3.14, 'pitch': 0.04, 'yaw': 0.0} w=7.9 held=[]
+[07:15:00] r3: prompt 4791 (cached 3584) gen 1551 (1480 think) 13.9s -> ['stopped'] steps [10] state {'x': 52.8, 'y': 6.6, 'z': 11.3, 'roll': -3.14, 'pitch': 0.04, 'yaw': 0.0} w=1.5 held=['wine_bottle_1']
+[07:15:12] r4: prompt 7260 (cached 4736) gen 148 (82 think) 3.0s -> ['reached'] steps [6] state {'x': 52.8, 'y': 6.6, 'z': 16.3, 'roll': -3.14, 'pitch': 0.04, 'yaw': 0.0} w=1.5 held=['wine_bottle_1']
+[07:15:33] r5: prompt 8320 (cached 7168) gen 668 (602 think) 6.6s -> ['stopped'] steps [22] state {'x': 56.2, 'y': -17.1, 'z': 22.3, 'roll': -3.13, 'pitch': 0.05, 'yaw': 0.0} w=1.7 held=['wine_bottle_1']
+[07:15:52] r6: prompt 9907 (cached 8320) gen 521 (450 think) 13.0s -> ['reached'] steps [13] state {'x': 56.2, 'y': -17.2, 'z': 35.9, 'roll': -3.13, 'pitch': 0.06, 'yaw': 0.0} w=1.5 held=['wine_bottle_1']
+[07:16:13] r7: prompt 11341 (cached 9856) gen 432 (367 think) 6.7s -> ['reached'] steps [11] state {'x': 56.3, 'y': -17.2, 'z': 46.0, 'roll': -3.12, 'pitch': 0.07, 'yaw': 0.0} w=1.5 held=['wine_bottle_1']
+[07:16:27] r8: prompt 12686 (cached 11264) gen 76 (15 think) 2.8s -> ['reached'] steps [13] state {'x': 56.3, 'y': -29.1, 'z': 46.0, 'roll': -3.11, 'pitch': 0.09, 'yaw': 0.01} w=1.5 held=['wine_bottle_1']
+[07:16:40] r9: prompt 13675 (cached 12672) gen 623 (557 think) 7.5s -> ['done'] steps [8] state {'x': 56.3, 'y': -29.0, 'z': 40.0, 'roll': -3.11, 'pitch': 0.08, 'yaw': 0.01} w=1.6 held=[]
+[07:16:43] END {'variant': 'O5_oracle_extent_abs', 'env': {'suite': 'libero_90', 'task_id': 27, 'trial_id': 0}, 'instruction': 'put the wine bottle on the wine rack', 'success': True, 'end_reason': 'success', 'wall_s': 214.1, 'rounds': 9, 'gen_tokens': 4597, 'think_tokens': 3955, 'prompt_tokens': 74019, 'cache_hit': 60928, 'sample_s': 61.97085094451904, 'sim_s': 88.66847467422485, 'api_errors': 0, 'parse_errors': 0, 'actions': 9, 'forced': 0, 'recovered': 0, 'native_steps': 102}

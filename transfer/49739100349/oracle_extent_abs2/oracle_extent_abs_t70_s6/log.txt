@@ -1,0 +1,22 @@
+[07:14:09] {'suite': 'libero_90', 'task_id': 70, 'trial_id': 0} 'put the chocolate pudding to the left of the plate' variant=O5_oracle_extent_abs
+[07:14:09] table_z_cm=None eef_px=(np.float64(254.998967907767), np.float64(155.78527336389507), 0.7132945106535746)
+[07:14:35] r1: prompt 2384 (cached 1024) gen 1138 (1067 think) 11.1s -> ['reached'] steps [19] state {'x': 43.6, 'y': 7.6, 'z': 5.0, 'roll': 3.14, 'pitch': 0.05, 'yaw': 0.0} w=7.9 held=[]
+[07:14:48] r2: prompt 4433 (cached 2304) gen 70 (5 think) 2.0s -> ['reached'] steps [17] state {'x': 43.7, 'y': 7.5, 'z': 5.2, 'roll': 3.14, 'pitch': 0.05, 'yaw': 0.0} w=1.7 held=[]
+[07:15:05] r3: prompt 5415 (cached 4352) gen 85 (19 think) 3.3s -> ['reached'] steps [12] state {'x': 43.6, 'y': 7.5, 'z': 17.8, 'roll': 3.14, 'pitch': 0.05, 'yaw': 0.0} w=0.2 held=[]
+[07:15:19] r4: prompt 6411 (cached 5376) gen 306 (241 think) 4.2s -> ['reached'] steps [21] state {'x': 65.5, 'y': 13.0, 'z': 18.1, 'roll': 3.14, 'pitch': 0.07, 'yaw': 0.0} w=0.1 held=[]
+[07:15:43] r5: prompt 7628 (cached 6400) gen 700 (636 think) 8.0s -> ['reached'] steps [13] state {'x': 65.3, 'y': 13.0, 'z': 4.1, 'roll': 3.14, 'pitch': 0.07, 'yaw': 0.0} w=0.1 held=[]
+[07:15:59] r6: prompt 9239 (cached 7552) gen 1007 (934 think) 9.1s -> ['reached'] steps [21] state {'x': 43.6, 'y': 7.5, 'z': 15.9, 'roll': 3.14, 'pitch': 0.06, 'yaw': 0.0} w=7.8 held=[]
+[07:16:22] r7: prompt 11157 (cached 9216) gen 81 (24 think) 4.6s -> ['reached'] steps [11] state {'x': 43.6, 'y': 7.5, 'z': 5.1, 'roll': 3.14, 'pitch': 0.05, 'yaw': 0.0} w=7.9 held=[]
+[07:16:37] r8: prompt 12149 (cached 11136) gen 59 (3 think) 3.0s -> ['reached'] steps [19] state {'x': 43.7, 'y': 7.5, 'z': 5.1, 'roll': 3.14, 'pitch': 0.05, 'yaw': 0.0} w=1.8 held=[]
+[07:16:50] r9: prompt 13120 (cached 12032) gen 95 (36 think) 3.6s -> ['reached'] steps [13] state {'x': 43.7, 'y': 7.5, 'z': 18.0, 'roll': 3.14, 'pitch': 0.05, 'yaw': 0.0} w=0.2 held=[]
+[07:17:02] r10: prompt 14126 (cached 13056) gen 144 (72 think) 3.3s -> ['reached'] steps [21] state {'x': 65.4, 'y': 13.1, 'z': 18.0, 'roll': 3.13, 'pitch': 0.07, 'yaw': 0.0} w=0.1 held=[]
+[07:17:50] r11: prompt 15181 (cached 14080) gen 5070 (4988 think) 36.3s -> ['reached'] steps [18] state {'x': 47.5, 'y': 7.5, 'z': 5.0, 'roll': 3.13, 'pitch': 0.06, 'yaw': 0.0} w=7.8 held=[]
+[07:17:59] r12: prompt 21162 (cached 15104) gen 80 (21 think) 3.1s -> ['reached'] steps [20] state {'x': 47.7, 'y': 7.5, 'z': 5.2, 'roll': 3.13, 'pitch': 0.06, 'yaw': 0.0} w=1.5 held=[]
+[07:18:16] r13: prompt 22154 (cached 21120) gen 81 (27 think) 4.6s -> ['reached'] steps [12] state {'x': 47.5, 'y': 7.5, 'z': 17.8, 'roll': 3.13, 'pitch': 0.06, 'yaw': 0.0} w=0.2 held=[]
+[07:18:29] r14: prompt 23146 (cached 22144) gen 126 (61 think) 3.1s -> ['reached'] steps [18] state {'x': 65.5, 'y': 13.1, 'z': 18.1, 'roll': 3.13, 'pitch': 0.08, 'yaw': 0.0} w=0.1 held=[]
+[07:18:55] r15: prompt 24183 (cached 23040) gen 2683 (2609 think) 17.5s -> ['reached'] steps [18] state {'x': 47.5, 'y': 7.5, 'z': 3.2, 'roll': 3.13, 'pitch': 0.06, 'yaw': 0.0} w=7.8 held=[]
+[07:19:09] r16: prompt 27777 (cached 24064) gen 77 (19 think) 3.3s -> ['reached'] steps [8] state {'x': 47.5, 'y': 7.5, 'z': 3.2, 'roll': 3.13, 'pitch': 0.06, 'yaw': 0.0} w=4.6 held=['chocolate_pudding_1']
+[07:19:23] r17: prompt 28766 (cached 27776) gen 101 (32 think) 3.4s -> ['reached'] steps [14] state {'x': 47.5, 'y': 7.5, 'z': 17.9, 'roll': 3.13, 'pitch': 0.07, 'yaw': 0.0} w=4.6 held=['chocolate_pudding_1']
+[07:19:37] r18: prompt 29779 (cached 28672) gen 137 (72 think) 3.4s -> ['reached'] steps [19] state {'x': 65.5, 'y': 13.0, 'z': 18.0, 'roll': 3.12, 'pitch': 0.08, 'yaw': 0.0} w=4.6 held=['chocolate_pudding_1']
+[07:19:50] r19: prompt 30828 (cached 29696) gen 183 (120 think) 3.7s -> ['done'] steps [8] state {'x': 65.3, 'y': 13.0, 'z': 8.6, 'roll': 3.12, 'pitch': 0.08, 'yaw': 0.0} w=4.6 held=['chocolate_pudding_1']
+[07:19:52] END {'variant': 'O5_oracle_extent_abs', 'env': {'suite': 'libero_90', 'task_id': 70, 'trial_id': 0}, 'instruction': 'put the chocolate pudding to the left of the plate', 'success': True, 'end_reason': 'success', 'wall_s': 402.6, 'rounds': 19, 'gen_tokens': 12223, 'think_tokens': 10986, 'prompt_tokens': 309038, 'cache_hit': 278144, 'sample_s': 130.69560027122498, 'sim_s': 208.1002390384674, 'api_errors': 0, 'parse_errors': 0, 'actions': 19, 'forced': 0, 'recovered': 0, 'native_steps': 302}

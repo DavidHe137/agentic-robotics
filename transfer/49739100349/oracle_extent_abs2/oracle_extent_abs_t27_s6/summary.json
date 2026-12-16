@@ -1,0 +1,25 @@
+{
+  "variant": "O5_oracle_extent_abs",
+  "env": {
+    "suite": "libero_90",
+    "task_id": 27,
+    "trial_id": 0
+  },
+  "instruction": "put the wine bottle on the wine rack",
+  "success": true,
+  "end_reason": "success",
+  "wall_s": 214.1,
+  "rounds": 9,
+  "gen_tokens": 4597,
+  "think_tokens": 3955,
+  "prompt_tokens": 74019,
+  "cache_hit": 60928,
+  "sample_s": 61.97085094451904,
+  "sim_s": 88.66847467422485,
+  "api_errors": 0,
+  "parse_errors": 0,
+  "actions": 9,
+  "forced": 0,
+  "recovered": 0,
+  "native_steps": 102
+}
