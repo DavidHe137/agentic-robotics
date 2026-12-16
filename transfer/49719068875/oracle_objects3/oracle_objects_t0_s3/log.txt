@@ -1,0 +1,22 @@
+[04:35:17] {'suite': 'libero_90', 'task_id': 0, 'trial_id': 0} 'close the top drawer of the cabinet' variant=O1_oracle_objects
+[04:35:17] table_z_cm=-1.200000000000001 eef_px=(np.float64(264.1477721161299), np.float64(120.02598853330169), 0.9458545449865213)
+[04:35:36] r1: prompt 2184 (cached 1024) gen 1053 (931 think) 9.5s -> ['stopped'] steps [63] state {'x': 55.4, 'y': -8.3, 'z': 21.7, 'roll': 3.14, 'pitch': -0.89, 'yaw': 0.06} w=7.9 held=[]
+[04:36:02] r2: prompt 4286 (cached 2176) gen 1388 (1277 think) 15.3s -> ['stopped'] steps [6] state {'x': 56.1, 'y': -8.5, 'z': 21.2, 'roll': 3.13, 'pitch': -0.88, 'yaw': 0.07} w=8.0 held=[]
+[04:36:19] r3: prompt 6723 (cached 4224) gen 741 (636 think) 7.6s -> ['reached'] steps [11] state {'x': 56.2, 'y': -8.5, 'z': 21.3, 'roll': 3.13, 'pitch': -0.88, 'yaw': 0.07} w=1.5 held=[]
+[04:36:51] r4: prompt 8508 (cached 6656) gen 1591 (1461 think) 24.6s -> ['stopped'] steps [12] state {'x': 49.7, 'y': -8.4, 'z': 22.0, 'roll': 3.13, 'pitch': -0.85, 'yaw': 0.07} w=0.2 held=[]
+[04:37:29] r5: prompt 11148 (cached 8448) gen 2233 (2110 think) 27.5s -> ['stopped'] steps [22] state {'x': 51.0, 'y': -3.4, 'z': 16.7, 'roll': 3.13, 'pitch': -0.77, 'yaw': 0.07} w=7.8 held=[]
+[04:37:48] r6: prompt 14430 (cached 11136) gen 1051 (934 think) 13.0s -> ['stopped'] steps [11] state {'x': 53.6, 'y': -8.1, 'z': 16.6, 'roll': 3.13, 'pitch': -0.76, 'yaw': 0.09} w=6.7 held=[]
+[04:38:13] r7: prompt 16531 (cached 14336) gen 1189 (1083 think) 15.0s -> ['stopped'] steps [12] state {'x': 54.0, 'y': -8.0, 'z': 12.0, 'roll': 3.12, 'pitch': -0.74, 'yaw': 0.08} w=7.8 held=[]
+[04:38:33] r8: prompt 18769 (cached 16512) gen 827 (718 think) 10.7s -> ['stopped'] steps [9] state {'x': 55.6, 'y': -5.6, 'z': 11.9, 'roll': 3.12, 'pitch': -0.75, 'yaw': 0.05} w=7.9 held=[]
+[04:38:47] r9: prompt 20645 (cached 18688) gen 409 (311 think) 4.6s -> ['reached'] steps [13] state {'x': 55.6, 'y': -5.7, 'z': 11.9, 'roll': 3.12, 'pitch': -0.75, 'yaw': 0.05} w=0.4 held=[]
+[04:39:36] r10: prompt 22098 (cached 20608) gen 6833 (6701 think) 38.3s -> ['stopped'] steps [25] state {'x': 52.2, 'y': -4.0, 'z': 14.1, 'roll': -2.96, 'pitch': -0.5, 'yaw': 0.22} w=0.1 held=[]
+[04:39:53] r11: prompt 29980 (cached 22016) gen 752 (659 think) 8.1s -> ['stopped'] steps [12] state {'x': 52.5, 'y': -6.7, 'z': 14.1, 'roll': -2.98, 'pitch': -0.5, 'yaw': 0.2} w=7.6 held=[]
+[04:40:37] r12: prompt 31781 (cached 29952) gen 5093 (4983 think) 34.0s -> ['stopped'] steps [12] state {'x': 52.2, 'y': -10.0, 'z': 13.8, 'roll': -3.02, 'pitch': -0.51, 'yaw': 0.2} w=0.4 held=[]
+[04:40:54] r13: prompt 37924 (cached 31744) gen 393 (290 think) 4.8s -> ['stopped'] steps [4] state {'x': 52.0, 'y': -10.9, 'z': 13.8, 'roll': -3.04, 'pitch': -0.51, 'yaw': 0.2} w=0.2 held=[]
+[04:41:10] r14: prompt 39366 (cached 37888) gen 720 (604 think) 7.8s -> ['stopped'] steps [16] state {'x': 44.3, 'y': -10.6, 'z': 13.1, 'roll': -3.05, 'pitch': -0.53, 'yaw': 0.2} w=0.1 held=[]
+[04:41:33] r15: prompt 41135 (cached 39296) gen 1775 (1661 think) 15.6s -> ['stopped'] steps [20] state {'x': 52.8, 'y': -10.7, 'z': 13.6, 'roll': -3.03, 'pitch': -0.5, 'yaw': 0.19} w=0.1 held=[]
+[04:42:00] r16: prompt 43959 (cached 41088) gen 2778 (2665 think) 16.8s -> ['stopped'] steps [12] state {'x': 53.1, 'y': -10.5, 'z': 13.5, 'roll': -3.04, 'pitch': -0.5, 'yaw': 0.16} w=7.6 held=[]
+[04:42:13] r17: prompt 47786 (cached 43904) gen 506 (396 think) 4.5s -> ['stopped'] steps [18] state {'x': 44.3, 'y': -10.2, 'z': 12.8, 'roll': -3.05, 'pitch': -0.52, 'yaw': 0.16} w=7.9 held=[]
+[04:42:36] r18: prompt 49341 (cached 47744) gen 1913 (1803 think) 16.7s -> ['stopped'] steps [31] state {'x': 54.2, 'y': -8.9, 'z': 12.8, 'roll': -3.0, 'pitch': -0.41, 'yaw': 0.0} w=8.0 held=[]
+[04:43:08] r19: prompt 52303 (cached 49280) gen 3755 (3655 think) 22.9s -> ['stopped'] steps [17] state {'x': 53.6, 'y': -8.9, 'z': 8.3, 'roll': -2.99, 'pitch': -0.42, 'yaw': 0.0} w=8.0 held=[]
+[04:43:08] END {'variant': 'O1_oracle_objects', 'env': {'suite': 'libero_90', 'task_id': 0, 'trial_id': 0}, 'instruction': 'close the top drawer of the cabinet', 'success': False, 'end_reason': 'context', 'wall_s': 488.8, 'rounds': 19, 'gen_tokens': 35000, 'think_tokens': 32878, 'prompt_tokens': 498897, 'cache_hit': 446720, 'sample_s': 297.1905026435852, 'sim_s': 171.4215168952942, 'api_errors': 0, 'parse_errors': 0, 'actions': 19, 'forced': 0, 'recovered': 0, 'native_steps': 326}
