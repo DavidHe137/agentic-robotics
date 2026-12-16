@@ -1,0 +1,25 @@
+{
+  "variant": "O3_self_localize",
+  "env": {
+    "suite": "libero_90",
+    "task_id": 36,
+    "trial_id": 0
+  },
+  "instruction": "put the white bowl on the plate",
+  "success": false,
+  "end_reason": "context",
+  "wall_s": 549.1,
+  "rounds": 31,
+  "gen_tokens": 26086,
+  "think_tokens": 22989,
+  "prompt_tokens": 752716,
+  "cache_hit": 699648,
+  "sample_s": 246.3967354297638,
+  "sim_s": 239.28310894966125,
+  "api_errors": 0,
+  "parse_errors": 0,
+  "actions": 31,
+  "forced": 0,
+  "recovered": 0,
+  "native_steps": 265
+}
