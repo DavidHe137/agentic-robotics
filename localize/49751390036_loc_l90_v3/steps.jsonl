@@ -21,3 +21,4 @@
 {"progress": 968, "of": 1390, "loss": 0.1978, "s_per_batch": 9.0}
 {"progress": 1048, "of": 1390, "loss": 0.2269, "s_per_batch": 10.2}
 {"progress": 1128, "of": 1390, "loss": 0.2245, "s_per_batch": 12.1}
+{"progress": 1208, "of": 1390, "loss": 0.1748, "s_per_batch": 10.5}
