@@ -1,0 +1,2 @@
+{"goals": 1, "group": 2, "steps": 1, "lr": 5e-05, "rank": 32, "parallel": 8, "eval_goals": 1, "eval_samples": 1,
+ "eval_models": ["base", "trained"], "push": "exp/goal-reach-log"}
