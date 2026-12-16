@@ -1,0 +1,25 @@
+{
+  "variant": "O3_self_localize",
+  "env": {
+    "suite": "libero_90",
+    "task_id": 30,
+    "trial_id": 0
+  },
+  "instruction": "put the black bowl on the plate",
+  "success": false,
+  "end_reason": "context",
+  "wall_s": 614.4,
+  "rounds": 21,
+  "gen_tokens": 35964,
+  "think_tokens": 25748,
+  "prompt_tokens": 426222,
+  "cache_hit": 374656,
+  "sample_s": 281.77273631095886,
+  "sim_s": 258.0154149532318,
+  "api_errors": 0,
+  "parse_errors": 1,
+  "actions": 20,
+  "forced": 0,
+  "recovered": 0,
+  "native_steps": 239
+}
