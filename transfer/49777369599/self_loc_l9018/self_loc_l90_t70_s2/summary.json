@@ -1,0 +1,25 @@
+{
+  "variant": "O3_self_localize",
+  "env": {
+    "suite": "libero_90",
+    "task_id": 70,
+    "trial_id": 0
+  },
+  "instruction": "put the chocolate pudding to the left of the plate",
+  "success": true,
+  "end_reason": "success",
+  "wall_s": 162.9,
+  "rounds": 6,
+  "gen_tokens": 3639,
+  "think_tokens": 3021,
+  "prompt_tokens": 35123,
+  "cache_hit": 26496,
+  "sample_s": 37.0115430355072,
+  "sim_s": 65.29931640625,
+  "api_errors": 0,
+  "parse_errors": 0,
+  "actions": 6,
+  "forced": 0,
+  "recovered": 0,
+  "native_steps": 67
+}

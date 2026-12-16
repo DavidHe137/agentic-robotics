@@ -1,0 +1,25 @@
+{
+  "variant": "O3_self_localize",
+  "env": {
+    "suite": "libero_90",
+    "task_id": 56,
+    "trial_id": 0
+  },
+  "instruction": "pick up the butter and put it in the tray",
+  "success": true,
+  "end_reason": "success",
+  "wall_s": 405.6,
+  "rounds": 19,
+  "gen_tokens": 6204,
+  "think_tokens": 4376,
+  "prompt_tokens": 257991,
+  "cache_hit": 233472,
+  "sample_s": 91.50466680526733,
+  "sim_s": 251.20780396461487,
+  "api_errors": 0,
+  "parse_errors": 0,
+  "actions": 19,
+  "forced": 0,
+  "recovered": 0,
+  "native_steps": 290
+}
