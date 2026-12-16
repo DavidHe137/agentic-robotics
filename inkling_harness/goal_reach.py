@@ -24,13 +24,21 @@ SYSTEM = """You control a Franka Panda robot arm with a parallel gripper in a ta
 {frames}
 
 ## TASK
-The first message shows two GOAL images: the same scene from the same two cameras, taken earlier with the robot at a target pose. Move the robot so that it matches the goal images as closely as you can. Only the position of the tool point matters: keep the gripper open and the yaw as it is, and do not touch any object. You have at most {rounds} actions. When you think the robot matches the goal, reply with the single word DONE on the last line instead of an action. Your score is the distance between the tool point and its goal position when you stop.
+{task}
 
 {action}
 """
 
 
+TASK_IMAGE = """The first message shows two GOAL images: the same scene from the same two cameras, taken earlier with the robot at a target pose. Move the robot so that it matches the goal images as closely as you can. Only the position of the tool point matters: keep the gripper open and the yaw as it is, and do not touch any object. You have at most {rounds} actions. When you think the robot matches the goal, reply with the single word DONE on the last line instead of an action. Your score is the distance between the tool point and its goal position when you stop."""
+TASK_COORDS = TASK_IMAGE.replace("The first message shows two GOAL images: the same scene from the same two cameras, taken earlier with the robot at a target pose. Move the robot so that it matches the goal images as closely as you can.", "The first message gives a GOAL: a target position for the tool point, in the same base frame as the state. Move the tool point to it.").replace("When you think the robot matches the goal", "When you think the tool point is at the goal")
+STOP = "You have at most {rounds} actions. When you think the robot matches the goal, reply with the single word DONE on the last line instead of an action. Your score is the distance between the tool point and its goal position when you stop."
+NOSTOP = "The episode ends by itself after exactly {rounds} actions; you cannot end it early. Your score is the distance between the tool point and its goal position after the last action."
+
+
 def episodes(kind="sweep"):
+    if kind.startswith("controls"):
+        return [{**e, **x} for x in ({"spec": "coords"}, {"nodone": True, "rounds": 6}) for e in episodes("groups") if e["sample"] < 2]
     if kind == "groups":
         return [{"suite": suite, "task_id": task, "trial_id": 0, "dist": 10 + 5 * (i // 2 % 2), "dz_sign": 1 - 2 * (i % 2),
                  "seed": 7000 + i, "sample": j} for j in range(8) for i, (suite, task) in enumerate(SCENES)]
@@ -100,19 +108,25 @@ def run_episode(ep, out, model):
     av.resize((256, 256)).save(out / "start_agentview.jpg")
     model = model or FakeModel(goal)
     frames = P.FRAMES.format(scale="").replace(P.WRIST_OLD, P.WRIST_NEW)
-    system = SYSTEM.format(frames=frames, rounds=CFG["max_rounds"], action=P.ACTION_TEXT["delta_json"])
+    rounds = ep.get("rounds", CFG["max_rounds"])
+    task = TASK_COORDS if ep.get("spec") == "coords" else TASK_IMAGE
+    if ep.get("nodone"):
+        assert STOP in task
+        task = task.replace(STOP, NOSTOP)
+    system = SYSTEM.format(frames=frames, task=task.format(rounds=rounds), action=P.ACTION_TEXT["delta_json"])
     (out / "system_prompt.md").write_text(system)
     text, _ = P.observation_text(CFG, first["state"], {}, None, None, "")
-    turns = [{"role": "user", "content": [
+    goal_content = [{"type": "text", "text": f"GOAL: tool point at x={goal[0]:.1f} y={goal[1]:.1f} z={goal[2]:.1f} cm"}] if ep.get("spec") == "coords" else [
         {"type": "text", "text": "GOAL (the robot at the target pose):"},
         {"type": "text", "text": "[goal agentview]"}, {"type": "image", "image": goal_av},
-        {"type": "text", "text": "[goal wrist]"}, {"type": "image", "image": goal_wr},
+        {"type": "text", "text": "[goal wrist]"}, {"type": "image", "image": goal_wr}]
+    turns = [{"role": "user", "content": goal_content + [
         {"type": "text", "text": "NOW:\n" + text},
         {"type": "text", "text": "[agentview]"}, {"type": "image", "image": av},
         {"type": "text", "text": "[wrist]"}, {"type": "image", "image": wr}]}]
     cur, last = start, first
     dists, gen, end, bad = [float(np.linalg.norm(goal - start))], 0, "max_rounds", 0
-    for rnd in range(1, CFG["max_rounds"] + 1):
+    for rnd in range(1, rounds + 1):
         try:
             s = model.sample([{"role": "system", "content": system}] + turns, CFG["effort"], CFG["max_tokens"],
                              CFG["temperature"], print)
@@ -127,7 +141,7 @@ def run_episode(ep, out, model):
         a_content = ([{"type": "thinking", "thinking": s["thinking"]}] if s["thinking"] else []) + [
             {"type": "text", "text": s["text"] or "(no answer)"}]
         lines = [l.strip() for l in (s["text"] or "").strip().splitlines() if l.strip()]
-        if lines and lines[-1].strip("*`. ").upper() == "DONE":
+        if lines and lines[-1].strip("*`. ").upper() == "DONE" and not ep.get("nodone"):
             end = "done"
             open(out / "rounds.jsonl", "a").write(json.dumps(rec) + "\n")
             break
@@ -181,7 +195,7 @@ def run(index, n, out, fake, kind):
     out.mkdir(parents=True, exist_ok=True)
 
     def one(ep):
-        name = f"{ep['suite']}_t{ep['task_id']}_d{ep['dist']}" + (f"_s{ep['sample']}" if "sample" in ep else "")
+        name = f"{ep['suite']}_t{ep['task_id']}_d{ep['dist']}" + (f"_s{ep['sample']}" if "sample" in ep else "") + ep.get("spec", "") + ("nodone" if ep.get("nodone") else "")
         try:
             return run_episode(ep, out / name, model)
         except Exception as exc:
