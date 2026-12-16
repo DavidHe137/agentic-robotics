@@ -1,0 +1,1 @@
+{"config": {"sims": 4, "streams": 32, "effort": 0.5, "temperature": 1.0, "train": ["classic"], "per_task": 16, "n_train": 2000, "eval_per_task": 4, "n_think": 40, "eval_base": true, "lr": 0.0005, "rank": 32, "batch": 8, "epochs": 2, "decay": true, "eval_at": [0.25, 0.5], "seed": 0, "push": "exp/goal-reach-log"}, "model": "thinkingmachines/Inkling-2-Mini:peft:65536:free"}
