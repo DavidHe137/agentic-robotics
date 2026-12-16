@@ -154,3 +154,6 @@ add("O1_oracle_objects", "L0_control", oracle_objects=True)
 add("O2_oracle_first", "L0_control", oracle_objects="first")   # positions once, in the first observation
 add("O3_self_localize", "L0_control", oracle_objects="self")   # the model's own direct estimate, first observation (needs the localize LoRA)
 add("O4_oracle_extent", "O2_oracle_first", oracle_extent=True)  # plus each object's bounding box (size and span), first observation
+add("O5_oracle_extent_abs", "O4_oracle_extent", action_format="abs_json")  # the interface once positions are known: absolute targets
+add("O6_oracle_noise2", "O2_oracle_first", oracle_noise=2.0)   # how accurate must localization be? Gaussian noise per coordinate, cm
+add("O7_oracle_noise5", "O2_oracle_first", oracle_noise=5.0)

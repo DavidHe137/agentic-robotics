@@ -19,7 +19,7 @@ jobs:
       - id: plan
         run: |
           echo "models=$(jq -c '.run' inkling_harness/goal_transfer.json)" >> "$GITHUB_OUTPUT"
-          echo "chunks=$(jq -c '[range(.chunks)]' inkling_harness/goal_transfer.json)" >> "$GITHUB_OUTPUT"
+          echo "chunks=$(jq -c '[range(.only // .chunks)]' inkling_harness/goal_transfer.json)" >> "$GITHUB_OUTPUT"
 
   run:
     needs: plan
@@ -27,7 +27,7 @@ jobs:
     timeout-minutes: 300
     strategy:
       fail-fast: false
-      max-parallel: 6
+      max-parallel: 8
       matrix:
         model: ${{ fromJSON(needs.plan.outputs.models) }}
         chunk: ${{ fromJSON(needs.plan.outputs.chunks) }}

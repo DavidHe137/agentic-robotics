@@ -874,6 +874,8 @@ def run_episode(cfg: dict[str, Any], env_args: dict[str, Any], out: Path, fake: 
         if cfg.get("oracle_objects") and ex.get("objects_world") and (cfg["oracle_objects"] is True or result is first):
             import loc_prompt
             pos = loc_prompt.base_frame(ex)
+            if cfg.get("oracle_noise"):
+                pos = {k: (np.array(v) + np.random.normal(0, cfg["oracle_noise"], 3)).round(1).tolist() for k, v in pos.items()}
             head = "Object positions (each object's origin, same frame as the tool point, cm): "
             if cfg["oracle_objects"] == "first":
                 head = "Object positions at the start (each object's origin, same frame as the tool point, cm): "

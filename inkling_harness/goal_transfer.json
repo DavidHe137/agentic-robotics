@@ -29,14 +29,26 @@
   "base": null,
   "oracle_objects": null,
   "oracle_first": null,
-  "oracle_extent": null
+  "oracle_extent": null,
+  "oracle_extent_abs": null,
+  "oracle_noise2": null,
+  "oracle_noise5": null,
+  "self_base": null
  },
  "run": [
-  "oracle_extent"
+  "oracle_noise5",
+  "oracle_extent_abs",
+  "oracle_noise2",
+  "self_base"
  ],
  "variants": {
   "oracle_objects": "O1_oracle_objects",
   "oracle_first": "O2_oracle_first",
-  "oracle_extent": "O4_oracle_extent"
- }
+  "oracle_extent": "O4_oracle_extent",
+  "oracle_extent_abs": "O5_oracle_extent_abs",
+  "oracle_noise2": "O6_oracle_noise2",
+  "oracle_noise5": "O7_oracle_noise5",
+  "self_base": "O3_self_localize"
+ },
+ "only": 10
 }
