@@ -1,0 +1,7 @@
+[11:09:10] {'suite': 'libero_90', 'task_id': 39, 'trial_id': 0} 'turn off the stove' variant=O3_self_localize
+[11:09:10] table_z_cm=-1.200000000000001 eef_px=(np.float64(256.3037009003227), np.float64(124.20562006984372), 0.9480681453760893)
+[11:09:13] self-localized {'moka pot 1': [60.1, 26.0, 5.4], 'moka pot 2': [67.3, 6.2, 5.4], 'flat stove 1': [46.6, -20.2, -0.7]} truth {'moka pot 1': [60.6, 26.8, 5.4], 'moka pot 2': [68.5, 6.0, 5.4], 'flat stove 1': [46.6, -20.2, -0.7]}
+[11:09:36] r1: prompt 2147 (cached 1024) gen 669 (546 think) 13.5s -> ['reached'] steps [17] state {'x': 44.0, 'y': -19.1, 'z': 7.0, 'roll': -3.14, 'pitch': 0.05, 'yaw': 0.0} w=7.9 held=[]
+[11:09:55] r2: prompt 3728 (cached 2048) gen 202 (101 think) 5.5s -> ['stopped'] steps [14] state {'x': 44.0, 'y': -20.5, 'z': 5.2, 'roll': 3.14, 'pitch': 0.03, 'yaw': -0.01} w=0.5 held=[]
+[11:10:13] r3: prompt 4850 (cached 3712) gen 258 (159 think) 4.3s -> ['done'] steps [22] state {'x': 43.6, 'y': -20.5, 'z': 5.3, 'roll': -3.13, 'pitch': 0.03, 'yaw': -1.09} w=0.2 held=[]
+[11:10:15] END {'variant': 'O3_self_localize', 'env': {'suite': 'libero_90', 'task_id': 39, 'trial_id': 0}, 'instruction': 'turn off the stove', 'success': True, 'end_reason': 'success', 'wall_s': 128.3, 'rounds': 3, 'gen_tokens': 1129, 'think_tokens': 806, 'prompt_tokens': 10725, 'cache_hit': 6784, 'sample_s': 23.273043155670166, 'sim_s': 36.13597083091736, 'api_errors': 0, 'parse_errors': 0, 'actions': 3, 'forced': 0, 'recovered': 0, 'native_steps': 53}
