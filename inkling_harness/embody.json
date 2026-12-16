@@ -21,7 +21,7 @@
  "eval_base": false,
  "lr": 0.0005,
  "rank": 32,
- "batch": 16,
+ "batch": 8,
  "epochs": 1,
  "decay": true,
  "eval_at": [
@@ -32,30 +32,6 @@
  "seed": 0,
  "push": "exp/goal-reach-log",
  "arms": {
-  "sft2k": {},
-  "placebo2k": {
-   "shuffle": true,
-   "reach_samples": 0
-  },
-  "sft500": {
-   "n_train": 500,
-   "reach_samples": 0
-  },
-  "sft5k": {
-   "n_train": 5000,
-   "reach_samples": 0
-  },
-  "sft2k_wrist": {
-   "cams": [
-    "wrist"
-   ],
-   "reach_samples": 0
-  },
-  "sft2k_agentview": {
-   "cams": [
-    "agentview"
-   ],
-   "reach_samples": 0
-  }
+  "sft2k_v2": {}
  }
 }

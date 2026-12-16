@@ -369,14 +369,17 @@ def main():
         if FAKE:
             print("batch", len(batch), batch[0].model_input.length, round(time.time() - t, 1))
             break
-        fb = trainer.forward_backward(batch, loss_fn="cross_entropy")
+        fbs = [trainer.forward_backward([d], loss_fn="cross_entropy") for d in batch]
         op = trainer.optim_step(tinker.AdamParams(learning_rate=C["lr"] * (1 - s / n if C["decay"] else 1), beta1=0.9, beta2=0.95, eps=1e-8))
-        m = fb.result().metrics
+        ms = [f.result(timeout=900).metrics for f in fbs]
+        m = {"loss:sum": sum(x.get("loss:sum", 0) for x in ms)}
         op.result()
         seen = s + len(batch)
         wsum = sum(float(np.sum(d.loss_fn_inputs["weights"].data)) for d in batch)
         log({"train": seen, "loss": round(m.get("loss:sum", 0) / max(1.0, wsum), 4), "tokens": sum(d.model_input.length for d in batch),
              "s": round(time.time() - t, 1)}, "train.jsonl")
+        if (s // B) % 10 == 0:
+            log({"progress": seen, "of": n, "loss": round(m.get("loss:sum", 0) / max(1.0, wsum), 4), "s_per_batch": round(time.time() - t, 1)})
         if seen in evals and seen < n:
             sampler = trainer.save_weights_and_get_sampling_client().result()
             evaluate(sampler, f"n{seen}", sets, False)

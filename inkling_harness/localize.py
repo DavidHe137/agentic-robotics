@@ -170,12 +170,15 @@ def main():
             t = time.time()
             with cf.ThreadPoolExecutor(4) as ex:
                 batch = list(ex.map(datum, order[s:s + B]))
-            fb = trainer.forward_backward(batch, loss_fn="cross_entropy")
+            fbs = [trainer.forward_backward([d], loss_fn="cross_entropy") for d in batch]
             op = trainer.optim_step(tinker.AdamParams(learning_rate=C["lr"] * (1 - s / n if C["decay"] else 1), beta1=0.9, beta2=0.95, eps=1e-8))
-            m = fb.result().metrics
+            ms = [f.result(timeout=900).metrics for f in fbs]
+            m = {"loss:sum": sum(x.get("loss:sum", 0) for x in ms)}
             op.result()
             wsum = sum(float(np.sum(d.loss_fn_inputs["weights"].data)) for d in batch)
             log({"train": s + len(batch), "loss": round(m.get("loss:sum", 0) / max(1.0, wsum), 4), "s": round(time.time() - t, 1)}, "train.jsonl")
+            if (s // B) % 10 == 0:
+                log({"progress": s + len(batch), "of": n, "loss": round(m.get("loss:sum", 0) / max(1.0, wsum), 4), "s_per_batch": round(time.time() - t, 1)})
             if s + len(batch) in evals and s + len(batch) < n:
                 evaluate(trainer.save_weights_and_get_sampling_client().result(), ev, True, f"n{s + len(batch)}/l90eval/direct", mean)
         path = trainer.save_weights_for_sampler(name="final", ttl_seconds=7 * 86400).result().path

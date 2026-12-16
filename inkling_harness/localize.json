@@ -23,12 +23,6 @@
  "seed": 0,
  "push": "exp/goal-reach-log",
  "arms": {
-  "loc_l90": {},
-  "loc_classic": {
-   "train": [
-    "classic"
-   ],
-   "per_task": 16
-  }
+  "loc_l90_v2": {}
  }
 }
