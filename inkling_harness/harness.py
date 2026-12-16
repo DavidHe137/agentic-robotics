@@ -871,6 +871,10 @@ def run_episode(cfg: dict[str, Any], env_args: dict[str, Any], out: Path, fake: 
                     result["_objs"] = []
                     log(f"proposals failed: {exc!r}")
             note = (proposals_text(result["_objs"]) + ("\n" + note if note else ""))
+        if cfg.get("oracle_objects") and calib is not None and ex.get("objects_world"):
+            pos = {k: (calib.base_rot.T @ (np.array(v) - calib.base_pos) * 100).round(1) for k, v in ex["objects_world"].items()}
+            note = ("Object positions (each object's origin, same frame as the tool point, cm): "
+                    + "; ".join(f"{k.replace('_', ' ')}: x={p[0]} y={p[1]} z={p[2]}" for k, p in pos.items()) + ("\n" + note if note else ""))
         text, uv = prompts.observation_text(cfg, state, ex, calib, result.get("outcome"), note)
         if cfg.get("drop_line") and calib is not None:
             ex_w2p = (result.get("extras") or {}).get("wrist_world_to_pixel")

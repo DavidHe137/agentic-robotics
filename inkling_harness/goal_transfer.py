@@ -24,7 +24,7 @@ def main(model_name, index, out):
     from tinker_cookbook import renderers, tokenizer_utils
     m.tok = tokenizer_utils.get_tokenizer(harness.TOKENIZER_MODEL)
     m.renderer = renderers.get_renderer("tml_v0", m.tok)
-    cfg = {**variants.get(C["variant"]), "save_frames": False}
+    cfg = {**variants.get(C.get("variants", {}).get(model_name, C["variant"])), "save_frames": False}
     out = Path(out)
 
     def one(ep):

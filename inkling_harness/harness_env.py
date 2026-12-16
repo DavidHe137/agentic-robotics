@@ -71,6 +71,14 @@ class HarnessLiberoEnv(LiberoEnv):
             except Exception:
                 pass
         extras["held"] = held
+        objects = {}
+        for group in ("objects_dict", "fixtures_dict"):
+            for name in getattr(env, group, {}):
+                try:
+                    objects[name] = np.asarray(sim.data.body_xpos[env.obj_body_id[name]], dtype=float).tolist()
+                except Exception:
+                    pass
+        extras["objects_world"] = objects
         # agentview calibration (world frame), for marker overlays and pixel pointing
         size = self.FRAME_SIZE
         # robosuite.utils.camera_utils' math (that module imports h5py, absent in PEAR's env)
