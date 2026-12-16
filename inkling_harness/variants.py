@@ -153,3 +153,4 @@ add("L11_table_height", "L0_control", scale=True)
 add("O1_oracle_objects", "L0_control", oracle_objects=True)
 add("O2_oracle_first", "L0_control", oracle_objects="first")   # positions once, in the first observation
 add("O3_self_localize", "L0_control", oracle_objects="self")   # the model's own direct estimate, first observation (needs the localize LoRA)
+add("O4_oracle_extent", "O2_oracle_first", oracle_extent=True)  # plus each object's bounding box (size and span), first observation

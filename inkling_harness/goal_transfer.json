@@ -28,13 +28,15 @@
  "models": {
   "base": null,
   "oracle_objects": null,
-  "oracle_first": null
+  "oracle_first": null,
+  "oracle_extent": null
  },
  "run": [
-  "oracle_first"
+  "oracle_extent"
  ],
  "variants": {
   "oracle_objects": "O1_oracle_objects",
-  "oracle_first": "O2_oracle_first"
+  "oracle_first": "O2_oracle_first",
+  "oracle_extent": "O4_oracle_extent"
  }
 }

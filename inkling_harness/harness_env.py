@@ -79,6 +79,34 @@ class HarnessLiberoEnv(LiberoEnv):
                 except Exception:
                     pass
         extras["objects_world"] = objects
+        try:  # axis-aligned extent of each object in the robot's base frame (cm), from its mesh vertices
+            m, bp, br = sim.model, *MotionController._base(scene)
+            root = {}
+            for name in objects:
+                root[int(env.obj_body_id[name])] = name
+            ext = {}
+            for gid in range(m.ngeom):
+                b = int(m.geom_bodyid[gid])
+                while b > 0 and b not in root:
+                    b = int(m.body_parentid[b])
+                if b not in root or int(m.geom_contype[gid]) == 0 and int(m.geom_conaffinity[gid]) == 0 and int(m.geom_group[gid]) == 0:
+                    continue
+                pos, mat = np.asarray(sim.data.geom_xpos[gid]), np.asarray(sim.data.geom_xmat[gid]).reshape(3, 3)
+                mid = int(m.geom_dataid[gid])
+                if mid >= 0:
+                    v = np.asarray(m.mesh_vert[m.mesh_vertadr[mid]:m.mesh_vertadr[mid] + m.mesh_vertnum[mid]])
+                else:
+                    sz = np.asarray(m.geom_size[gid])
+                    r = float(m.geom_rbound[gid])
+                    half = sz if int(m.geom_type[gid]) == 6 else np.array([r, r, r])
+                    v = np.array([[i, j, k] for i in (-1, 1) for j in (-1, 1) for k in (-1, 1)]) * half
+                pts = ((v @ mat.T + pos) - bp) @ br * 100
+                lo, hi = pts.min(0), pts.max(0)
+                n = root[b]
+                ext[n] = [np.minimum(ext[n][0], lo), np.maximum(ext[n][1], hi)] if n in ext else [lo, hi]
+            extras["objects_extent"] = {k: [v[0].round(1).tolist(), v[1].round(1).tolist()] for k, v in ext.items()}
+        except Exception as exc:
+            extras["objects_extent_error"] = repr(exc)[:200]
         # agentview calibration (world frame), for marker overlays and pixel pointing
         size = self.FRAME_SIZE
         # robosuite.utils.camera_utils' math (that module imports h5py, absent in PEAR's env)
