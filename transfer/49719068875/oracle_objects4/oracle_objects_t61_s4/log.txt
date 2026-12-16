@@ -1,0 +1,15 @@
+[04:35:20] {'suite': 'libero_90', 'task_id': 61, 'trial_id': 0} 'pick up the chocolate pudding and put it in the tray' variant=O1_oracle_objects
+[04:35:20] table_z_cm=None eef_px=(np.float64(257.6315599635085), np.float64(150.120949142351), 0.7042917610207311)
+[04:35:25] r1: parse error: 'arm' must give exactly its quantities x, y, z, roll, pitch, yaw (gen 238, stop_sequence)
+[04:35:30] r2: prompt 2538 (cached 2176) gen 93 (18 think) 2.2s -> ['reached'] steps [18] state {'x': 61.7, 'y': -18.3, 'z': 10.0, 'roll': -3.14, 'pitch': 0.07, 'yaw': 0.0} w=7.9 held=[]
+[04:35:41] r3: prompt 3678 (cached 2432) gen 132 (57 think) 2.5s -> ['reached'] steps [6] state {'x': 61.7, 'y': -18.3, 'z': 5.1, 'roll': -3.14, 'pitch': 0.07, 'yaw': 0.0} w=7.9 held=[]
+[04:35:48] r4: prompt 4857 (cached 3584) gen 87 (12 think) 2.3s -> ['reached'] steps [16] state {'x': 61.8, 'y': -18.3, 'z': 5.3, 'roll': -3.14, 'pitch': 0.07, 'yaw': 0.0} w=1.0 held=[]
+[04:35:59] r5: prompt 5992 (cached 4736) gen 96 (21 think) 3.1s -> ['reached'] steps [12] state {'x': 61.8, 'y': -18.3, 'z': 17.2, 'roll': -3.14, 'pitch': 0.07, 'yaw': 0.0} w=0.2 held=[]
+[04:36:14] r6: prompt 7135 (cached 5888) gen 450 (349 think) 5.5s -> ['reached'] steps [37] state {'x': 51.8, 'y': 25.6, 'z': 17.2, 'roll': -3.14, 'pitch': 0.07, 'yaw': 0.0} w=0.1 held=[]
+[04:36:28] r7: prompt 8631 (cached 7040) gen 578 (485 think) 7.2s -> ['reached'] steps [36] state {'x': 61.8, 'y': -18.3, 'z': 17.2, 'roll': -3.14, 'pitch': 0.08, 'yaw': 0.0} w=0.1 held=[]
+[04:36:43] r8: prompt 10256 (cached 8576) gen 647 (543 think) 7.5s -> ['reached'] steps [12] state {'x': 61.8, 'y': -18.3, 'z': 4.3, 'roll': -3.14, 'pitch': 0.08, 'yaw': 0.0} w=7.6 held=[]
+[04:36:54] r9: prompt 11950 (cached 10240) gen 170 (95 think) 3.2s -> ['reached'] steps [8] state {'x': 61.8, 'y': -18.3, 'z': 4.3, 'roll': -3.14, 'pitch': 0.07, 'yaw': 0.0} w=4.6 held=['chocolate_pudding_1']
+[04:37:04] r10: prompt 13168 (cached 11904) gen 100 (25 think) 3.1s -> ['reached'] steps [13] state {'x': 61.8, 'y': -18.3, 'z': 17.3, 'roll': -3.14, 'pitch': 0.08, 'yaw': 0.0} w=4.6 held=['chocolate_pudding_1']
+[04:37:13] r11: prompt 14316 (cached 13056) gen 123 (29 think) 2.5s -> ['reached'] steps [37] state {'x': 51.9, 'y': 25.6, 'z': 17.3, 'roll': -3.14, 'pitch': 0.08, 'yaw': 0.0} w=4.6 held=['chocolate_pudding_1']
+[04:37:22] r12: prompt 15485 (cached 14208) gen 128 (53 think) 2.7s -> ['done'] steps [6] state {'x': 51.8, 'y': 25.6, 'z': 10.6, 'roll': -3.14, 'pitch': 0.08, 'yaw': 0.0} w=4.6 held=['chocolate_pudding_1']
+[04:37:26] END {'variant': 'O1_oracle_objects', 'env': {'suite': 'libero_90', 'task_id': 61, 'trial_id': 0}, 'instruction': 'pick up the chocolate pudding and put it in the tray', 'success': True, 'end_reason': 'success', 'wall_s': 164.6, 'rounds': 12, 'gen_tokens': 2842, 'think_tokens': 1845, 'prompt_tokens': 100198, 'cache_hit': 84864, 'sample_s': 47.52238917350769, 'sim_s': 73.89994025230408, 'api_errors': 0, 'parse_errors': 1, 'actions': 11, 'forced': 0, 'recovered': 0, 'native_steps': 201}
