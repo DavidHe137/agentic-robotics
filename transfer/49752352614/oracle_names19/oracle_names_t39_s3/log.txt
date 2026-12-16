@@ -1,0 +1,43 @@
+[08:54:40] {'suite': 'libero_90', 'task_id': 39, 'trial_id': 0} 'turn off the stove' variant=O8_oracle_names
+[08:54:40] table_z_cm=-1.200000000000001 eef_px=(np.float64(256.3037009003227), np.float64(124.20562006984372), 0.9480681453760893)
+[08:54:57] r1: prompt 2073 (cached 1024) gen 1052 (940 think) 9.6s -> ['reached'] steps [12] state {'x': 41.4, 'y': -12.1, 'z': 18.0, 'roll': -3.14, 'pitch': 0.06, 'yaw': 0.0} w=7.9 held=[]
+[08:55:12] r2: prompt 4037 (cached 2048) gen 429 (335 think) 5.1s -> ['reached'] steps [10] state {'x': 43.4, 'y': -14.1, 'z': 8.1, 'roll': -3.14, 'pitch': 0.05, 'yaw': 0.0} w=7.9 held=[]
+[08:55:25] r3: prompt 5378 (cached 3968) gen 156 (62 think) 3.7s -> ['reached'] steps [12] state {'x': 43.4, 'y': -14.1, 'z': 8.1, 'roll': -3.14, 'pitch': 0.05, 'yaw': 0.0} w=0.4 held=[]
+[08:55:44] r4: prompt 6447 (cached 5376) gen 667 (569 think) 8.2s -> ['reached'] steps [12] state {'x': 41.4, 'y': -17.2, 'z': 8.1, 'roll': -3.14, 'pitch': 0.06, 'yaw': 0.0} w=7.6 held=[]
+[08:55:55] r5: prompt 8026 (cached 6400) gen 228 (137 think) 4.4s -> ['reached'] steps [12] state {'x': 41.4, 'y': -19.2, 'z': 8.1, 'roll': -3.14, 'pitch': 0.06, 'yaw': 0.0} w=0.4 held=[]
+[08:56:14] r6: prompt 9167 (cached 7936) gen 749 (654 think) 9.7s -> ['reached'] steps [12] state {'x': 41.4, 'y': -19.2, 'z': 4.1, 'roll': -3.14, 'pitch': 0.06, 'yaw': 0.0} w=7.6 held=[]
+[08:56:27] r7: prompt 10828 (cached 9088) gen 100 (13 think) 3.4s -> ['reached'] steps [12] state {'x': 41.4, 'y': -19.2, 'z': 4.1, 'roll': -3.14, 'pitch': 0.06, 'yaw': 0.0} w=0.4 held=[]
+[08:56:56] r8: prompt 11841 (cached 10752) gen 1182 (1083 think) 18.9s -> ['stopped'] steps [14] state {'x': 43.2, 'y': -18.9, 'z': 4.1, 'roll': -3.13, 'pitch': 0.09, 'yaw': 0.0} w=5.1 held=[]
+[08:57:12] r9: prompt 13942 (cached 11776) gen 236 (143 think) 7.9s -> ['reached'] steps [7] state {'x': 43.2, 'y': -18.9, 'z': 9.0, 'roll': -3.13, 'pitch': 0.09, 'yaw': 0.0} w=7.7 held=[]
+[08:57:46] r10: prompt 15090 (cached 13824) gen 964 (865 think) 22.5s -> ['stopped'] steps [7] state {'x': 43.1, 'y': -19.9, 'z': 5.3, 'roll': -3.13, 'pitch': 0.08, 'yaw': -0.01} w=6.8 held=[]
+[08:58:03] r11: prompt 16974 (cached 14976) gen 408 (303 think) 8.0s -> ['reached'] steps [29] state {'x': 43.2, 'y': -19.9, 'z': 5.3, 'roll': -3.13, 'pitch': 0.07, 'yaw': 1.55} w=7.9 held=[]
+[08:58:35] r12: prompt 18294 (cached 16896) gen 824 (724 think) 16.4s -> ['reached'] steps [12] state {'x': 43.2, 'y': -19.9, 'z': 5.3, 'roll': -3.13, 'pitch': 0.07, 'yaw': 1.55} w=0.4 held=[]
+[08:58:54] r13: prompt 20031 (cached 18176) gen 265 (165 think) 4.6s -> ['reached'] steps [30] state {'x': 43.1, 'y': -20.0, 'z': 5.3, 'roll': -3.13, 'pitch': 0.07, 'yaw': 0.0} w=7.6 held=[]
+[08:59:11] r14: prompt 21208 (cached 19968) gen 161 (72 think) 3.5s -> ['reached'] steps [12] state {'x': 43.1, 'y': -20.0, 'z': 5.3, 'roll': -3.13, 'pitch': 0.07, 'yaw': 0.0} w=0.4 held=[]
+[08:59:33] r15: prompt 22282 (cached 21120) gen 412 (309 think) 6.0s -> ['reached'] steps [12] state {'x': 44.1, 'y': -20.0, 'z': 5.3, 'roll': -3.13, 'pitch': 0.07, 'yaw': 0.0} w=7.6 held=[]
+[08:59:50] r16: prompt 23606 (cached 22272) gen 117 (33 think) 3.4s -> ['reached'] steps [12] state {'x': 44.1, 'y': -20.0, 'z': 5.3, 'roll': -3.13, 'pitch': 0.07, 'yaw': 0.0} w=0.4 held=[]
+[09:00:12] r17: prompt 24636 (cached 23552) gen 208 (107 think) 4.2s -> ['reached'] steps [12] state {'x': 44.1, 'y': -20.0, 'z': 10.3, 'roll': -3.13, 'pitch': 0.07, 'yaw': 0.0} w=7.6 held=[]
+[09:00:17] r18: parse error: no ```json block (gen 146, stop_sequence)
+[09:00:38] r19: prompt 25994 (cached 25728) gen 539 (464 think) 5.6s -> ['reached'] steps [1] state {'x': 44.1, 'y': -20.0, 'z': 10.3, 'roll': -3.13, 'pitch': 0.07, 'yaw': 0.0} w=7.7 held=[]
+[09:01:13] r20: prompt 27445 (cached 25984) gen 1494 (1419 think) 18.2s -> ['reached'] steps [1] state {'x': 44.1, 'y': -20.0, 'z': 10.3, 'roll': -3.13, 'pitch': 0.07, 'yaw': 0.0} w=7.7 held=[]
+[09:01:31] r21: prompt 29851 (cached 27392) gen 602 (527 think) 9.5s -> ['reached'] steps [1] state {'x': 44.1, 'y': -20.0, 'z': 10.3, 'roll': -3.13, 'pitch': 0.07, 'yaw': 0.0} w=7.8 held=[]
+[09:01:45] r22: prompt 31365 (cached 29824) gen 255 (156 think) 5.0s -> ['reached'] steps [6] state {'x': 44.1, 'y': -20.0, 'z': 5.9, 'roll': -3.13, 'pitch': 0.07, 'yaw': 0.0} w=7.8 held=[]
+[09:02:08] r23: prompt 32532 (cached 31360) gen 98 (21 think) 3.3s -> ['reached'] steps [12] state {'x': 44.1, 'y': -20.0, 'z': 5.9, 'roll': -3.13, 'pitch': 0.07, 'yaw': 0.0} w=0.4 held=[]
+[09:02:30] r24: prompt 33543 (cached 32512) gen 115 (40 think) 2.9s -> ['reached'] steps [1] state {'x': 44.1, 'y': -20.0, 'z': 5.9, 'roll': -3.13, 'pitch': 0.07, 'yaw': 0.0} w=0.3 held=[]
+[09:02:57] r25: prompt 34571 (cached 33536) gen 114 (21 think) 4.3s -> ['reached'] steps [12] state {'x': 44.1, 'y': -20.0, 'z': 10.9, 'roll': -3.13, 'pitch': 0.07, 'yaw': 0.0} w=7.6 held=[]
+[09:03:19] r26: prompt 35597 (cached 34560) gen 90 (15 think) 3.4s -> ['reached'] steps [1] state {'x': 44.1, 'y': -20.0, 'z': 10.9, 'roll': -3.13, 'pitch': 0.07, 'yaw': 0.0} w=7.7 held=[]
+[09:03:23] r27: parse error: no ```json block (gen 68, stop_sequence)
+[09:03:51] r28: prompt 36759 (cached 36480) gen 728 (625 think) 7.0s -> ['reached'] steps [9] state {'x': 44.1, 'y': -20.0, 'z': 2.4, 'roll': -3.13, 'pitch': 0.06, 'yaw': 0.0} w=7.8 held=[]
+[09:04:14] r29: prompt 38399 (cached 36736) gen 84 (7 think) 4.0s -> ['reached'] steps [10] state {'x': 44.0, 'y': -20.3, 'z': 2.4, 'roll': -3.13, 'pitch': 0.06, 'yaw': 0.0} w=3.5 held=[]
+[09:04:38] r30: prompt 39396 (cached 38272) gen 141 (49 think) 4.8s -> ['reached'] steps [8] state {'x': 44.0, 'y': -20.3, 'z': 8.3, 'roll': -3.13, 'pitch': 0.06, 'yaw': 0.0} w=0.6 held=[]
+[09:05:04] r31: prompt 40450 (cached 39296) gen 216 (121 think) 3.8s -> ['reached'] steps [12] state {'x': 44.0, 'y': -20.3, 'z': 13.3, 'roll': -3.13, 'pitch': 0.06, 'yaw': 0.0} w=7.6 held=[]
+[09:05:24] r32: prompt 41578 (cached 40448) gen 83 (8 think) 3.8s -> ['reached'] steps [1] state {'x': 44.0, 'y': -20.3, 'z': 13.3, 'roll': -3.13, 'pitch': 0.06, 'yaw': 0.0} w=7.7 held=[]
+[09:05:49] r33: prompt 42573 (cached 41472) gen 174 (99 think) 4.4s -> ['reached'] steps [1] state {'x': 44.0, 'y': -20.3, 'z': 13.3, 'roll': -3.13, 'pitch': 0.06, 'yaw': 0.0} w=7.7 held=[]
+[09:06:11] r34: prompt 43659 (cached 42496) gen 260 (185 think) 4.1s -> ['reached'] steps [1] state {'x': 44.0, 'y': -20.3, 'z': 13.3, 'roll': -3.13, 'pitch': 0.06, 'yaw': 0.0} w=7.8 held=[]
+[09:06:14] r35: parse error: no ```json block (gen 59, stop_sequence)
+[09:06:42] r36: prompt 44982 (cached 44800) gen 599 (500 think) 6.8s -> ['reached'] steps [19] state {'x': 44.0, 'y': 0.0, 'z': 26.0, 'roll': -3.13, 'pitch': 0.06, 'yaw': 0.0} w=7.9 held=[]
+[09:07:18] r37: prompt 46492 (cached 44928) gen 137 (62 think) 9.5s -> ['reached'] steps [1] state {'x': 44.0, 'y': 0.0, 'z': 26.0, 'roll': -3.13, 'pitch': 0.06, 'yaw': 0.0} w=7.9 held=[]
+[09:07:23] r38: parse error: no ```json block (gen 159, stop_sequence)
+[09:07:45] r39: prompt 47791 (cached 47488) gen 225 (150 think) 3.9s -> ['reached'] steps [1] state {'x': 44.0, 'y': 0.0, 'z': 26.0, 'roll': -3.13, 'pitch': 0.06, 'yaw': 0.0} w=7.9 held=[]
+[09:08:09] r40: prompt 48927 (cached 47744) gen 291 (216 think) 5.2s -> ['reached'] steps [1] state {'x': 44.0, 'y': 0.0, 'z': 26.0, 'roll': -3.13, 'pitch': 0.06, 'yaw': 0.0} w=7.9 held=[]
+[09:08:16] END {'variant': 'O8_oracle_names', 'env': {'suite': 'libero_90', 'task_id': 39, 'trial_id': 0}, 'instruction': 'turn off the stove', 'success': False, 'end_reason': 'max_rounds', 'wall_s': 869.5, 'rounds': 40, 'gen_tokens': 14835, 'think_tokens': 11532, 'prompt_tokens': 1110490, 'cache_hit': 1060480, 'sample_s': 264.3587906360626, 'sim_s': 533.0545566082001, 'api_errors': 0, 'parse_errors': 4, 'actions': 36, 'forced': 0, 'recovered': 0, 'native_steps': 328}
