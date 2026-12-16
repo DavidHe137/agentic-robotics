@@ -1,0 +1,25 @@
+{
+  "variant": "O3_self_localize",
+  "env": {
+    "suite": "libero_90",
+    "task_id": 0,
+    "trial_id": 0
+  },
+  "instruction": "close the top drawer of the cabinet",
+  "success": false,
+  "end_reason": "max_rounds",
+  "wall_s": 615.3,
+  "rounds": 40,
+  "gen_tokens": 8759,
+  "think_tokens": 5197,
+  "prompt_tokens": 1021976,
+  "cache_hit": 974592,
+  "sample_s": 169.86434125900269,
+  "sim_s": 383.16252160072327,
+  "api_errors": 0,
+  "parse_errors": 1,
+  "actions": 39,
+  "forced": 0,
+  "recovered": 0,
+  "native_steps": 213
+}
