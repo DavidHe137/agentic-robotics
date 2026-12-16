@@ -1,0 +1,324 @@
+{"config": {"cams": ["agentview", "wrist"], "effort": 0.5, "temperature": 1.0, "sims": 4, "streams": 32, "trials": 1, "frames": 3, "eval_frames": 3, "n_train": 32, "n_eval": 16, "n_closed": 4, "moves": 4, "n_think": 4, "n_think_closed": 2, "think_evals": true, "reach_samples": 0, "eval_base": true, "lr": 0.0005, "rank": 32, "batch": 16, "epochs": 1, "decay": true, "eval_at": [0.5], "seed": 0, "push": "exp/goal-reach-log"}, "model": "thinkingmachines/Inkling-2-Mini:peft:65536:free"}
+{"frames": {"heldout": 59, "l90": 30, "train": 59}, "gen_s": 251}
+To https://github.com/DavidHe137/agentic-robotics
+ ! [rejected]        HEAD -> exp/goal-reach-log (fetch first)
+error: failed to push some refs to 'https://github.com/DavidHe137/agentic-robotics'
+hint: Updates were rejected because the remote contains work that you do not
+hint: have locally. This is usually caused by another repository pushing to
+hint: the same ref. If you want to integrate the remote changes, use
+hint: 'git pull' before pushing again.
+hint: See the 'Note about fast-forwards' in 'git push --help' for details.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 9392a28e-adea-5e27-8af9-3cca95787d4f:train:0 is paused. Reason: concurrent training clients rate limit hit.
+{"eval": "base/heldout/direct", "kind": "openloop", "direct": true, "n": 16, "parse_fail": 10, "sign_x": 0.077, "mae_x": 5.51, "gain_x": 0.123, "corr_x": 0.264, "sign_y": 0.071, "mae_y": 4.25, "gain_y": 0.103, "corr_y": 0.313, "sign_z": 0.0, "mae_z": 6.31, "gain_z": -0.12, "corr_z": -0.191, "d_start": 10.44, "d_after": 10.94, "d_after_median": 10.06, "closed": -0.038, "within2": 0.0, "gen_tokens": 118}
+To https://github.com/DavidHe137/agentic-robotics
+ ! [rejected]        HEAD -> exp/goal-reach-log (fetch first)
+error: failed to push some refs to 'https://github.com/DavidHe137/agentic-robotics'
+hint: Updates were rejected because the remote contains work that you do not
+hint: have locally. This is usually caused by another repository pushing to
+hint: the same ref. If you want to integrate the remote changes, use
+hint: 'git pull' before pushing again.
+hint: See the 'Note about fast-forwards' in 'git push --help' for details.
+{"eval": "base/l90/direct", "kind": "openloop", "direct": true, "n": 8, "parse_fail": 6, "sign_x": 0.0, "mae_x": 4.2, "gain_x": -0.101, "corr_x": -0.084, "sign_y": 0.0, "mae_y": 4.39, "gain_y": -0.057, "corr_y": -0.31, "sign_z": 0.0, "mae_z": 5.94, "gain_z": -0.526, "corr_z": -0.659, "d_start": 7.47, "d_after": 9.15, "d_after_median": 5.03, "closed": -0.128, "within2": 0.125, "gen_tokens": 117}
+{"eval": "base/train/direct", "kind": "openloop", "direct": true, "n": 8, "parse_fail": 8, "sign_x": 0.0, "mae_x": 3.89, "gain_x": 0.0, "corr_x": 0.0, "sign_y": 0.0, "mae_y": 8.38, "gain_y": 0.0, "corr_y": 0.0, "sign_z": 0.0, "mae_z": 4.83, "gain_z": 0.0, "corr_z": 0.0, "d_start": 10.98, "d_after": 10.98, "d_after_median": 13.66, "closed": 0.0, "within2": 0.0, "gen_tokens": 120}
+{"eval": "base/heldout/think", "kind": "openloop", "direct": false, "n": 4, "parse_fail": 1, "sign_x": 0.25, "mae_x": 7.55, "gain_x": 0.021, "corr_x": 0.575, "sign_y": 0.5, "mae_y": 3.72, "gain_y": 0.524, "corr_y": 0.926, "sign_z": 0.333, "mae_z": 6.53, "gain_z": 0.472, "corr_z": 0.67, "d_start": 13.76, "d_after": 11.68, "d_after_median": 12.42, "closed": -0.079, "within2": 0.0, "gen_tokens": 3556}
+{"eval": "base/heldout/direct", "kind": "closedloop", "direct": true, "n": 4, "d_by_move": [13.65, 13.65, 13.65, 13.65, 13.65], "d_median_by_move": [14.16, 14.16, 14.16, 14.16, 14.16], "within2_by_move": [0.0, 0.0, 0.0, 0.0, 0.0], "closed": 0.0, "gen_tokens": 467}
+{"eval": "base/heldout/think", "kind": "closedloop", "direct": false, "n": 2, "d_by_move": [15.62, 8.03, 8.25, 10.42, 8.31], "d_median_by_move": [15.62, 8.03, 8.25, 10.42, 8.31], "within2_by_move": [0.0, 0.0, 0.0, 0.0, 0.0], "closed": 0.32, "gen_tokens": 10787}
+To https://github.com/DavidHe137/agentic-robotics
+ ! [rejected]          HEAD -> exp/goal-reach-log (fetch first)
+error: failed to push some refs to 'https://github.com/DavidHe137/agentic-robotics'
+hint: Updates were rejected because the remote contains work that you do not
+hint: have locally. This is usually caused by another repository pushing to
+hint: the same ref. If you want to integrate the remote changes, use
+hint: 'git pull' before pushing again.
+hint: See the 'Note about fast-forwards' in 'git push --help' for details.
+{"eval": "n16/heldout/direct", "kind": "openloop", "direct": true, "n": 16, "parse_fail": 0, "sign_x": 0.308, "mae_x": 7.53, "gain_x": 0.046, "corr_x": 0.057, "sign_y": 0.286, "mae_y": 4.44, "gain_y": 0.477, "corr_y": 0.585, "sign_z": 0.364, "mae_z": 9.56, "gain_z": 0.239, "corr_z": 0.437, "d_start": 10.44, "d_after": 14.7, "d_after_median": 15.72, "closed": -0.635, "within2": 0.0, "gen_tokens": 75}
+{"checkpoint": "tinker://9392a28e-adea-5e27-8af9-3cca95787d4f:train:0/sampler_weights/final", "seen": 32}
+To https://github.com/DavidHe137/agentic-robotics
+ ! [rejected]          HEAD -> exp/goal-reach-log (fetch first)
+error: failed to push some refs to 'https://github.com/DavidHe137/agentic-robotics'
+hint: Updates were rejected because the remote contains work that you do not
+hint: have locally. This is usually caused by another repository pushing to
+hint: the same ref. If you want to integrate the remote changes, use
+hint: 'git pull' before pushing again.
+hint: See the 'Note about fast-forwards' in 'git push --help' for details.
+To https://github.com/DavidHe137/agentic-robotics
+ ! [remote rejected]   HEAD -> exp/goal-reach-log (cannot lock ref 'refs/heads/exp/goal-reach-log': is at 571c32017278187c474b8c95f958363a70bca845 but expected 9a4580d7073d08a337fe9fc5643b931088b83c4b)
+error: failed to push some refs to 'https://github.com/DavidHe137/agentic-robotics'
+{"eval": "trained/heldout/direct", "kind": "openloop", "direct": true, "n": 16, "parse_fail": 0, "sign_x": 0.769, "mae_x": 4.38, "gain_x": 0.478, "corr_x": 0.69, "sign_y": 0.571, "mae_y": 5.96, "gain_y": 0.159, "corr_y": 0.151, "sign_z": 0.545, "mae_z": 6.86, "gain_z": 0.142, "corr_z": 0.353, "d_start": 10.44, "d_after": 11.59, "d_after_median": 11.01, "closed": -0.399, "within2": 0.0, "gen_tokens": 76}
+To https://github.com/DavidHe137/agentic-robotics
+ ! [rejected]          HEAD -> exp/goal-reach-log (fetch first)
+error: failed to push some refs to 'https://github.com/DavidHe137/agentic-robotics'
+hint: Updates were rejected because the remote contains work that you do not
+hint: have locally. This is usually caused by another repository pushing to
+hint: the same ref. If you want to integrate the remote changes, use
+hint: 'git pull' before pushing again.
+hint: See the 'Note about fast-forwards' in 'git push --help' for details.
+To https://github.com/DavidHe137/agentic-robotics
+ ! [rejected]          HEAD -> exp/goal-reach-log (fetch first)
+error: failed to push some refs to 'https://github.com/DavidHe137/agentic-robotics'
+hint: Updates were rejected because the remote contains work that you do not
+hint: have locally. This is usually caused by another repository pushing to
+hint: the same ref. If you want to integrate the remote changes, use
+hint: 'git pull' before pushing again.
+hint: See the 'Note about fast-forwards' in 'git push --help' for details.
+{"eval": "trained/l90/direct", "kind": "openloop", "direct": true, "n": 8, "parse_fail": 0, "sign_x": 0.4, "mae_x": 3.48, "gain_x": 0.175, "corr_x": 0.304, "sign_y": 0.4, "mae_y": 4.89, "gain_y": 0.117, "corr_y": 0.128, "sign_z": 0.5, "mae_z": 3.43, "gain_z": 0.248, "corr_z": 0.445, "d_start": 7.47, "d_after": 7.88, "d_after_median": 7.95, "closed": -0.15, "within2": 0.125, "gen_tokens": 75}
+To https://github.com/DavidHe137/agentic-robotics
+ ! [rejected]          HEAD -> exp/goal-reach-log (fetch first)
+error: failed to push some refs to 'https://github.com/DavidHe137/agentic-robotics'
+hint: Updates were rejected because the remote contains work that you do not
+hint: have locally. This is usually caused by another repository pushing to
+hint: the same ref. If you want to integrate the remote changes, use
+hint: 'git pull' before pushing again.
+hint: See the 'Note about fast-forwards' in 'git push --help' for details.
+To https://github.com/DavidHe137/agentic-robotics
+ ! [remote rejected]   HEAD -> exp/goal-reach-log (cannot lock ref 'refs/heads/exp/goal-reach-log': is at 1ba860e9941436de966257b4bc818623718ffd95 but expected f52f04f7fda4d1df3757181f319f6827d24035ba)
+error: failed to push some refs to 'https://github.com/DavidHe137/agentic-robotics'
+{"eval": "trained/train/direct", "kind": "openloop", "direct": true, "n": 8, "parse_fail": 0, "sign_x": 0.5, "mae_x": 5.95, "gain_x": 0.463, "corr_x": 0.278, "sign_y": 0.667, "mae_y": 5.91, "gain_y": 0.386, "corr_y": 0.59, "sign_z": 0.2, "mae_z": 11.46, "gain_z": -0.7, "corr_z": -0.405, "d_start": 10.98, "d_after": 15.03, "d_after_median": 12.97, "closed": -1.01, "within2": 0.0, "gen_tokens": 76}
+To https://github.com/DavidHe137/agentic-robotics
+ ! [rejected]          HEAD -> exp/goal-reach-log (fetch first)
+error: failed to push some refs to 'https://github.com/DavidHe137/agentic-robotics'
+hint: Updates were rejected because the remote contains work that you do not
+hint: have locally. This is usually caused by another repository pushing to
+hint: the same ref. If you want to integrate the remote changes, use
+hint: 'git pull' before pushing again.
+hint: See the 'Note about fast-forwards' in 'git push --help' for details.
+To https://github.com/DavidHe137/agentic-robotics
+ ! [rejected]          HEAD -> exp/goal-reach-log (fetch first)
+error: failed to push some refs to 'https://github.com/DavidHe137/agentic-robotics'
+hint: Updates were rejected because the remote contains work that you do not
+hint: have locally. This is usually caused by another repository pushing to
+hint: the same ref. If you want to integrate the remote changes, use
+hint: 'git pull' before pushing again.
+hint: See the 'Note about fast-forwards' in 'git push --help' for details.
+{"eval": "trained/heldout/think", "kind": "openloop", "direct": false, "n": 4, "parse_fail": 0, "sign_x": 1.0, "mae_x": 4.27, "gain_x": 0.414, "corr_x": 0.881, "sign_y": 0.75, "mae_y": 5.7, "gain_y": 0.41, "corr_y": 0.803, "sign_z": 0.667, "mae_z": 3.57, "gain_z": 0.576, "corr_z": 0.924, "d_start": 13.76, "d_after": 8.27, "d_after_median": 9.14, "closed": 0.45, "within2": 0.25, "gen_tokens": 3978}
+To https://github.com/DavidHe137/agentic-robotics
+ ! [rejected]          HEAD -> exp/goal-reach-log (fetch first)
+error: failed to push some refs to 'https://github.com/DavidHe137/agentic-robotics'
+hint: Updates were rejected because the remote contains work that you do not
+hint: have locally. This is usually caused by another repository pushing to
+hint: the same ref. If you want to integrate the remote changes, use
+hint: 'git pull' before pushing again.
+hint: See the 'Note about fast-forwards' in 'git push --help' for details.
+{"eval": "trained/heldout/direct", "kind": "closedloop", "direct": true, "n": 4, "d_by_move": [13.65, 13.5, 20.98, 25.97, 31.28], "d_median_by_move": [14.16, 14.45, 22.1, 25.31, 34.79], "within2_by_move": [0.0, 0.0, 0.0, 0.0, 0.0], "closed": -2.518, "gen_tokens": 304}
+{"eval": "trained/heldout/think", "kind": "closedloop", "direct": false, "n": 2, "d_by_move": [15.62, 10.59, 10.36, 13.42, 6.94], "d_median_by_move": [15.62, 10.59, 10.36, 13.42, 6.94], "within2_by_move": [0.0, 0.0, 0.0, 0.0, 0.0], "closed": 0.464, "gen_tokens": 13436}
+To https://github.com/DavidHe137/agentic-robotics
+ ! [rejected]          HEAD -> exp/goal-reach-log (fetch first)
+error: failed to push some refs to 'https://github.com/DavidHe137/agentic-robotics'
+hint: Updates were rejected because the remote contains work that you do not
+hint: have locally. This is usually caused by another repository pushing to
+hint: the same ref. If you want to integrate the remote changes, use
+hint: 'git pull' before pushing again.
+hint: See the 'Note about fast-forwards' in 'git push --help' for details.
+{"done": true, "wall_s": 14628}
