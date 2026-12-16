@@ -1,0 +1,63 @@
+{"goals": 1, "group": 2, "steps": 1, "lr": 5e-05, "rank": 32, "parallel": 8, "eval_goals": 1, "eval_samples": 1, "eval_models": ["base", "trained"], "push": "exp/goal-reach-log", "model": "thinkingmachines/Inkling-2-Mini:peft:65536:free", "cfg": {"prompt": "guided", "proprio": true, "agent_size": 1024, "effort": 0.5, "max_tokens": 8192, "temperature": 1.0, "max_rounds": 10, "action_format": "delta_json"}}
+fatal: pathspec '*.jsonl' did not match any files
+000 r1: reached dist 8.1 cm (gen 3303)
+000 r2: reached dist 8.8 cm (gen 1081)
+000 r3: reached dist 5.4 cm (gen 1712)
+000 r4: reached dist 2.7 cm (gen 2377)
+000 r5: reached dist 2.4 cm (gen 655)
+000 r6: reached dist 1.1 cm (gen 796)
+{"model": "base", "suite": "libero_object", "task_id": 8, "trial_id": 0, "dist": 10, "dz_sign": 1, "seed": 880655899, "sample": 0, "goal_outcome": "reached", "start": [44.2, -1.0, 25.6], "goal": [51.9, -4.8, 30.8], "final": [51.2, -5.0, 30.0], "d_start": 10.04, "d_final": 1.08, "d_min": 1.08, "success": true, "end": "done", "moves": 6, "gen_tokens": 10504, "wall_s": 119.5}
+To https://github.com/DavidHe137/agentic-robotics
+ ! [rejected]        HEAD -> exp/goal-reach-log (fetch first)
+error: failed to push some refs to 'https://github.com/DavidHe137/agentic-robotics'
+hint: Updates were rejected because the remote contains work that you do not
+hint: have locally. This is usually caused by another repository pushing to
+hint: the same ref. If you want to integrate the remote changes, use
+hint: 'git pull' before pushing again.
+hint: See the 'Note about fast-forwards' in 'git push --help' for details.
+To https://github.com/DavidHe137/agentic-robotics
+ ! [remote rejected] HEAD -> exp/goal-reach-log (cannot lock ref 'refs/heads/exp/goal-reach-log': is at 4755238bba279a321a0a14eb92862c85962cd881 but expected dabab22aeba4365cae4ab7a73b2f338ea9bd884b)
+error: failed to push some refs to 'https://github.com/DavidHe137/agentic-robotics'
+{"eval": "base", "n": 1, "success": 1, "mean_reward": 0.8924302788844621, "mean_d_final": 1.08, "gen_tokens": 10504}
+To https://github.com/DavidHe137/agentic-robotics
+ ! [rejected]        HEAD -> exp/goal-reach-log (fetch first)
+error: failed to push some refs to 'https://github.com/DavidHe137/agentic-robotics'
+hint: Updates were rejected because the remote contains work that you do not
+hint: have locally. This is usually caused by another repository pushing to
+hint: the same ref. If you want to integrate the remote changes, use
+hint: 'git pull' before pushing again.
+hint: See the 'Note about fast-forwards' in 'git push --help' for details.
+001 r1: reached dist 10.1 cm (gen 1731)
+001 r2: reached dist 3.5 cm (gen 1230)
+000 r1: reached dist 10.4 cm (gen 4048)
+000 r2: reached dist 9.2 cm (gen 956)
+001 r3: reached dist 2.5 cm (gen 947)
+000 r3: reached dist 9.1 cm (gen 913)
+001 r4: reached dist 3.4 cm (gen 924)
+000 r4: reached dist 8.6 cm (gen 479)
+001 r5: reached dist 1.9 cm (gen 526)
+000 r5: reached dist 8.8 cm (gen 712)
+000 r6: reached dist 9.3 cm (gen 614)
+000 r7: reached dist 7.5 cm (gen 598)
+000 r8: reached dist 6.7 cm (gen 900)
+{"step": 0, "suite": "libero_spatial", "task_id": 3, "trial_id": 0, "dist": 15, "dz_sign": 1, "seed": 43469773, "sample": 0, "goal_outcome": "reached", "start": [45.4, -0.8, 26.2], "goal": [43.5, -14.2, 32.7], "final": [37.0, -12.5, 32.1], "d_start": 15.01, "d_final": 6.75, "d_min": 6.75, "success": false, "end": "done", "moves": 8, "gen_tokens": 10049, "wall_s": 140.0}
+To https://github.com/DavidHe137/agentic-robotics
+ ! [rejected]        HEAD -> exp/goal-reach-log (fetch first)
+error: failed to push some refs to 'https://github.com/DavidHe137/agentic-robotics'
+hint: Updates were rejected because the remote contains work that you do not
+hint: have locally. This is usually caused by another repository pushing to
+hint: the same ref. If you want to integrate the remote changes, use
+hint: 'git pull' before pushing again.
+hint: See the 'Note about fast-forwards' in 'git push --help' for details.
+{"step": 0, "suite": "libero_spatial", "task_id": 3, "trial_id": 0, "dist": 15, "dz_sign": 1, "seed": 43469773, "sample": 1, "goal_outcome": "reached", "start": [45.4, -0.8, 26.2], "goal": [43.5, -14.2, 32.7], "final": [44.5, -14.6, 31.1], "d_start": 15.01, "d_final": 1.93, "d_min": 1.93, "success": true, "end": "done", "moves": 5, "gen_tokens": 5730, "wall_s": 92.5}
+{"step": 0, "mean_reward": 0.7108594270486341, "group_means": [0.7108594270486341], "group_spread": [0.32111925383077955], "success": 1, "n": 2, "mean_d_final": 4.34, "datums": 2, "train_tokens": 32383, "gen_tokens": 15779, "rollout_s": 140, "train_s": 38, "billing": {}}
+{"checkpoint": "tinker://cbba32a4-339b-5989-b13e-c7571d422721:train:0/sampler_weights/final"}
+000 r1: reached dist 6.9 cm (gen 2627)
+000 r2: reached dist 5.3 cm (gen 1214)
+000 r3: reached dist 3.7 cm (gen 688)
+000 r4: reached dist 3.0 cm (gen 542)
+000 r5: reached dist 2.5 cm (gen 595)
+000 r6: reached dist 4.5 cm (gen 1536)
+{"model": "trained", "suite": "libero_object", "task_id": 8, "trial_id": 0, "dist": 10, "dz_sign": 1, "seed": 880655899, "sample": 0, "goal_outcome": "reached", "start": [44.2, -1.0, 25.6], "goal": [51.9, -4.8, 30.8], "final": [52.6, -5.8, 26.5], "d_start": 10.04, "d_final": 4.47, "d_min": 2.52, "success": false, "end": "done", "moves": 6, "gen_tokens": 7831, "wall_s": 108.1}
+{"eval": "trained", "n": 1, "success": 0, "mean_reward": 0.5547808764940239, "mean_d_final": 4.47, "gen_tokens": 7831}
+{"done": true, "billing": {}}
