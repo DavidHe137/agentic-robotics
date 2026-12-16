@@ -1,0 +1,21 @@
+[08:24:13] {'suite': 'libero_90', 'task_id': 20, 'trial_id': 0} 'turn on the stove' variant=O8_oracle_names
+[08:24:13] table_z_cm=-1.200000000000001 eef_px=(np.float64(254.34204410154672), np.float64(119.11852546793189), 0.9394514856843665)
+[08:24:35] r1: prompt 2076 (cached 1024) gen 1624 (1511 think) 13.7s -> ['reached'] steps [14] state {'x': 32.7, 'y': 12.1, 'z': 15.1, 'roll': -3.13, 'pitch': 0.05, 'yaw': 0.0} w=7.9 held=[]
+[08:24:50] r2: prompt 4611 (cached 2048) gen 132 (40 think) 3.3s -> ['reached'] steps [12] state {'x': 32.7, 'y': 12.1, 'z': 9.1, 'roll': -3.13, 'pitch': 0.05, 'yaw': 0.0} w=0.4 held=[]
+[08:25:07] r3: prompt 5655 (cached 4608) gen 528 (428 think) 6.1s -> ['reached'] steps [12] state {'x': 36.7, 'y': 16.1, 'z': 9.1, 'roll': -3.13, 'pitch': 0.05, 'yaw': 0.0} w=7.6 held=[]
+[08:25:25] r4: prompt 7094 (cached 5632) gen 196 (108 think) 8.3s -> ['reached'] steps [12] state {'x': 38.7, 'y': 16.1, 'z': 7.1, 'roll': -3.14, 'pitch': 0.05, 'yaw': 0.0} w=0.4 held=[]
+[08:25:43] r5: prompt 8202 (cached 7040) gen 555 (467 think) 5.4s -> ['reached'] steps [7] state {'x': 43.7, 'y': 20.0, 'z': 7.1, 'roll': -3.14, 'pitch': 0.06, 'yaw': 0.0} w=0.2 held=[]
+[08:25:59] r6: prompt 9668 (cached 8192) gen 185 (83 think) 4.3s -> ['reached'] steps [26] state {'x': 43.7, 'y': 20.0, 'z': 7.1, 'roll': -3.13, 'pitch': 0.05, 'yaw': -1.49} w=0.1 held=[]
+[08:26:18] r7: prompt 10765 (cached 9600) gen 451 (352 think) 3.9s -> ['reached'] steps [26] state {'x': 43.7, 'y': 20.1, 'z': 17.1, 'roll': -3.13, 'pitch': 0.05, 'yaw': -0.01} w=7.9 held=[]
+[08:26:43] r8: prompt 12128 (cached 10752) gen 944 (833 think) 11.8s -> ['reached'] steps [12] state {'x': 46.7, 'y': 20.1, 'z': 11.1, 'roll': -3.13, 'pitch': 0.05, 'yaw': -0.01} w=0.4 held=[]
+[08:27:02] r9: prompt 13985 (cached 12032) gen 156 (60 think) 4.5s -> ['reached'] steps [26] state {'x': 46.7, 'y': 20.0, 'z': 11.1, 'roll': -3.13, 'pitch': 0.05, 'yaw': -1.5} w=0.1 held=[]
+[08:27:21] r10: prompt 15053 (cached 13952) gen 215 (124 think) 4.1s -> ['reached'] steps [26] state {'x': 46.7, 'y': 20.1, 'z': 21.1, 'roll': -3.13, 'pitch': 0.05, 'yaw': -0.01} w=7.9 held=[]
+[08:27:43] r11: prompt 16180 (cached 14976) gen 979 (870 think) 7.6s -> ['reached'] steps [12] state {'x': 51.7, 'y': 20.1, 'z': 12.1, 'roll': -3.13, 'pitch': 0.04, 'yaw': -0.01} w=0.4 held=[]
+[08:27:57] r12: prompt 18072 (cached 16128) gen 239 (147 think) 3.9s -> ['reached'] steps [26] state {'x': 51.7, 'y': 20.0, 'z': 12.1, 'roll': -3.13, 'pitch': 0.04, 'yaw': -1.5} w=0.1 held=[]
+[08:28:20] r13: prompt 19223 (cached 18048) gen 161 (71 think) 3.0s -> ['reached'] steps [26] state {'x': 51.7, 'y': 20.1, 'z': 24.1, 'roll': -3.13, 'pitch': 0.04, 'yaw': -0.01} w=7.9 held=[]
+[08:28:45] r14: prompt 20296 (cached 19200) gen 612 (510 think) 5.3s -> ['reached'] steps [12] state {'x': 51.7, 'y': 20.1, 'z': 16.1, 'roll': -3.13, 'pitch': 0.04, 'yaw': -0.01} w=0.4 held=[]
+[08:29:08] r15: prompt 21821 (cached 20224) gen 417 (329 think) 4.2s -> ['reached'] steps [26] state {'x': 51.7, 'y': 20.0, 'z': 16.1, 'roll': -3.13, 'pitch': 0.04, 'yaw': -1.5} w=0.1 held=[]
+[08:29:41] r16: prompt 23150 (cached 21760) gen 741 (642 think) 10.1s -> ['reached'] steps [26] state {'x': 51.7, 'y': 20.0, 'z': 26.1, 'roll': -3.12, 'pitch': 0.04, 'yaw': -0.01} w=7.9 held=[]
+[08:30:07] r17: prompt 24803 (cached 23040) gen 587 (488 think) 6.6s -> ['reached'] steps [12] state {'x': 51.7, 'y': 20.0, 'z': 20.1, 'roll': -3.12, 'pitch': 0.04, 'yaw': -0.01} w=0.4 held=[]
+[08:30:41] r18: prompt 26303 (cached 24704) gen 1652 (1567 think) 16.1s -> ['budget'] steps [87] state {'x': 50.8, 'y': -21.3, 'z': 19.6, 'roll': -3.14, 'pitch': 0.06, 'yaw': -2.67} w=0.1 held=[]
+[08:30:46] END {'variant': 'O8_oracle_names', 'env': {'suite': 'libero_90', 'task_id': 20, 'trial_id': 0}, 'instruction': 'turn on the stove', 'success': False, 'end_reason': 'budget', 'wall_s': 454.3, 'rounds': 18, 'gen_tokens': 10374, 'think_tokens': 8630, 'prompt_tokens': 259085, 'cache_hit': 232960, 'sample_s': 122.31428575515747, 'sim_s': 261.70667481422424, 'api_errors': 0, 'parse_errors': 0, 'actions': 18, 'forced': 0, 'recovered': 0, 'native_steps': 400}
