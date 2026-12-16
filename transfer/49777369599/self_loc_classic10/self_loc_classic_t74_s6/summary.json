@@ -1,0 +1,25 @@
+{
+  "variant": "O3_self_localize",
+  "env": {
+    "suite": "libero_90",
+    "task_id": 74,
+    "trial_id": 0
+  },
+  "instruction": "pick up the book and place it in the right compartment of the caddy",
+  "success": false,
+  "end_reason": "context",
+  "wall_s": 622.1,
+  "rounds": 36,
+  "gen_tokens": 22850,
+  "think_tokens": 19524,
+  "prompt_tokens": 941215,
+  "cache_hit": 885376,
+  "sample_s": 258.2311737537384,
+  "sim_s": 291.76014947891235,
+  "api_errors": 0,
+  "parse_errors": 0,
+  "actions": 36,
+  "forced": 0,
+  "recovered": 0,
+  "native_steps": 373
+}
