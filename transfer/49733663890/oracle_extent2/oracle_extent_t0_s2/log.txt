@@ -1,0 +1,12 @@
+[06:21:06] {'suite': 'libero_90', 'task_id': 0, 'trial_id': 0} 'close the top drawer of the cabinet' variant=O4_oracle_extent
+[06:21:06] table_z_cm=-1.200000000000001 eef_px=(np.float64(264.1477721161299), np.float64(120.02598853330169), 0.9458545449865213)
+[06:21:17] r1: parse error: no ```json block (gen 1447, stop_sequence)
+[06:21:26] r2: prompt 4011 (cached 2432) gen 183 (87 think) 2.3s -> ['reached'] steps [15] state {'x': 51.0, 'y': -3.1, 'z': 10.1, 'roll': 3.14, 'pitch': 0.05, 'yaw': 0.0} w=7.9 held=[]
+[06:21:52] r3: prompt 5103 (cached 3968) gen 2569 (2454 think) 17.6s -> ['stopped'] steps [6] state {'x': 51.4, 'y': -5.9, 'z': 9.3, 'roll': -3.14, 'pitch': 0.05, 'yaw': -0.02} w=7.9 held=[]
+[06:22:17] r4: prompt 8591 (cached 4992) gen 1635 (1516 think) 17.5s -> ['stopped'] steps [8] state {'x': 51.3, 'y': -10.3, 'z': 10.3, 'roll': -3.14, 'pitch': 0.06, 'yaw': -0.02} w=7.9 held=[]
+[06:22:37] r5: prompt 11145 (cached 8576) gen 1192 (1090 think) 13.6s -> ['stopped'] steps [8] state {'x': 51.6, 'y': -10.9, 'z': 7.5, 'roll': -3.14, 'pitch': 0.04, 'yaw': -0.03} w=8.0 held=[]
+[06:22:50] r6: prompt 13256 (cached 11136) gen 691 (589 think) 7.2s -> ['stopped'] steps [4] state {'x': 51.5, 'y': -11.6, 'z': 7.5, 'roll': -3.13, 'pitch': 0.05, 'yaw': -0.04} w=8.0 held=[]
+[06:23:19] r7: prompt 14866 (cached 13184) gen 2205 (2078 think) 20.6s -> ['stopped'] steps [48] state {'x': 44.9, 'y': -12.2, 'z': 7.3, 'roll': -3.11, 'pitch': 0.04, 'yaw': 1.51} w=8.0 held=[]
+[06:23:56] r8: prompt 17989 (cached 14848) gen 4234 (4128 think) 27.5s -> ['stopped'] steps [54] state {'x': 45.2, 'y': -10.7, 'z': 19.8, 'roll': -2.73, 'pitch': 1.39, 'yaw': 0.22} w=8.0 held=[]
+[06:24:08] r9: prompt 23141 (cached 17920) gen 508 (403 think) 5.6s -> ['done'] steps [3] state {'x': 45.9, 'y': -9.7, 'z': 18.9, 'roll': -2.84, 'pitch': 1.35, 'yaw': -0.04} w=8.0 held=[]
+[06:24:09] END {'variant': 'O4_oracle_extent', 'env': {'suite': 'libero_90', 'task_id': 0, 'trial_id': 0}, 'instruction': 'close the top drawer of the cabinet', 'success': True, 'end_reason': 'success', 'wall_s': 199.4, 'rounds': 9, 'gen_tokens': 14664, 'think_tokens': 13711, 'prompt_tokens': 100574, 'cache_hit': 78080, 'sample_s': 122.53070902824402, 'sim_s': 58.679707527160645, 'api_errors': 0, 'parse_errors': 1, 'actions': 8, 'forced': 0, 'recovered': 0, 'native_steps': 146}
