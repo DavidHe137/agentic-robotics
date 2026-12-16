@@ -1,0 +1,13 @@
+[07:27:38] {'suite': 'libero_90', 'task_id': 20, 'trial_id': 0} 'turn on the stove' variant=O6_oracle_noise2
+[07:27:38] table_z_cm=-1.200000000000001 eef_px=(np.float64(254.34204410154672), np.float64(119.11852546793189), 0.9394514856843665)
+[07:27:58] r1: prompt 2145 (cached 1024) gen 860 (748 think) 8.6s -> ['reached'] steps [16] state {'x': 40.7, 'y': 17.0, 'z': 13.1, 'roll': 3.14, 'pitch': 0.06, 'yaw': 0.0} w=7.9 held=[]
+[07:28:11] r2: prompt 3916 (cached 2048) gen 195 (95 think) 3.4s -> ['stopped'] steps [10] state {'x': 40.7, 'y': 17.8, 'z': 5.2, 'roll': 3.14, 'pitch': 0.03, 'yaw': 0.02} w=7.1 held=[]
+[07:28:27] r3: prompt 5028 (cached 3840) gen 150 (55 think) 3.4s -> ['reached'] steps [15] state {'x': 40.7, 'y': 17.9, 'z': 5.2, 'roll': 3.14, 'pitch': 0.03, 'yaw': 0.02} w=0.7 held=[]
+[07:28:45] r4: prompt 6090 (cached 4992) gen 303 (199 think) 4.6s -> ['reached'] steps [23] state {'x': 40.7, 'y': 17.9, 'z': 5.3, 'roll': -3.13, 'pitch': 0.03, 'yaw': 1.22} w=0.1 held=[]
+[07:29:04] r5: prompt 7304 (cached 6016) gen 518 (419 think) 6.0s -> ['reached'] steps [12] state {'x': 40.7, 'y': 17.9, 'z': 13.3, 'roll': -3.13, 'pitch': 0.03, 'yaw': 1.22} w=7.6 held=[]
+[07:29:21] r6: prompt 8733 (cached 7296) gen 213 (107 think) 3.8s -> ['reached'] steps [1] state {'x': 40.7, 'y': 17.9, 'z': 13.3, 'roll': -3.13, 'pitch': 0.03, 'yaw': 1.22} w=7.7 held=[]
+[07:29:40] r7: prompt 9857 (cached 8704) gen 607 (488 think) 7.1s -> ['reached'] steps [22] state {'x': 40.7, 'y': 17.9, 'z': 16.3, 'roll': -3.13, 'pitch': 0.03, 'yaw': 0.0} w=7.9 held=[]
+[07:29:58] r8: prompt 11375 (cached 9856) gen 155 (63 think) 3.3s -> ['reached'] steps [8] state {'x': 40.7, 'y': 17.9, 'z': 8.4, 'roll': -3.13, 'pitch': 0.03, 'yaw': 0.0} w=7.9 held=[]
+[07:30:17] r9: prompt 12441 (cached 11264) gen 130 (33 think) 3.2s -> ['reached'] steps [5] state {'x': 40.6, 'y': 18.0, 'z': 4.9, 'roll': -3.14, 'pitch': 0.02, 'yaw': 0.0} w=7.9 held=[]
+[07:30:35] r10: prompt 13482 (cached 12416) gen 512 (419 think) 6.9s -> ['done'] steps [29] state {'x': 40.5, 'y': 18.4, 'z': 4.9, 'roll': -3.14, 'pitch': 0.02, 'yaw': 0.01} w=1.0 held=[]
+[07:30:39] END {'variant': 'O6_oracle_noise2', 'env': {'suite': 'libero_90', 'task_id': 20, 'trial_id': 0}, 'instruction': 'turn on the stove', 'success': True, 'end_reason': 'success', 'wall_s': 240.4, 'rounds': 10, 'gen_tokens': 3643, 'think_tokens': 2626, 'prompt_tokens': 80371, 'cache_hit': 67456, 'sample_s': 50.253276348114014, 'sim_s': 126.05524444580078, 'api_errors': 0, 'parse_errors': 0, 'actions': 10, 'forced': 0, 'recovered': 0, 'native_steps': 141}
