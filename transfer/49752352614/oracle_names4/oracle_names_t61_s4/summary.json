@@ -1,0 +1,25 @@
+{
+  "variant": "O8_oracle_names",
+  "env": {
+    "suite": "libero_90",
+    "task_id": 61,
+    "trial_id": 0
+  },
+  "instruction": "pick up the chocolate pudding and put it in the tray",
+  "success": false,
+  "end_reason": "budget",
+  "wall_s": 880.8,
+  "rounds": 28,
+  "gen_tokens": 21443,
+  "think_tokens": 18921,
+  "prompt_tokens": 692838,
+  "cache_hit": 643968,
+  "sample_s": 253.81259989738464,
+  "sim_s": 555.4947648048401,
+  "api_errors": 0,
+  "parse_errors": 0,
+  "actions": 28,
+  "forced": 0,
+  "recovered": 0,
+  "native_steps": 400
+}
