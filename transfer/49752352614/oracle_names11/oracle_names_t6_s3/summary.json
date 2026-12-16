@@ -1,0 +1,25 @@
+{
+  "variant": "O8_oracle_names",
+  "env": {
+    "suite": "libero_90",
+    "task_id": 6,
+    "trial_id": 0
+  },
+  "instruction": "open the bottom drawer of the cabinet",
+  "success": false,
+  "end_reason": "context",
+  "wall_s": 547.0,
+  "rounds": 27,
+  "gen_tokens": 30780,
+  "think_tokens": 28161,
+  "prompt_tokens": 737589,
+  "cache_hit": 683776,
+  "sample_s": 258.70527958869934,
+  "sim_s": 231.11455416679382,
+  "api_errors": 0,
+  "parse_errors": 0,
+  "actions": 27,
+  "forced": 0,
+  "recovered": 0,
+  "native_steps": 317
+}

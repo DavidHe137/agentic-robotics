@@ -1,0 +1,25 @@
+{
+  "variant": "O8_oracle_names",
+  "env": {
+    "suite": "libero_90",
+    "task_id": 74,
+    "trial_id": 0
+  },
+  "instruction": "pick up the book and place it in the right compartment of the caddy",
+  "success": true,
+  "end_reason": "success",
+  "wall_s": 410.3,
+  "rounds": 25,
+  "gen_tokens": 12194,
+  "think_tokens": 9955,
+  "prompt_tokens": 498536,
+  "cache_hit": 462592,
+  "sample_s": 154.47869277000427,
+  "sim_s": 194.038419008255,
+  "api_errors": 0,
+  "parse_errors": 0,
+  "actions": 25,
+  "forced": 0,
+  "recovered": 0,
+  "native_steps": 306
+}

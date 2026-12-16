@@ -1,0 +1,25 @@
+{
+  "variant": "O8_oracle_names",
+  "env": {
+    "suite": "libero_90",
+    "task_id": 66,
+    "trial_id": 0
+  },
+  "instruction": "put the red mug on the left plate",
+  "success": false,
+  "end_reason": "budget",
+  "wall_s": 637.6,
+  "rounds": 32,
+  "gen_tokens": 21231,
+  "think_tokens": 18274,
+  "prompt_tokens": 794266,
+  "cache_hit": 742656,
+  "sample_s": 251.3109221458435,
+  "sim_s": 330.4615857601166,
+  "api_errors": 0,
+  "parse_errors": 1,
+  "actions": 31,
+  "forced": 0,
+  "recovered": 0,
+  "native_steps": 400
+}
