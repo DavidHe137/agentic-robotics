@@ -1,0 +1,25 @@
+{
+  "variant": "O1_oracle_objects",
+  "env": {
+    "suite": "libero_90",
+    "task_id": 85,
+    "trial_id": 0
+  },
+  "instruction": "pick up the white mug and place it to the left of the caddy",
+  "success": false,
+  "end_reason": "budget",
+  "wall_s": 477.0,
+  "rounds": 28,
+  "gen_tokens": 11672,
+  "think_tokens": 9008,
+  "prompt_tokens": 563376,
+  "cache_hit": 522240,
+  "sample_s": 140.53833293914795,
+  "sim_s": 292.3880307674408,
+  "api_errors": 0,
+  "parse_errors": 0,
+  "actions": 28,
+  "forced": 0,
+  "recovered": 0,
+  "native_steps": 400
+}
