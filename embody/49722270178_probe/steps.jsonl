@@ -3,3 +3,4 @@
 {"probe": "ridge on 24x24 gray agentview+wrist -> tool xyz", "lambda": 1.0, "test": "heldout", "n_train": 235, "n": 118, "mae_xyz": [5.88, 2.87, 3.79], "mae_predict_mean": [4.42, 4.97, 3.75], "corr_xyz": [0.214, 0.801, 0.399]}
 {"probe": "ridge on 24x24 gray agentview+wrist -> tool xyz", "lambda": 1.0, "test": "l90", "n_train": 235, "n": 58, "mae_xyz": [7.19, 4.25, 5.05], "mae_predict_mean": [4.32, 5.15, 3.44], "corr_xyz": [0.279, 0.733, 0.352]}
 {"probe": "ridge on 24x24 gray agentview+wrist -> tool xyz", "lambda": 10.0, "test": "heldout", "n_train": 235, "n": 118, "mae_xyz": [4.92, 2.59, 3.55], "mae_predict_mean": [4.42, 4.97, 3.75], "corr_xyz": [0.23, 0.823, 0.351]}
+{"probe": "ridge on 24x24 gray agentview+wrist -> tool xyz", "lambda": 10.0, "test": "l90", "n_train": 235, "n": 58, "mae_xyz": [6.13, 3.55, 4.86], "mae_predict_mean": [4.32, 5.15, 3.44], "corr_xyz": [0.272, 0.683, 0.232]}
