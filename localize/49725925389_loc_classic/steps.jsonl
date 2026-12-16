@@ -3,3 +3,4 @@
 {"eval": "base/l90eval/think", "direct": false, "frames": 40, "objects": 152, "missing": 0, "mae_xyz": [16.05, 6.0, 5.12], "bias_xyz": [-15.2, 0.07, 4.71], "median_3d": 17.49, "within3": 0.007, "within5": 0.033, "predict_mean_mae_xyz": [8.87, 16.91, 2.64], "predict_mean_median_3d": 23.95, "gen_tokens": 3448}
 {"eval": "base/l90eval/direct", "direct": true, "frames": 80, "objects": 316, "missing": 3, "mae_xyz": [16.79, 12.68, 5.95], "bias_xyz": [-12.87, 1.03, 5.42], "median_3d": 21.96, "within3": 0.003, "within5": 0.013, "predict_mean_mae_xyz": [10.12, 15.56, 2.65], "predict_mean_median_3d": 21.68, "gen_tokens": 100}
 {"trainer": "requested"}
+{"trainer": "ready", "waited_s": 2}
