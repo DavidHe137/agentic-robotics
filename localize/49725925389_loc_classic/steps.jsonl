@@ -6,3 +6,4 @@
 {"trainer": "ready", "waited_s": 2}
 {"eval": "n312/l90eval/direct", "direct": true, "frames": 80, "objects": 316, "missing": 0, "mae_xyz": [9.59, 4.9, 1.59], "bias_xyz": [-0.06, -0.78, 0.34], "median_3d": 9.64, "within3": 0.092, "within5": 0.218, "predict_mean_mae_xyz": [10.12, 15.56, 2.65], "predict_mean_median_3d": 21.68, "gen_tokens": 101}
 {"eval": "n632/l90eval/direct", "direct": true, "frames": 80, "objects": 316, "missing": 5, "mae_xyz": [6.87, 3.25, 0.55], "bias_xyz": [0.55, 0.02, -0.25], "median_3d": 7.2, "within3": 0.241, "within5": 0.347, "predict_mean_mae_xyz": [10.12, 15.56, 2.65], "predict_mean_median_3d": 21.68, "gen_tokens": 101}
+{"checkpoint": "tinker://0604b766-2b94-5c97-be72-aedf3caa25c0:train:0/sampler_weights/final", "seen": 1274}
