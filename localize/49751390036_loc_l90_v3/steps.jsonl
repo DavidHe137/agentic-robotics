@@ -9,3 +9,4 @@
 {"progress": 168, "of": 1390, "loss": 0.376, "s_per_batch": 13.5}
 {"progress": 248, "of": 1390, "loss": 0.3402, "s_per_batch": 12.1}
 {"progress": 328, "of": 1390, "loss": 0.3458, "s_per_batch": 11.3}
+{"eval": "n344/l90eval/direct", "direct": true, "frames": 80, "objects": 316, "missing": 0, "mae_xyz": [3.59, 2.15, 0.7], "bias_xyz": [0.52, 0.18, 0.2], "median_3d": 3.57, "within3": 0.434, "within5": 0.655, "predict_mean_mae_xyz": [10.37, 15.51, 2.52], "predict_mean_median_3d": 21.91, "gen_tokens": 101}
