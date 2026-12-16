@@ -1,0 +1,21 @@
+[05:22:39] {'suite': 'libero_90', 'task_id': 61, 'trial_id': 0} 'pick up the chocolate pudding and put it in the tray' variant=O2_oracle_first
+[05:22:39] table_z_cm=None eef_px=(np.float64(257.6315599635085), np.float64(150.120949142351), 0.7042917610207311)
+[05:22:50] r1: prompt 2195 (cached 1024) gen 280 (146 think) 4.3s -> ['reached'] steps [21] state {'x': 61.4, 'y': -18.1, 'z': 27.0, 'roll': -3.14, 'pitch': 0.06, 'yaw': 0.0} w=7.9 held=[]
+[05:23:02] r2: prompt 3387 (cached 2176) gen 131 (44 think) 3.0s -> ['reached'] steps [18] state {'x': 61.4, 'y': -18.1, 'z': 7.1, 'roll': 3.14, 'pitch': 0.05, 'yaw': 0.0} w=8.0 held=[]
+[05:23:15] r3: prompt 4430 (cached 3328) gen 97 (10 think) 3.4s -> ['reached'] steps [12] state {'x': 61.4, 'y': -18.1, 'z': 7.1, 'roll': -3.14, 'pitch': 0.05, 'yaw': 0.0} w=0.4 held=[]
+[05:23:26] r4: prompt 5440 (cached 4352) gen 92 (9 think) 3.1s -> ['reached'] steps [14] state {'x': 61.4, 'y': -18.1, 'z': 22.0, 'roll': -3.14, 'pitch': 0.06, 'yaw': 0.0} w=0.1 held=[]
+[05:23:43] r5: prompt 6444 (cached 5376) gen 609 (517 think) 8.9s -> ['reached'] steps [38] state {'x': 51.5, 'y': 26.5, 'z': 22.0, 'roll': 3.14, 'pitch': 0.06, 'yaw': 0.0} w=0.1 held=[]
+[05:23:58] r6: prompt 7964 (cached 6400) gen 980 (856 think) 5.9s -> ['reached'] steps [37] state {'x': 61.4, 'y': -18.1, 'z': 22.0, 'roll': 3.14, 'pitch': 0.07, 'yaw': 0.0} w=0.1 held=[]
+[05:24:12] r7: prompt 9856 (cached 7936) gen 173 (82 think) 3.5s -> ['reached'] steps [15] state {'x': 61.4, 'y': -18.1, 'z': 6.1, 'roll': 3.14, 'pitch': 0.06, 'yaw': 0.0} w=7.8 held=[]
+[05:24:22] r8: prompt 10941 (cached 9856) gen 97 (11 think) 3.4s -> ['reached'] steps [12] state {'x': 61.4, 'y': -18.1, 'z': 6.1, 'roll': 3.14, 'pitch': 0.06, 'yaw': 0.0} w=0.4 held=[]
+[05:24:33] r9: prompt 11951 (cached 10880) gen 101 (12 think) 4.3s -> ['reached'] steps [14] state {'x': 61.4, 'y': -18.1, 'z': 21.0, 'roll': -3.14, 'pitch': 0.07, 'yaw': 0.0} w=0.1 held=[]
+[05:24:55] r10: prompt 12964 (cached 11904) gen 920 (813 think) 12.9s -> ['reached'] steps [38] state {'x': 51.6, 'y': 26.5, 'z': 21.0, 'roll': 3.14, 'pitch': 0.07, 'yaw': 0.0} w=0.1 held=[]
+[05:25:32] r11: prompt 14795 (cached 12928) gen 2213 (2107 think) 28.1s -> ['stopped'] steps [16] state {'x': 51.7, 'y': 26.5, 'z': 4.4, 'roll': 3.14, 'pitch': 0.06, 'yaw': 0.0} w=7.8 held=[]
+[05:25:45] r12: prompt 17925 (cached 14720) gen 137 (44 think) 4.0s -> ['reached'] steps [10] state {'x': 51.7, 'y': 26.5, 'z': 14.3, 'roll': 3.14, 'pitch': 0.06, 'yaw': 0.0} w=7.9 held=[]
+[05:25:57] r13: prompt 18973 (cached 17920) gen 189 (97 think) 4.4s -> ['reached'] steps [37] state {'x': 61.4, 'y': -18.0, 'z': 14.3, 'roll': -3.14, 'pitch': 0.07, 'yaw': 0.0} w=8.0 held=[]
+[05:26:07] r14: prompt 20074 (cached 18944) gen 144 (59 think) 3.3s -> ['reached'] steps [10] state {'x': 61.4, 'y': -18.0, 'z': 4.4, 'roll': 3.14, 'pitch': 0.06, 'yaw': 0.0} w=8.0 held=[]
+[05:26:17] r15: prompt 21130 (cached 19968) gen 105 (26 think) 3.0s -> ['reached'] steps [8] state {'x': 61.4, 'y': -18.1, 'z': 4.4, 'roll': 3.14, 'pitch': 0.06, 'yaw': 0.0} w=4.6 held=['chocolate_pudding_1']
+[05:26:31] r16: prompt 22148 (cached 21120) gen 132 (36 think) 5.3s -> ['reached'] steps [13] state {'x': 61.4, 'y': -18.1, 'z': 18.3, 'roll': -3.14, 'pitch': 0.07, 'yaw': 0.0} w=4.6 held=['chocolate_pudding_1']
+[05:26:46] r17: prompt 23193 (cached 22144) gen 160 (68 think) 3.2s -> ['reached'] steps [38] state {'x': 51.6, 'y': 26.5, 'z': 18.3, 'roll': 3.14, 'pitch': 0.07, 'yaw': 0.0} w=4.6 held=['chocolate_pudding_1']
+[05:26:58] r18: prompt 24265 (cached 23168) gen 207 (119 think) 4.4s -> ['done'] steps [7] state {'x': 51.5, 'y': 26.5, 'z': 10.7, 'roll': 3.14, 'pitch': 0.07, 'yaw': 0.0} w=4.6 held=['chocolate_pudding_1']
+[05:26:58] END {'variant': 'O2_oracle_first', 'env': {'suite': 'libero_90', 'task_id': 61, 'trial_id': 0}, 'instruction': 'pick up the chocolate pudding and put it in the tray', 'success': True, 'end_reason': 'success', 'wall_s': 277.1, 'rounds': 18, 'gen_tokens': 6767, 'think_tokens': 5056, 'prompt_tokens': 238075, 'cache_hit': 214144, 'sample_s': 108.41551733016968, 'sim_s': 148.73934960365295, 'api_errors': 0, 'parse_errors': 0, 'actions': 18, 'forced': 0, 'recovered': 0, 'native_steps': 358}
