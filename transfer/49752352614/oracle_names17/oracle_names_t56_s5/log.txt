@@ -1,0 +1,15 @@
+[08:52:23] {'suite': 'libero_90', 'task_id': 56, 'trial_id': 0} 'pick up the butter and put it in the tray' variant=O8_oracle_names
+[08:52:23] table_z_cm=None eef_px=(np.float64(254.99895906461182), np.float64(144.48144362703516), 0.697515302500927)
+[08:52:34] r1: prompt 2089 (cached 1024) gen 690 (576 think) 6.4s -> ['reached'] steps [11] state {'x': 35.8, 'y': 9.9, 'z': 19.8, 'roll': -3.14, 'pitch': 0.05, 'yaw': 0.0} w=7.9 held=[]
+[08:52:53] r2: prompt 3690 (cached 2048) gen 898 (798 think) 8.9s -> ['reached'] steps [8] state {'x': 39.8, 'y': 5.9, 'z': 11.9, 'roll': -3.14, 'pitch': 0.04, 'yaw': 0.0} w=7.9 held=[]
+[08:53:07] r3: prompt 5499 (cached 3584) gen 346 (240 think) 5.4s -> ['reached'] steps [5] state {'x': 42.7, 'y': 4.9, 'z': 7.9, 'roll': -3.14, 'pitch': 0.05, 'yaw': 0.0} w=7.9 held=[]
+[08:53:19] r4: prompt 6756 (cached 5376) gen 227 (131 think) 4.6s -> ['reached'] steps [5] state {'x': 45.7, 'y': 4.9, 'z': 4.9, 'roll': -3.14, 'pitch': 0.05, 'yaw': 0.0} w=7.9 held=[]
+[08:53:33] r5: prompt 7894 (cached 6656) gen 296 (205 think) 5.9s -> ['reached'] steps [4] state {'x': 47.6, 'y': 4.9, 'z': 3.0, 'roll': -3.14, 'pitch': 0.05, 'yaw': 0.0} w=8.0 held=[]
+[08:53:48] r6: prompt 9101 (cached 7808) gen 116 (27 think) 3.4s -> ['reached'] steps [12] state {'x': 47.6, 'y': 4.9, 'z': 3.0, 'roll': -3.14, 'pitch': 0.05, 'yaw': 0.0} w=0.4 held=[]
+[08:54:07] r7: prompt 10129 (cached 9088) gen 933 (835 think) 7.4s -> ['reached'] steps [12] state {'x': 53.6, 'y': 4.9, 'z': 5.0, 'roll': -3.14, 'pitch': 0.05, 'yaw': 0.0} w=7.6 held=[]
+[08:54:21] r8: prompt 11973 (cached 10112) gen 142 (49 think) 4.3s -> ['reached'] steps [8] state {'x': 53.6, 'y': 4.9, 'z': 3.0, 'roll': -3.14, 'pitch': 0.05, 'yaw': 0.0} w=3.9 held=['butter_1']
+[08:54:37] r9: prompt 13027 (cached 11904) gen 125 (27 think) 4.2s -> ['reached'] steps [13] state {'x': 53.6, 'y': 4.9, 'z': 16.9, 'roll': -3.14, 'pitch': 0.05, 'yaw': 0.0} w=3.9 held=['butter_1']
+[08:54:53] r10: prompt 14064 (cached 12928) gen 195 (105 think) 3.6s -> ['reached'] steps [19] state {'x': 33.7, 'y': 18.9, 'z': 16.9, 'roll': -3.13, 'pitch': 0.05, 'yaw': 0.0} w=3.9 held=['butter_1']
+[08:55:21] r11: prompt 15171 (cached 13952) gen 1292 (1201 think) 14.7s -> ['reached'] steps [10] state {'x': 41.6, 'y': 24.9, 'z': 16.9, 'roll': -3.14, 'pitch': 0.05, 'yaw': 0.0} w=3.9 held=['butter_1']
+[08:55:37] r12: prompt 17375 (cached 15104) gen 306 (217 think) 5.3s -> ['done'] steps [6] state {'x': 41.6, 'y': 24.9, 'z': 10.1, 'roll': -3.14, 'pitch': 0.05, 'yaw': 0.0} w=3.9 held=['butter_1']
+[08:55:42] END {'variant': 'O8_oracle_names', 'env': {'suite': 'libero_90', 'task_id': 56, 'trial_id': 0}, 'instruction': 'pick up the butter and put it in the tray', 'success': True, 'end_reason': 'success', 'wall_s': 258.4, 'rounds': 12, 'gen_tokens': 5566, 'think_tokens': 4411, 'prompt_tokens': 116768, 'cache_hit': 99584, 'sample_s': 74.1169970035553, 'sim_s': 118.74164533615112, 'api_errors': 0, 'parse_errors': 0, 'actions': 12, 'forced': 0, 'recovered': 0, 'native_steps': 113}
