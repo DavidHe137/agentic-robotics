@@ -1,0 +1,355 @@
+{"config": {"cams": ["agentview", "wrist"], "effort": 0.5, "temperature": 1.0, "sims": 4, "streams": 32, "trials": 2, "frames": 12, "eval_frames": 6, "n_train": 2000, "n_eval": 200, "n_closed": 40, "moves": 4, "n_think": 64, "n_think_closed": 24, "think_evals": true, "reach_samples": 0, "eval_base": false, "lr": 0.0005, "rank": 32, "batch": 16, "epochs": 1, "decay": true, "eval_at": [0.125, 0.25, 0.5], "seed": 0, "push": "exp/goal-reach-log", "shuffle": true}, "model": "thinkingmachines/Inkling-2-Mini:peft:65536:free"}
+To https://github.com/DavidHe137/agentic-robotics
+ ! [rejected]        HEAD -> exp/goal-reach-log (fetch first)
+error: failed to push some refs to 'https://github.com/DavidHe137/agentic-robotics'
+hint: Updates were rejected because the remote contains work that you do not
+hint: have locally. This is usually caused by another repository pushing to
+hint: the same ref. If you want to integrate the remote changes, use
+hint: 'git pull' before pushing again.
+hint: See the 'Note about fast-forwards' in 'git push --help' for details.
+{"frames": {"heldout": 118, "l90": 58, "train": 469}, "gen_s": 1289}
+To https://github.com/DavidHe137/agentic-robotics
+ ! [rejected]        HEAD -> exp/goal-reach-log (fetch first)
+error: failed to push some refs to 'https://github.com/DavidHe137/agentic-robotics'
+hint: Updates were rejected because the remote contains work that you do not
+hint: have locally. This is usually caused by another repository pushing to
+hint: the same ref. If you want to integrate the remote changes, use
+hint: 'git pull' before pushing again.
+hint: See the 'Note about fast-forwards' in 'git push --help' for details.
+{"eval": "base/heldout/direct", "kind": "openloop", "direct": true, "n": 200, "parse_fail": 171, "sign_x": 0.013, "mae_x": 7.04, "gain_x": 0.003, "corr_x": 0.015, "sign_y": 0.024, "mae_y": 7.67, "gain_y": -0.006, "corr_y": -0.04, "sign_z": 0.026, "mae_z": 5.6, "gain_z": 0.029, "corr_z": 0.068, "d_start": 13.04, "d_after": 13.27, "d_after_median": 12.82, "closed": -0.031, "within2": 0.015, "gen_tokens": 116}
+To https://github.com/DavidHe137/agentic-robotics
+ ! [rejected]        HEAD -> exp/goal-reach-log (fetch first)
+error: failed to push some refs to 'https://github.com/DavidHe137/agentic-robotics'
+hint: Updates were rejected because the remote contains work that you do not
+hint: have locally. This is usually caused by another repository pushing to
+hint: the same ref. If you want to integrate the remote changes, use
+hint: 'git pull' before pushing again.
+hint: See the 'Note about fast-forwards' in 'git push --help' for details.
+To https://github.com/DavidHe137/agentic-robotics
+ ! [rejected]        HEAD -> exp/goal-reach-log (fetch first)
+error: failed to push some refs to 'https://github.com/DavidHe137/agentic-robotics'
+hint: Updates were rejected because the remote contains work that you do not
+hint: have locally. This is usually caused by another repository pushing to
+hint: the same ref. If you want to integrate the remote changes, use
+hint: 'git pull' before pushing again.
+hint: See the 'Note about fast-forwards' in 'git push --help' for details.
+{"trainer": "requested"}
+To https://github.com/DavidHe137/agentic-robotics
+ ! [rejected]        HEAD -> exp/goal-reach-log (fetch first)
+error: failed to push some refs to 'https://github.com/DavidHe137/agentic-robotics'
+hint: Updates were rejected because the remote contains work that you do not
+hint: have locally. This is usually caused by another repository pushing to
+hint: the same ref. If you want to integrate the remote changes, use
+hint: 'git pull' before pushing again.
+hint: See the 'Note about fast-forwards' in 'git push --help' for details.
+To https://github.com/DavidHe137/agentic-robotics
+ ! [remote rejected] HEAD -> exp/goal-reach-log (cannot lock ref 'refs/heads/exp/goal-reach-log': is at f939b086dfd4402603bdb70e6d15a51c6956e675 but expected 7b5121255a7c28bfd86756a348f0d30bd672318f)
+error: failed to push some refs to 'https://github.com/DavidHe137/agentic-robotics'
+{"trainer": "ready", "waited_s": 2}
+To https://github.com/DavidHe137/agentic-robotics
+ ! [rejected]        HEAD -> exp/goal-reach-log (fetch first)
+error: failed to push some refs to 'https://github.com/DavidHe137/agentic-robotics'
+hint: Updates were rejected because the remote contains work that you do not
+hint: have locally. This is usually caused by another repository pushing to
+hint: the same ref. If you want to integrate the remote changes, use
+hint: 'git pull' before pushing again.
+hint: See the 'Note about fast-forwards' in 'git push --help' for details.
+To https://github.com/DavidHe137/agentic-robotics
+ ! [remote rejected] HEAD -> exp/goal-reach-log (cannot lock ref 'refs/heads/exp/goal-reach-log': is at e2a09e294e93ccc342b316f0563f249eb3d8f258 but expected 922412abc34d4854de3305346a40b33e2e6545de)
+error: failed to push some refs to 'https://github.com/DavidHe137/agentic-robotics'
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 41e812a0-7cd9-59da-aef2-d5ca10a624ef:train:0 is paused. Reason: concurrent training clients rate limit hit.
+{"eval": "n240/heldout/direct", "kind": "openloop", "direct": true, "n": 200, "parse_fail": 0, "sign_x": 0.471, "mae_x": 11.01, "gain_x": -0.121, "corr_x": -0.112, "sign_y": 0.585, "mae_y": 9.64, "gain_y": 0.085, "corr_y": 0.094, "sign_z": 0.51, "mae_z": 9.15, "gain_z": -0.071, "corr_z": -0.059, "d_start": 13.04, "d_after": 19.66, "d_aft
