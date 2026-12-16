@@ -1,1 +1,2 @@
 {"eval": "base", "n": 1, "success": 1, "mean_reward": 0.8924302788844621, "mean_d_final": 1.08, "gen_tokens": 10504}
+{"step": 0, "mean_reward": 0.7108594270486341, "group_means": [0.7108594270486341], "group_spread": [0.32111925383077955], "success": 1, "n": 2, "mean_d_final": 4.34, "datums": 2, "train_tokens": 32383, "gen_tokens": 15779, "rollout_s": 140, "train_s": 38, "billing": {}}
