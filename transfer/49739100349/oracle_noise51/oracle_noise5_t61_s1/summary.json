@@ -1,0 +1,25 @@
+{
+  "variant": "O7_oracle_noise5",
+  "env": {
+    "suite": "libero_90",
+    "task_id": 61,
+    "trial_id": 0
+  },
+  "instruction": "pick up the chocolate pudding and put it in the tray",
+  "success": false,
+  "end_reason": "budget",
+  "wall_s": 693.1,
+  "rounds": 31,
+  "gen_tokens": 15344,
+  "think_tokens": 12410,
+  "prompt_tokens": 755984,
+  "cache_hit": 710528,
+  "sample_s": 174.23770213127136,
+  "sim_s": 449.12734961509705,
+  "api_errors": 0,
+  "parse_errors": 0,
+  "actions": 31,
+  "forced": 0,
+  "recovered": 0,
+  "native_steps": 400
+}
