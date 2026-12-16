@@ -1,0 +1,25 @@
+{
+  "variant": "O7_oracle_noise5",
+  "env": {
+    "suite": "libero_90",
+    "task_id": 70,
+    "trial_id": 0
+  },
+  "instruction": "put the chocolate pudding to the left of the plate",
+  "success": true,
+  "end_reason": "success",
+  "wall_s": 343.3,
+  "rounds": 19,
+  "gen_tokens": 10167,
+  "think_tokens": 8394,
+  "prompt_tokens": 315332,
+  "cache_hit": 285952,
+  "sample_s": 106.10261154174805,
+  "sim_s": 184.25012683868408,
+  "api_errors": 0,
+  "parse_errors": 0,
+  "actions": 19,
+  "forced": 0,
+  "recovered": 0,
+  "native_steps": 200
+}

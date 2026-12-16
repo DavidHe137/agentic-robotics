@@ -1,0 +1,25 @@
+{
+  "variant": "O7_oracle_noise5",
+  "env": {
+    "suite": "libero_90",
+    "task_id": 9,
+    "trial_id": 0
+  },
+  "instruction": "put the black bowl on the plate",
+  "success": true,
+  "end_reason": "success",
+  "wall_s": 317.1,
+  "rounds": 19,
+  "gen_tokens": 5577,
+  "think_tokens": 3902,
+  "prompt_tokens": 237864,
+  "cache_hit": 213632,
+  "sample_s": 82.71800661087036,
+  "sim_s": 179.27315974235535,
+  "api_errors": 0,
+  "parse_errors": 0,
+  "actions": 19,
+  "forced": 0,
+  "recovered": 0,
+  "native_steps": 231
+}
