@@ -1,0 +1,25 @@
+{
+  "variant": "L0_control",
+  "env": {
+    "suite": "libero_90",
+    "task_id": 74,
+    "trial_id": 0
+  },
+  "instruction": "pick up the book and place it in the right compartment of the caddy",
+  "success": false,
+  "end_reason": "context",
+  "wall_s": 822.4,
+  "rounds": 37,
+  "gen_tokens": 20555,
+  "think_tokens": 17277,
+  "prompt_tokens": 1049285,
+  "cache_hit": 991488,
+  "sample_s": 278.1945013999939,
+  "sim_s": 466.1853823661804,
+  "api_errors": 0,
+  "parse_errors": 0,
+  "actions": 37,
+  "forced": 0,
+  "recovered": 0,
+  "native_steps": 357
+}

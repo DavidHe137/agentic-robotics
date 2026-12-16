@@ -1,0 +1,25 @@
+{
+  "variant": "L0_control",
+  "env": {
+    "suite": "libero_90",
+    "task_id": 66,
+    "trial_id": 0
+  },
+  "instruction": "put the red mug on the left plate",
+  "success": false,
+  "end_reason": "budget",
+  "wall_s": 815.1,
+  "rounds": 33,
+  "gen_tokens": 12868,
+  "think_tokens": 9877,
+  "prompt_tokens": 714429,
+  "cache_hit": 670976,
+  "sample_s": 177.5622296333313,
+  "sim_s": 562.3870193958282,
+  "api_errors": 0,
+  "parse_errors": 1,
+  "actions": 32,
+  "forced": 0,
+  "recovered": 0,
+  "native_steps": 400
+}

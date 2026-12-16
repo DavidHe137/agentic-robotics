@@ -1,0 +1,25 @@
+{
+  "variant": "L0_control",
+  "env": {
+    "suite": "libero_90",
+    "task_id": 22,
+    "trial_id": 0
+  },
+  "instruction": "close the bottom drawer of the cabinet",
+  "success": false,
+  "end_reason": "context",
+  "wall_s": 888.5,
+  "rounds": 35,
+  "gen_tokens": 23409,
+  "think_tokens": 20167,
+  "prompt_tokens": 1062914,
+  "cache_hit": 1006720,
+  "sample_s": 357.7777910232544,
+  "sim_s": 454.1606423854828,
+  "api_errors": 0,
+  "parse_errors": 0,
+  "actions": 35,
+  "forced": 0,
+  "recovered": 0,
+  "native_steps": 390
+}
