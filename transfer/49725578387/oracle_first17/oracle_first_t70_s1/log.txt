@@ -1,0 +1,11 @@
+[05:57:47] {'suite': 'libero_90', 'task_id': 70, 'trial_id': 0} 'put the chocolate pudding to the left of the plate' variant=O2_oracle_first
+[05:57:47] table_z_cm=None eef_px=(np.float64(254.998967907767), np.float64(155.78527336389524), 0.7132945106535746)
+[05:58:06] r1: prompt 2164 (cached 0) gen 1109 (1001 think) 12.1s -> ['reached'] steps [18] state {'x': 43.6, 'y': 7.6, 'z': 6.1, 'roll': 3.14, 'pitch': 0.05, 'yaw': 0.0} w=7.9 held=[]
+[05:58:21] r2: prompt 4184 (cached 2048) gen 187 (98 think) 5.5s -> ['reached'] steps [12] state {'x': 43.6, 'y': 7.6, 'z': 6.1, 'roll': 3.14, 'pitch': 0.05, 'yaw': 0.0} w=0.4 held=[]
+[05:58:35] r3: prompt 5283 (cached 4096) gen 183 (84 think) 4.1s -> ['reached'] steps [13] state {'x': 43.6, 'y': 7.6, 'z': 20.0, 'roll': 3.14, 'pitch': 0.05, 'yaw': 0.0} w=0.1 held=[]
+[05:58:58] r4: prompt 6377 (cached 5248) gen 1730 (1614 think) 15.4s -> ['reached'] steps [15] state {'x': 43.6, 'y': 7.6, 'z': 4.1, 'roll': 3.14, 'pitch': 0.05, 'yaw': 0.0} w=7.8 held=[]
+[05:59:09] r5: prompt 9018 (cached 6272) gen 111 (21 think) 3.1s -> ['reached'] steps [8] state {'x': 43.6, 'y': 7.6, 'z': 4.1, 'roll': 3.14, 'pitch': 0.05, 'yaw': 0.0} w=4.6 held=['chocolate_pudding_1']
+[05:59:22] r6: prompt 10041 (cached 8960) gen 468 (369 think) 4.5s -> ['reached'] steps [14] state {'x': 43.6, 'y': 7.6, 'z': 19.0, 'roll': 3.14, 'pitch': 0.05, 'yaw': 0.0} w=4.6 held=['chocolate_pudding_1']
+[05:59:43] r7: prompt 11421 (cached 9984) gen 1002 (903 think) 9.8s -> ['reached'] steps [21] state {'x': 65.4, 'y': 10.0, 'z': 19.0, 'roll': 3.13, 'pitch': 0.07, 'yaw': 0.0} w=4.6 held=['chocolate_pudding_1']
+[06:00:00] r8: prompt 13335 (cached 11392) gen 364 (272 think) 5.0s -> ['done'] steps [8] state {'x': 65.4, 'y': 10.0, 'z': 9.9, 'roll': 3.13, 'pitch': 0.07, 'yaw': 0.0} w=4.6 held=['chocolate_pudding_1']
+[06:00:05] END {'variant': 'O2_oracle_first', 'env': {'suite': 'libero_90', 'task_id': 70, 'trial_id': 0}, 'instruction': 'put the chocolate pudding to the left of the plate', 'success': True, 'end_reason': 'success', 'wall_s': 181.2, 'rounds': 8, 'gen_tokens': 5154, 'think_tokens': 4362, 'prompt_tokens': 61823, 'cache_hit': 48000, 'sample_s': 59.35898184776306, 'sim_s': 72.87384295463562, 'api_errors': 0, 'parse_errors': 0, 'actions': 8, 'forced': 0, 'recovered': 0, 'native_steps': 109}
