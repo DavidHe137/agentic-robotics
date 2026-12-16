@@ -1,0 +1,19 @@
+[07:21:36] {'suite': 'libero_90', 'task_id': 33, 'trial_id': 0} 'close the microwave' variant=O5_oracle_extent_abs
+[07:21:36] table_z_cm=-1.200000000000001 eef_px=(np.float64(253.0091169999036), np.float64(119.7132604423951), 0.9313427000788512)
+[07:21:57] r1: prompt 2302 (cached 1024) gen 1020 (948 think) 11.6s -> ['stopped'] steps [13] state {'x': 49.0, 'y': 8.9, 'z': 20.2, 'roll': 3.13, 'pitch': 0.04, 'yaw': 0.0} w=7.2 held=[]
+[07:22:23] r2: prompt 4236 (cached 2176) gen 919 (841 think) 16.7s -> ['stopped'] steps [9] state {'x': 48.2, 'y': 12.1, 'z': 20.2, 'roll': 3.13, 'pitch': 0.03, 'yaw': -0.01} w=4.0 held=[]
+[07:22:40] r3: prompt 6074 (cached 4224) gen 484 (407 think) 6.3s -> ['stopped'] steps [12] state {'x': 49.3, 'y': 12.2, 'z': 20.2, 'roll': 3.12, 'pitch': 0.02, 'yaw': -0.02} w=0.4 held=[]
+[07:23:07] r4: prompt 7477 (cached 6016) gen 1481 (1401 think) 15.0s -> ['reached'] steps [12] state {'x': 47.0, 'y': 12.5, 'z': 25.0, 'roll': 3.12, 'pitch': 0.02, 'yaw': -0.02} w=7.6 held=[]
+[07:23:26] r5: prompt 9870 (cached 7424) gen 471 (407 think) 7.1s -> ['stopped'] steps [11] state {'x': 47.4, 'y': 12.0, 'z': 16.6, 'roll': 3.12, 'pitch': 0.01, 'yaw': -0.02} w=7.8 held=[]
+[07:23:42] r6: prompt 11259 (cached 9856) gen 305 (237 think) 4.6s -> ['stopped'] steps [20] state {'x': 47.7, 'y': 17.7, 'z': 16.6, 'roll': 3.13, 'pitch': 0.0, 'yaw': -0.04} w=0.1 held=[]
+[07:23:59] r7: prompt 12482 (cached 11136) gen 779 (713 think) 8.7s -> ['reached'] steps [12] state {'x': 47.0, 'y': 12.5, 'z': 25.0, 'roll': 3.12, 'pitch': 0.0, 'yaw': -0.04} w=7.6 held=[]
+[07:24:21] r8: prompt 14173 (cached 12416) gen 1262 (1188 think) 12.7s -> ['stopped'] steps [12] state {'x': 47.4, 'y': 21.6, 'z': 16.7, 'roll': 3.12, 'pitch': 0.0, 'yaw': -0.04} w=0.1 held=[]
+[07:24:41] r9: prompt 16353 (cached 14080) gen 735 (664 think) 9.1s -> ['reached'] steps [13] state {'x': 46.9, 'y': 9.1, 'z': 20.0, 'roll': 3.12, 'pitch': 0.0, 'yaw': -0.04} w=7.7 held=[]
+[07:24:58] r10: prompt 18000 (cached 16256) gen 272 (200 think) 5.7s -> ['reached'] steps [8] state {'x': 45.0, 'y': 8.0, 'z': 14.0, 'roll': 3.12, 'pitch': -0.01, 'yaw': -0.04} w=7.8 held=[]
+[07:25:18] r11: prompt 19184 (cached 17920) gen 514 (441 think) 6.6s -> ['stopped'] steps [15] state {'x': 47.5, 'y': 14.1, 'z': 16.2, 'roll': 3.12, 'pitch': -0.01, 'yaw': -0.06} w=0.2 held=[]
+[07:25:40] r12: prompt 20616 (cached 19072) gen 973 (901 think) 10.2s -> ['reached'] steps [12] state {'x': 46.0, 'y': 7.0, 'z': 18.0, 'roll': 3.12, 'pitch': -0.01, 'yaw': -0.06} w=7.6 held=[]
+[07:25:55] r13: prompt 22501 (cached 20608) gen 443 (380 think) 5.6s -> ['reached'] steps [7] state {'x': 45.4, 'y': 7.0, 'z': 12.0, 'roll': 3.12, 'pitch': -0.01, 'yaw': -0.06} w=7.8 held=[]
+[07:26:22] r14: prompt 23856 (cached 22400) gen 602 (529 think) 9.4s -> ['reached'] steps [10] state {'x': 54.0, 'y': 6.0, 'z': 12.1, 'roll': 3.12, 'pitch': 0.0, 'yaw': -0.06} w=7.9 held=[]
+[07:26:35] r15: prompt 25370 (cached 23808) gen 162 (93 think) 3.2s -> ['reached'] steps [8] state {'x': 60.0, 'y': 10.0, 'z': 13.0, 'roll': 3.12, 'pitch': 0.01, 'yaw': -0.06} w=7.9 held=[]
+[07:26:58] r16: prompt 26444 (cached 25344) gen 226 (168 think) 4.4s -> ['done'] steps [5] state {'x': 62.0, 'y': 14.4, 'z': 12.0, 'roll': 3.12, 'pitch': 0.01, 'yaw': -0.07} w=7.9 held=[]
+[07:27:01] END {'variant': 'O5_oracle_extent_abs', 'env': {'suite': 'libero_90', 'task_id': 33, 'trial_id': 0}, 'instruction': 'close the microwave', 'success': True, 'end_reason': 'success', 'wall_s': 383.6, 'rounds': 16, 'gen_tokens': 10648, 'think_tokens': 9518, 'prompt_tokens': 240197, 'cache_hit': 213760, 'sample_s': 136.81304383277893, 'sim_s': 182.9922595024109, 'api_errors': 0, 'parse_errors': 0, 'actions': 16, 'forced': 0, 'recovered': 0, 'native_steps': 179}
