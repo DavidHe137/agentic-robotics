@@ -347,7 +347,12 @@ def main():
     if pairs and not FAKE:
         t = time.time()
         log({"trainer": "requested"})
-        trainer = service.create_lora_training_client(base_model=H.MODEL, rank=C["rank"]).result()
+        for attempt in range(20):
+            try:
+                trainer = service.create_lora_training_client(base_model=H.MODEL, rank=C["rank"]).result(timeout=300)
+                break
+            except Exception as exc:
+                log({"trainer": "retry", "error": repr(exc)[:200]})
         log({"trainer": "ready", "waited_s": round(time.time() - t)})
 
     def datum(i):

@@ -32,22 +32,29 @@
  "seed": 0,
  "push": "exp/goal-reach-log",
  "arms": {
-  "icl": {
-   "icl": true,
-   "star": 6,
-   "n_train": 0,
-   "n_closed": 80
+  "sft2k": {},
+  "placebo2k": {
+   "shuffle": true,
+   "reach_samples": 0
   },
-  "probe": {
-   "probe": true,
-   "n_train": 1,
-   "trials": 1
+  "sft500": {
+   "n_train": 500,
+   "reach_samples": 0
   },
-  "base_direct600": {
-   "n_train": 0,
-   "eval_base": true,
-   "direct_tokens": 600,
-   "think_evals": false,
+  "sft5k": {
+   "n_train": 5000,
+   "reach_samples": 0
+  },
+  "sft2k_wrist": {
+   "cams": [
+    "wrist"
+   ],
+   "reach_samples": 0
+  },
+  "sft2k_agentview": {
+   "cams": [
+    "agentview"
+   ],
    "reach_samples": 0
   }
  }
