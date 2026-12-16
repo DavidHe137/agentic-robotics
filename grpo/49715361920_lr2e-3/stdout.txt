@@ -1,0 +1,895 @@
+Training for 79263646-3a4f-53b2-a36f-163a72fff646:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 79263646-3a4f-53b2-a36f-163a72fff646:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 79263646-3a4f-53b2-a36f-163a72fff646:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 79263646-3a4f-53b2-a36f-163a72fff646:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 79263646-3a4f-53b2-a36f-163a72fff646:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 79263646-3a4f-53b2-a36f-163a72fff646:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 79263646-3a4f-53b2-a36f-163a72fff646:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 79263646-3a4f-53b2-a36f-163a72fff646:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 79263646-3a4f-53b2-a36f-163a72fff646:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 79263646-3a4f-53b2-a36f-163a72fff646:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 79263646-3a4f-53b2-a36f-163a72fff646:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 79263646-3a4f-53b2-a36f-163a72fff646:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 79263646-3a4f-53b2-a36f-163a72fff646:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 79263646-3a4f-53b2-a36f-163a72fff646:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 79263646-3a4f-53b2-a36f-163a72fff646:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 79263646-3a4f-53b2-a36f-163a72fff646:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 79263646-3a4f-53b2-a36f-163a72fff646:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 79263646-3a4f-53b2-a36f-163a72fff646:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 79263646-3a4f-53b2-a36f-163a72fff646:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 79263646-3a4f-53b2-a36f-163a72fff646:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 79263646-3a4f-53b2-a36f-163a72fff646:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 79263646-3a4f-53b2-a36f-163a72fff646:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 79263646-3a4f-53b2-a36f-163a72fff646:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 79263646-3a4f-53b2-a36f-163a72fff646:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 79263646-3a4f-53b2-a36f-163a72fff646:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 79263646-3a4f-53b2-a36f-163a72fff646:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 79263646-3a4f-53b2-a36f-163a72fff646:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 79263646-3a4f-53b2-a36f-163a72fff646:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 79263646-3a4f-53b2-a36f-163a72fff646:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 79263646-3a4f-53b2-a36f-163a72fff646:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 79263646-3a4f-53b2-a36f-163a72fff646:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 79263646-3a4f-53b2-a36f-163a72fff646:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 79263646-3a4f-53b2-a36f-163a72fff646:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 79263646-3a4f-53b2-a36f-163a72fff646:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 79263646-3a4f-53b2-a36f-163a72fff646:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 79263646-3a4f-53b2-a36f-163a72fff646:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 79263646-3a4f-53b2-a36f-163a72fff646:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 79263646-3a4f-53b2-a36f-163a72fff646:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 79263646-3a4f-53b2-a36f-163a72fff646:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 79263646-3a4f-53b2-a36f-163a72fff646:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 79263646-3a4f-53b2-a36f-163a72fff646:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 79263646-3a4f-53b2-a36f-163a72fff646:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 79263646-3a4f-53b2-a36f-163a72fff646:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 79263646-3a4f-53b2-a36f-163a72fff646:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 79263646-3a4f-53b2-a36f-163a72fff646:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 79263646-3a4f-53b2-a36f-163a72fff646:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 79263646-3a4f-53b2-a36f-163a72fff646:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 79263646-3a4f-53b2-a36f-163a72fff646:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 79263646-3a4f-53b2-a36f-163a72fff646:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 79263646-3a4f-53b2-a36f-163a72fff646:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 79263646-3a4f-53b2-a36f-163a72fff646:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 79263646-3a4f-53b2-a36f-163a72fff646:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 79263646-3a4f-53b2-a36f-163a72fff646:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 79263646-3a4f-53b2-a36f-163a72fff646:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 79263646-3a4f-53b2-a36f-163a72fff646:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 79263646-3a4f-53b2-a36f-163a72fff646:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 79263646-3a4f-53b2-a36f-163a72fff646:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 79263646-3a4f-53b2-a36f-163a72fff646:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 79263646-3a4f-53b2-a36f-163a72fff646:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 79263646-3a4f-53b2-a36f-163a72fff646:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 79263646-3a4f-53b2-a36f-163a72fff646:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 79263646-3a4f-53b2-a36f-163a72fff646:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 79263646-3a4f-53b2-a36f-163a72fff646:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 79263646-3a4f-53b2-a36f-163a72fff646:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 79263646-3a4f-53b2-a36f-163a72fff646:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 79263646-3a4f-53b2-a36f-163a72fff646:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 79263646-3a4f-53b2-a36f-163a72fff646:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 79263646-3a4f-53b2-a36f-163a72fff646:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 79263646-3a4f-53b2-a36f-163a72fff646:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 79263646-3a4f-53b2-a36f-163a72fff646:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 79263646-3a4f-53b2-a36f-163a72fff646:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 79263646-3a4f-53b2-a36f-163a72fff646:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 79263646-3a4f-53b2-a36f-163a72fff646:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 79263646-3a4f-53b2-a36f-163a72fff646:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 79263646-3a4f-53b2-a36f-163a72fff646:train:0 is paused. Reason: concurrent training clients rate limit hit.
+{"goals": 4, "group": 8, "steps": 8, "lr": 0.002, "rank": 32, "parallel": 8, "eval_goals": 20, "eval_samples": 2, "eval_models": ["trained"], "push": "exp/goal-reach-log", "arms": {"lr2e-4": {"lr": 0.0002}, "lr5e-4": {"lr": 0.0005}, "lr2e-3": {"lr": 0.002}, "lr5e-5_seed1": {"seed": 1, "eval_models": ["base", "trained"]}}, "model": "thinkingmachines/Inkling-2-Mini:peft:65536:free", "cfg": {"prompt": "guided", "proprio": true, "agent_size": 1024, "effort": 0.5, "max_tokens": 8192, "temperature": 1.0, "max_rounds": 10, "action_format": "delta_json"}}
+fatal: pathspec '*.jsonl' did not match any files
+001 r1: reached dist 11.4 cm (gen 2113)
+000 r1: reached dist 11.3 cm (gen 1978)
+005 r1: reached dist 12.1 cm (gen 1699)
+002 r1: reached dist 13.5 cm (gen 2876)
+006 r1: reached dist 11.4 cm (gen 2272)
+003 r1: reached dist 13.4 cm (gen 2470)
+004 r1: reached dist 9.9 cm (gen 2421)
+007 r1: reached dist 10.6 cm (gen 2666)
+000 r2: reached dist 8.9 cm (gen 559)
+001 r2: reached dist 8.6 cm (gen 1449)
+005 r2: reached dist 9.6 cm (gen 669)
+007 r2: reached dist 8.7 cm (gen 476)
+004 r2: reached dist 7.0 cm (gen 572)
+006 r2: reached dist 9.9 cm (gen 823)
+001 r3: reached dist 6.8 cm (gen 550)
+002 r2: reached dist 12.9 cm (gen 1416)
+005 r3: reached dist 8.3 cm (gen 640)
+000 r3: reached dist 9.0 cm (gen 1165)
+003 r2: reached dist 13.0 cm (gen 2143)
+007 r3: reached dist 6.9 cm (gen 634)
+004 r3: reached dist 7.7 cm (gen 1136)
+006 r3: reached dist 7.6 cm (gen 1124)
+005 r4: reached dist 7.6 cm (gen 434)
+001 r4: reached dist 6.2 cm (gen 492)
+002 r3: reached dist 9.8 cm (gen 2112)
+003 r3: reached dist 14.8 cm (gen 1320)
+004 r4: reached dist 8.4 cm (gen 423)
+007 r4: reached dist 5.8 cm (gen 1349)
+005 r5: reached dist 7.3 cm (gen 399)
+001 r5: reached dist 5.9 cm (gen 595)
+006 r4: reached dist 6.6 cm (gen 943)
+004 r5: reached dist 7.2 cm (gen 296)
+002 r4: reached dist 7.3 cm (gen 1087)
+003 r4: reached dist 13.1 cm (gen 1447)
+007 r5: reached dist 6.2 cm (gen 584)
+005 r6: reached dist 7.2 cm (gen 344)
+001 r6: reached dist 6.0 cm (gen 586)
+006 r5: reached dist 6.4 cm (gen 1352)
+004 r6: reached dist 7.3 cm (gen 293)
+008 r1: reached dist 13.6 cm (gen 2190)
+002 r5: reached dist 6.3 cm (gen 975)
+007 r6: reached dist 6.8 cm (gen 511)
+005 r7: reached dist 7.2 cm (gen 508)
+001 r7: reached dist 6.4 cm (gen 466)
+003 r5: reached dist 8.4 cm (gen 1283)
+008 r2: stopped dist 12.6 cm (gen 1775)
+003 r6: reached dist 5.6 cm (gen 812)
+003 r7: reached dist 7.4 cm (gen 843)
+010 r1: reached dist 13.5 cm (gen 2092)
+009 r1: reached dist 13.7 cm (gen 2295)
+008 r3: reached dist 13.2 cm (gen 3073)
+012 r1: reached dist 13.7 cm (gen 1190)
+003 r8: reached dist 6.8 cm (gen 1174)
+011 r1: reached dist 12.7 cm (gen 2187)
+013 r1: reached dist 15.6 cm (gen 2332)
+012 r2: stopped dist 12.7 cm (gen 1339)
+009 r2: stopped dist 12.6 cm (gen 2185)
+014 r1: stopped dist 13.6 cm (gen 3197)
+010 r2: stopped dist 10.5 cm (gen 2312)
+008 r4: reached dist 12.5 cm (gen 2222)
+012 r3: reached dist 12.2 cm (gen 379)
+013 r2: reached dist 15.6 cm (gen 1286)
+011 r2: stopped dist 12.0 cm (gen 2216)
+014 r2: reached dist 13.6 cm (gen 675)
+010 r3: reached dist 11.8 cm (gen 488)
+012 r4: reached dist 13.5 cm (gen 480)
+011 r3: reached dist 12.1 cm (gen 484)
+014 r3: reached dist 13.3 cm (gen 325)
+010 r4: reached dist 10.5 cm (gen 529)
+009 r3: reached dist 13.8 cm (gen 2913)
+012 r5: reached dist 13.6 cm (gen 1015)
+010 r5: reached dist 8.0 cm (gen 318)
+014 r4: reached dist 13.4 cm (gen 991)
+011 r4: reached dist 12.4 cm (gen 1999)
+012 r6: reached dist 12.7 cm (gen 498)
+015 r1: reached dist 7.6 cm (gen 3925)
+010 r6: reached dist 7.5 cm (gen 835)
+011 r5: reached dist 11.4 cm (gen 574)
+010 r7: reached dist 8.1 cm (gen 485)
+014 r5: reached dist 19.3 cm (gen 1859)
+015 r2: reached dist 4.9 cm (gen 1068)
+011 r6: reached dist 11.5 cm (gen 323)
+017 r1: reached dist 13.2 cm (gen 2103)
+010 r8: reached dist 7.6 cm (gen 634)
+014 r6: reached dist 13.4 cm (gen 935)
+017 r2: reached dist 12.4 cm (gen 583)
+010 r9: reached dist 6.5 cm (gen 352)
+015 r3: reached dist 5.4 cm (gen 1555)
+016 r1: reached dist 12.0 cm (gen 4632)
+014 r7: reached dist 10.6 cm (gen 932)
+010 r10: reached dist 6.9 cm (gen 345)
+016 r2: reached dist 9.3 cm (gen 730)
+017 r3: reached dist 11.7 cm (gen 1109)
+019 r1: reached dist 10.6 cm (gen 3090)
+016 r3: reached dist 7.3 cm (gen 605)
+020 r1: reached dist 9.5 cm (gen 1976)
+019 r2: reached dist 8.0 cm (gen 526)
+016 r4: reached dist 6.2 cm (gen 433)
+018 r1: reached dist 11.8 cm (gen 4972)
+020 r2: reached dist 6.0 cm (gen 775)
+019 r3: reached dist 6.1 cm (gen 486)
+017 r4: reached dist 8.5 cm (gen 2462)
+016 r5: reached dist 5.3 cm (gen 391)
+022 r1: reached dist 10.2 cm (gen 1859)
+018 r2: reached dist 8.4 cm (gen 543)
+020 r3: reached dist 4.2 cm (gen 1094)
+016 r6: reached dist 4.8 cm (gen 556)
+021 r1: reached dist 8.2 cm (gen 3605)
+017 r5: stopped dist 8.7 cm (gen 572)
+019 r4: reached dist 4.5 cm (gen 1231)
+022 r2: reached dist 7.8 cm (gen 914)
+020 r4: reached dist 3.3 cm (gen 307)
+018 r3: reached dist 5.2 cm (gen 1584)
+016 r7: reached dist 4.1 cm (gen 386)
+021 r2: reached dist 4.7 cm (gen 940)
+017 r6: reached dist 5.1 cm (gen 655)
+018 r4: reached dist 4.5 cm (gen 484)
+019 r5: reached dist 3.8 cm (gen 1302)
+016 r8: reached dist 3.5 cm (gen 851)
+021 r3: reached dist 1.5 cm (gen 512)
+022 r3: reached dist 6.3 cm (gen 1350)
+023 r1: reached dist 14.0 cm (gen 2735)
+017 r7: reached dist 5.1 cm (gen 934)
+018 r5: reached dist 4.4 cm (gen 422)
+022 r4: reached dist 5.3 cm (gen 392)
+021 r4: reached dist 0.5 cm (gen 482)
+019 r6: stopped dist 6.0 cm (gen 722)
+022 r5: reached dist 4.5 cm (gen 379)
+017 r8: reached dist 5.5 cm (gen 1206)
+023 r2: reached dist 13.1 cm (gen 2243)
+022 r6: reached dist 3.6 cm (gen 281)
+019 r7: reached dist 4.0 cm (gen 1099)
+023 r3: reached dist 11.0 cm (gen 1088)
+024 r1: reached dist 6.4 cm (gen 3264)
+019 r8: stopped dist 6.1 cm (gen 690)
+023 r4: reached dist 9.7 cm (gen 510)
+019 r9: stopped dist 7.2 cm (gen 761)
+024 r2: reached dist 3.0 cm (gen 895)
+023 r5: reached dist 9.0 cm (gen 1002)
+025 r1: reached dist 5.4 cm (gen 2358)
+026 r1: reached dist 5.3 cm (gen 2477)
+019 r10: reached dist 5.3 cm (gen 285)
+024 r3: reached dist 4.3 cm (gen 668)
+023 r6: reached dist 8.4 cm (gen 543)
+025 r2: reached dist 2.3 cm (gen 381)
+027 r1: reached dist 6.4 cm (gen 4072)
+026 r2: reached dist 3.7 cm (gen 938)
+024 r4: reached dist 3.2 cm (gen 807)
+023 r7: reached dist 8.0 cm (gen 351)
+029 r1: reached dist 5.6 cm (gen 2024)
+028 r1: reached dist 7.0 cm (gen 3250)
+027 r2: reached dist 4.8 cm (gen 784)
+026 r3: reached dist 2.7 cm (gen 937)
+024 r5: reached dist 3.4 cm (gen 525)
+023 r8: reached dist 8.1 cm (gen 798)
+029 r2: reached dist 2.3 cm (gen 1045)
+028 r2: reached dist 5.0 cm (gen 1218)
+027 r3: reached dist 4.3 cm (gen 843)
+024 r6: reached dist 3.4 cm (gen 644)
+029 r3: reached dist 1.3 cm (gen 403)
+026 r4: reached dist 3.8 cm (gen 1373)
+028 r3: reached dist 3.2 cm (gen 502)
+030 r1: reached dist 4.0 cm (gen 2786)
+027 r4: reached dist 3.9 cm (gen 376)
+024 r7: reached dist 3.4 cm (gen 455)
+029 r4: reached dist 2.8 cm (gen 721)
+031 r1: reached dist 4.9 cm (gen 1834)
+030 r2: reached dist 3.5 cm (gen 1063)
+024 r8: reached dist 3.2 cm (gen 363)
+029 r5: reached dist 2.9 cm (gen 619)
+031 r2: reached dist 4.6 cm (gen 722)
+030 r3: reached dist 5.7 cm (gen 749)
+029 r6: reached dist 3.2 cm (gen 541)
+024 r9: reached dist 3.6 cm (gen 989)
+029 r7: reached dist 3.7 cm (gen 406)
+030 r4: reached dist 7.7 cm (gen 878)
+029 r8: reached dist 3.0 cm (gen 372)
+030 r5: reached dist 8.0 cm (gen 2865)
+030 r6: reached dist 10.1 cm (gen 1535)
+030 r7: reached dist 10.7 cm (gen 450)
+{"step": 0, "suite": "libero_spatial", "task_id": 3, "trial_id": 0, "dist": 15, "dz_sign": 1, "seed": 434794718, "sample": 0, "goal_outcome": "reached", "start": [45.4, -0.8, 26.2], "goal": [51.1, 11.2, 33.0], "final": [50.3, 13.0, 24.2], "d_start": 14.92, "d_final": 9.02, "d_min": 8.95, "success": false, "end": "done", "moves": 3, "gen_tokens": 4283, "wall_s": 170.1}
+To https://github.com/DavidHe137/agentic-robotics
+ ! [rejected]        HEAD -> exp/goal-reach-log (fetch first)
+error: failed to push some refs to 'https://github.com/DavidHe137/agentic-robotics'
+hint: Updates were rejected because the remote contains work that you do not
+hint: have locally. This is usually caused by another repository pushing to
+hint: the same ref. If you want to integrate the remote changes, use
+hint: 'git pull' before pushing again.
+hint: See the 'Note about fast-forwards' in 'git push --help' for details.
+{"step": 0, "suite": "libero_spatial", "task_id": 3, "trial_id": 0, "dist": 15, "dz_sign": 1, "seed": 434794718, "sample": 1, "goal_outcome": "reached", "start": [45.4, -0.8, 26.2], "goal": [51.1, 11.2, 33.0], "final": [53.8, 12.0, 27.3], "d_start": 14.92, "d_final": 6.36, "d_min": 5.94, "success": false, "end": "done", "moves": 7, "gen_tokens": 6516, "wall_s": 246.5}
+{"step": 0, "suite": "libero_spatial", "task_id": 3, "trial_id": 0, "dist": 15, "dz_sign": 1, "seed": 434794718, "sample": 2, "goal_outcome": "reached", "start": [45.4, -0.8, 26.2], "goal": [51.1, 11.2, 33.0], "final": [53.4, 12.1, 27.2], "d_start": 14.92, "d_final": 6.3, "d_min": 6.3, "success": false, "end": "done", "moves": 5, "gen_tokens": 9413, "wall_s": 248.5}
+{"step": 0, "suite": "libero_spatial", "task_id": 3, "trial_id": 0, "dist": 15, "dz_sign": 1, "seed": 434794718, "sample": 3, "goal_outcome": "reached", "start": [45.4, -0.8, 26.2], "goal": [51.1, 11.2, 33.0], "final": [50.3, 11.1, 26.2], "d_start": 14.92, "d_final": 6.85, "d_min": 5.6, "success": false, "end": "done", "moves": 8, "gen_tokens": 12274, "wall_s": 314.2}
+{"step": 0, "suite": "libero_spatial", "task_id": 3, "trial_id": 0, "dist": 15, "dz_sign": 1, "seed": 434794718, "sample": 4, "goal_outcome": "reached", "start": [45.4, -0.8, 26.2], "goal": [51.1, 11.2, 33.0], "final": [53.4, 9.7, 26.2], "d_start": 14.92, "d_final": 7.33, "d_min": 7.01, "success": false, "end": "done", "moves": 6, "gen_tokens": 5393, "wall_s": 234.8}
+{"step": 0, "suite": "libero_spatial", "task_id": 3, "trial_id": 0, "dist": 15, "dz_sign": 1, "seed": 434794718, "sample": 5, "goal_outcome": "reached", "start": [45.4, -0.8, 26.2], "goal": [51.1, 11.2, 33.0], "final": [53.5, 10.3, 26.3], "d_start": 14.92, "d_final": 7.17, "d_min": 7.17, "success": false, "end": "done", "moves": 7, "gen_tokens": 5092, "wall_s": 246.4}
+{"step": 0, "suite": "libero_spatial", "task_id": 3, "trial_id": 0, "dist": 15, "dz_sign": 1, "seed": 434794718, "sample": 6, "goal_outcome": "reached", "start": [45.4, -0.8, 26.2], "goal": [51.1, 11.2, 33.0], "final": [55.4, 15.5, 31.1], "d_start": 14.92, "d_final": 6.37, "d_min": 6.37, "success": false, "end": "done", "moves": 5, "gen_tokens": 6681, "wall_s": 231.8}
+{"step": 0, "suite": "libero_spatial", "task_id": 3, "trial_id": 0, "dist": 15, "dz_sign": 1, "seed": 434794718, "sample": 7, "goal_outcome": "reached", "start": [45.4, -0.8, 26.2], "goal": [51.1, 11.2, 33.0], "final": [54.8, 11.0, 27.3], "d_start": 14.92, "d_final": 6.8, "d_min": 5.81, "success": false, "end": "done", "moves": 6, "gen_tokens": 6430, "wall_s": 244.8}
+{"step": 0, "suite": "libero_object", "task_id": 3, "trial_id": 0, "dist": 15, "dz_sign": -1, "seed": 511742081, "sample": 0, "goal_outcome": "reached", "start": [44.1, 0.2, 25.1], "goal": [57.5, 1.4, 18.4], "final": [45.3, 0.2, 16.2], "d_start": 15.03, "d_final": 12.45, "d_min": 12.45, "success": false, "end": "done", "moves": 4, "gen_tokens": 10524, "wall_s": 170.1}
+{"step": 0, "suite": "libero_object", "task_id": 3, "trial_id": 0, "dist": 15, "dz_sign": -1, "seed": 511742081, "sample": 1, "goal_outcome": "reached", "start": [44.1, 0.2, 25.1], "goal": [57.5, 1.4, 18.4], "final": [44.0, -0.1, 16.2], "d_start": 15.03, "d_final": 13.76, "d_min": 12.56, "success": false, "end": "done", "moves": 3, "gen_tokens": 8754, "wall_s": 135.8}
+{"step": 0, "suite": "libero_object", "task_id": 3, "trial_id": 0, "dist": 15, "dz_sign": -1, "seed": 511742081, "sample": 2, "goal_outcome": "reached", "start": [44.1, 0.2, 25.1], "goal": [57.5, 1.4, 18.4], "final": [51.3, -0.4, 16.1], "d_start": 15.03, "d_final": 6.85, "d_min": 6.46, "success": false, "end": "max_rounds", "moves": 10, "gen_tokens": 8390, "wall_s": 191.6}
+{"step": 0, "suite": "libero_object", "task_id": 3, "trial_id": 0, "dist": 15, "dz_sign": -1, "seed": 511742081, "sample": 3, "goal_outcome": "reached", "start": [44.1, 0.2, 25.1], "goal": [57.5, 1.4, 18.4], "final": [46.4, 0.2, 15.5], "d_start": 15.03, "d_final": 11.54, "d_min": 11.38, "success": false, "end": "done", "moves": 6, "gen_tokens": 7890, "wall_s": 154.8}
+{"step": 0, "suite": "libero_object", "task_id": 3, "trial_id": 0, "dist": 15, "dz_sign": -1, "seed": 511742081, "sample": 4, "goal_outcome": "reached", "start": [44.1, 0.2, 25.1], "goal": [57.5, 1.4, 18.4], "final": [45.1, 0.2, 15.9], "d_start": 15.03, "d_final": 12.71, "d_min": 12.19, "success": false, "end": "done", "moves": 6, "gen_tokens": 5085, "wall_s": 129.1}
+{"step": 0, "suite": "libero_object", "task_id": 3, "trial_id": 0, "dist": 15, "dz_sign": -1, "seed": 511742081, "sample": 5, "goal_outcome": "reached", "start": [44.1, 0.2, 25.1], "goal": [57.5, 1.4, 18.4], "final": [42.0, 0.2, 16.8], "d_start": 15.03, "d_final": 15.63, "d_min": 15.03, "success": false, "end": "done", "moves": 2, "gen_tokens": 5662, "wall_s": 100.6}
+{"step": 0, "suite": "libero_object", "task_id": 3, "trial_id": 0, "dist": 15, "dz_sign": -1, "seed": 511742081, "sample": 6, "goal_outcome": "reached", "start": [44.1, 0.2, 25.1], "goal": [57.5, 1.4, 18.4], "final": [47.1, 0.2, 16.9], "d_start": 15.03, "d_final": 10.58, "d_min": 10.58, "success": false, "end": "done", "moves": 7, "gen_tokens": 9468, "wall_s": 185.9}
+{"step": 0, "suite": "libero_object", "task_id": 3, "trial_id": 0, "dist": 15, "dz_sign": -1, "seed": 511742081, "sample": 7, "goal_outcome": "reached", "start": [44.1, 0.2, 25.1], "goal": [57.5, 1.4, 18.4], "final": [56.0, 1.2, 13.2], "d_start": 15.03, "d_final": 5.42, "d_min": 4.89, "success": false, "end": "done", "moves": 3, "gen_tokens": 9593, "wall_s": 143.1}
+{"step": 0, "suite": "libero_object", "task_id": 0, "trial_id": 0, "dist": 15, "dz_sign": 1, "seed": 626401695, "sample": 0, "goal_outcome": "reached", "start": [44.7, -0.6, 24.8], "goal": [31.6, -5.9, 29.8], "final": [33.6, -5.6, 26.9], "d_start": 14.99, "d_final": 3.54, "d_min": 3.54, "success": false, "end": "done", "moves": 8, "gen_tokens": 9520, "wall_s": 186.1}
+{"step": 0, "suite": "libero_object", "task_id": 0, "trial_id": 0, "dist": 15, "dz_sign": 1, "seed": 626401695, "sample": 1, "goal_outcome": "reached", "start": [44.7, -0.6, 24.8], "goal": [31.6, -5.9, 29.8], "final": [29.1, -4.3, 25.2], "d_start": 14.99, "d_final": 5.47, "d_min": 5.08, "success": false, "end": "done", "moves": 8, "gen_tokens": 10227, "wall_s": 197.0}
+{"step": 0, "suite": "libero_object", "task_id": 0, "trial_id": 0, "dist": 15, "dz_sign": 1, "seed": 626401695, "sample": 2, "goal_outcome": "reached", "start": [44.7, -0.6, 24.8], "goal": [31.6, -5.9, 29.8], "final": [32.5, -6.5, 34.1], "d_start": 14.99, "d_final": 4.43, "d_min": 4.43, "success": false, "end": "done", "moves": 5, "gen_tokens": 8359, "wall_s": 155.5}
+{"step": 0, "suite": "libero_object", "task_id": 0, "trial_id": 0, "dist": 15, "dz_sign": 1, "seed": 626401695, "sample": 3, "goal_outcome": "reached", "start": [44.7, -0.6, 24.8], "goal": [31.6, -5.9, 29.8], "final": [32.6, -2.4, 25.9], "d_start": 14.99, "d_final": 5.33, "d_min": 3.79, "success": false, "end": "max_rounds", "moves": 10, "gen_tokens": 10192, "wall_s": 224.2}
+{"step": 0, "suite": "libero_object", "task_id": 0, "trial_id": 0, "dist": 15, "dz_sign": 1, "seed": 626401695, "sample": 4, "goal_outcome": "reached", "start": [44.7, -0.6, 24.8], "goal": [31.6, -5.9, 29.8], "final": [32.9, -5.3, 26.8], "d_start": 14.99, "d_final": 3.32, "d_min": 3.32, "success": false, "end": "done", "moves": 4, "gen_tokens": 4424, "wall_s": 95.6}
+{"step": 0, "suite": "libero_object", "task_id": 0, "trial_id": 0, "dist": 15, "dz_sign": 1, "seed": 626401695, "sample": 5, "goal_outcome": "reached", "start": [44.7, -0.6, 24.8], "goal": [31.6, -5.9, 29.8], "final": [31.4, -5.6, 30.2], "d_start": 14.99, "d_final": 0.54, "d_min": 0.54, "success": true, "end": "done", "moves": 4, "gen_tokens": 5647, "wall_s": 102.0}
+{"step": 0, "suite": "libero_object", "task_id": 0, "trial_id": 0, "dist": 15, "dz_sign": 1, "seed": 626401695, "sample": 6, "goal_outcome": "reached", "start": [44.7, -0.6, 24.8], "goal": [31.6, -5.9, 29.8], "final": [34.9, -7.0, 30.8], "d_start": 14.99, "d_final": 3.62, "d_min": 3.62, "success": false, "end": "done", "moves": 6, "gen_tokens": 5309, "wall_s": 120.5}
+{"step": 0, "suite": "libero_object", "task_id": 0, "trial_id": 0, "dist": 15, "dz_sign": 1, "seed": 626401695, "sample": 7, "goal_outcome": "reached", "start": [44.7, -0.6, 24.8], "goal": [31.6, -5.9, 29.8], "final": [33.0, -3.8, 22.1], "d_start": 14.99, "d_final": 8.1, "d_min": 8.03, "success": false, "end": "done", "moves": 8, "gen_tokens": 9361, "wall_s": 190.2}
+{"step": 0, "suite": "libero_spatial", "task_id": 2, "trial_id": 0, "dist": 10, "dz_sign": -1, "seed": 541903389, "sample": 0, "goal_outcome": "reached", "start": [45.1, -0.4, 27.3], "goal": [51.5, -4.1, 20.7], "final": [54.9, -3.8, 21.8], "d_start": 9.91, "d_final": 3.59, "d_min": 3.04, "success": false, "end": "done", "moves": 9, "gen_tokens": 8801, "wall_s": 215.1}
+{"step": 0, "suite": "libero_spatial", "task_id": 2, "trial_id": 0, "dist": 10, "dz_sign": -1, "seed": 541903389, "sample": 1, "goal_outcome": "reached", "start": [45.1, -0.4, 27.3], "goal": [51.5, -4.1, 20.7], "final": [50.0, -4.4, 22.4], "d_start": 9.91, "d_final": 2.29, "d_min": 2.29, "success": false, "end": "done", "moves": 2, "gen_tokens": 3024, "wall_s": 93.9}
+{"step": 0, "suite": "libero_spatial", "task_id": 2, "trial_id": 0, "dist": 10, "dz_sign": -1, "seed": 541903389, "sample": 2, "goal_outcome": "reached", "start": [45.1, -0.4, 27.3], "goal": [51.5, -4.1, 20.7], "final": [47.9, -2.9, 21.0], "d_start": 9.91, "d_final": 3.81, "d_min": 2.73, "success": false, "end": "done", "moves": 4, "gen_tokens": 5926, "wall_s": 142.4}
+{"step": 0, "suite": "libero_spatial", "task_id": 2, "trial_id": 0, "dist": 10, "dz_sign": -1, "seed": 541903389, "sample": 3, "goal_outcome": "reached", "start": [45.1, -0.4, 27.3], "goal": [51.5, -4.1, 20.7], "final": [50.4, -4.0, 24.4], "d_start": 9.91, "d_final": 3.86, "d_min": 3.86, "success": false, "end": "done", "moves": 4, "gen_tokens": 6891, "wall_s": 152.5}
+{"step": 0, "suite": "libero_spatial", "task_id": 2, "trial_id": 0, "dist": 10, "dz_sign": -1, "seed": 541903389, "sample": 4, "goal_outcome": "reached", "start": [45.1, -0.4, 27.3], "goal": [51.5, -4.1, 20.7], "final": [49.6, -3.2, 23.1], "d_start": 9.91, "d_final": 3.19, "d_min": 3.19, "success": false, "end": "done", "moves": 3, "gen_tokens": 5826, "wall_s": 134.6}
+{"step": 0, "suite": "libero_spatial", "task_id": 2, "trial_id": 0, "dist": 10, "dz_sign": -1, "seed": 541903389, "sample": 5, "goal_outcome": "reached", "start": [45.1, -0.4, 27.3], "goal": [51.5, -4.1, 20.7], "final": [50.3, -5.4, 23.1], "d_start": 9.91, "d_final": 2.98, "d_min": 1.3, "success": false, "end": "done", "moves": 8, "gen_tokens": 6345, "wall_s": 172.8}
+{"step": 0, "suite": "libero_spatial", "task_id": 2, "trial_id": 0, "dist": 10, "dz_sign": -1, "seed": 541903389, "sample": 6, "goal_outcome": "reached", "start": [45.1, -0.4, 27.3], "goal": [51.5, -4.1, 20.7], "final": [52.8, -2.2, 10.2], "d_start": 9.91, "d_final": 10.75, "d_min": 3.45, "success": false, "end": "done", "moves": 7, "gen_tokens": 10682, "wall_s": 178.9}
+{"step": 0, "suite": "libero_spatial", "task_id": 2, "trial_id": 0, "dist": 10, "dz_sign": -1, "seed": 541903389, "sample": 7, "goal_outcome": "reached", "start": [45.1, -0.4, 27.3], "goal": [51.5, -4.1, 20.7], "final": [52.0, -4.4, 25.3], "d_start": 9.91, "d_final": 4.64, "d_min": 4.64, "success": false, "end": "done", "moves": 2, "gen_tokens": 2755, "wall_s": 79.6}
+{"step": 0, "mean_reward": 0.5150416241337847, "group_means": [0.5291554959785523, 0.2603127079174983, 0.713559039359573, 0.5571392532795156], "group_spread": [0.18230563002680966, 0.6793080505655358, 0.504336224149433, 0.8536831483350151], "success": 1, "n": 32, "mean_d_final": 6.70625, "datums": 32, "train_tokens": 473014, "gen_tokens": 234737, "rollout_s": 779, "train_s": 87, "billing": {}}
+002 r1: reached dist 10.1 cm (gen 750)
+003 r1: reached dist 5.7 cm (gen 964)
+006 r1: reached dist 10.3 cm (gen 1118)
+007 r1: reached dist 13.9 cm (gen 1414)
+001 r1: reached dist 5.6 cm (gen 1369)
+005 r1: reached dist 7.1 cm (gen 1701)
+004 r1: reached dist 9.4 cm (gen 1569)
+002 r2: reached dist 9.6 cm (gen 592)
+000 r1: reached dist 8.3 cm (gen 2145)
+003 r2: reached dist 6.5 cm (gen 678)
+006 r2: reached dist 9.8 cm (gen 613)
+007 r2: reached dist 13.8 cm (gen 635)
+001 r2: reached dist 7.0 cm (gen 875)
+005 r2: reached dist 4.9 cm (gen 545)
+002 r3: reached dist 8.8 cm (gen 490)
+004 r2: reached dist 6.4 cm (gen 711)
+003 r3: reached dist 6.3 cm (gen 431)
+006 r3: reached dist 10.5 cm (gen 572)
+000 r2: reached dist 12.3 cm (gen 697)
+007 r3: reached dist 8.9 cm (gen 709)
+001 r3: reached dist 8.7 cm (gen 401)
+005 r3: reached dist 7.7 cm (gen 368)
+003 r4: reached dist 6.2 cm (gen 325)
+004 r3: reached dist 7.9 cm (gen 679)
+000 r3: reached dist 7.1 cm (gen 542)
+007 r4: reached dist 11.6 cm (gen 352)
+005 r4: reached dist 5.6 cm (gen 255)
+001 r4: reached dist 3.8 cm (gen 513)
+004 r4: reached dist 6.9 cm (gen 260)
+003 r5: reached dist 7.0 cm (gen 304)
+000 r4: reached dist 10.1 cm (gen 467)
+005 r5: reached dist 4.7 cm (gen 403)
+001 r5: reached dist 6.0 cm (gen 551)
+004 r5: reached dist 6.4 cm (gen 466)
+000 r5: reached dist 15.5 cm (gen 599)
+009 r1: reached dist 6.7 cm (gen 2065)
+008 r1: reached dist 7.4 cm (gen 2213)
+000 r6: reached dist 10.1 cm (gen 270)
+009 r2: reached dist 6.6 cm (gen 793)
+000 r7: reached dist 12.8 cm (gen 209)
+011 r1: reached dist 7.2 cm (gen 1378)
+009 r3: reached dist 8.3 cm (gen 641)
+012 r1: reached dist 5.1 cm (gen 1411)
+013 r1: reached dist 15.8 cm (gen 1164)
+011 r2: reached dist 3.5 cm (gen 449)
+014 r1: reached dist 16.6 cm (gen 1617)
+009 r4: reached dist 6.1 cm (gen 336)
+012 r2: reached dist 3.2 cm (gen 532)
+013 r2: reached dist 17.7 cm (gen 554)
+011 r3: reached dist 3.6 cm (gen 294)
+015 r1: reached dist 13.1 cm (gen 1426)
+009 r5: reached dist 7.6 cm (gen 336)
+014 r2: stopped dist 18.8 cm (gen 875)
+016 r1: reached dist 19.7 cm (gen 1489)
+012 r3: reached dist 4.4 cm (gen 654)
+013 r3: reached dist 15.8 cm (gen 635)
+015 r2: reached dist 14.1 cm (gen 464)
+009 r6: reached dist 13.3 cm (gen 342)
+017 r1: reached dist 10.8 cm (gen 1402)
+016 r2: reached dist 21.9 cm (gen 1077)
+014 r3: reached dist 14.1 cm (gen 831)
+012 r4: reached dist 3.9 cm (gen 438)
+013 r4: reached dist 9.3 cm (gen 402)
+015 r3: reached dist 12.5 cm (gen 390)
+017 r2: reached dist 8.1 cm (gen 431)
+016 r3: reached dist 22.1 cm (gen 1024)
+014 r4: reached dist 17.6 cm (gen 710)
+015 r4: reached dist 12.9 cm (gen 335)
+017 r3: reached dist 7.3 cm (gen 468)
+014 r5: reached dist 15.8 cm (gen 309)
+017 r4: reached dist 8.6 cm (gen 314)
+015 r5: reached dist 14.2 cm (gen 390)
+018 r1: reached dist 11.2 cm (gen 1462)
+017 r5: reached dist 7.7 cm (gen 195)
+015 r6: reached dist 12.7 cm (gen 236)
+018 r2: reached dist 7.6 cm (gen 707)
+021 r1: reached dist 8.5 cm (gen 963)
+020 r1: reached dist 8.9 cm (gen 1239)
+015 r7: reached dist 13.4 cm (gen 237)
+019 r1: reached dist 12.5 cm (gen 2313)
+018 r3: reached dist 3.6 cm (gen 409)
+021 r2: reached dist 4.8 cm (gen 707)
+023 r1: reached dist 8.4 cm (gen 1341)
+018 r4: reached dist 6.4 cm (gen 280)
+023 r2: reached dist 7.2 cm (gen 641)
+024 r1: reached dist 5.5 cm (gen 1067)
+023 r3: reached dist 6.9 cm (gen 382)
+025 r1: reached dist 5.8 cm (gen 1329)
+024 r2: reached dist 11.7 cm (gen 401)
+026 r1: reached dist 5.5 cm (gen 981)
+027 r1: reached dist 7.1 cm (gen 982)
+028 r1: reached dist 6.9 cm (gen 1216)
+025 r2: reached dist 4.2 cm (gen 889)
+024 r3: reached dist 5.5 cm (gen 264)
+029 r1: reached dist 7.4 cm (gen 1042)
+026 r2: reached dist 10.2 cm (gen 632)
+030 r1: reached dist 6.7 cm (gen 1434)
+027 r2: reached dist 9.9 cm (gen 752)
+025 r3: reached dist 7.6 cm (gen 505)
+028 r2: reached dist 9.6 cm (gen 602)
+026 r3: reached dist 5.6 cm (gen 495)
+029 r2: reached dist 2.8 cm (gen 1166)
+030 r2: reached dist 8.8 cm (gen 622)
+027 r3: reached dist 7.1 cm (gen 352)
+028 r3: reached dist 6.9 cm (gen 364)
+025 r4: reached dist 6.0 cm (gen 445)
+031 r1: reached dist 6.1 cm (gen 1483)
+026 r4: reached dist 13.1 cm (gen 501)
+029 r3: reached dist 8.0 cm (gen 791)
+030 r3: reached dist 7.1 cm (gen 561)
+028 r4: reached dist 8.6 cm (gen 348)
+025 r5: reached dist 6.3 cm (gen 316)
+031 r2: reached dist 8.6 cm (gen 886)
+026 r5: reached dist 4.7 cm (gen 267)
+029 r4: reached dist 2.4 cm (gen 207)
+030 r4: reached dist 7.7 cm (gen 438)
+026 r6: reached dist 6.9 cm (gen 391)
+029 r5: reached dist 5.3 cm (gen 258)
+030 r5: reached dist 8.1 cm (gen 443)
+029 r6: reached dist 1.6 cm (gen 189)
+026 r7: reached dist 7.6 cm (gen 315)
+030 r6: reached dist 9.3 cm (gen 406)
+030 r7: reached dist 8.1 cm (gen 269)
+{"step": 1, "suite": "libero_spatial", "task_id": 1, "trial_id": 0, "dist": 10, "dz_sign": 1, "seed": 531969374, "sample": 0, "goal_outcome": "reached", "start": [45.1, 0.5, 27.3], "goal": [53.4, 3.2, 32.2], "final": [55.1, -8.5, 27.3], "d_start": 10.01, "d_final": 12.8, "d_min": 7.07, "success": false, "end": "done", "moves": 7, "gen_tokens": 5070, "wall_s": 230.6}
+To https://github.com/DavidHe137/agentic-robotics
+ ! [rejected]        HEAD -> exp/goal-reach-log (fetch first)
+error: failed to push some refs to 'https://github.com/DavidHe137/agentic-robotics'
+hint: Updates were rejected because the remote contains work that you do not
+hint: have locally. This is usually caused by another repository pushing to
+hint: the same ref. If you want to integrate the remote changes, use
+hint: 'git pull' before pushing again.
+hint: See the 'Note about fast-forwards' in 'git push --help' for details.
+{"step": 1, "suite": "libero_spatial", "task_id": 1, "trial_id": 0, "dist": 10, "dz_sign": 1, "seed": 531969374, "sample": 1, "goal_outcome": "reached", "start": [45.1, 0.5, 27.3], "goal": [53.4, 3.2, 32.2], "final": [56.1, 5.5, 27.3], "d_start": 10.01, "d_final": 6.05, "d_min": 3.82, "success": false, "end": "done", "moves": 5, "gen_tokens": 3878, "wall_s": 177.1}
+{"step": 1, "suite": "libero_spatial", "task_id": 1, "trial_id": 0, "dist": 10, "dz_sign": 1, "seed": 531969374, "sample": 2, "goal_outcome": "reached", "start": [45.1, 0.5, 27.3], "goal": [53.4, 3.2, 32.2], "final": [45.1, 0.5, 31.2], "d_start": 10.01, "d_final": 8.79, "d_min": 8.79, "success": false, "end": "done", "moves": 3, "gen_tokens": 2056, "wall_s": 120.7}
+{"step": 1, "suite": "libero_spatial", "task_id": 1, "trial_id": 0, "dist": 10, "dz_sign": 1, "seed": 531969374, "sample": 3, "goal_outcome": "reached", "start": [45.1, 0.5, 27.3], "goal": [53.4, 3.2, 32.2], "final": [50.1, -0.5, 27.3], "d_start": 10.01, "d_final": 6.97, "d_min": 5.74, "success": false, "end": "done", "moves": 5, "gen_tokens": 2993, "wall_s": 168.7}
+{"step": 1, "suite": "libero_spatial", "task_id": 1, "trial_id": 0, "dist": 10, "dz_sign": 1, "seed": 531969374, "sample": 4, "goal_outcome": "reached", "start": [45.1, 0.5, 27.3], "goal": [53.4, 3.2, 32.2], "final": [47.1, 3.5, 31.2], "d_start": 10.01, "d_final": 6.39, "d_min": 6.39, "success": false, "end": "done", "moves": 5, "gen_tokens": 3771, "wall_s": 185.4}
+{"step": 1, "suite": "libero_spatial", "task_id": 1, "trial_id": 0, "dist": 10, "dz_sign": 1, "seed": 531969374, "sample": 5, "goal_outcome": "reached", "start": [45.1, 0.5, 27.3], "goal": [53.4, 3.2, 32.2], "final": [49.0, 1.5, 32.2], "d_start": 10.01, "d_final": 4.72, "d_min": 4.72, "success": false, "end": "done", "moves": 5, "gen_tokens": 3429, "wall_s": 174.1}
+{"step": 1, "suite": "libero_spatial", "task_id": 1, "trial_id": 0, "dist": 10, "dz_sign": 1, "seed": 531969374, "sample": 6, "goal_outcome": "reached", "start": [45.1, 0.5, 27.3], "goal": [53.4, 3.2, 32.2], "final": [45.1, -1.9, 28.2], "d_start": 10.01, "d_final": 10.53, "d_min": 9.75, "success": false, "end": "done", "moves": 3, "gen_tokens": 2506, "wall_s": 126.0}
+{"step": 1, "suite": "libero_spatial", "task_id": 1, "trial_id": 0, "dist": 10, "dz_sign": 1, "seed": 531969374, "sample": 7, "goal_outcome": "reached", "start": [45.1, 0.5, 27.3], "goal": [53.4, 3.2, 32.2], "final": [45.1, -4.4, 29.3], "d_start": 10.01, "d_final": 11.62, "d_min": 8.89, "success": false, "end": "done", "moves": 4, "gen_tokens": 3683, "wall_s": 157.0}
+{"step": 1, "suite": "libero_goal", "task_id": 4, "trial_id": 0, "dist": 15, "dz_sign": -1, "seed": 507069464, "sample": 0, "goal_outcome": "reached", "start": [45.1, -1.6, 25.7], "goal": [54.7, 9.2, 21.3], "final": [51.1, 4.4, 25.7], "d_start": 15.1, "d_final": 7.44, "d_min": 7.44, "success": false, "end": "done", "moves": 1, "gen_tokens": 3219, "wall_s": 87.5}
+{"step": 1, "suite": "libero_goal", "task_id": 4, "trial_id": 0, "dist": 15, "dz_sign": -1, "seed": 507069464, "sample": 1, "goal_outcome": "reached", "start": [45.1, -1.6, 25.7], "goal": [54.7, 9.2, 21.3], "final": [49.2, 15.3, 31.7], "d_start": 15.1, "d_final": 13.25, "d_min": 6.07, "success": false, "end": "done", "moves": 6, "gen_tokens": 4961, "wall_s": 166.3}
+{"step": 1, "suite": "libero_goal", "task_id": 4, "trial_id": 0, "dist": 15, "dz_sign": -1, "seed": 507069464, "sample": 2, "goal_outcome": "reached", "start": [45.1, -1.6, 25.7], "goal": [54.7, 9.2, 21.3], "final": [45.1, -1.6, 25.7], "d_start": 15.1, "d_final": 15.1, "d_min": 15.1, "success": false, "end": "done", "moves": 0, "gen_tokens": 1115, "wall_s": 49.6}
+{"step": 1, "suite": "libero_goal", "task_id": 4, "trial_id": 0, "dist": 15, "dz_sign": -1, "seed": 507069464, "sample": 3, "goal_outcome": "reached", "start": [45.1, -1.6, 25.7], "goal": [54.7, 9.2, 21.3], "final": [57.1, 8.3, 23.8], "d_start": 15.1, "d_final": 3.58, "d_min": 3.52, "success": false, "end": "done", "moves": 3, "gen_tokens": 2310, "wall_s": 102.2}
+{"step": 1, "suite": "libero_goal", "task_id": 4, "trial_id": 0, "dist": 15, "dz_sign": -1, "seed": 507069464, "sample": 4, "goal_outcome": "reached", "start": [45.1, -1.6, 25.7], "goal": [54.7, 9.2, 21.3], "final": [54.1, 7.4, 24.7], "d_start": 15.1, "d_final": 3.89, "d_min": 3.15, "success": false, "end": "done", "moves": 4, "gen_tokens": 3193, "wall_s": 125.6}
+{"step": 1, "suite": "libero_goal", "task_id": 4, "trial_id": 0, "dist": 15, "dz_sign": -1, "seed": 507069464, "sample": 5, "goal_outcome": "reached", "start": [45.1, -1.6, 25.7], "goal": [54.7, 9.2, 21.3], "final": [48.0, 8.3, 14.9], "d_start": 15.1, "d_final": 9.31, "d_min": 9.31, "success": false, "end": "done", "moves": 4, "gen_tokens": 3003, "wall_s": 131.8}
+{"step": 1, "suite": "libero_goal", "task_id": 4, "trial_id": 0, "dist": 15, "dz_sign": -1, "seed": 507069464, "sample": 6, "goal_outcome": "reached", "start": [45.1, -1.6, 25.7], "goal": [54.7, 9.2, 21.3], "final": [45.6, -2.4, 27.0], "d_start": 15.1, "d_final": 15.81, "d_min": 14.14, "success": false, "end": "done", "moves": 5, "gen_tokens": 4446, "wall_s": 155.0}
+{"step": 1, "suite": "libero_goal", "task_id": 4, "trial_id": 0, "dist": 15, "dz_sign": -1, "seed": 507069464, "sample": 7, "goal_outcome": "reached", "start": [45.1, -1.6, 25.7], "goal": [54.7, 9.2, 21.3], "final": [42.2, 7.4, 25.7], "d_start": 15.1, "d_final": 13.37, "d_min": 12.48, "success": false, "end": "done", "moves": 7, "gen_tokens": 3825, "wall_s": 174.0}
+{"step": 1, "suite": "libero_goal", "task_id": 0, "trial_id": 0, "dist": 15, "dz_sign": 1, "seed": 846885253, "sample": 0, "goal_outcome": "reached", "start": [44.3, 0.9, 25.9], "goal": [33.8, -7.4, 32.6], "final": [55.3, -4.9, 27.9], "d_start": 14.97, "d_final": 22.15, "d_min": 14.97, "success": false, "end": "done", "moves": 3, "gen_tokens": 4367, "wall_s": 114.0}
+{"step": 1, "suite": "libero_goal", "task_id": 0, "trial_id": 0, "dist": 15, "dz_sign": 1, "seed": 846885253, "sample": 1, "goal_outcome": "reached", "start": [44.3, 0.9, 25.9], "goal": [33.8, -7.4, 32.6], "final": [37.4, -6.8, 25.8], "d_start": 14.97, "d_final": 7.72, "d_min": 7.3, "success": false, "end": "done", "moves": 5, "gen_tokens": 2930, "wall_s": 125.9}
+{"step": 1, "suite": "libero_goal", "task_id": 0, "trial_id": 0, "dist": 15, "dz_sign": 1, "seed": 846885253, "sample": 2, "goal_outcome": "reached", "start": [44.3, 0.9, 25.9], "goal": [33.8, -7.4, 32.6], "final": [38.3, -11.0, 29.8], "d_start": 14.97, "d_final": 6.41, "d_min": 3.61, "success": false, "end": "done", "moves": 4, "gen_tokens": 3032, "wall_s": 133.6}
+{"step": 1, "suite": "libero_goal", "task_id": 0, "trial_id": 0, "dist": 15, "dz_sign": 1, "seed": 846885253, "sample": 3, "goal_outcome": "reached", "start": [44.3, 0.9, 25.9], "goal": [33.8, -7.4, 32.6], "final": [44.3, -7.0, 25.9], "d_start": 14.97, "d_final": 12.46, "d_min": 12.46, "success": false, "end": "done", "moves": 1, "gen_tokens": 2624, "wall_s": 89.6}
+{"step": 1, "suite": "libero_goal", "task_id": 0, "trial_id": 0, "dist": 15, "dz_sign": 1, "seed": 846885253, "sample": 4, "goal_outcome": "reached", "start": [44.3, 0.9, 25.9], "goal": [33.8, -7.4, 32.6], "final": [36.3, -2.1, 25.9], "d_start": 14.97, "d_final": 8.9, "d_min": 8.9, "success": false, "end": "done", "moves": 1, "gen_tokens": 1591, "wall_s": 79.4}
+{"step": 1, "suite": "libero_goal", "task_id": 0, "trial_id": 0, "dist": 15, "dz_sign": 1, "seed": 846885253, "sample": 5, "goal_outcome": "reached", "start": [44.3, 0.9, 25.9], "goal": [33.8, -7.4, 32.6], "final": [36.4, -5.9, 28.8], "d_start": 14.97, "d_final": 4.84, "d_min": 4.84, "success": false, "end": "done", "moves": 2, "gen_tokens": 2184, "wall_s": 93.3}
+{"step": 1, "suite": "libero_goal", "task_id": 0, "trial_id": 0, "dist": 15, "dz_sign": 1, "seed": 846885253, "sample": 6, "goal_outcome": "reached", "start": [44.3, 0.9, 25.9], "goal": [33.8, -7.4, 32.6], "final": [44.3, 0.9, 25.9], "d_start": 14.97, "d_final": 14.97, "d_min": 14.97, "success": false, "end": "done", "moves": 0, "gen_tokens": 958, "wall_s": 45.1}
+{"step": 1, "suite": "libero_goal", "task_id": 0, "trial_id": 0, "dist": 15, "dz_sign": 1, "seed": 846885253, "sample": 7, "goal_outcome": "reached", "start": [44.3, 0.9, 25.9], "goal": [33.8, -7.4, 32.6], "final": [35.4, -7.9, 25.9], "d_start": 14.97, "d_final": 6.91, "d_min": 6.91, "success": false, "end": "done", "moves": 3, "gen_tokens": 2485, "wall_s": 99.1}
+{"step": 1, "suite": "libero_spatial", "task_id": 2, "trial_id": 0, "dist": 10, "dz_sign": -1, "seed": 100780963, "sample": 0, "goal_outcome": "reached", "start": [45.1, -0.4, 27.3], "goal": [50.6, 4.4, 20.6], "final": [51.0, -0.4, 23.3], "d_start": 9.91, "d_final": 5.52, "d_min": 5.52, "success": false, "end": "done", "moves": 3, "gen_tokens": 1907, "wall_s": 117.6}
+{"step": 1, "suite": "libero_spatial", "task_id": 2, "trial_id": 0, "dist": 10, "dz_sign": -1, "seed": 100780963, "sample": 1, "goal_outcome": "reached", "start": [45.1, -0.4, 27.3], "goal": [50.6, 4.4, 20.6], "final": [44.9, 6.5, 22.4], "d_start": 9.91, "d_final": 6.34, "d_min": 4.21, "success": false, "end": "done", "moves": 5, "gen_tokens": 3650, "wall_s": 156.0}
+{"step": 1, "suite": "libero_spatial", "task_id": 2, "trial_id": 0, "dist": 10, "dz_sign": -1, "seed": 100780963, "sample": 2, "goal_outcome": "reached", "start": [45.1, -0.4, 27.3], "goal": [50.6, 4.4, 20.6], "final": [57.2, 4.7, 24.3], "d_start": 9.91, "d_final": 7.57, "d_min": 4.65, "success": false, "end": "done", "moves": 7, "gen_tokens": 3789, "wall_s": 172.0}
+{"step": 1, "suite": "libero_spatial", "task_id": 2, "trial_id": 0, "dist": 10, "dz_sign": -1, "seed": 100780963, "sample": 3, "goal_outcome": "reached", "start": [45.1, -0.4, 27.3], "goal": [50.6, 4.4, 20.6], "final": [49.0, 2.6, 27.3], "d_start": 9.91, "d_final": 7.12, "d_min": 7.12, "success": false, "end": "done", "moves": 3, "gen_tokens": 2553, "wall_s": 126.2}
+{"step": 1, "suite": "libero_spatial", "task_id": 2, "trial_id": 0, "dist": 10, "dz_sign": -1, "seed": 100780963, "sample": 4, "goal_outcome": "reached", "start": [45.1, -0.4, 27.3], "goal": [50.6, 4.4, 20.6], "final": [53.0, -0.4, 27.3], "d_start": 9.91, "d_final": 8.58, "d_min": 6.93, "success": false, "end": "done", "moves": 4, "gen_tokens": 2792, "wall_s": 140.1}
+{"step": 1, "suite": "libero_spatial", "task_id": 2, "trial_id": 0, "dist": 10, "dz_sign": -1, "seed": 100780963, "sample": 5, "goal_outcome": "reached", "start": [45.1, -0.4, 27.3], "goal": [50.6, 4.4, 20.6], "final": [51.0, 3.6, 19.3], "d_start": 9.91, "d_final": 1.58, "d_min": 1.58, "success": true, "end": "done", "moves": 6, "gen_tokens": 3928, "wall_s": 149.0}
+{"step": 1, "suite": "libero_spatial", "task_id": 2, "trial_id": 0, "dist": 10, "dz_sign": -1, "seed": 100780963, "sample": 6, "goal_outcome": "reached", "start": [45.1, -0.4, 27.3], "goal": [50.6, 4.4, 20.6], "final": [46.1, 4.6, 27.3], "d_start": 9.91, "d_final": 8.07, "d_min": 6.73, "success": false, "end": "done", "moves": 7, "gen_tokens": 4424, "wall_s": 164.0}
+{"step": 1, "suite": "libero_spatial", "task_id": 2, "trial_id": 0, "dist": 10, "dz_sign": -1, "seed": 100780963, "sample": 7, "goal_outcome": "reached", "start": [45.1, -0.4, 27.3], "goal": [50.6, 4.4, 20.6], "final": [48.0, -0.4, 27.3], "d_start": 9.91, "d_final": 8.64, "d_min": 6.07, "success": false, "end": "done", "moves": 2, "gen_tokens": 2722, "wall_s": 89.4}
+{"step": 1, "mean_reward": 0.27437774257014613, "group_means": [0.15247252747252749, 0.3232615894039735, 0.2955911823647295, 0.3261856710393542], "group_spread": [0.8071928071928072, 0.8099337748344371, 1.1563126252505007, 0.7124117053481333], "success": 1, "n": 32, "mean_d_final": 8.98125, "datums": 32, "train_tokens": 287459, "gen_tokens": 99394, "rollout_s": 569, "train_s": 80, "billing": {}}
+005 r1: reached dist 8.0 cm (gen 1223)
+003 r1: reached dist 10.4 cm (gen 1250)
+002 r1: reached dist 12.0 cm (gen 1346)
+004 r1: reached dist 14.3 cm (gen 1576)
+006 r1: reached dist 14.1 cm (gen 1446)
+000 r1: reached dist 11.8 cm (gen 1692)
+003 r2: reached dist 9.5 cm (gen 616)
+002 r2: reached dist 11.1 cm (gen 625)
+000 r2: reached dist 13.8 cm (gen 721)
+004 r2: reached dist 12.9 cm (gen 783)
+003 r3: reached dist 8.6 cm (gen 454)
+006 r2: reached dist 8.8 cm (gen 869)
+004 r3: reached dist 11.1 cm (gen 738)
+008 r1: stopped dist 24.0 cm (gen 1292)
+004 r4: reached dist 12.9 cm (gen 356)
+009 r1: reached dist 8.0 cm (gen 1580)
+010 r1: reached dist 6.0 cm (gen 1468)
+008 r2: stopped dist 28.0 cm (gen 1225)
+010 r2: reached dist 4.7 cm (gen 724)
+009 r2: reached dist 4.9 cm (gen 751)
+013 r1: reached dist 8.8 cm (gen 798)
+011 r1: reached dist 11.9 cm (gen 1902)
+012 r1: reached dist 8.3 cm (gen 1787)
+014 r1: reached dist 7.6 cm (gen 1316)
+008 r3: reached dist 17.6 cm (gen 1758)
+009 r3: reached dist 7.6 cm (gen 387)
+010 r3: reached dist 7.8 cm (gen 725)
+013 r2: reached dist 3.8 cm (gen 634)
+014 r2: reached dist 3.6 cm (gen 551)
+012 r2: reached dist 5.5 cm (gen 1074)
+010 r4: reached dist 4.8 cm (gen 401)015 r1: reached dist 7.2 cm (gen 1380)
+
+013 r3: reached dist 2.9 cm (gen 341)
+008 r4: reached dist 8.5 cm (gen 1174)
+014 r3: reached dist 1.5 cm (gen 708)
+012 r3: reached dist 4.7 cm (gen 385)
+015 r2: reached dist 6.9 cm (gen 465)
+008 r5: reached dist 4.3 cm (gen 361)
+015 r3: reached dist 5.8 cm (gen 521)
+016 r1: reached dist 11.8 cm (gen 1097)
+008 r6: reached dist 2.6 cm (gen 277)
+017 r1: reached dist 16.3 cm (gen 1170)
+017 r2: reached dist 7.8 cm (gen 793)
+019 r1: reached dist 15.6 cm (gen 1258)
+020 r1: reached dist 8.8 cm (gen 1169)
+018 r1: reached dist 10.6 cm (gen 1634)
+021 r1: reached dist 8.8 cm (gen 1366)
+019 r2: reached dist 8.8 cm (gen 380)
+018 r2: reached dist 11.4 cm (gen 1055)
+021 r2: reached dist 9.2 cm (gen 769)
+022 r1: reached dist 6.5 cm (gen 1086)
+019 r3: reached dist 9.3 cm (gen 242)
+023 r1: reached dist 9.3 cm (gen 800)
+018 r3: reached dist 7.0 cm (gen 586)
+021 r3: reached dist 15.5 cm (gen 388)
+025 r1: reached dist 7.9 cm (gen 961)
+022 r2: reached dist 8.6 cm (gen 532)
+023 r2: reached dist 12.4 cm (gen 402)
+018 r4: reached dist 8.7 cm (gen 551)
+021 r4: reached dist 16.0 cm (gen 280)
+025 r2: reached dist 7.1 cm (gen 614)
+026 r1: reached dist 9.2 cm (gen 1245)
+022 r3: reached dist 7.5 cm (gen 409)
+018 r5: reached dist 6.0 cm (gen 162)
+021 r5: reached dist 9.2 cm (gen 271)
+025 r3: reached dist 7.3 cm (gen 349)
+026 r2: reached dist 11.3 cm (gen 256)
+022 r4: reached dist 6.3 cm (gen 456)
+028 r1: reached dist 9.5 cm (gen 797)
+026 r3: reached dist 15.2 cm (gen 333)
+025 r4: reached dist 7.0 cm (gen 502)
+021 r6: reached dist 8.0 cm (gen 238)
+026 r4: reached dist 13.2 cm (gen 322)
+025 r5: reached dist 6.4 cm (gen 522)
+029 r1: reached dist 8.1 cm (gen 1306)
+026 r5: reached dist 14.2 cm (gen 230)
+031 r1: reached dist 6.2 cm (gen 836)
+029 r2: reached dist 6.7 cm (gen 472)
+026 r6: reached dist 12.0 cm (gen 413)
+031 r2: reached dist 6.8 cm (gen 705)
+029 r3: reached dist 6.2 cm (gen 314)
+026 r7: reached dist 10.0 cm (gen 357)
+031 r3: reached dist 5.9 cm (gen 367)
+026 r8: reached dist 13.6 cm (gen 191)
+{"step": 2, "suite": "libero_object", "task_id": 0, "trial_id": 0, "dist": 10, "dz_sign": 1, "seed": 790241758, "sample": 0, "goal_outcome": "reached", "start": [44.7, -0.6, 24.8], "goal": [49.6, 5.7, 30.8], "final": [44.7, -4.5, 22.9], "d_start": 9.98, "d_final": 13.8, "d_min": 9.98, "success": false, "end": "done", "moves": 2, "gen_tokens": 3051, "wall_s": 109.9}
+To https://github.com/DavidHe137/agentic-robotics
+ ! [rejected]        HEAD -> exp/goal-reach-log (fetch first)
+error: failed to push some refs to 'https://github.com/DavidHe137/agentic-robotics'
+hint: Updates were rejected because the remote contains work that you do not
+hint: have locally. This is usually caused by another repository pushing to
+hint: the same ref. If you want to integrate the remote changes, use
+hint: 'git pull' before pushing again.
+hint: See the 'Note about fast-forwards' in 'git push --help' for details.
+{"step": 2, "suite": "libero_object", "task_id": 0, "trial_id": 0, "dist": 10, "dz_sign": 1, "seed": 790241758, "sample": 1, "goal_outcome": "reached", "start": [44.7, -0.6, 24.8], "goal": [49.6, 5.7, 30.8], "final": [44.7, -0.6, 24.8], "d_start": 9.98, "d_final": 9.98, "d_min": 9.98, "success": false, "end": "done", "moves": 0, "gen_tokens": 921, "wall_s": 60.0}
+{"step": 2, "suite": "libero_object", "task_id": 0, "trial_id": 0, "dist": 10, "dz_sign": 1, "seed": 790241758, "sample": 2, "goal_outcome": "reached", "start": [44.7, -0.6, 24.8], "goal": [49.6, 5.7, 30.8], "final": [44.7, 1.3, 21.9], "d_start": 9.98, "d_final": 11.07, "d_min": 9.98, "success": false, "end": "done", "moves": 2, "gen_tokens": 2221, "wall_s": 99.6}
+{"step": 2, "suite": "libero_object", "task_id": 0, "trial_id": 0, "dist": 10, "dz_sign": 1, "seed": 790241758, "sample": 3, "goal_outcome": "reached", "start": [44.7, -0.6, 24.8], "goal": [49.6, 5.7, 30.8], "final": [44.7, 4.4, 23.8], "d_start": 9.98, "d_final": 8.64, "d_min": 8.64, "success": false, "end": "done", "moves": 3, "gen_tokens": 2391, "wall_s": 105.3}
+{"step": 2, "suite": "libero_object", "task_id": 0, "trial_id": 0, "dist": 10, "dz_sign": 1, "seed": 790241758, "sample": 4, "goal_outcome": "reached", "start": [44.7, -0.6, 24.8], "goal": [49.6, 5.7, 30.8], "final": [44.7, 4.3, 18.9], "d_start": 9.98, "d_final": 12.95, "d_min": 9.98, "success": false, "end": "done", "moves": 4, "gen_tokens": 3833, "wall_s": 141.7}
+{"step": 2, "suite": "libero_object", "task_id": 0, "trial_id": 0, "dist": 10, "dz_sign": 1, "seed": 790241758, "sample": 5, "goal_outcome": "reached", "start": [44.7, -0.6, 24.8], "goal": [49.6, 5.7, 30.8], "final": [44.8, -0.6, 29.7], "d_start": 9.98, "d_final": 8.0, "d_min": 8.0, "success": false, "end": "done", "moves": 1, "gen_tokens": 1487, "wall_s": 77.8}
+{"step": 2, "suite": "libero_object", "task_id": 0, "trial_id": 0, "dist": 10, "dz_sign": 1, "seed": 790241758, "sample": 6, "goal_outcome": "reached", "start": [44.7, -0.6, 24.8], "goal": [49.6, 5.7, 30.8], "final": [45.8, -0.6, 25.9], "d_start": 9.98, "d_final": 8.84, "d_min": 8.84, "success": false, "end": "done", "moves": 2, "gen_tokens": 2580, "wall_s": 108.5}
+{"step": 2, "suite": "libero_object", "task_id": 0, "trial_id": 0, "dist": 10, "dz_sign": 1, "seed": 790241758, "sample": 7, "goal_outcome": "reached", "start": [44.7, -0.6, 24.8], "goal": [49.6, 5.7, 30.8], "final": [44.7, -0.6, 24.8], "d_start": 9.98, "d_final": 9.98, "d_min": 9.98, "success": false, "end": "done", "moves": 0, "gen_tokens": 1742, "wall_s": 69.7}
+{"step": 2, "suite": "libero_goal", "task_id": 0, "trial_id": 0, "dist": 15, "dz_sign": -1, "seed": 270135510, "sample": 0, "goal_outcome": "reached", "start": [44.3, 0.9, 25.9], "goal": [41.6, 15.3, 22.8], "final": [42.2, 13.3, 21.2], "d_start": 14.98, "d_final": 2.63, "d_min": 2.63, "success": false, "end": "done", "moves": 6, "gen_tokens": 6296, "wall_s": 184.2}
+{"step": 2, "suite": "libero_goal", "task_id": 0, "trial_id": 0, "dist": 15, "dz_sign": -1, "seed": 270135510, "sample": 1, "goal_outcome": "reached", "start": [44.3, 0.9, 25.9], "goal": [41.6, 15.3, 22.8], "final": [44.3, 14.9, 29.9], "d_start": 14.98, "d_final": 7.61, "d_min": 4.89, "success": false, "end": "done", "moves": 3, "gen_tokens": 3001, "wall_s": 109.5}
+{"step": 2, "suite": "libero_goal", "task_id": 0, "trial_id": 0, "dist": 15, "dz_sign": -1, "seed": 270135510, "sample": 2, "goal_outcome": "reached", "start": [44.3, 0.9, 25.9], "goal": [41.6, 15.3, 22.8], "final": [38.3, 16.8, 25.9], "d_start": 14.98, "d_final": 4.77, "d_min": 4.7, "success": false, "end": "done", "moves": 4, "gen_tokens": 3824, "wall_s": 124.2}
+{"step": 2, "suite": "libero_goal", "task_id": 0, "trial_id": 0, "dist": 15, "dz_sign": -1, "seed": 270135510, "sample": 3, "goal_outcome": "reached", "start": [44.3, 0.9, 25.9], "goal": [41.6, 15.3, 22.8], "final": [32.3, 12.9, 29.9], "d_start": 14.98, "d_final": 11.94, "d_min": 11.94, "success": false, "end": "done", "moves": 1, "gen_tokens": 2163, "wall_s": 71.5}
+{"step": 2, "suite": "libero_goal", "task_id": 0, "trial_id": 0, "dist": 15, "dz_sign": -1, "seed": 270135510, "sample": 4, "goal_outcome": "reached", "start": [44.3, 0.9, 25.9], "goal": [41.6, 15.3, 22.8], "final": [37.3, 16.8, 24.0], "d_start": 14.98, "d_final": 4.71, "d_min": 4.71, "success": false, "end": "done", "moves": 3, "gen_tokens": 3432, "wall_s": 109.5}
+{"step": 2, "suite": "libero_goal", "task_id": 0, "trial_id": 0, "dist": 15, "dz_sign": -1, "seed": 270135510, "sample": 5, "goal_outcome": "reached", "start": [44.3, 0.9, 25.9], "goal": [41.6, 15.3, 22.8], "final": [44.3, 15.7, 23.9], "d_start": 14.98, "d_final": 2.94, "d_min": 2.94, "success": false, "end": "done", "moves": 3, "gen_tokens": 1918, "wall_s": 92.2}
+{"step": 2, "suite": "libero_goal", "task_id": 0, "trial_id": 0, "dist": 15, "dz_sign": -1, "seed": 270135510, "sample": 6, "goal_outcome": "reached", "start": [44.3, 0.9, 25.9], "goal": [41.6, 15.3, 22.8], "final": [41.4, 16.8, 22.9], "d_start": 14.98, "d_final": 1.52, "d_min": 1.52, "success": true, "end": "done", "moves": 3, "gen_tokens": 2684, "wall_s": 97.4}
+{"step": 2, "suite": "libero_goal", "task_id": 0, "trial_id": 0, "dist": 15, "dz_sign": -1, "seed": 270135510, "sample": 7, "goal_outcome": "reached", "start": [44.3, 0.9, 25.9], "goal": [41.6, 15.3, 22.8], "final": [44.3, 13.8, 17.9], "d_start": 14.98, "d_final": 5.79, "d_min": 5.79, "success": false, "end": "done", "moves": 3, "gen_tokens": 2693, "wall_s": 99.8}
+{"step": 2, "suite": "libero_goal", "task_id": 4, "trial_id": 0, "dist": 10, "dz_sign": 1, "seed": 651548404, "sample": 0, "goal_outcome": "reached", "start": [45.1, -1.6, 25.7], "goal": [52.8, 2.6, 30.7], "final": [45.1, -1.6, 22.8], "d_start": 10.1, "d_final": 11.8, "d_min": 10.1, "success": false, "end": "done", "moves": 1, "gen_tokens": 1391, "wall_s": 71.4}
+{"step": 2, "suite": "libero_goal", "task_id": 4, "trial_id": 0, "dist": 10, "dz_sign": 1, "seed": 651548404, "sample": 1, "goal_outcome": "reached", "start": [45.1, -1.6, 25.7], "goal": [52.8, 2.6, 30.7], "final": [47.1, 4.4, 25.7], "d_start": 10.1, "d_final": 7.79, "d_min": 7.79, "success": false, "end": "done", "moves": 2, "gen_tokens": 2175, "wall_s": 85.8}
+{"step": 2, "suite": "libero_goal", "task_id": 4, "trial_id": 0, "dist": 10, "dz_sign": 1, "seed": 651548404, "sample": 2, "goal_outcome": "reached", "start": [45.1, -1.6, 25.7], "goal": [52.8, 2.6, 30.7], "final": [52.1, -0.6, 25.7], "d_start": 10.1, "d_final": 5.98, "d_min": 5.98, "success": false, "end": "done", "moves": 5, "gen_tokens": 4772, "wall_s": 151.8}
+{"step": 2, "suite": "libero_goal", "task_id": 4, "trial_id": 0, "dist": 10, "dz_sign": 1, "seed": 651548404, "sample": 3, "goal_outcome": "reached", "start": [45.1, -1.6, 25.7], "goal": [52.8, 2.6, 30.7], "final": [45.1, -1.6, 33.7], "d_start": 10.1, "d_final": 9.27, "d_min": 8.83, "success": false, "end": "done", "moves": 3, "gen_tokens": 1972, "wall_s": 108.4}
+{"step": 2, "suite": "libero_goal", "task_id": 4, "trial_id": 0, "dist": 10, "dz_sign": 1, "seed": 651548404, "sample": 4, "goal_outcome": "reached", "start": [45.1, -1.6, 25.7], "goal": [52.8, 2.6, 30.7], "final": [45.1, -1.6, 31.6], "d_start": 10.1, "d_final": 8.82, "d_min": 8.82, "success": false, "end": "done", "moves": 1, "gen_tokens": 1697, "wall_s": 72.6}
+{"step": 2, "suite": "libero_goal", "task_id": 4, "trial_id": 0, "dist": 10, "dz_sign": 1, "seed": 651548404, "sample": 5, "goal_outcome": "reached", "start": [45.1, -1.6, 25.7], "goal": [52.8, 2.6, 30.7], "final": [45.1, 2.5, 28.6], "d_start": 10.1, "d_final": 7.98, "d_min": 7.98, "success": false, "end": "done", "moves": 6, "gen_tokens": 3498, "wall_s": 161.5}
+{"step": 2, "suite": "libero_goal", "task_id": 4, "trial_id": 0, "dist": 10, "dz_sign": 1, "seed": 651548404, "sample": 6, "goal_outcome": "reached", "start": [45.1, -1.6, 25.7], "goal": [52.8, 2.6, 30.7], "final": [49.1, 1.4, 25.7], "d_start": 10.1, "d_final": 6.33, "d_min": 6.33, "success": false, "end": "done", "moves": 4, "gen_tokens": 2738, "wall_s": 126.0}
+{"step": 2, "suite": "libero_goal", "task_id": 4, "trial_id": 0, "dist": 10, "dz_sign": 1, "seed": 651548404, "sample": 7, "goal_outcome": "reached", "start": [45.1, -1.6, 25.7], "goal": [52.8, 2.6, 30.7], "final": [45.2, -1.6, 39.6], "d_start": 10.1, "d_final": 12.43, "d_min": 9.27, "success": false, "end": "done", "moves": 2, "gen_tokens": 1342, "wall_s": 86.4}
+{"step": 2, "suite": "libero_10", "task_id": 2, "trial_id": 0, "dist": 10, "dz_sign": -1, "seed": 624063060, "sample": 0, "goal_outcome": "reached", "start": [45.9, 1.9, 27.7], "goal": [51.7, -5.3, 24.0], "final": [45.9, 1.9, 27.7], "d_start": 9.96, "d_final": 9.96, "d_min": 9.96, "success": false, "end": "done", "moves": 0, "gen_tokens": 1255, "wall_s": 50.4}
+{"step": 2, "suite": "libero_10", "task_id": 2, "trial_id": 0, "dist": 10, "dz_sign": -1, "seed": 624063060, "sample": 1, "goal_outcome": "reached", "start": [45.9, 1.9, 27.7], "goal": [51.7, -5.3, 24.0], "final": [45.8, -2.9, 24.7], "d_start": 9.96, "d_final": 6.41, "d_min": 6.41, "success": false, "end": "done", "moves": 5, "gen_tokens": 3171, "wall_s": 122.0}
+{"step": 2, "suite": "libero_10", "task_id": 2, "trial_id": 0, "dist": 10, "dz_sign": -1, "seed": 624063060, "sample": 2, "goal_outcome": "reached", "start": [45.9, 1.9, 27.7], "goal": [51.7, -5.3, 24.0], "final": [45.8, -9.0, 35.7], "d_start": 9.96, "d_final": 13.62, "d_min": 9.15, "success": false, "end": "done", "moves": 8, "gen_tokens": 3526, "wall_s": 138.7}
+{"step": 2, "suite": "libero_10", "task_id": 2, "trial_id": 0, "dist": 10, "dz_sign": -1, "seed": 624063060, "sample": 3, "goal_outcome": "reached", "start": [45.9, 1.9, 27.7], "goal": [51.7, -5.3, 24.0], "final": [45.9, 1.9, 27.7], "d_start": 9.96, "d_final": 9.96, "d_min": 9.96, "success": false, "end": "done", "moves": 0, "gen_tokens": 1031, "wall_s": 50.7}
+{"step": 2, "suite": "libero_10", "task_id": 2, "trial_id": 0, "dist": 10, "dz_sign": -1, "seed": 624063060, "sample": 4, "goal_outcome": "reached", "start": [45.9, 1.9, 27.7], "goal": [51.7, -5.3, 24.0], "final": [45.8, 1.9, 25.8], "d_start": 9.96, "d_final": 9.48, "d_min": 9.48, "success": false, "end": "done", "moves": 1, "gen_tokens": 1432, "wall_s": 67.0}
+{"step": 2, "suite": "libero_10", "task_id": 2, "trial_id": 0, "dist": 10, "dz_sign": -1, "seed": 624063060, "sample": 5, "goal_outcome": "reached", "start": [45.9, 1.9, 27.7], "goal": [51.7, -5.3, 24.0], "final": [45.8, -5.0, 25.8], "d_start": 9.96, "d_final": 6.18, "d_min": 6.18, "success": false, "end": "done", "moves": 3, "gen_tokens": 2176, "wall_s": 78.3}
+{"step": 2, "suite": "libero_10", "task_id": 2, "trial_id": 0, "dist": 10, "dz_sign": -1, "seed": 624063060, "sample": 6, "goal_outcome": "reached", "start": [45.9, 1.9, 27.7], "goal": [51.7, -5.3, 24.0], "final": [45.9, 1.9, 27.7], "d_start": 9.96, "d_final": 9.96, "d_min": 9.96, "success": false, "end": "done", "moves": 0, "gen_tokens": 1083, "wall_s": 41.6}
+{"step": 2, "suite": "libero_10", "task_id": 2, "trial_id": 0, "dist": 10, "dz_sign": -1, "seed": 624063060, "sample": 7, "goal_outcome": "reached", "start": [45.9, 1.9, 27.7], "goal": [51.7, -5.3, 24.0], "final": [46.8, -2.1, 23.8], "d_start": 9.96, "d_final": 5.86, "d_min": 5.86, "success": false, "end": "done", "moves": 3, "gen_tokens": 2053, "wall_s": 63.9}
+{"step": 2, "mean_reward": 0.20992501704660918, "group_means": [-0.042835671342685344, 0.6502837116154874, 0.12871287128712866, 0.10353915662650605], "group_spread": [0.5811623246492987, 0.6955941255006675, 0.6386138613861385, 0.7791164658634537], "success": 1, "n": 32, "mean_d_final": 8.34375, "datums": 32, "train_tokens": 232082, "gen_tokens": 79549, "rollout_s": 419, "train_s": 86, "billing": {}}
+001 r1: reached dist 19.9 cm (gen 1174)
+002 r1: reached dist 16.3 cm (gen 1285)
+007 r1: reached dist 16.8 cm (gen 1319)
+005 r1: reached dist 17.4 cm (gen 1744)
+002 r2: reached dist 14.8 cm (gen 950)
+001 r2: reached dist 23.6 cm (gen 1965)
+005 r2: reached dist 14.9 cm (gen 1570)
+001 r3: reached dist 19.9 cm (gen 1404)
+013 r1: reached dist 11.2 cm (gen 1207)
+018 r1: reached dist 8.7 cm (gen 778)
+018 r2: reached dist 10.1 cm (gen 1427)
+018 r3: reached dist 8.9 cm (gen 1133)
+018 r4: reached dist 10.1 cm (gen 810)
+030 r1: reached dist 8.4 cm (gen 1788)
+030 r2: reached dist 7.1 cm (gen 890)
+030 r3: reached dist 10.1 cm (gen 503)
+{"step": 3, "suite": "libero_10", "task_id": 1, "trial_id": 0, "dist": 15, "dz_sign": 1, "seed": 983488253, "sample": 0, "goal_outcome": "reached", "start": [45.4, -1.0, 26.1], "goal": [42.9, 13.1, 30.1], "final": [45.4, -1.0, 26.1], "d_start": 14.87, "d_final": 14.87, "d_min": 14.87, "success": false, "end": "done", "moves": 0, "gen_tokens": 516, "wall_s": 78.1}
+To https://github.com/DavidHe137/agentic-robotics
+ ! [rejected]        HEAD -> exp/goal-reach-log (fetch first)
+error: failed to push some refs to 'https://github.com/DavidHe137/agentic-robotics'
+hint: Updates were rejected because the remote contains work that you do not
+hint: have locally. This is usually caused by another repository pushing to
+hint: the same ref. If you want to integrate the remote changes, use
+hint: 'git pull' before pushing again.
+hint: See the 'Note about fast-forwards' in 'git push --help' for details.
+{"step": 3, "suite": "libero_10", "task_id": 1, "trial_id": 0, "dist": 15, "dz_sign": 1, "seed": 983488253, "sample": 1, "goal_outcome": "reached", "start": [45.4, -1.0, 26.1], "goal": [42.9, 13.1, 30.1], "final": [45.3, -1.0, 16.2], "d_start": 14.87, "d_final": 19.94, "d_min": 14.87, "success": false, "end": "done", "moves": 3, "gen_tokens": 5011, "wall_s": 145.2}
+{"step": 3, "suite": "libero_10", "task_id": 1, "trial_id": 0, "dist": 15, "dz_sign": 1, "seed": 983488253, "sample": 2, "goal_outcome": "reached", "start": [45.4, -1.0, 26.1], "goal": [42.9, 13.1, 30.1], "final": [45.3, -1.0, 26.2], "d_start": 14.87, "d_final": 14.82, "d_min": 14.82, "success": false, "end": "done", "moves": 2, "gen_tokens": 2290, "wall_s": 112.9}
+{"step": 3, "suite": "libero_10", "task_id": 1, "trial_id": 0, "dist": 15, "dz_sign": 1, "seed": 983488253, "sample": 3, "goal_outcome": "reached", "start": [45.4, -1.0, 26.1], "goal": [42.9, 13.1, 30.1], "final": [45.4, -1.0, 26.1], "d_start": 14.87, "d_final": 14.87, "d_min": 14.87, "success": false, "end": "done", "moves": 0, "gen_tokens": 457, "wall_s": 72.2}
+{"step": 3, "suite": "libero_10", "task_id": 1, "trial_id": 0, "dist": 15, "dz_sign": 1, "seed": 983488253, "sample": 4, "goal_outcome": "reached", "start": [45.4, -1.0, 26.1], "goal": [42.9, 13.1, 30.1], "final": [45.4, -1.0, 26.1], "d_start": 14.87, "d_final": 14.87, "d_min": 14.87, "success": false, "end": "done", "moves": 0, "gen_tokens": 271, "wall_s": 72.9}
+{"step": 3, "suite": "libero_10", "task_id": 1, "trial_id": 0, "dist": 15, "dz_sign": 1, "seed": 983488253, "sample": 5, "goal_outcome": "reached", "start": [45.4, -1.0, 26.1], "goal": [42.9, 13.1, 30.1], "final": [45.4, -1.0, 26.1], "d_start": 14.87, "d_final": 14.87, "d_min": 14.87, "success": false, "end": "done", "moves": 2, "gen_tokens": 4468, "wall_s": 131.8}
+{"step": 3, "suite": "libero_10", "task_id": 1, "trial_id": 0, "dist": 15, "dz_sign": 1, "seed": 983488253, "sample": 6, "goal_outcome": "reached", "start": [45.4, -1.0, 26.1], "goal": [42.9, 13.1, 30.1], "final": [45.4, -1.0, 26.1], "d_start": 14.87, "d_final": 14.87, "d_min": 14.87, "success": false, "end": "done", "moves": 0, "gen_tokens": 727, "wall_s": 80.2}
+{"step": 3, "suite": "libero_10", "task_id": 1, "trial_id": 0, "dist": 15, "dz_sign": 1, "seed": 983488253, "sample": 7, "goal_outcome": "reached", "start": [45.4, -1.0, 26.1], "goal": [42.9, 13.1, 30.1], "final": [45.3, -1.0, 21.2], "d_start": 14.87, "d_final": 16.85, "d_min": 14.87, "success": false, "end": "done", "moves": 1, "gen_tokens": 2658, "wall_s": 104.1}
+{"step": 3, "suite": "libero_goal", "task_id": 4, "trial_id": 0, "dist": 15, "dz_sign": -1, "seed": 671862057, "sample": 0, "goal_outcome": "stopped", "start": [45.1, -1.6, 25.7], "goal": [49.9, -8.7, 20.5], "final": [45.1, -1.6, 25.7], "d_start": 10.02, "d_final": 10.02, "d_min": 10.02, "success": false, "end": "done", "moves": 0, "gen_tokens": 1467, "wall_s": 54.5}
+{"step": 3, "suite": "libero_goal", "task_id": 4, "trial_id": 0, "dist": 15, "dz_sign": -1, "seed": 671862057, "sample": 1, "goal_outcome": "stopped", "start": [45.1, -1.6, 25.7], "goal": [49.9, -8.7, 20.5], "final": [45.1, -1.6, 25.7], "d_start": 10.02, "d_final": 10.02, "d_min": 10.02, "success": false, "end": "done", "moves": 0, "gen_tokens": 2018, "wall_s": 59.4}
+{"step": 3, "suite": "libero_goal", "task_id": 4, "trial_id": 0, "dist": 15, "dz_sign": -1, "seed": 671862057, "sample": 2, "goal_outcome": "stopped", "start": [45.1, -1.6, 25.7], "goal": [49.9, -8.7, 20.5], "final": [45.1, -1.6, 25.7], "d_start": 10.02, "d_final": 10.02, "d_min": 10.02, "success": false, "end": "done", "moves": 0, "gen_tokens": 519, "wall_s": 45.3}
+{"step": 3, "suite": "libero_goal", "task_id": 4, "trial_id": 0, "dist": 15, "dz_sign": -1, "seed": 671862057, "sample": 3, "goal_outcome": "stopped", "start": [45.1, -1.6, 25.7], "goal": [49.9, -8.7, 20.5], "final": [45.1, -1.6, 25.7], "d_start": 10.02, "d_final": 10.02, "d_min": 10.02, "success": false, "end": "done", "moves": 0, "gen_tokens": 890, "wall_s": 49.0}
+{"step": 3, "suite": "libero_goal", "task_id": 4, "trial_id": 0, "dist": 15, "dz_sign": -1, "seed": 671862057, "sample": 4, "goal_outcome": "stopped", "start": [45.1, -1.6, 25.7], "goal": [49.9, -8.7, 20.5], "final": [45.1, -1.6, 25.7], "d_start": 10.02, "d_final": 10.02, "d_min": 10.02, "success": false, "end": "done", "moves": 0, "gen_tokens": 839, "wall_s": 44.9}
+{"step": 3, "suite": "libero_goal", "task_id": 4, "trial_id": 0, "dist": 15, "dz_sign": -1, "seed": 671862057, "sample": 5, "goal_outcome": "stopped", "start": [45.1, -1.6, 25.7], "goal": [49.9, -8.7, 20.5], "final": [45.2, -1.6, 27.7], "d_start": 10.02, "d_final": 11.15, "d_min": 10.02, "success": false, "end": "done", "moves": 1, "gen_tokens": 1530, "wall_s": 68.1}
+{"step": 3, "suite": "libero_goal", "task_id": 4, "trial_id": 0, "dist": 15, "dz_sign": -1, "seed": 671862057, "sample": 6, "goal_outcome": "stopped", "start": [45.1, -1.6, 25.7], "goal": [49.9, -8.7, 20.5], "final": [45.1, -1.6, 25.7], "d_start": 10.02, "d_final": 10.02, "d_min": 10.02, "success": false, "end": "done", "moves": 0, "gen_tokens": 669, "wall_s": 54.1}
+{"step": 3, "suite": "libero_goal", "task_id": 4, "trial_id": 0, "dist": 15, "dz_sign": -1, "seed": 671862057, "sample": 7, "goal_outcome": "stopped", "start": [45.1, -1.6, 25.7], "goal": [49.9, -8.7, 20.5], "final": [45.1, -1.6, 25.7], "d_start": 10.02, "d_final": 10.02, "d_min": 10.02, "success": false, "end": "done", "moves": 0, "gen_tokens": 948, "wall_s": 57.5}
+{"step": 3, "suite": "libero_object", "task_id": 4, "trial_id": 0, "dist": 10, "dz_sign": 1, "seed": 650257551, "sample": 0, "goal_outcome": "reached", "start": [45.1, 0.7, 26.3], "goal": [50.7, 7.3, 31.5], "final": [45.1, 0.7, 26.3], "d_start": 10.1, "d_final": 10.1, "d_min": 10.1, "success": false, "end": "done", "moves": 0, "gen_tokens": 401, "wall_s": 50.3}
+{"step": 3, "suite": "libero_object", "task_id": 4, "trial_id": 0, "dist": 10, "dz_sign": 1, "seed": 650257551, "sample": 1, "goal_outcome": "reached", "start": [45.1, 0.7, 26.3], "goal": [50.7, 7.3, 31.5], "final": [45.1, 0.7, 26.3], "d_start": 10.1, "d_final": 10.1, "d_min": 10.1, "success": false, "end": "done", "moves": 0, "gen_tokens": 1181, "wall_s": 56.7}
+{"step": 3, "suite": "libero_object", "task_id": 4, "trial_id": 0, "dist": 10, "dz_sign": 1, "seed": 650257551, "sample": 2, "goal_outcome": "reached", "start": [45.1, 0.7, 26.3], "goal": [50.7, 7.3, 31.5], "final": [45.0, 0.7, 26.4], "d_start": 10.1, "d_final": 10.1, "d_min": 8.74, "success": false, "end": "done", "moves": 4, "gen_tokens": 4245, "wall_s": 128.1}
+{"step": 3, "suite": "libero_object", "task_id": 4, "trial_id": 0, "dist": 10, "dz_sign": 1, "seed": 650257551, "sample": 3, "goal_outcome": "reached", "start": [45.1, 0.7, 26.3], "goal": [50.7, 7.3, 31.5], "final": [45.1, 0.7, 26.3], "d_start": 10.1, "d_final": 10.1, "d_min": 10.1, "success": false, "end": "done", "moves": 0, "gen_tokens": 393, "wall_s": 46.5}
+{"step": 3, "suite": "libero_object", "task_id": 4, "trial_id": 0, "dist": 10, "dz_sign": 1, "seed": 650257551, "sample": 4, "goal_outcome": "reached", "start": [45.1, 0.7, 26.3], "goal": [50.7, 7.3, 31.5], "final": [45.1, 0.7, 26.3], "d_start": 10.1, "d_final": 10.1, "d_min": 10.1, "success": false, "end": "done", "moves": 0, "gen_tokens": 960, "wall_s": 49.0}
+{"step": 3, "suite": "libero_object", "task_id": 4, "trial_id": 0, "dist": 10, "dz_sign": 1, "seed": 650257551, "sample": 5, "goal_outcome": "reached", "start": [45.1, 0.7, 26.3], "goal": [50.7, 7.3, 31.5], "final": [45.1, 0.7, 26.3], "d_start": 10.1, "d_final": 10.1, "d_min": 10.1, "success": false, "end": "done", "moves": 0, "gen_tokens": 1191, "wall_s": 54.3}
+{"step": 3, "suite": "libero_object", "task_id": 4, "trial_id": 0, "dist": 10, "dz_sign": 1, "seed": 650257551, "sample": 6, "goal_outcome": "reached", "start": [45.1, 0.7, 26.3], "goal": [50.7, 7.3, 31.5], "final": [45.1, 0.7, 26.3], "d_start": 10.1, "d_final": 10.1, "d_min": 10.1, "success": false, "end": "done", "moves": 0, "gen_tokens": 839, "wall_s": 52.6}
+{"step": 3, "suite": "libero_object", "task_id": 4, "trial_id": 0, "dist": 10, "dz_sign": 1, "seed": 650257551, "sample": 7, "goal_outcome": "reached", "start": [45.1, 0.7, 26.3], "goal": [50.7, 7.3, 31.5], "final": [45.1, 0.7, 26.3], "d_start": 10.1, "d_final": 10.1, "d_min": 10.1, "success": false, "end": "done", "moves": 0, "gen_tokens": 1424, "wall_s": 56.4}
+{"step": 3, "suite": "libero_spatial", "task_id": 1, "trial_id": 0, "dist": 10, "dz_sign": -1, "seed": 975836327, "sample": 0, "goal_outcome": "reached", "start": [45.1, 0.5, 27.3], "goal": [51.8, -4.4, 21.7], "final": [45.1, 0.5, 27.3], "d_start": 10.01, "d_final": 10.01, "d_min": 10.01, "success": false, "end": "done", "moves": 0, "gen_tokens": 1084, "wall_s": 59.0}
+{"step": 3, "suite": "libero_spatial", "task_id": 1, "trial_id": 0, "dist": 10, "dz_sign": -1, "seed": 975836327, "sample": 1, "goal_outcome": "reached", "start": [45.1, 0.5, 27.3], "goal": [51.8, -4.4, 21.7], "final": [45.1, 0.5, 27.3], "d_start": 10.01, "d_final": 10.01, "d_min": 10.01, "success": false, "end": "done", "moves": 0, "gen_tokens": 476, "wall_s": 54.3}
+{"step": 3, "suite": "libero_spatial", "task_id": 1, "trial_id": 0, "dist": 10, "dz_sign": -1, "seed": 975836327, "sample": 2, "goal_outcome": "reached", "start": [45.1, 0.5, 27.3], "goal": [51.8, -4.4, 21.7], "final": [45.1, 0.5, 27.3], "d_start": 10.01, "d_final": 10.01, "d_min": 10.01, "success": false, "end": "done", "moves": 0, "gen_tokens": 678, "wall_s": 54.9}
+{"step": 3, "suite": "libero_spatial", "task_id": 1, "trial_id": 0, "dist": 10, "dz_sign": -1, "seed": 975836327, "sample": 3, "goal_outcome": "reached", "start": [45.1, 0.5, 27.3], "goal": [51.8, -4.4, 21.7], "final": [45.1, 0.5, 27.3], "d_start": 10.01, "d_final": 10.01, "d_min": 10.01, "success": false, "end": "done", "moves": 0, "gen_tokens": 759, "wall_s": 54.8}
+{"step": 3, "suite": "libero_spatial", "task_id": 1, "trial_id": 0, "dist": 10, "dz_sign": -1, "seed": 975836327, "sample": 4, "goal_outcome": "reached", "start": [45.1, 0.5, 27.3], "goal": [51.8, -4.4, 21.7], "final": [45.1, 0.5, 27.3], "d_start": 10.01, "d_final": 10.01, "d_min": 10.01, "success": false, "end": "done", "moves": 0, "gen_tokens": 331, "wall_s": 42.8}
+{"step": 3, "suite": "libero_spatial", "task_id": 1, "trial_id": 0, "dist": 10, "dz_sign": -1, "seed": 975836327, "sample": 5, "goal_outcome": "reached", "start": [45.1, 0.5, 27.3], "goal": [51.8, -4.4, 21.7], "final": [45.1, 0.5, 27.3], "d_start": 10.01, "d_final": 10.01, "d_min": 10.01, "success": false, "end": "done", "moves": 0, "gen_tokens": 485, "wall_s": 43.6}
+{"step": 3, "suite": "libero_spatial", "task_id": 1, "trial_id": 0, "dist": 10, "dz_sign": -1, "seed": 975836327, "sample": 6, "goal_outcome": "reached", "start": [45.1, 0.5, 27.3], "goal": [51.8, -4.4, 21.7], "final": [45.0, 0.6, 27.3], "d_start": 10.01, "d_final": 10.13, "d_min": 7.06, "success": false, "end": "done", "moves": 3, "gen_tokens": 3476, "wall_s": 78.3}
+{"step": 3, "suite": "libero_spatial", "task_id": 1, "trial_id": 0, "dist": 10, "dz_sign": -1, "seed": 975836327, "sample": 7, "goal_outcome": "reached", "start": [45.1, 0.5, 27.3], "goal": [51.8, -4.4, 21.7], "final": [45.1, 0.5, 27.3], "d_start": 10.01, "d_final": 10.01, "d_min": 10.01, "success": false, "end": "done", "moves": 0, "gen_tokens": 1213, "wall_s": 40.1}
+{"step": 3, "mean_reward": -0.01860965414022801, "group_means": [-0.05884330867518499, -0.014096806387225547, 0.0, -0.0014985014985015033], "group_spread": [0.34431741761936785, 0.11277445109780437, 0.0, 0.011988011988012026], "success": 0, "n": 32, "mean_d_final": 11.5078125, "datums": 24, "train_tokens": 101690, "gen_tokens": 44414, "rollout_s": 316, "train_s": 94, "billing": {"None/storage": [2.752026554, 0.0], "thinkingmachines/Inkling-2-Mini:peft:65536:free/sampling_prefill": [8544917, 0.0], "thinkingmachines/Inkling-2-Mini:peft:65536:free/sampling_sample": [1421058, 0.0], "thinkingmachines/Inkling-2-Mini:peft:65536:free/checkpoint": [1, 0.0]}}
+To https://github.com/DavidHe137/agentic-robotics
+ ! [rejected]        HEAD -> exp/goal-reach-log (fetch first)
+error: failed to push some refs to 'https://github.com/DavidHe137/agentic-robotics'
+hint: Updates were rejected because the remote contains work that you do not
+hint: have locally. This is usually caused by another repository pushing to
+hint: the same ref. If you want to integrate the remote changes, use
+hint: 'git pull' before pushing again.
+hint: See the 'Note about fast-forwards' in 'git push --help' for details.
+007 r1: reached dist 14.9 cm (gen 2375)
+000 r1: reached dist 14.9 cm (gen 4307)
+008 r1: reached dist 10.0 cm (gen 4520)
+002 r2: reached dist 14.9 cm (gen 3463)
+013 r1: reached dist 10.0 cm (gen 1070)
+012 r1: reached dist 10.0 cm (gen 5447)
+015 r1: reached dist 10.0 cm (gen 3202)
+020 r1: reached dist 10.0 cm (gen 5493)
+018 r2: reached dist 10.0 cm (gen 2238)
+023 r1: reached dist 10.0 cm (gen 3477)
+024 r1: reached dist 15.0 cm (gen 4590)
+021 r3: reached dist 11.7 cm (gen 385)
+028 r1: reached dist 15.0 cm (gen 1307)
+030 r1: reached dist 15.0 cm (gen 7371)
+{"step": 4, "suite": "libero_10", "task_id": 1, "trial_id": 0, "dist": 15, "dz_sign": 1, "seed": 166400214, "sample": 0, "goal_outcome": "reached", "start": [45.4, -1.0, 26.1], "goal": [52.5, 10.9, 31.5], "final": [45.4, -1.0, 26.1], "d_start": 14.87, "d_final": 14.87, "d_min": 14.87, "success": false, "end": "parse", "moves": 1, "gen_tokens": 28883, "wall_s": 496.4}
+To https://github.com/DavidHe137/agentic-robotics
+ ! [rejected]        HEAD -> exp/goal-reach-log (fetch first)
+error: failed to push some refs to 'https://github.com/DavidHe137/agentic-robotics'
+hint: Updates were rejected because the remote contains work that you do not
+hint: have locally. This is usually caused by another repository pushing to
+hint: the same ref. If you want to integrate the remote changes, use
+hint: 'git pull' before pushing again.
+hint: See the 'Note about fast-forwards' in 'git push --help' for details.
+{"step": 4, "suite": "libero_10", "task_id": 1, "trial_id": 0, "dist": 15, "dz_sign": 1, "seed": 166400214, "sample": 1, "goal_outcome": "reached", "start": [45.4, -1.0, 26.1], "goal": [52.5, 10.9, 31.5], "final": [45.4, -1.0, 26.1], "d_start": 14.87, "d_final": 14.87, "d_min": 14.87, "success": false, "end": "done", "moves": 0, "gen_tokens": 3375, "wall_s": 94.7}
+{"step": 4, "suite": "libero_10", "task_id": 1, "trial_id": 0, "dist": 15, "dz_sign": 1, "seed": 166400214, "sample": 2, "goal_outcome": "reached", "start": [45.4, -1.0, 26.1], "goal": [52.5, 10.9, 31.5], "final": [45.4, -1.0, 26.1], "d_start": 14.87, "d_final": 14.87, "d_min": 14.87, "success": false, "end": "parse", "moves": 1, "gen_tokens": 36231, "wall_s": 569.1}
+{"step": 4, "suite": "libero_10", "task_id": 1, "trial_id": 0, "dist": 15, "dz_sign": 1, "seed": 166400214, "sample": 3, "goal_outcome": "reached", "start": [45.4, -1.0, 26.1], "goal": [52.5, 10.9, 31.5], "final": [45.4, -1.0, 26.1], "d_start": 14.87, "d_final": 14.87, "d_min": 14.87, "success": false, "end": "done", "moves": 0, "gen_tokens": 8543, "wall_s": 186.5}
+{"step": 4, "suite": "libero_10", "task_id": 1, "trial_id": 0, "dist": 15, "dz_sign": 1, "seed": 166400214, "sample": 4, "goal_outcome": "reached", "start": [45.4, -1.0, 26.1], "goal": [52.5, 10.9, 31.5], "final": [45.4, -1.0, 26.1], "d_start": 14.87, "d_final": 14.87, "d_min": 14.87, "success": false, "end": "parse", "moves": 0, "gen_tokens": 24576, "wall_s": 434.8}
+{"step": 4, "suite": "libero_10", "task_id": 1, "trial_id": 0, "dist": 15, "dz_sign": 1, "seed": 166400214, "sample": 5, "goal_outcome": "reached", "start": [45.4, -1.0, 26.1], "goal": [52.5, 10.9, 31.5], "final": [45.4, -1.0, 26.1], "d_start": 14.87, "d_final": 14.87, "d_min": 14.87, "success": false, "end": "done", "moves": 0, "gen_tokens": 1022, "wall_s": 70.2}
+{"step": 4, "suite": "libero_10", "task_id": 1, "trial_id": 0, "dist": 15, "dz_sign": 1, "seed": 166400214, "sample": 6, "goal_outcome": "reached", "start": [45.4, -1.0, 26.1], "goal": [52.5, 10.9, 31.5], "final": [45.4, -1.0, 26.1], "d_start": 14.87, "d_final": 14.87, "d_min": 14.87, "success": false, "end": "done", "moves": 0, "gen_tokens": 672, "wall_s": 71.6}
+{"step": 4, "suite": "libero_10", "task_id": 1, "trial_id": 0, "dist": 15, "dz_sign": 1, "seed": 166400214, "sample": 7, "goal_outcome": "reached", "start": [45.4, -1.0, 26.1], "goal": [52.5, 10.9, 31.5], "final": [45.4, -1.0, 26.1], "d_start": 14.87, "d_final": 14.87, "d_min": 14.87, "success": false, "end": "parse", "moves": 1, "gen_tokens": 26951, "wall_s": 466.0}
+{"step": 4, "suite": "libero_object", "task_id": 2, "trial_id": 0, "dist": 10, "dz_sign": -1, "seed": 71420044, "sample": 0, "goal_outcome": "reached", "start": [45.3, 0.4, 26.1], "goal": [46.1, 9.8, 22.9], "final": [45.3, 0.4, 26.1], "d_start": 9.96, "d_final": 9.96, "d_min": 9.96, "success": false, "end": "parse", "moves": 1, "gen_tokens": 29096, "wall_s": 470.6}
+{"step": 4, "suite": "libero_object", "task_id": 2, "trial_id": 0, "dist": 10, "dz_sign": -1, "seed": 71420044, "sample": 1, "goal_outcome": "reached", "start": [45.3, 0.4, 26.1], "goal": [46.1, 9.8, 22.9], "final": [45.3, 0.4, 26.1], "d_start": 9.96, "d_final": 9.96, "d_min": 9.96, "success": false, "end": "parse", "moves": 0, "gen_tokens": 24576, "wall_s": 378.0}
+{"step": 4, "suite": "libero_object", "task_id": 2, "trial_id": 0, "dist": 10, "dz_sign": -1, "seed": 71420044, "sample": 2, "goal_outcome": "reached", "start": [45.3, 0.4, 26.1], "goal": [46.1, 9.8, 22.9], "final": [45.3, 0.4, 26.1], "d_start": 9.96, "d_final": 9.96, "d_min": 9.96, "success": false, "end": "parse", "moves": 0, "gen_tokens": 24576, "wall_s": 434.7}
+{"step": 4, "suite": "libero_object", "task_id": 2, "trial_id": 0, "dist": 10, "dz_sign": -1, "seed": 71420044, "sample": 3, "goal_outcome": "reached", "start": [45.3, 0.4, 26.1], "goal": [46.1, 9.8, 22.9], "final": [45.3, 0.4, 26.1], "d_start": 9.96, "d_final": 9.96, "d_min": 9.96, "success": false, "end": "parse", "moves": 0, "gen_tokens": 24576, "wall_s": 321.1}
+{"step": 4, "suite": "libero_object", "task_id": 2, "trial_id": 0, "dist": 10, "dz_sign": -1, "seed": 71420044, "sample": 4, "goal_outcome": "reached", "start": [45.3, 0.4, 26.1], "goal": [46.1, 9.8, 22.9], "final": [45.3, 0.4, 26.1], "d_start": 9.96, "d_final": 9.96, "d_min": 9.96, "success": false, "end": "parse", "moves": 1, "gen_tokens": 30023, "wall_s": 276.6}
+{"step": 4, "suite": "libero_object", "task_id": 2, "trial_id": 0, "dist": 10, "dz_sign": -1, "seed": 71420044, "sample": 5, "goal_outcome": "reached", "start": [45.3, 0.4, 26.1], "goal": [46.1, 9.8, 22.9], "final": [45.3, 0.4, 26.1], "d_start": 9.96, "d_final": 9.96, "d_min": 9.96, "success": false, "end": "done", "moves": 1, "gen_tokens": 2642, "wall_s": 51.6}
+{"step": 4, "suite": "libero_object", "task_id": 2, "trial_id": 0, "dist": 10, "dz_sign": -1, "seed": 71420044, "sample": 6, "goal_outcome": "reached", "start": [45.3, 0.4, 26.1], "goal": [46.1, 9.8, 22.9], "final": [45.3, 0.4, 26.1], "d_start": 9.96, "d_final": 9.96, "d_min": 9.96, "success": false, "end": "done", "moves": 0, "gen_tokens": 706, "wall_s": 20.0}
+{"step": 4, "suite": "libero_object", "task_id": 2, "trial_id": 0, "dist": 10, "dz_sign": -1, "seed": 71420044, "sample": 7, "goal_outcome": "reached", "start": [45.3, 0.4, 26.1], "goal": [46.1, 9.8, 22.9], "final": [45.3, 0.4, 26.1], "d_start": 9.96, "d_final": 9.96, "d_min": 9.96, "success": false, "end": "parse", "moves": 1, "gen_tokens": 27778, "wall_s": 265.8}
+{"step": 4, "suite": "libero_10", "task_id": 0, "trial_id": 0, "dist": 10, "dz_sign": 1, "seed": 431205069, "sample": 0, "goal_outcome": "reached", "start": [46.4, -0.4, 28.2], "goal": [37.3, -2.4, 31.8], "final": [46.4, -0.4, 28.2], "d_start": 9.99, "d_final": 9.99, "d_min": 9.99, "success": false, "end": "done", "moves": 0, "gen_tokens": 2433, "wall_s": 44.4}
+{"step": 4, "suite": "libero_10", "task_id": 0, "trial_id": 0, "dist": 10, "dz_sign": 1, "seed": 431205069, "sample": 1, "goal_outcome": "reached", "start": [46.4, -0.4, 28.2], "goal": [37.3, -2.4, 31.8], "final": [46.4, -0.4, 28.2], "d_start": 9.99, "d_final": 9.99, "d_min": 9.99, "success": false, "end": "parse", "moves": 0, "gen_tokens": 24576, "wall_s": 232.3}
+{"step": 4, "suite": "libero_10", "task_id": 0, "trial_id": 0, "dist": 10, "dz_sign": 1, "seed": 431205069, "sample": 2, "goal_outcome": "reached", "start": [46.4, -0.4, 28.2], "goal": [37.3, -2.4, 31.8], "final": [46.4, -0.4, 28.2], "d_start": 9.99, "d_final": 9.99, "d_min": 9.99, "success": false, "end": "parse", "moves": 1, "gen_tokens": 35006, "wall_s": 360.8}
+{"step": 4, "suite": "libero_10", "task_id": 0, "trial_id": 0, "dist": 10, "dz_sign": 1, "seed": 431205069, "sample": 3, "goal_outcome": "reached", "start": [46.4, -0.4, 28.2], "goal": [37.3, -2.4, 31.8], "final": [46.4, -0.4, 28.2], "d_start": 9.99, "d_final": 9.99, "d_min": 9.99, "success": false, "end": "done", "moves": 0, "gen_tokens": 662, "wall_s": 25.5}
+{"step": 4, "suite": "libero_10", "task_id": 0, "trial_id": 0, "dist": 10, "dz_sign": 1, "seed": 431205069, "sample": 4, "goal_outcome": "reached", "start": [46.4, -0.4, 28.2], "goal": [37.3, -2.4, 31.8], "final": [46.4, -0.4, 28.2], "d_start": 9.99, "d_final": 9.99, "d_min": 9.99, "success": false, "end": "parse", "moves": 1, "gen_tokens": 30069, "wall_s": 330.0}
+{"step": 4, "suite": "libero_10", "task_id": 0, "trial_id": 0, "dist": 10, "dz_sign": 1, "seed": 431205069, "sample": 5, "goal_outcome": "reached", "start": [46.4, -0.4, 28.2], "goal": [37.3, -2.4, 31.8], "final": [48.3, -0.4, 28.2], "d_start": 9.99, "d_final": 11.75, "d_min": 9.99, "success": false, "end": "parse", "moves": 1, "gen_tokens": 41345, "wall_s": 463.7}
+{"step": 4, "suite": "libero_10", "task_id": 0, "trial_id": 0, "dist": 10, "dz_sign": 1, "seed": 431205069, "sample": 6, "goal_outcome": "reached", "start": [46.4, -0.4, 28.2], "goal": [37.3, -2.4, 31.8], "final": [46.4, -0.4, 28.2], "d_start": 9.99, "d_final": 9.99, "d_min": 9.99, "success": false, "end": "done", "moves": 0, "gen_tokens": 994, "wall_s": 28.3}
+{"step": 4, "suite": "libero_10", "task_id": 0, "trial_id": 0, "dist": 10, "dz_sign": 1, "seed": 431205069, "sample": 7, "goal_outcome": "reached", "start": [46.4, -0.4, 28.2], "goal": [37.3, -2.4, 31.8], "final": [46.4, -0.4, 28.2], "d_start": 9.99, "d_final": 9.99, "d_min": 9.99, "success": false, "end": "parse", "moves": 1, "gen_tokens": 28053, "wall_s": 247.3}
+{"step": 4, "suite": "libero_spatial", "task_id": 3, "trial_id": 0, "dist": 15, "dz_sign": -1, "seed": 859479167, "sample": 0, "goal_outcome": "reached", "start": [45.4, -0.8, 26.2], "goal": [41.7, -13.7, 19.6], "final": [45.4, -0.8, 26.2], "d_start": 14.96, "d_final": 14.96, "d_min": 14.96, "success": false, "end": "parse", "moves": 1, "gen_tokens": 29166, "wall_s": 259.7}
+{"step": 4, "suite": "libero_spatial", "task_id": 3, "trial_id": 0, "dist": 15, "dz_sign": -1, "seed": 859479167, "sample": 1, "goal_outcome": "reached", "start": [45.4, -0.8, 26.2], "goal": [41.7, -13.7, 19.6], "final": [45.4, -0.8, 26.2], "d_start": 14.96, "d_final": 14.96, "d_min": 14.96, "success": false, "end": "parse", "moves": 0, "gen_tokens": 24576, "wall_s": 193.4}
+{"step": 4, "suite": "libero_spatial", "task_id": 3, "trial_id": 0, "dist": 15, "dz_sign": -1, "seed": 859479167, "sample": 2, "goal_outcome": "reached", "start": [45.4, -0.8, 26.2], "goal": [41.7, -13.7, 19.6], "final": [45.4, -0.8, 26.2], "d_start": 14.96, "d_final": 14.96, "d_min": 14.96, "success": false, "end": "parse", "moves": 0, "gen_tokens": 24576, "wall_s": 204.5}
+{"step": 4, "suite": "libero_spatial", "task_id": 3, "trial_id": 0, "dist": 15, "dz_sign": -1, "seed": 859479167, "sample": 3, "goal_outcome": "reached", "start": [45.4, -0.8, 26.2], "goal": [41.7, -13.7, 19.6], "final": [45.4, -0.8, 26.2], "d_start": 14.96, "d_final": 14.96, "d_min": 14.96, "success": false, "end": "parse", "moves": 0, "gen_tokens": 24576, "wall_s": 262.9}
+{"step": 4, "suite": "libero_spatial", "task_id": 3, "trial_id": 0, "dist": 15, "dz_sign": -1, "seed": 859479167, "sample": 4, "goal_outcome": "reached", "start": [45.4, -0.8, 26.2], "goal": [41.7, -13.7, 19.6], "final": [45.4, -0.8, 26.2], "d_start": 14.96, "d_final": 14.96, "d_min": 14.96, "success": false, "end": "parse", "moves": 1, "gen_tokens": 25883, "wall_s": 259.7}
+{"step": 4, "suite": "libero_spatial", "task_id": 3, "trial_id": 0, "dist": 15, "dz_sign": -1, "seed": 859479167, "sample": 5, "goal_outcome": "reached", "start": [45.4, -0.8, 26.2], "goal": [41.7, -13.7, 19.6], "final": [45.4, -0.8, 26.2], "d_start": 14.96, "d_final": 14.96, "d_min": 14.96, "success": false, "end": "done", "moves": 0, "gen_tokens": 518, "wall_s": 21.4}
+{"step": 4, "suite": "libero_spatial", "task_id": 3, "trial_id": 0, "dist": 15, "dz_sign": -1, "seed": 859479167, "sample": 6, "goal_outcome": "reached", "start": [45.4, -0.8, 26.2], "goal": [41.7, -13.7, 19.6], "final": [45.4, -0.8, 26.2], "d_start": 14.96, "d_final": 14.96, "d_min": 14.96, "success": false, "end": "parse", "moves": 1, "gen_tokens": 31947, "wall_s": 277.2}
+{"step": 4, "suite": "libero_spatial", "task_id": 3, "trial_id": 0, "dist": 15, "dz_sign": -1, "seed": 859479167, "sample": 7, "goal_outcome": "reached", "start": [45.4, -0.8, 26.2], "goal": [41.7, -13.7, 19.6], "final": [45.4, -0.8, 26.2], "d_start": 14.96, "d_final": 14.96, "d_min": 14.96, "success": false, "end": "done", "moves": 0, "gen_tokens": 868, "wall_s": 26.1}
+{"step": 4, "mean_reward": -0.005505505505505506, "group_means": [0.0, 0.0, -0.022022022022022025, 0.0], "group_spread": [0.0, 0.0, 0.1761761761761762, 0.0], "success": 0, "n": 32, "mean_d_final": 12.5, "datums": 21, "train_tokens": 455489, "gen_tokens": 619474, "rollout_s": 1142, "train_s": 86, "billing": {"None/storage": [2.752026554, 0.0], "thinkingmachines/Inkling-2-Mini:peft:65536:free/sampling_prefill": [8544917, 0.0], "thinkingmachines/Inkling-2-Mini:peft:65536:free/sampling_sample": [1421058, 0.0], "thinkingmachines/Inkling-2-Mini:peft:65536:free/checkpoint": [1, 0.0]}}
+027 r1: reached dist 10.0 cm (gen 255)
+030 r1: reached dist 10.0 cm (gen 2746)
+{"step": 5, "suite": "libero_10", "task_id": 4, "trial_id": 0, "dist": 10, "dz_sign": 1, "seed": 902316927, "sample": 0, "goal_outcome": "reached", "start": [45.7, -1.1, 26.7], "goal": [39.5, -6.4, 32.4], "final": [45.7, -1.1, 26.7], "d_start": 9.95, "d_final": 9.95, "d_min": 9.95, "success": false, "end": "parse", "moves": 0, "gen_tokens": 24576, "wall_s": 313.0}
+To https://github.com/DavidHe137/agentic-robotics
+ ! [rejected]        HEAD -> exp/goal-reach-log (fetch first)
+error: failed to push some refs to 'https://github.com/DavidHe137/agentic-robotics'
+hint: Updates were rejected because the remote contains work that you do not
+hint: have locally. This is usually caused by another repository pushing to
+hint: the same ref. If you want to integrate the remote changes, use
+hint: 'git pull' before pushing again.
+hint: See the 'Note about fast-forwards' in 'git push --help' for details.
+{"step": 5, "suite": "libero_10", "task_id": 4, "trial_id": 0, "dist": 10, "dz_sign": 1, "seed": 902316927, "sample": 1, "goal_outcome": "reached", "start": [45.7, -1.1, 26.7], "goal": [39.5, -6.4, 32.4], "final": [45.7, -1.1, 26.7], "d_start": 9.95, "d_final": 9.95, "d_min": 9.95, "success": false, "end": "parse", "moves": 0, "gen_tokens": 24576, "wall_s": 305.1}
+{"step": 5, "suite": "libero_10", "task_id": 4, "trial_id": 0, "dist": 10, "dz_sign": 1, "seed": 902316927, "sample": 2, "goal_outcome": "reached", "start": [45.7, -1.1, 26.7], "goal": [39.5, -6.4, 32.4], "final": [45.7, -1.1, 26.7], "d_start": 9.95, "d_final": 9.95, "d_min": 9.95, "success": false, "end": "parse", "moves": 0, "gen_tokens": 24576, "wall_s": 317.0}
+{"step": 5, "suite": "libero_10", "task_id": 4, "trial_id": 0, "dist": 10, "dz_sign": 1, "seed": 902316927, "sample": 3, "goal_outcome": "reached", "start": [45.7, -1.1, 26.7], "goal": [39.5, -6.4, 32.4], "final": [45.7, -1.1, 26.7], "d_start": 9.95, "d_final": 9.95, "d_min": 9.95, "success": false, "end": "parse", "moves": 0, "gen_tokens": 24576, "wall_s": 310.0}
+{"step": 5, "suite": "libero_10", "task_id": 4, "trial_id": 0, "dist": 10, "dz_sign": 1, "seed": 902316927, "sample": 4, "goal_outcome": "reached", "start": [45.7, -1.1, 26.7], "goal": [39.5, -6.4, 32.4], "final": [45.7, -1.1, 26.7], "d_start": 9.95, "d_final": 9.95, "d_min": 9.95, "success": false, "end": "parse", "moves": 0, "gen_tokens": 24576, "wall_s": 317.1}
+{"step": 5, "suite": "libero_10", "task_id": 4, "trial_id": 0, "dist": 10, "dz_sign": 1, "seed": 902316927, "sample": 5, "goal_outcome": "reached", "start": [45.7, -1.1, 26.7], "goal": [39.5, -6.4, 32.4], "final": [45.7, -1.1, 26.7], "d_start": 9.95, "d_final": 9.95, "d_min": 9.95, "success": false, "end": "parse", "moves": 0, "gen_tokens": 24576, "wall_s": 308.6}
+{"step": 5, "suite": "libero_10", "task_id": 4, "trial_id": 0, "dist": 10, "dz_sign": 1, "seed": 902316927, "sample": 6, "goal_outcome": "reached", "start": [45.7, -1.1, 26.7], "goal": [39.5, -6.4, 32.4], "final": [45.7, -1.1, 26.7], "d_start": 9.95, "d_final": 9.95, "d_min": 9.95, "success": false, "end": "parse", "moves": 0, "gen_tokens": 24576, "wall_s": 310.2}
+{"step": 5, "suite": "libero_10", "task_id": 4, "trial_id": 0, "dist": 10, "dz_sign": 1, "seed": 902316927, "sample": 7, "goal_outcome": "reached", "start": [45.7, -1.1, 26.7], "goal": [39.5, -6.4, 32.4], "final": [45.7, -1.1, 26.7], "d_start": 9.95, "d_final": 9.95, "d_min": 9.95, "success": false, "end": "parse", "moves": 0, "gen_tokens": 24576, "wall_s": 311.3}
+{"step": 5, "suite": "libero_spatial", "task_id": 2, "trial_id": 0, "dist": 15, "dz_sign": -1, "seed": 833179165, "sample": 0, "goal_outcome": "reached", "start": [45.1, -0.4, 27.3], "goal": [36.4, -11.7, 22.7], "final": [45.1, -0.4, 27.3], "d_start": 14.98, "d_final": 14.98, "d_min": 14.98, "success": false, "end": "parse", "moves": 0, "gen_tokens": 24576, "wall_s": 222.5}
+{"step": 5, "suite": "libero_spatial", "task_id": 2, "trial_id": 0, "dist": 15, "dz_sign": -1, "seed": 833179165, "sample": 1, "goal_outcome": "reached", "start": [45.1, -0.4, 27.3], "goal": [36.4, -11.7, 22.7], "final": [45.1, -0.4, 27.3], "d_start": 14.98, "d_final": 14.98, "d_min": 14.98, "success": false, "end": "parse", "moves": 0, "gen_tokens": 24576, "wall_s": 220.1}
+{"step": 5, "suite": "libero_spatial", "task_id": 2, "trial_id": 0, "dist": 15, "dz_sign": -1, "seed": 833179165, "sample": 2, "goal_outcome": "reached", "start": [45.1, -0.4, 27.3], "goal": [36.4, -11.7, 22.7], "final": [45.1, -0.4, 27.3], "d_start": 14.98, "d_final": 14.98, "d_min": 14.98, "success": false, "end": "parse", "moves": 0, "gen_tokens": 24576, "wall_s": 225.3}
+{"step": 5, "suite": "libero_spatial", "task_id": 2, "trial_id": 0, "dist": 15, "dz_sign": -1, "seed": 833179165, "sample": 3, "goal_outcome": "reached", "start": [45.1, -0.4, 27.3], "goal": [36.4, -11.7, 22.7], "final": [45.1, -0.4, 27.3], "d_start": 14.98, "d_final": 14.98, "d_min": 14.98, "success": false, "end": "parse", "moves": 0, "gen_tokens": 24576, "wall_s": 221.7}
+{"step": 5, "suite": "libero_spatial", "task_id": 2, "trial_id": 0, "dist": 15, "dz_sign": -1, "seed": 833179165, "sample": 4, "goal_outcome": "reached", "start": [45.1, -0.4, 27.3], "goal": [36.4, -11.7, 22.7], "final": [45.1, -0.4, 27.3], "d_start": 14.98, "d_final": 14.98, "d_min": 14.98, "success": false, "end": "parse", "moves": 0, "gen_tokens": 24576, "wall_s": 225.1}
+{"step": 5, "suite": "libero_spatial", "task_id": 2, "trial_id": 0, "dist": 15, "dz_sign": -1, "seed": 833179165, "sample": 5, "goal_outcome": "reached", "start": [45.1, -0.4, 27.3], "goal": [36.4, -11.7, 22.7], "final": [45.1, -0.4, 27.3], "d_start": 14.98, "d_final": 14.98, "d_min": 14.98, "success": false, "end": "parse", "moves": 0, "gen_tokens": 24576, "wall_s": 229.6}
+{"step": 5, "suite": "libero_spatial", "task_id": 2, "trial_id": 0, "dist": 15, "dz_sign": -1, "seed": 833179165, "sample": 6, "goal_outcome": "reached", "start": [45.1, -0.4, 27.3], "goal": [36.4, -11.7, 22.7], "final": [45.1, -0.4, 27.3], "d_start": 14.98, "d_final": 14.98, "d_min": 14.98, "success": false, "end": "parse", "moves": 0, "gen_tokens": 24576, "wall_s": 230.5}
+{"step": 5, "suite": "libero_spatial", "task_id": 2, "trial_id": 0, "dist": 15, "dz_sign": -1, "seed": 833179165, "sample": 7, "goal_outcome": "reached", "start": [45.1, -0.4, 27.3], "goal": [36.4, -11.7, 22.7], "final": [45.1, -0.4, 27.3], "d_start": 14.98, "d_final": 14.98, "d_min": 14.98, "success": false, "end": "parse", "moves": 0, "gen_tokens": 24576, "wall_s": 225.7}
+{"step": 5, "suite": "libero_10", "task_id": 2, "trial_id": 0, "dist": 10, "dz_sign": 1, "seed": 696831125, "sample": 0, "goal_outcome": "reached", "start": [45.9, 1.9, 27.7], "goal": [41.0, 8.6, 33.2], "final": [45.9, 1.9, 27.7], "d_start": 9.96, "d_final": 9.96, "d_min": 9.96, "success": false, "end": "parse", "moves": 0, "gen_tokens": 24576, "wall_s": 181.4}
+{"step": 5, "suite": "libero_10", "task_id": 2, "trial_id": 0, "dist": 10, "dz_sign": 1, "seed": 696831125, "sample": 1, "goal_outcome": "reached", "start": [45.9, 1.9, 27.7], "goal": [41.0, 8.6, 33.2], "final": [45.9, 1.9, 27.7], "d_start": 9.96, "d_final": 9.96, "d_min": 9.96, "success": false, "end": "parse", "moves": 0, "gen_tokens": 24576, "wall_s": 182.5}
+{"step": 5, "suite": "libero_10", "task_id": 2, "trial_id": 0, "dist": 10, "dz_sign": 1, "seed": 696831125, "sample": 2, "goal_outcome": "reached", "start": [45.9, 1.9, 27.7], "goal": [41.0, 8.6, 33.2], "final": [45.9, 1.9, 27.7], "d_start": 9.96, "d_final": 9.96, "d_min": 9.96, "success": false, "end": "parse", "moves": 0, "gen_tokens": 24576, "wall_s": 209.7}
+{"step": 5, "suite": "libero_10", "task_id": 2, "trial_id": 0, "dist": 10, "dz_sign": 1, "seed": 696831125, "sample": 3, "goal_outcome": "reached", "start": [45.9, 1.9, 27.7], "goal": [41.0, 8.6, 33.2], "final": [45.9, 1.9, 27.7], "d_start": 9.96, "d_final": 9.96, "d_min": 9.96, "success": false, "end": "parse", "moves": 0, "gen_tokens": 24576, "wall_s": 201.8}
+{"step": 5, "suite": "libero_10", "task_id": 2, "trial_id": 0, "dist": 10, "dz_sign": 1, "seed": 696831125, "sample": 4, "goal_outcome": "reached", "start": [45.9, 1.9, 27.7], "goal": [41.0, 8.6, 33.2], "final": [45.9, 1.9, 27.7], "d_start": 9.96, "d_final": 9.96, "d_min": 9.96, "success": false, "end": "parse", "moves": 0, "gen_tokens": 24576, "wall_s": 203.0}
+{"step": 5, "suite": "libero_10", "task_id": 2, "trial_id": 0, "dist": 10, "dz_sign": 1, "seed": 696831125, "sample": 5, "goal_outcome": "reached", "start": [45.9, 1.9, 27.7], "goal": [41.0, 8.6, 33.2], "final": [45.9, 1.9, 27.7], "d_start": 9.96, "d_final": 9.96, "d_min": 9.96, "success": false, "end": "parse", "moves": 0, "gen_tokens": 24576, "wall_s": 199.6}
+{"step": 5, "suite": "libero_10", "task_id": 2, "trial_id": 0, "dist": 10, "dz_sign": 1, "seed": 696831125, "sample": 6, "goal_outcome": "reached", "start": [45.9, 1.9, 27.7], "goal": [41.0, 8.6, 33.2], "final": [45.9, 1.9, 27.7], "d_start": 9.96, "d_final": 9.96, "d_min": 9.96, "success": false, "end": "parse", "moves": 0, "gen_tokens": 24576, "wall_s": 199.4}
+{"step": 5, "suite": "libero_10", "task_id": 2, "trial_id": 0, "dist": 10, "dz_sign": 1, "seed": 696831125, "sample": 7, "goal_outcome": "reached", "start": [45.9, 1.9, 27.7], "goal": [41.0, 8.6, 33.2], "final": [45.9, 1.9, 27.7], "d_start": 9.96, "d_final": 9.96, "d_min": 9.96, "success": false, "end": "parse", "moves": 0, "gen_tokens": 24576, "wall_s": 199.2}
+{"step": 5, "suite": "libero_spatial", "task_id": 4, "trial_id": 0, "dist": 10, "dz_sign": -1, "seed": 967334542, "sample": 0, "goal_outcome": "reached", "start": [45.6, 0.0, 26.1], "goal": [39.7, 5.6, 20.3], "final": [45.6, 0.0, 26.1], "d_start": 9.99, "d_final": 9.99, "d_min": 9.99, "success": false, "end": "parse", "moves": 0, "gen_tokens": 24576, "wall_s": 197.9}
+{"step": 5, "suite": "libero_spatial", "task_id": 4, "trial_id": 0, "dist": 10, "dz_sign": -1, "seed": 967334542, "sample": 1, "goal_outcome": "reached", "start": [45.6, 0.0, 26.1], "goal": [39.7, 5.6, 20.3], "final": [45.6, 0.0, 26.1], "d_start": 9.99, "d_final": 9.99, "d_min": 9.99, "success": false, "end": "parse", "moves": 0, "gen_tokens": 24576, "wall_s": 197.7}
+{"step": 5, "suite": "libero_spatial", "task_id": 4, "trial_id": 0, "dist": 10, "dz_sign": -1, "seed": 967334542, "sample": 2, "goal_outcome": "reached", "start": [45.6, 0.0, 26.1], "goal": [39.7, 5.6, 20.3], "final": [45.6, 0.0, 26.1], "d_start": 9.99, "d_final": 9.99, "d_min": 9.99, "success": false, "end": "parse", "moves": 0, "gen_tokens": 24576, "wall_s": 208.9}
+{"step": 5, "suite": "libero_spatial", "task_id": 4, "trial_id": 0, "dist": 10, "dz_sign": -1, "seed": 967334542, "sample": 3, "goal_outcome": "reached", "start": [45.6, 0.0, 26.1], "goal": [39.7, 5.6, 20.3], "final": [45.6, 0.0, 26.1], "d_start": 9.99, "d_final": 9.99, "d_min": 9.99, "success": false, "end": "done", "moves": 1, "gen_tokens": 278, "wall_s": 52.5}
+{"step": 5, "suite": "libero_spatial", "task_id": 4, "trial_id": 0, "dist": 10, "dz_sign": -1, "seed": 967334542, "sample": 4, "goal_outcome": "reached", "start": [45.6, 0.0, 26.1], "goal": [39.7, 5.6, 20.3], "final": [45.6, 0.0, 26.1], "d_start": 9.99, "d_final": 9.99, "d_min": 9.99, "success": false, "end": "parse", "moves": 0, "gen_tokens": 24576, "wall_s": 218.5}
+{"step": 5, "suite": "libero_spatial", "task_id": 4, "trial_id": 0, "dist": 10, "dz_sign": -1, "seed": 967334542, "sample": 5, "goal_outcome": "reached", "start": [45.6, 0.0, 26.1], "goal": [39.7, 5.6, 20.3], "final": [45.6, 0.0, 26.1], "d_start": 9.99, "d_final": 9.99, "d_min": 9.99, "success": false, "end": "parse", "moves": 0, "gen_tokens": 24576, "wall_s": 224.3}
+{"step": 5, "suite": "libero_spatial", "task_id": 4, "trial_id": 0, "dist": 10, "dz_sign": -1, "seed": 967334542, "sample": 6, "goal_outcome": "reached", "start": [45.6, 0.0, 26.1], "goal": [39.7, 5.6, 20.3], "final": [45.6, 0.0, 26.1], "d_start": 9.99, "d_final": 9.99, "d_min": 9.99, "success": false, "end": "parse", "moves": 1, "gen_tokens": 27322, "wall_s": 248.2}
+{"step": 5, "suite": "libero_spatial", "task_id": 4, "trial_id": 0, "dist": 10, "dz_sign": -1, "seed": 967334542, "sample": 7, "goal_outcome": "reached", "start": [45.6, 0.0, 26.1], "goal": [39.7, 5.6, 20.3], "final": [45.6, 0.0, 26.1], "d_start": 9.99, "d_final": 9.99, "d_min": 9.99, "success": false, "end": "parse", "moves": 0, "gen_tokens": 24576, "wall_s": 214.7}
+{"step": 5, "mean_reward": 0.0, "group_means": [0.0, 0.0, 0.0, 0.0], "group_spread": [0.0, 0.0, 0.0, 0.0], "success": 0, "n": 32, "mean_d_final": 11.22, "datums": 0, "train_tokens": 0, "gen_tokens": 764880, "rollout_s": 991, "train_s": 57, "billing": {"None/storage": [2.752026554, 0.0], "thinkingmachines/Inkling-2-Mini:peft:65536:free/sampling_prefill": [8544917, 0.0], "thinkingmachines/Inkling-2-Mini:peft:65536:free/sampling_sample": [1421058, 0.0], "thinkingmachines/Inkling-2-Mini:peft:65536:free/checkpoint": [1, 0.0]}}
+To https://github.com/DavidHe137/agentic-robotics
+ ! [rejected]        HEAD -> exp/goal-reach-log (fetch first)
+error: failed to push some refs to 'https://github.com/DavidHe137/agentic-robotics'
+hint: Updates were rejected because the remote contains work that you do not
+hint: have locally. This is usually caused by another repository pushing to
+hint: the same ref. If you want to integrate the remote changes, use
+hint: 'git pull' before pushing again.
+hint: See the 'Note about fast-forwards' in 'git push --help' for details.
+To https://github.com/DavidHe137/agentic-robotics
+ ! [remote rejected] HEAD -> exp/goal-reach-log (cannot lock ref 'refs/heads/exp/goal-reach-log': is at 221f1194e7f975abe8c56dd249cafa78e09e3f68 but expected 262103e314a885ec88b8e4163cfecf021a8cd764)
+error: failed to push some refs to 'https://github.com/DavidHe137/agentic-robotics'
+010 r1: reached dist 9.9 cm (gen 493)
+{"step": 6, "suite": "libero_goal", "task_id": 4, "trial_id": 0, "dist": 10, "dz_sign": 1, "seed": 485026, "sample": 0, "goal_outcome": "reached", "start": [45.1, -1.6, 25.7], "goal": [50.9, 4.2, 31.7], "final": [45.1, -1.6, 25.7], "d_start": 10.16, "d_final": 10.16, "d_min": 10.16, "success": false, "end": "parse", "moves": 0, "gen_tokens": 24576, "wall_s": 238.3}
+To https://github.com/DavidHe137/agentic-robotics
+ ! [rejected]        HEAD -> exp/goal-reach-log (fetch first)
+error: failed to push some refs to 'https://github.com/DavidHe137/agentic-robotics'
+hint: Updates were rejected because the remote contains work that you do not
+hint: have locally. This is usually caused by another repository pushing to
+hint: the same ref. If you want to integrate the remote changes, use
+hint: 'git pull' before pushing again.
+hint: See the 'Note about fast-forwards' in 'git push --help' for details.
+{"step": 6, "suite": "libero_goal", "task_id": 4, "trial_id": 0, "dist": 10, "dz_sign": 1, "seed": 485026, "sample": 1, "goal_outcome": "reached", "start": [45.1, -1.6, 25.7], "goal": [50.9, 4.2, 31.7], "final": [45.1, -1.6, 25.7], "d_start": 10.16, "d_final": 10.16, "d_min": 10.16, "success": false, "end": "parse", "moves": 0, "gen_tokens": 24576, "wall_s": 240.3}
+{"step": 6, "suite": "libero_goal", "task_id": 4, "trial_id": 0, "dist": 10, "dz_sign": 1, "seed": 485026, "sample": 2, "goal_outcome": "reached", "start": [45.1, -1.6, 25.7], "goal": [50.9, 4.2, 31.7], "final": [45.1, -1.6, 25.7], "d_start": 10.16, "d_final": 10.16, "d_min": 10.16, "success": false, "end": "parse", "moves": 0, "gen_tokens": 24576, "wall_s": 238.7}
+{"step": 6, "suite": "libero_goal", "task_id": 4, "trial_id": 0, "dist": 10, "dz_sign": 1, "seed": 485026, "sample": 3, "goal_outcome": "reached", "start": [45.1, -1.6, 25.7], "goal": [50.9, 4.2, 31.7], "final": [45.1, -1.6, 25.7], "d_start": 10.16, "d_final": 10.16, "d_min": 10.16, "success": false, "end": "parse", "moves": 0, "gen_tokens": 24576, "wall_s": 227.3}
+{"step": 6, "suite": "libero_goal", "task_id": 4, "trial_id": 0, "dist": 10, "dz_sign": 1, "seed": 485026, "sample": 4, "goal_outcome": "reached", "start": [45.1, -1.6, 25.7], "goal": [50.9, 4.2, 31.7], "final": [45.1, -1.6, 25.7], "d_start": 10.16, "d_final": 10.16, "d_min": 10.16, "success": false, "end": "parse", "moves": 0, "gen_tokens": 24576, "wall_s": 236.9}
+{"step": 6, "suite": "libero_goal", "task_id": 4, "trial_id": 0, "dist": 10, "dz_sign": 1, "seed": 485026, "sample": 5, "goal_outcome": "reached", "start": [45.1, -1.6, 25.7], "goal": [50.9, 4.2, 31.7], "final": [45.1, -1.6, 25.7], "d_start": 10.16, "d_final": 10.16, "d_min": 10.16, "success": false, "end": "parse", "moves": 0, "gen_tokens": 24576, "wall_s": 231.6}
+{"step": 6, "suite": "libero_goal", "task_id": 4, "trial_id": 0, "dist": 10, "dz_sign": 1, "seed": 485026, "sample": 6, "goal_outcome": "reached", "start": [45.1, -1.6, 25.7], "goal": [50.9, 4.2, 31.7], "final": [45.1, -1.6, 25.7], "d_start": 10.16, "d_final": 10.16, "d_min": 10.16, "success": false, "end": "parse", "moves": 0, "gen_tokens": 24576, "wall_s": 235.7}
+{"step": 6, "suite": "libero_goal", "task_id": 4, "trial_id": 0, "dist": 10, "dz_sign": 1, "seed": 485026, "sample": 7, "goal_outcome": "reached", "start": [45.1, -1.6, 25.7], "goal": [50.9, 4.2, 31.7], "final": [45.1, -1.6, 25.7], "d_start": 10.16, "d_final": 10.16, "d_min": 10.16, "success": false, "end": "parse", "moves": 0, "gen_tokens": 24576, "wall_s": 231.6}
+{"step": 6, "suite": "libero_goal", "task_id": 0, "trial_id": 0, "dist": 10, "dz_sign": -1, "seed": 711696013, "sample": 0, "goal_outcome": "reached", "start": [44.3, 0.9, 25.9], "goal": [50.1, 8.0, 22.1], "final": [44.3, 0.9, 25.9], "d_start": 9.92, "d_final": 9.92, "d_min": 9.92, "success": false, "end": "parse", "moves": 0, "gen_tokens": 24576, "wall_s": 286.8}
+{"step": 6, "suite": "libero_goal", "task_id": 0, "trial_id": 0, "dist": 10, "dz_sign": -1, "seed": 711696013, "sample": 1, "goal_outcome": "reached", "start": [44.3, 0.9, 25.9], "goal": [50.1, 8.0, 22.1], "final": [44.3, 0.9, 25.9], "d_start": 9.92, "d_final": 9.92, "d_min": 9.92, "success": false, "end": "parse", "moves": 0, "gen_tokens": 24576, "wall_s": 286.7}
+{"step": 6, "suite": "libero_goal", "task_id": 0, "trial_id": 0, "dist": 10, "dz_sign": -1, "seed": 711696013, "sample": 2, "goal_outcome": "reached", "start": [44.3, 0.9, 25.9], "goal": [50.1, 8.0, 22.1], "final": [44.3, 0.9, 25.9], "d_start": 9.92, "d_final": 9.92, "d_min": 9.92, "success": false, "end": "parse", "moves": 1, "gen_tokens": 25069, "wall_s": 309.6}
+{"step": 6, "suite": "libero_goal", "task_id": 0, "trial_id": 0, "dist": 10, "dz_sign": -1, "seed": 711696013, "sample": 3, "goal_outcome": "reached", "start": [44.3, 0.9, 25.9], "goal": [50.1, 8.0, 22.1], "final": [44.3, 0.9, 25.9], "d_start": 9.92, "d_final": 9.92, "d_min": 9.92, "success": false, "end": "parse", "moves": 0, "gen_tokens": 24576, "wall_s": 290.2}
+{"step": 6, "suite": "libero_goal", "task_id": 0, "trial_id": 0, "dist": 10, "dz_sign": -1, "seed": 711696013, "sample": 4, "goal_outcome": "reached", "start": [44.3, 0.9, 25.9], "goal": [50.1, 8.0, 22.1], "final": [44.3, 0.9, 25.9], "d_start": 9.92, "d_final": 9.92, "d_min": 9.92, "success": false, "end": "parse", "moves": 0, "gen_tokens": 24576, "wall_s": 285.6}
+{"step": 6, "suite": "libero_goal", "task_id": 0, "trial_id": 0, "dist": 10, "dz_sign": -1, "seed": 711696013, "sample": 5, "goal_outcome": "reached", "start": [44.3, 0.9, 25.9], "goal": [50.1, 8.0, 22.1], "final": [44.3, 0.9, 25.9], "d_start": 9.92, "d_final": 9.92, "d_min": 9.92, "success": false, "end": "parse", "moves": 0, "gen_tokens": 24576, "wall_s": 288.9}
+{"step": 6, "suite": "libero_goal", "task_id": 0, "trial_id": 0, "dist": 10, "dz_sign": -1, "seed": 711696013, "sample": 6, "goal_outcome": "reached", "start": [44.3, 0.9, 25.9], "goal": [50.1, 8.0, 22.1], "final": [44.3, 0.9, 25.9], "d_start": 9.92, "d_final": 9.92, "d_min": 9.92, "success": false, "end": "parse", "moves": 0, "gen_tokens": 24576, "wall_s": 303.6}
+{"step": 6, "suite": "libero_goal", "task_id": 0, "trial_id": 0, "dist": 10, "dz_sign": -1, "seed": 711696013, "sample": 7, "goal_outcome": "reached", "start": [44.3, 0.9, 25.9], "goal": [50.1, 8.0, 22.1], "final": [44.3, 0.9, 25.9], "d_start": 9.92, "d_final": 9.92, "d_min": 9.92, "success": false, "end": "parse", "moves": 0, "gen_tokens": 24576, "wall_s": 298.7}
+{"step": 6, "suite": "libero_10", "task_id": 3, "trial_id": 0, "dist": 15, "dz_sign": 1, "seed": 815754555, "sample": 0, "goal_outcome": "reached", "start": [44.3, -1.5, 25.8], "goal": [30.6, 0.2, 31.8], "final": [44.3, -1.5, 25.8], "d_start": 15.05, "d_final": 15.05, "d_min": 15.05, "success": false, "end": "parse", "moves": 0, "gen_tokens": 24576, "wall_s": 191.0}
+{"step": 6, "suite": "libero_10", "task_id": 3, "trial_id": 0, "dist": 15, "dz_sign": 1, "seed": 815754555, "sample": 1, "goal_outcome": "reached", "start": [44.3, -1.5, 25.8], "goal": [30.6, 0.2, 31.8], "final": [44.3, -1.5, 25.8], "d_start": 15.05, "d_final": 15.05, "d_min": 15.05, "success": false, "end": "parse", "moves": 0, "gen_tokens": 24576, "wall_s": 202.1}
+{"step": 6, "suite": "libero_10", "task_id": 3, "trial_id": 0, "dist": 15, "dz_sign": 1, "seed": 815754555, "sample": 2, "goal_outcome": "reached", "start": [44.3, -1.5, 25.8], "goal": [30.6, 0.2, 31.8], "final": [44.3, -1.5, 25.8], "d_start": 15.05, "d_final": 15.05, "d_min": 15.05, "success": false, "end": "parse", "moves": 0, "gen_tokens": 24576, "wall_s": 194.7}
+{"step": 6, "suite": "libero_10", "task_id": 3, "trial_id": 0, "dist": 15, "dz_sign": 1, "seed": 815754555, "sample": 3, "goal_outcome": "reached", "start": [44.3, -1.5, 25.8], "goal": [30.6, 0.2, 31.8], "final": [44.3, -1.5, 25.8], "d_start": 15.05, "d_final": 15.05, "d_min": 15.05, "success": false, "end": "parse", "moves": 0, "gen_tokens": 24576, "wall_s": 201.7}
+{"step": 6, "suite": "libero_10", "task_id": 3, "trial_id": 0, "dist": 15, "dz_sign": 1, "seed": 815754555, "sample": 4, "goal_outcome": "reached", "start": [44.3, -1.5, 25.8], "goal": [30.6, 0.2, 31.8], "final": [44.3, -1.5, 25.8], "d_start": 15.05, "d_final": 15.05, "d_min": 15.05, "success": false, "end": "parse", "moves": 0, "gen_tokens": 24576, "wall_s": 203.7}
+{"step": 6, "suite": "libero_10", "task_id": 3, "trial_id": 0, "dist": 15, "dz_sign": 1, "seed": 815754555, "sample": 5, "goal_outcome": "reached", "start": [44.3, -1.5, 25.8], "goal": [30.6, 0.2, 31.8], "final": [44.3, -1.5, 25.8], "d_start": 15.05, "d_final": 15.05, "d_min": 15.05, "success": false, "end": "parse", "moves": 0, "gen_tokens": 24576, "wall_s": 195.4}
+{"step": 6, "suite": "libero_10", "task_id": 3, "trial_id": 0, "dist": 15, "dz_sign": 1, "seed": 815754555, "sample": 6, "goal_outcome": "reached", "start": [44.3, -1.5, 25.8], "goal": [30.6, 0.2, 31.8], "final": [44.3, -1.5, 25.8], "d_start": 15.05, "d_final": 15.05, "d_min": 15.05, "success": false, "end": "parse", "moves": 0, "gen_tokens": 24576, "wall_s": 198.8}
+{"step": 6, "suite": "libero_10", "task_id": 3, "trial_id": 0, "dist": 15, "dz_sign": 1, "seed": 815754555, "sample": 7, "goal_outcome": "reached", "start": [44.3, -1.5, 25.8], "goal": [30.6, 0.2, 31.8], "final": [44.3, -1.5, 25.8], "d_start": 15.05, "d_final": 15.05, "d_min": 15.05, "success": false, "end": "parse", "moves": 0, "gen_tokens": 24576, "wall_s": 204.5}
+{"step": 6, "suite": "libero_spatial", "task_id": 2, "trial_id": 0, "dist": 15, "dz_sign": -1, "seed": 342937748, "sample": 0, "goal_outcome": "reached", "start": [45.1, -0.4, 27.3], "goal": [53.8, 11.3, 24.2], "final": [45.1, -0.4, 27.3], "d_start": 14.91, "d_final": 14.91, "d_min": 14.91, "success": false, "end": "parse", "moves": 0, "gen_tokens": 24576, "wall_s": 189.9}
+{"step": 6, "suite": "libero_spatial", "task_id": 2, "trial_id": 0, "dist": 15, "dz_sign": -1, "seed": 342937748, "sample": 1, "goal_outcome": "reached", "start": [45.1, -0.4, 27.3], "goal": [53.8, 11.3, 24.2], "final": [45.1, -0.4, 27.3], "d_start": 14.91, "d_final": 14.91, "d_min": 14.91, "success": false, "end": "parse", "moves": 0, "gen_tokens": 24576, "wall_s": 197.0}
+{"step": 6, "suite": "libero_spatial", "task_id": 2, "trial_id": 0, "dist": 15, "dz_sign": -1, "seed": 342937748, "sample": 2, "goal_outcome": "reached", "start": [45.1, -0.4, 27.3], "goal": [53.8, 11.3, 24.2], "final": [45.1, -0.4, 27.3], "d_start": 14.91, "d_final": 14.91, "d_min": 14.91, "success": false, "end": "parse", "moves": 0, "gen_tokens": 24576, "wall_s": 199.0}
+{"step": 6, "suite": "libero_spatial", "task_id": 2, "trial_id": 0, "dist": 15, "dz_sign": -1, "seed": 342937748, "sample": 3, "goal_outcome": "reached", "start": [45.1, -0.4, 27.3], "goal": [53.8, 11.3, 24.2], "final": [45.1, -0.4, 27.3], "d_start": 14.91, "d_final": 14.91, "d_min": 14.91, "success": false, "end": "parse", "moves": 0, "gen_tokens": 24576, "wall_s": 215.9}
+{"step": 6, "suite": "libero_spatial", "task_id": 2, "trial_id": 0, "dist": 15, "dz_sign": -1, "seed": 342937748, "sample": 4, "goal_outcome": "reached", "start": [45.1, -0.4, 27.3], "goal": [53.8, 11.3, 24.2], "final": [45.1, -0.4, 27.3], "d_start": 14.91, "d_final": 14.91, "d_min": 14.91, "success": false, "end": "parse", "moves": 0, "gen_tokens": 24576, "wall_s": 217.8}
+{"step": 6, "suite": "libero_spatial", "task_id": 2, "trial_id": 0, "dist": 15, "dz_sign": -1, "seed": 342937748, "sample": 5, "goal_outcome": "reached", "start": [45.1, -0.4, 27.3], "goal": [53.8, 11.3, 24.2], "final": [45.1, -0.4, 27.3], "d_start": 14.91, "d_final": 14.91, "d_min": 14.91, "success": false, "end": "parse", "moves": 0, "gen_tokens": 24576, "wall_s": 212.3}
+{"step": 6, "suite": "libero_spatial", "task_id": 2, "trial_id": 0, "dist": 15, "dz_sign": -1, "seed": 342937748, "sample": 6, "goal_outcome": "reached", "start": [45.1, -0.4, 27.3], "goal": [53.8, 11.3, 24.2], "final": [45.1, -0.4, 27.3], "d_start": 14.91, "d_final": 14.91, "d_min": 14.91, "success": false, "end": "parse", "moves": 0, "gen_tokens": 24576, "wall_s": 218.6}
+{"step": 6, "suite": "libero_spatial", "task_id": 2, "trial_id": 0, "dist": 15, "dz_sign": -1, "seed": 342937748, "sample": 7, "goal_outcome": "reached", "start": [45.1, -0.4, 27.3], "goal": [53.8, 11.3, 24.2], "final": [45.1, -0.4, 27.3], "d_start": 14.91, "d_final": 14.91, "d_min": 14.91, "success": false, "end": "parse", "moves": 0, "gen_tokens": 24576, "wall_s": 201.9}
+{"step": 6, "mean_reward": 0.0, "group_means": [0.0, 0.0, 0.0, 0.0], "group_spread": [0.0, 0.0, 0.0, 0.0], "success": 0, "n": 32, "mean_d_final": 12.51, "datums": 0, "train_tokens": 0, "gen_tokens": 786925, "rollout_s": 959, "train_s": 45, "billing": {"None/storage": [2.752026554, 0.0], "thinkingmachines/Inkling-2-Mini:peft:65536:free/sampling_prefill": [8544917, 0.0], "thinkingmachines/Inkling-2-Mini:peft:65536:free/sampling_sample": [1421058, 0.0], "thinkingmachines/Inkling-2-Mini:peft:65536:free/checkpoint": [1, 0.0]}}
+{"step": 7, "suite": "libero_goal", "task_id": 2, "trial_id": 0, "dist": 10, "dz_sign": 1, "seed": 881836553, "sample": 0, "goal_outcome": "reached", "start": [45.0, -1.4, 25.0], "goal": [40.3, 6.3, 29.2], "final": [45.0, -1.4, 25.0], "d_start": 9.95, "d_final": 9.95, "d_min": 9.95, "success": false, "end": "parse", "moves": 0, "gen_tokens": 24576, "wall_s": 238.6}
+To https://github.com/DavidHe137/agentic-robotics
+ ! [rejected]        HEAD -> exp/goal-reach-log (fetch first)
+error: failed to push some refs to 'https://github.com/DavidHe137/agentic-robotics'
+hint: Updates were rejected because the remote contains work that you do not
+hint: have locally. This is usually caused by another repository pushing to
+hint: the same ref. If you want to integrate the remote changes, use
+hint: 'git pull' before pushing again.
+hint: See the 'Note about fast-forwards' in 'git push --help' for details.
+{"step": 7, "suite": "libero_goal", "task_id": 2, "trial_id": 0, "dist": 10, "dz_sign": 1, "seed": 881836553, "sample": 1, "goal_outcome": "reached", "start": [45.0, -1.4, 25.0], "goal": [40.3, 6.3, 29.2], "final": [45.0, -1.4, 25.0], "d_start": 9.95, "d_final": 9.95, "d_min": 9.95, "success": false, "end": "parse", "moves": 0, "gen_tokens": 24576, "wall_s": 226.5}
+{"step": 7, "suite": "libero_goal", "task_id": 2, "trial_id": 0, "dist": 10, "dz_sign": 1, "seed": 881836553, "sample": 2, "goal_outcome": "reached", "start": [45.0, -1.4, 25.0], "goal": [40.3, 6.3, 29.2], "final": [45.0, -1.4, 25.0], "d_start": 9.95, "d_final": 9.95, "d_min": 9.95, "success": false, "end": "parse", "moves": 0, "gen_tokens": 24576, "wall_s": 247.6}
+{"step": 7, "suite": "libero_goal", "task_id": 2, "trial_id": 0, "dist": 10, "dz_sign": 1, "seed": 881836553, "sample": 3, "goal_outcome": "reached", "start": [45.0, -1.4, 25.0], "goal": [40.3, 6.3, 29.2], "final": [45.0, -1.4, 25.0], "d_start": 9.95, "d_final": 9.95, "d_min": 9.95, "success": false, "end": "parse", "moves": 0, "gen_tokens": 24576, "wall_s": 230.1}
+{"step": 7, "suite": "libero_goal", "task_id": 2, "trial_id": 0, "dist": 10, "dz_sign": 1, "seed": 881836553, "sample": 4, "goal_outcome": "reached", "start": [45.0, -1.4, 25.0], "goal": [40.3, 6.3, 29.2], "final": [45.0, -1.4, 25.0], "d_start": 9.95, "d_final": 9.95, "d_min": 9.95, "success": false, "end": "parse", "moves": 0, "gen_tokens": 24576, "wall_s": 232.5}
+{"step": 7, "suite": "libero_goal", "task_id": 2, "trial_id": 0, "dist": 10, "dz_sign": 1, "seed": 881836553, "sample": 5, "goal_outcome": "reached", "start": [45.0, -1.4, 25.0], "goal": [40.3, 6.3, 29.2], "final": [45.0, -1.4, 25.0], "d_start": 9.95, "d_final": 9.95, "d_min": 9.95, "success": false, "end": "parse", "moves": 0, "gen_tokens": 24576, "wall_s": 227.8}
+{"step": 7, "suite": "libero_goal", "task_id": 2, "trial_id": 0, "dist": 10, "dz_sign": 1, "seed": 881836553, "sample": 6, "goal_outcome": "reached", "start": [45.0, -1.4, 25.0], "goal": [40.3, 6.3, 29.2], "final": [45.0, -1.4, 25.0], "d_start": 9.95, "d_final": 9.95, "d_min": 9.95, "success": false, "end": "parse", "moves": 0, "gen_tokens": 24576, "wall_s": 229.8}
+{"step": 7, "suite": "libero_goal", "task_id": 2, "trial_id": 0, "dist": 10, "dz_sign": 1, "seed": 881836553, "sample": 7, "goal_outcome": "reached", "start": [45.0, -1.4, 25.0], "goal": [40.3, 6.3, 29.2], "final": [45.0, -1.4, 25.0], "d_start": 9.95, "d_final": 9.95, "d_min": 9.95, "success": false, "end": "parse", "moves": 0, "gen_tokens": 24576, "wall_s": 226.4}
+{"step": 7, "suite": "libero_spatial", "task_id": 1, "trial_id": 0, "dist": 10, "dz_sign": -1, "seed": 392655486, "sample": 0, "goal_outcome": "reached", "start": [45.1, 0.5, 27.3], "goal": [45.5, 9.8, 23.6], "final": [45.1, 0.5, 27.3], "d_start": 10.02, "d_final": 10.02, "d_min": 10.02, "success": false, "end": "parse", "moves": 0, "gen_tokens": 24576, "wall_s": 241.9}
+{"step": 7, "suite": "libero_spatial", "task_id": 1, "trial_id": 0, "dist": 10, "dz_sign": -1, "seed": 392655486, "sample": 1, "goal_outcome": "reached", "start": [45.1, 0.5, 27.3], "goal": [45.5, 9.8, 23.6], "final": [45.1, 0.5, 27.3], "d_start": 10.02, "d_final": 10.02, "d_min": 10.02, "success": false, "end": "parse", "moves": 0, "gen_tokens": 24576, "wall_s": 248.9}
+{"step": 7, "suite": "libero_spatial", "task_id": 1, "trial_id": 0, "dist": 10, "dz_sign": -1, "seed": 392655486, "sample": 2, "goal_outcome": "reached", "start": [45.1, 0.5, 27.3], "goal": [45.5, 9.8, 23.6], "final": [45.1, 0.5, 27.3], "d_start": 10.02, "d_final": 10.02, "d_min": 10.02, "success": false, "end": "parse", "moves": 0, "gen_tokens": 24576, "wall_s": 247.4}
+{"step": 7, "suite": "libero_spatial", "task_id": 1, "trial_id": 0, "dist": 10, "dz_sign": -1, "seed": 392655486, "sample": 3, "goal_outcome": "reached", "start": [45.1, 0.5, 27.3], "goal": [45.5, 9.8, 23.6], "final": [45.1, 0.5, 27.3], "d_start": 10.02, "d_final": 10.02, "d_min": 10.02, "success": false, "end": "parse", "moves": 0, "gen_tokens": 24576, "wall_s": 249.7}
+{"step": 7, "suite": "libero_spatial", "task_id": 1, "trial_id": 0, "dist": 10, "dz_sign": -1, "seed": 392655486, "sample": 4, "goal_outcome": "reached", "start": [45.1, 0.5, 27.3], "goal": [45.5, 9.8, 23.6], "final": [45.1, 0.5, 27.3], "d_start": 10.02, "d_final": 10.02, "d_min": 10.02, "success": false, "end": "parse", "moves": 0, "gen_tokens": 24576, "wall_s": 249.7}
+{"step": 7, "suite": "libero_spatial", "task_id": 1, "trial_id": 0, "dist": 10, "dz_sign": -1, "seed": 392655486, "sample": 5, "goal_outcome": "reached", "start": [45.1, 0.5, 27.3], "goal": [45.5, 9.8, 23.6], "final": [45.1, 0.5, 27.3], "d_start": 10.02, "d_final": 10.02, "d_min": 10.02, "success": false, "end": "parse", "moves": 0, "gen_tokens": 24576, "wall_s": 240.0}
+{"step": 7, "suite": "libero_spatial", "task_id": 1, "trial_id": 0, "dist": 10, "dz_sign": -1, "seed": 392655486, "sample": 6, "goal_outcome": "reached", "start": [45.1, 0.5, 27.3], "goal": [45.5, 9.8, 23.6], "final": [45.1, 0.5, 27.3], "d_start": 10.02, "d_final": 10.02, "d_min": 10.02, "success": false, "end": "parse", "moves": 0, "gen_tokens": 24576, "wall_s": 249.1}
+{"step": 7, "suite": "libero_spatial", "task_id": 1, "trial_id": 0, "dist": 10, "dz_sign": -1, "seed": 392655486, "sample": 7, "goal_outcome": "reached", "start": [45.1, 0.5, 27.3], "goal": [45.5, 9.8, 23.6], "final": [45.1, 0.5, 27.3], "d_start": 10.02, "d_final": 10.02, "d_min": 10.02, "success": false, "end": "parse", "moves": 0, "gen_tokens": 24576, "wall_s": 249.6}
+{"step": 7, "suite": "libero_spatial", "task_id": 3, "trial_id": 0, "dist": 10, "dz_sign": 1, "seed": 976787301, "sample": 0, "goal_outcome": "reached", "start": [45.4, -0.8, 26.2], "goal": [45.9, 8.6, 29.3], "final": [45.4, -0.8, 26.2], "d_start": 9.91, "d_final": 9.91, "d_min": 9.91, "success": false, "end": "parse", "moves": 0, "gen_tokens": 24576, "wall_s": 201.4}
+{"step": 7, "suite": "libero_spatial", "task_id": 3, "trial_id": 0, "dist": 10, "dz_sign": 1, "seed": 976787301, "sample": 1, "goal_outcome": "reached", "start": [45.4, -0.8, 26.2], "goal": [45.9, 8.6, 29.3], "final": [45.4, -0.8, 26.2], "d_start": 9.91, "d_final": 9.91, "d_min": 9.91, "success": false, "end": "parse", "moves": 0, "gen_tokens": 24576, "wall_s": 210.7}
+{"step": 7, "suite": "libero_spatial", "task_id": 3, "trial_id": 0, "dist": 10, "dz_sign": 1, "seed": 976787301, "sample": 2, "goal_outcome": "reached", "start": [45.4, -0.8, 26.2], "goal": [45.9, 8.6, 29.3], "final": [45.4, -0.8, 26.2], "d_start": 9.91, "d_final": 9.91, "d_min": 9.91, "success": false, "end": "parse", "moves": 0, "gen_tokens": 24576, "wall_s": 203.5}
+{"step": 7, "suite": "libero_spatial", "task_id": 3, "trial_id": 0, "dist": 10, "dz_sign": 1, "seed": 976787301, "sample": 3, "goal_outcome": "reached", "start": [45.4, -0.8, 26.2], "goal": [45.9, 8.6, 29.3], "final": [45.4, -0.8, 26.2], "d_start": 9.91, "d_final": 9.91, "d_min": 9.91, "success": false, "end": "parse", "moves": 0, "gen_tokens": 24576, "wall_s": 201.8}
+{"step": 7, "suite": "libero_spatial", "task_id": 3, "trial_id": 0, "dist": 10, "dz_sign": 1, "seed": 976787301, "sample": 4, "goal_outcome": "reached", "start": [45.4, -0.8, 26.2], "goal": [45.9, 8.6, 29.3], "final": [45.4, -0.8, 26.2], "d_start": 9.91, "d_final": 9.91, "d_min": 9.91, "success": false, "end": "parse", "moves": 0, "gen_tokens": 24576, "wall_s": 200.0}
+{"step": 7, "suite": "libero_spatial", "task_id": 3, "trial_id": 0, "dist": 10, "dz_sign": 1, "seed": 976787301, "sample": 5, "goal_outcome": "reached", "start": [45.4, -0.8, 26.2], "goal": [45.9, 8.6, 29.3], "final": [45.4, -0.8, 26.2], "d_start": 9.91, "d_final": 9.91, "d_min": 9.91, "success": false, "end": "parse", "moves": 0, "gen_tokens": 24576, "wall_s": 196.1}
+{"step": 7, "suite": "libero_spatial", "task_id": 3, "trial_id": 0, "dist": 10, "dz_sign": 1, "seed": 976787301, "sample": 6, "goal_outcome": "reached", "start": [45.4, -0.8, 26.2], "goal": [45.9, 8.6, 29.3], "final": [45.4, -0.8, 26.2], "d_start": 9.91, "d_final": 9.91, "d_min": 9.91, "success": false, "end": "parse", "moves": 0, "gen_tokens": 24576, "wall_s": 198.0}
+{"step": 7, "suite": "libero_spatial", "task_id": 3, "trial_id": 0, "dist": 10, "dz_sign": 1, "seed": 976787301, "sample": 7, "goal_outcome": "reached", "start": [45.4, -0.8, 26.2], "goal": [45.9, 8.6, 29.3], "final": [45.4, -0.8, 26.2], "d_start": 9.91, "d_final": 9.91, "d_min": 9.91, "success": false, "end": "parse", "moves": 0, "gen_tokens": 24576, "wall_s": 193.0}
+{"step": 7, "suite": "libero_object", "task_id": 0, "trial_id": 0, "dist": 10, "dz_sign": -1, "seed": 40260662, "sample": 0, "goal_outcome": "reached", "start": [44.7, -0.6, 24.8], "goal": [36.2, 0.7, 19.8], "final": [44.7, -0.6, 24.8], "d_start": 9.95, "d_final": 9.95, "d_min": 9.95, "success": false, "end": "parse", "moves": 0, "gen_tokens": 24576, "wall_s": 183.2}
+{"step": 7, "suite": "libero_object", "task_id": 0, "trial_id": 0, "dist": 10, "dz_sign": -1, "seed": 40260662, "sample": 1, "goal_outcome": "reached", "start": [44.7, -0.6, 24.8], "goal": [36.2, 0.7, 19.8], "final": [44.7, -0.6, 24.8], "d_start": 9.95, "d_final": 9.95, "d_min": 9.95, "success": false, "end": "parse", "moves": 0, "gen_tokens": 24576, "wall_s": 202.4}
+{"step": 7, "suite": "libero_object", "task_id": 0, "trial_id": 0, "dist": 10, "dz_sign": -1, "seed": 40260662, "sample": 2, "goal_outcome": "reached", "start": [44.7, -0.6, 24.8], "goal": [36.2, 0.7, 19.8], "final": [44.7, -0.6, 24.8], "d_start": 9.95, "d_final": 9.95, "d_min": 9.95, "success": false, "end": "parse", "moves": 0, "gen_tokens": 24576, "wall_s": 198.0}
+{"step": 7, "suite": "libero_object", "task_id": 0, "trial_id": 0, "dist": 10, "dz_sign": -1, "seed": 40260662, "sample": 3, "goal_outcome": "reached", "start": [44.7, -0.6, 24.8], "goal": [36.2, 0.7, 19.8], "final": [44.7, -0.6, 24.8], "d_start": 9.95, "d_final": 9.95, "d_min": 9.95, "success": false, "end": "parse", "moves": 0, "gen_tokens": 24576, "wall_s": 198.5}
+{"step": 7, "suite": "libero_object", "task_id": 0, "trial_id": 0, "dist": 10, "dz_sign": -1, "seed": 40260662, "sample": 4, "goal_outcome": "reached", "start": [44.7, -0.6, 24.8], "goal": [36.2, 0.7, 19.8], "final": [44.7, -0.6, 24.8], "d_start": 9.95, "d_final": 9.95, "d_min": 9.95, "success": false, "end": "parse", "moves": 0, "gen_tokens": 24576, "wall_s": 198.8}
+{"step": 7, "suite": "libero_object", "task_id": 0, "trial_id": 0, "dist": 10, "dz_sign": -1, "seed": 40260662, "sample": 5, "goal_outcome": "reached", "start": [44.7, -0.6, 24.8], "goal": [36.2, 0.7, 19.8], "final": [44.7, -0.6, 24.8], "d_start": 9.95, "d_final": 9.95, "d_min": 9.95, "success": false, "end": "parse", "moves": 0, "gen_tokens": 24576, "wall_s": 200.4}
+{"step": 7, "suite": "libero_object", "task_id": 0, "trial_id": 0, "dist": 10, "dz_sign": -1, "seed": 40260662, "sample": 6, "goal_outcome": "reached", "start": [44.7, -0.6, 24.8], "goal": [36.2, 0.7, 19.8], "final": [44.7, -0.6, 24.8], "d_start": 9.95, "d_final": 9.95, "d_min": 9.95, "success": false, "end": "parse", "moves": 0, "gen_tokens": 24576, "wall_s": 197.7}
+{"step": 7, "suite": "libero_object", "task_id": 0, "trial_id": 0, "dist": 10, "dz_sign": -1, "seed": 40260662, "sample": 7, "goal_outcome": "reached", "start": [44.7, -0.6, 24.8], "goal": [36.2, 0.7, 19.8], "final": [44.7, -0.6, 24.8], "d_start": 9.95, "d_final": 9.95, "d_min": 9.95, "success": false, "end": "parse", "moves": 0, "gen_tokens": 24576, "wall_s": 189.1}
+{"step": 7, "mean_reward": 0.0, "group_means": [0.0, 0.0, 0.0, 0.0], "group_spread": [0.0, 0.0, 0.0, 0.0], "success": 0, "n": 32, "mean_d_final": 9.9575, "datums": 0, "train_tokens": 0, "gen_tokens": 786432, "rollout_s": 884, "train_s": 48, "billing": {"None/storage": [2.752026554, 0.0], "thinkingmachines/Inkling-2-Mini:peft:65536:free/sampling_prefill": [8544917, 0.0], "thinkingmachines/Inkling-2-Mini:peft:65536:free/sampling_sample": [1421058, 0.0], "thinkingmachines/Inkling-2-Mini:peft:65536:free/checkpoint": [1, 0.0]}}
+{"checkpoint": "tinker://79263646-3a4f-53b2-a36f-163a72fff646:train:0/sampler_weights/final"}
+{"model": "trained", "suite": "libero_object", "task_id": 8, "trial_id": 0, "dist": 10, "dz_sign": 1, "seed": 159070737, "sample": 0, "goal_outcome": "reached", "start": [44.2, -1.0, 25.6], "goal": [51.4, -2.4, 32.7], "final": [44.2, -1.0, 25.6], "d_start": 10.21, "d_final": 10.21, "d_min": 10.21, "success": false, "end": "parse", "moves": 0, "gen_tokens": 24576, "wall_s": 202.6}
+To https://github.com/DavidHe137/agentic-robotics
+ ! [rejected]        HEAD -> exp/goal-reach-log (fetch first)
+error: failed to push some refs to 'https://github.com/DavidHe137/agentic-robotics'
+hint: Updates were rejected because the remote contains work that you do not
+hint: have locally. This is usually caused by another repository pushing to
+hint: the same ref. If you want to integrate the remote changes, use
+hint: 'git pull' before pushing again.
+hint: See the 'Note about fast-forwards' in 'git push --help' for details.
+{"model": "trained", "suite": "libero_object", "task_id": 8, "trial_id": 0, "dist": 10, "dz_sign": 1, "seed": 159070737, "sample": 1, "goal_outcome": "reached", "start": [44.2, -1.0, 25.6], "goal": [51.4, -2.4, 32.7], "final": [44.2, -1.0, 25.6], "d_start": 10.21, "d_final": 10.21, "d_min": 10.21, "success": false, "end": "parse", "moves": 0, "gen_tokens": 24576, "wall_s": 197.1}
+{"model": "trained", "suite": "libero_spatial", "task_id": 5, "trial_id": 0, "dist": 10, "dz_sign": -1, "seed": 771985091, "sample": 0, "goal_outcome": "reached", "start": [44.8, 0.5, 25.5], "goal": [40.3, 8.2, 21.2], "final": [44.8, 0.5, 25.5], "d_start": 9.9, "d_final": 9.9, "d_min": 9.9, "success": false, "end": "parse", "moves": 0, "gen_tokens": 24576, "wall_s": 204.1}
+{"model": "trained", "suite": "libero_spatial", "task_id": 5, "trial_id": 0, "dist": 10, "dz_sign": -1, "seed": 771985091, "sample": 1, "goal_outcome": "reached", "start": [44.8, 0.5, 25.5], "goal": [40.3, 8.2, 21.2], "final": [44.8, 0.5, 25.5], "d_start": 9.9, "d_final": 9.9, "d_min": 9.9, "success": false, "end": "parse", "moves": 0, "gen_tokens": 24576, "wall_s": 212.7}
+{"model": "trained", "suite": "libero_object", "task_id": 7, "trial_id": 0, "dist": 10, "dz_sign": 1, "seed": 203980213, "sample": 0, "goal_outcome": "reached", "start": [44.7, -0.9, 25.7], "goal": [40.3, 6.0, 31.4], "final": [44.7, -0.9, 25.7], "d_start": 9.97, "d_final": 9.97, "d_min": 9.97, "success": false, "end": "parse", "moves": 0, "gen_tokens": 24576, "wall_s": 209.4}
+{"model": "trained", "suite": "libero_object", "task_id": 7, "trial_id": 0, "dist": 10, "dz_sign": 1, "seed": 203980213, "sample": 1, "goal_outcome": "reached", "start": [44.7, -0.9, 25.7], "goal": [40.3, 6.0, 31.4], "final": [44.7, -0.9, 25.7], "d_start": 9.97, "d_final": 9.97, "d_min": 9.97, "success": false, "end": "parse", "moves": 0, "gen_tokens": 24576, "wall_s": 200.3}
+{"model": "trained", "suite": "libero_10", "task_id": 7, "trial_id": 0, "dist": 15, "dz_sign": -1, "seed": 345786551, "sample": 0, "goal_outcome": "reached", "start": [44.5, 1.1, 24.8], "goal": [33.4, 9.7, 19.4], "final": [44.5, 1.1, 24.8], "d_start": 15.04, "d_final": 15.04, "d_min": 15.04, "success": false, "end": "parse", "moves": 0, "gen_tokens": 24576, "wall_s": 201.4}
+{"model": "trained", "suite": "libero_10", "task_id": 7, "trial_id": 0, "dist": 15, "dz_sign": -1, "seed": 345786551, "sample": 1, "goal_outcome": "reached", "start": [44.5, 1.1, 24.8], "goal": [33.4, 9.7, 19.4], "final": [44.5, 1.1, 24.8], "d_start": 15.04, "d_final": 15.04, "d_min": 15.04, "success": false, "end": "parse", "moves": 0, "gen_tokens": 24576, "wall_s": 197.0}
+{"model": "trained", "suite": "libero_goal", "task_id": 6, "trial_id": 0, "dist": 10, "dz_sign": 1, "seed": 492674130, "sample": 0, "goal_outcome": "reached", "start": [45.7, -1.3, 26.2], "goal": [47.2, 7.3, 30.9], "final": [45.7, -1.3, 26.2], "d_start": 9.91, "d_final": 9.91, "d_min": 9.91, "success": false, "end": "parse", "moves": 0, "gen_tokens": 24576, "wall_s": 193.5}
+{"model": "trained", "suite": "libero_goal", "task_id": 6, "trial_id": 0, "dist": 10, "dz_sign": 1, "seed": 492674130, "sample": 1, "goal_outcome": "reached", "start": [45.7, -1.3, 26.2], "goal": [47.2, 7.3, 30.9], "final": [45.7, -1.3, 26.2], "d_start": 9.91, "d_final": 9.91, "d_min": 9.91, "success": false, "end": "parse", "moves": 0, "gen_tokens": 24576, "wall_s": 192.3}
+{"model": "trained", "suite": "libero_spatial", "task_id": 6, "trial_id": 0, "dist": 15, "dz_sign": -1, "seed": 28851478, "sample": 0, "goal_outcome": "reached", "start": [45.4, -0.8, 26.8], "goal": [55.9, -9.5, 20.6], "final": [45.4, -0.8, 26.8], "d_start": 14.98, "d_final": 14.98, "d_min": 14.98, "success": false, "end": "parse", "moves": 0, "gen_tokens": 24576, "wall_s": 194.6}
+{"model": "trained", "suite": "libero_spatial", "task_id": 6, "trial_id": 0, "dist": 15, "dz_sign": -1, "seed": 28851478, "sample": 1, "goal_outcome": "reached", "start": [45.4, -0.8, 26.8], "goal": [55.9, -9.5, 20.6], "final": [45.4, -0.8, 26.8], "d_start": 14.98, "d_final": 14.98, "d_min": 14.98, "success": false, "end": "parse", "moves": 0, "gen_tokens": 24576, "wall_s": 200.2}
+{"model": "trained", "suite": "libero_object", "task_id": 9, "trial_id": 0, "dist": 15, "dz_sign": 1, "seed": 3709364, "sample": 0, "goal_outcome": "reached", "start": [44.7, -1.6, 26.1], "goal": [31.6, -4.8, 32.6], "final": [44.7, -1.6, 26.1], "d_start": 14.97, "d_final": 14.97, "d_min": 14.97, "success": false, "end": "parse", "moves": 0, "gen_tokens": 24576, "wall_s": 189.1}
+{"model": "trained", "suite": "libero_object", "task_id": 9, "trial_id": 0, "dist": 15, "dz_sign": 1, "seed": 3709364, "sample": 1, "goal_outcome": "reached", "start": [44.7, -1.6, 26.1], "goal": [31.6, -4.8, 32.6], "final": [44.7, -1.6, 26.1], "d_start": 14.97, "d_final": 14.97, "d_min": 14.97, "success": false, "end": "parse", "moves": 0, "gen_tokens": 24576, "wall_s": 206.6}
+{"model": "trained", "suite": "libero_10", "task_id": 8, "trial_id": 0, "dist": 10, "dz_sign": -1, "seed": 712857215, "sample": 0, "goal_outcome": "reached", "start": [45.7, 1.2, 26.9], "goal": [53.6, -3.5, 23.0], "final": [45.7, 1.2, 26.9], "d_start": 9.99, "d_final": 9.99, "d_min": 9.99, "success": false, "end": "parse", "moves": 0, "gen_tokens": 24576, "wall_s": 196.4}
+{"model": "trained", "suite": "libero_10", "task_id": 8, "trial_id": 0, "dist": 10, "dz_sign": -1, "seed": 712857215, "sample": 1, "goal_outcome": "reached", "start": [45.7, 1.2, 26.9], "goal": [53.6, -3.5, 23.0], "final": [45.7, 1.2, 26.9], "d_start": 9.99, "d_final": 9.99, "d_min": 9.99, "success": false, "end": "parse", "moves": 0, "gen_tokens": 24576, "wall_s": 186.8}
+{"model": "trained", "suite": "libero_goal", "task_id": 5, "trial_id": 0, "dist": 10, "dz_sign": 1, "seed": 827677071, "sample": 0, "goal_outcome": "reached", "start": [44.7, -0.4, 25.9], "goal": [39.4, -7.7, 30.1], "final": [44.7, -0.4, 25.9], "d_start": 9.95, "d_final": 9.95, "d_min": 9.95, "success": false, "end": "parse", "moves": 0, "gen_tokens": 24576, "wall_s": 249.5}
+{"model": "trained", "suite": "libero_goal", "task_id": 5, "trial_id": 0, "dist": 10, "dz_sign": 1, "seed": 827677071, "sample": 1, "goal_outcome": "reached", "start": [44.7, -0.4, 25.9], "goal": [39.4, -7.7, 30.1], "final": [44.7, -0.4, 25.9], "d_start": 9.95, "d_final": 9.95, "d_min": 9.95, "success": false, "end": "parse", "moves": 0, "gen_tokens": 24576, "wall_s": 260.2}
+{"model": "trained", "suite": "libero_object", "task_id": 6, "trial_id": 0, "dist": 10, "dz_sign": -1, "seed": 307707539, "sample": 0, "goal_outcome": "reached", "start": [44.9, 0.0, 25.7], "goal": [42.4, -8.1, 20.5], "final": [44.9, 0.0, 25.7], "d_start": 9.94, "d_final": 9.94, "d_min": 9.94, "success": false, "end": "parse", "moves": 0, "gen_tokens": 24576, "wall_s": 253.5}
+{"model": "trained", "suite": "libero_object", "task_id": 6, "trial_id": 0, "dist": 10, "dz_sign": -1, "seed": 307707539, "sample": 1, "goal_outcome": "reached", "start": [44.9, 0.0, 25.7], "goal": [42.4, -8.1, 20.5], "final": [44.9, 0.0, 25.7], "d_start": 9.94, "d_final": 9.94, "d_min": 9.94, "success": false, "end": "parse", "moves": 0, "gen_tokens": 24576, "wall_s": 250.4}
+{"model": "trained", "suite": "libero_object", "task_id": 5, "trial_id": 0, "dist": 10, "dz_sign": 1, "seed": 700659821, "sample": 0, "goal_outcome": "reached", "start": [44.5, -0.1, 25.7], "goal": [46.7, 7.3, 31.9], "final": [44.5, -0.1, 25.7], "d_start": 9.9, "d_final": 9.9, "d_min": 9.9, "success": false, "end": "parse", "moves": 0, "gen_tokens": 24576, "wall_s": 249.0}
+{"model": "trained", "suite": "libero_object", "task_id": 5, "trial_id": 0, "dist": 10, "dz_sign": 1, "seed": 700659821, "sample": 1, "goal_outcome": "reached", "start": [44.5, -0.1, 25.7], "goal": [46.7, 7.3, 31.9], "final": [44.5, -0.1, 25.7], "d_start": 9.9, "d_final": 9.9, "d_min": 9.9, "success": false, "end": "parse", "moves": 0, "gen_tokens": 24576, "wall_s": 261.8}
+{"model": "trained", "suite": "libero_spatial", "task_id": 8, "trial_id": 0, "dist": 15, "dz_sign": -1, "seed": 113701852, "sample": 0, "goal_outcome": "stopped", "start": [45.1, -1.3, 26.6], "goal": [30.7, 1.9, 21.3], "final": [45.1, -1.3, 26.6], "d_start": 15.67, "d_final": 15.67, "d_min": 15.67, "success": false, "end": "parse", "moves": 0, "gen_tokens": 24576, "wall_s": 259.7}
+{"model": "trained", "suite": "libero_spatial", "task_id": 8, "trial_id": 0, "dist": 15, "dz_sign": -1, "seed": 113701852, "sample": 1, "goal_outcome": "stopped", "start": [45.1, -1.3, 26.6], "goal": [30.7, 1.9, 21.3], "final": [45.1, -1.3, 26.6], "d_start": 15.67, "d_final": 15.67, "d_min": 15.67, "success": false, "end": "parse", "moves": 0, "gen_tokens": 24576, "wall_s": 252.8}
+{"model": "trained", "suite": "libero_goal", "task_id": 8, "trial_id": 0, "dist": 10, "dz_sign": 1, "seed": 790899131, "sample": 0, "goal_outcome": "reached", "start": [45.3, 0.2, 26.7], "goal": [51.1, -7.1, 30.4], "final": [45.3, 0.2, 26.7], "d_start": 10.03, "d_final": 10.03, "d_min": 10.03, "success": false, "end": "parse", "moves": 0, "gen_tokens": 24576, "wall_s": 281.0}
+{"model": "trained", "suite": "libero_goal", "task_id": 8, "trial_id": 0, "dist": 10, "dz_sign": 1, "seed": 790899131, "sample": 1, "goal_outcome": "reached", "start": [45.3, 0.2, 26.7], "goal": [51.1, -7.1, 30.4], "final": [45.3, 0.2, 26.7], "d_start": 10.03, "d_final": 10.03, "d_min": 10.03, "success": false, "end": "parse", "moves": 0, "gen_tokens": 24576, "wall_s": 286.2}
+{"model": "trained", "suite": "libero_10", "task_id": 6, "trial_id": 0, "dist": 15, "dz_sign": -1, "seed": 249775005, "sample": 0, "goal_outcome": "reached", "start": [45.6, -0.8, 27.6], "goal": [54.4, -11.1, 21.2], "final": [45.6, -0.8, 27.6], "d_start": 14.98, "d_final": 14.98, "d_min": 14.98, "success": false, "end": "parse", "moves": 0, "gen_tokens": 24576, "wall_s": 309.1}
+{"model": "trained", "suite": "libero_10", "task_id": 6, "trial_id": 0, "dist": 15, "dz_sign": -1, "seed": 249775005, "sample": 1, "goal_outcome": "reached", "start": [45.6, -0.8, 27.6], "goal": [54.4, -11.1, 21.2], "final": [45.6, -0.8, 27.6], "d_start": 14.98, "d_final": 14.98, "d_min": 14.98, "success": false, "end": "parse", "moves": 0, "gen_tokens": 24576, "wall_s": 287.2}
+{"model": "trained", "suite": "libero_goal", "task_id": 7, "trial_id": 0, "dist": 15, "dz_sign": 1, "seed": 866643370, "sample": 0, "goal_outcome": "reached", "start": [44.8, -0.3, 27.6], "goal": [45.5, 14.0, 31.4], "final": [44.8, -0.3, 27.6], "d_start": 14.81, "d_final": 14.81, "d_min": 14.81, "success": false, "end": "parse", "moves": 0, "gen_tokens": 24576, "wall_s": 276.3}
+{"model": "trained", "suite": "libero_goal", "task_id": 7, "trial_id": 0, "dist": 15, "dz_sign": 1, "seed": 866643370, "sample": 1, "goal_outcome": "reached", "start": [44.8, -0.3, 27.6], "goal": [45.5, 14.0, 31.4], "final": [44.8, -0.3, 27.6], "d_start": 14.81, "d_final": 14.81, "d_min": 14.81, "success": false, "end": "parse", "moves": 0, "gen_tokens": 24576, "wall_s": 295.9}
+{"model": "trained", "suite": "libero_10", "task_id": 9, "trial_id": 0, "dist": 10, "dz_sign": -1, "seed": 249438937, "sample": 0, "goal_outcome": "reached", "start": [45.0, -0.5, 25.4], "goal": [53.7, -2.7, 20.9], "final": [45.0, -0.5, 25.4], "d_start": 10.04, "d_final": 10.04, "d_min": 10.04, "success": false, "end": "parse", "moves": 0, "gen_tokens": 24576, "wall_s": 279.0}
+{"model": "trained", "suite": "libero_10", "task_id": 9, "trial_id": 0, "dist": 10, "dz_sign": -1, "seed": 249438937, "sample": 1, "goal_outcome": "reached", "start": [45.0, -0.5, 25.4], "goal": [53.7, -2.7, 20.9], "final": [45.0, -0.5, 25.4], "d_start": 10.04, "d_final": 10.04, "d_min": 10.04, "success": false, "end": "parse", "moves": 0, "gen_tokens": 24576, "wall_s": 275.3}
+{"model": "trained", "suite": "libero_spatial", "task_id": 7, "trial_id": 0, "dist": 10, "dz_sign": 1, "seed": 937580587, "sample": 0, "goal_outcome": "reached", "start": [44.3, 1.5, 24.6], "goal": [51.8, 1.8, 31.3], "final": [44.3, 1.5, 24.6], "d_start": 10.06, "d_final": 10.06, "d_min": 10.06, "success": false, "end": "parse", "moves": 0, "gen_tokens": 24576, "wall_s": 257.2}
+{"model": "trained", "suite": "libero_spatial", "task_id": 7, "trial_id": 0, "dist": 10, "dz_sign": 1, "seed": 937580587, "sample": 1, "goal_outcome": "reached", "start": [44.3, 1.5, 24.6], "goal": [51.8, 1.8, 31.3], "final": [44.3, 1.5, 24.6], "d_start": 10.06, "d_final": 10.06, "d_min": 10.06, "success": false, "end": "parse", "moves": 0, "gen_tokens": 24576, "wall_s": 270.4}
+{"model": "trained", "suite": "libero_10", "task_id": 5, "trial_id": 0, "dist": 15, "dz_sign": -1, "seed": 232336715, "sample": 0, "goal_outcome": "reached", "start": [45.3, 1.3, 26.2], "goal": [48.8, 14.7, 20.7], "final": [45.3, 1.3, 26.2], "d_start": 14.9, "d_final": 14.9, "d_min": 14.9, "success": false, "end": "parse", "moves": 0, "gen_tokens": 24576, "wall_s": 253.8}
+{"model": "trained", "suite": "libero_10", "task_id": 5, "trial_id": 0, "dist": 15, "dz_sign": -1, "seed": 232336715, "sample": 1, "goal_outcome": "reached", "start": [45.3, 1.3, 26.2], "goal": [48.8, 14.7, 20.7], "final": [45.3, 1.3, 26.2], "d_start": 14.9, "d_final": 14.9, "d_min": 14.9, "success": false, "end": "parse", "moves": 0, "gen_tokens": 24576, "wall_s": 255.6}
+{"model": "trained", "suite": "libero_goal", "task_id": 9, "trial_id": 0, "dist": 10, "dz_sign": 1, "seed": 276739237, "sample": 0, "goal_outcome": "reached", "start": [44.9, -0.1, 25.9], "goal": [40.4, 8.1, 29.2], "final": [44.9, -0.1, 25.9], "d_start": 9.92, "d_final": 9.92, "d_min": 9.92, "success": false, "end": "parse", "moves": 0, "gen_tokens": 24576, "wall_s": 267.8}
+{"model": "trained", "suite": "libero_goal", "task_id": 9, "trial_id": 0, "dist": 10, "dz_sign": 1, "seed": 276739237, "sample": 1, "goal_outcome": "reached", "start": [44.9, -0.1, 25.9], "goal": [40.4, 8.1, 29.2], "final": [44.9, -0.1, 25.9], "d_start": 9.92, "d_final": 9.92, "d_min": 9.92, "success": false, "end": "parse", "moves": 0, "gen_tokens": 24576, "wall_s": 265.9}
+{"model": "trained", "suite": "libero_spatial", "task_id": 9, "trial_id": 0, "dist": 15, "dz_sign": -1, "seed": 556455301, "sample": 0, "goal_outcome": "reached", "start": [44.8, -0.5, 26.6], "goal": [44.4, 13.7, 22.4], "final": [44.8, -0.5, 26.6], "d_start": 14.81, "d_final": 14.81, "d_min": 14.81, "success": false, "end": "parse", "moves": 0, "gen_tokens": 24576, "wall_s": 261.2}
+{"model": "trained", "suite": "libero_spatial", "task_id": 9, "trial_id": 0, "dist": 15, "dz_sign": -1, "seed": 556455301, "sample": 1, "goal_outcome": "reached", "start": [44.8, -0.5, 26.6], "goal": [44.4, 13.7, 22.4], "final": [44.8, -0.5, 26.6], "d_start": 14.81, "d_final": 14.81, "d_min": 14.81, "success": false, "end": "parse", "moves": 0, "gen_tokens": 24576, "wall_s": 263.4}
+{"eval": "trained", "n": 40, "success": 0, "mean_reward": 0.0, "mean_d_final": 11.998999999999999, "gen_tokens": 983040}
+{"done": true, "billing": {"None/storage": [2.752026554, 0.0], "thinkingmachines/Inkling-2-Mini:peft:65536:free/sampling_prefill": [8544917, 0.0], "thinkingmachines/Inkling-2-Mini:peft:65536:free/sampling_sample": [1421058, 0.0], "thinkingmachines/Inkling-2-Mini:peft:65536:free/checkpoint": [1, 0.0]}}
