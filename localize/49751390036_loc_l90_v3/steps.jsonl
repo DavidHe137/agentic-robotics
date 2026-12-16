@@ -26,3 +26,4 @@
 {"progress": 1368, "of": 1390, "loss": 0.2186, "s_per_batch": 10.5}
 {"checkpoint": "tinker://c528c01c-d3ac-5811-b463-8126655d83a6:train:0/sampler_weights/final", "seen": 1390}
 {"eval": "trained/l90eval/direct", "direct": true, "frames": 80, "objects": 316, "missing": 0, "mae_xyz": [0.76, 0.5, 0.04], "bias_xyz": [0.11, 0.0, 0.04], "median_3d": 0.9, "within3": 0.953, "within5": 0.997, "predict_mean_mae_xyz": [10.37, 15.51, 2.52], "predict_mean_median_3d": 21.91, "gen_tokens": 101}
+{"eval": "trained/heldout_classic/direct", "direct": true, "frames": 32, "objects": 192, "missing": 7, "mae_xyz": [11.04, 3.67, 1.6], "bias_xyz": [-6.79, -0.46, 0.53], "median_3d": 9.83, "within3": 0.184, "within5": 0.303, "predict_mean_mae_xyz": [13.32, 14.4, 2.64], "predict_mean_median_3d": 22.25, "gen_tokens": 149}
