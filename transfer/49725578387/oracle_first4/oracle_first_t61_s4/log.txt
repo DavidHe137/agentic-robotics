@@ -1,0 +1,12 @@
+[05:23:23] {'suite': 'libero_90', 'task_id': 61, 'trial_id': 0} 'pick up the chocolate pudding and put it in the tray' variant=O2_oracle_first
+[05:23:23] table_z_cm=None eef_px=(np.float64(257.6315599635085), np.float64(150.120949142351), 0.7042917610207311)
+[05:23:34] r1: prompt 2195 (cached 1024) gen 536 (396 think) 7.3s -> ['reached'] steps [17] state {'x': 61.6, 'y': -18.1, 'z': 20.1, 'roll': -3.13, 'pitch': 0.07, 'yaw': 0.0} w=7.9 held=[]
+[05:23:43] r2: prompt 3643 (cached 2176) gen 172 (71 think) 4.0s -> ['reached'] steps [14] state {'x': 61.6, 'y': -18.1, 'z': 5.7, 'roll': -3.13, 'pitch': 0.07, 'yaw': 0.0} w=7.9 held=[]
+[05:23:55] r3: prompt 4727 (cached 3584) gen 194 (97 think) 4.3s -> ['reached'] steps [12] state {'x': 61.6, 'y': -18.1, 'z': 5.7, 'roll': -3.13, 'pitch': 0.07, 'yaw': 0.0} w=0.4 held=[]
+[05:24:04] r4: prompt 5834 (cached 4608) gen 150 (53 think) 3.6s -> ['reached'] steps [12] state {'x': 61.6, 'y': -18.1, 'z': 17.6, 'roll': -3.13, 'pitch': 0.07, 'yaw': 0.0} w=0.2 held=[]
+[05:24:28] r5: prompt 6896 (cached 5760) gen 1251 (1138 think) 19.1s -> ['reached'] steps [13] state {'x': 61.6, 'y': -18.1, 'z': 4.2, 'roll': -3.13, 'pitch': 0.07, 'yaw': 0.0} w=7.7 held=[]
+[05:24:38] r6: prompt 9059 (cached 6784) gen 121 (29 think) 3.5s -> ['reached'] steps [8] state {'x': 61.6, 'y': -18.1, 'z': 4.2, 'roll': -3.13, 'pitch': 0.07, 'yaw': 0.0} w=4.6 held=['chocolate_pudding_1']
+[05:24:47] r7: prompt 10093 (cached 8960) gen 131 (29 think) 3.2s -> ['reached'] steps [13] state {'x': 61.6, 'y': -18.1, 'z': 17.1, 'roll': -3.13, 'pitch': 0.07, 'yaw': 0.0} w=4.6 held=['chocolate_pudding_1']
+[05:24:59] r8: prompt 11137 (cached 9984) gen 607 (503 think) 7.8s -> ['reached'] steps [38] state {'x': 51.6, 'y': 26.5, 'z': 20.2, 'roll': -3.14, 'pitch': 0.08, 'yaw': 0.0} w=4.6 held=['chocolate_pudding_1']
+[05:25:26] r9: prompt 12656 (cached 11136) gen 1360 (1261 think) 21.4s -> ['done'] steps [8] state {'x': 51.6, 'y': 26.5, 'z': 10.8, 'roll': -3.14, 'pitch': 0.08, 'yaw': 0.0} w=4.6 held=['chocolate_pudding_1']
+[05:25:31] END {'variant': 'O2_oracle_first', 'env': {'suite': 'libero_90', 'task_id': 61, 'trial_id': 0}, 'instruction': 'pick up the chocolate pudding and put it in the tray', 'success': True, 'end_reason': 'success', 'wall_s': 165.1, 'rounds': 9, 'gen_tokens': 4522, 'think_tokens': 3577, 'prompt_tokens': 66240, 'cache_hit': 54016, 'sample_s': 74.1972975730896, 'sim_s': 48.65500497817993, 'api_errors': 0, 'parse_errors': 0, 'actions': 9, 'forced': 0, 'recovered': 0, 'native_steps': 135}
