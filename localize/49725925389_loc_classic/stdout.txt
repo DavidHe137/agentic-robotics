@@ -1,0 +1,252 @@
+{"config": {"sims": 4, "streams": 32, "effort": 0.5, "temperature": 1.0, "train": ["classic"], "per_task": 16, "n_train": 2000, "eval_per_task": 4, "n_think": 40, "eval_base": true, "lr": 0.0005, "rank": 32, "batch": 8, "epochs": 2, "decay": true, "eval_at": [0.25, 0.5], "seed": 0, "push": "exp/goal-reach-log"}, "model": "thinkingmachines/Inkling-2-Mini:peft:65536:free"}
+To https://github.com/DavidHe137/agentic-robotics
+ ! [rejected]        HEAD -> exp/goal-reach-log (fetch first)
+error: failed to push some refs to 'https://github.com/DavidHe137/agentic-robotics'
+hint: Updates were rejected because the remote contains work that you do not
+hint: have locally. This is usually caused by another repository pushing to
+hint: the same ref. If you want to integrate the remote changes, use
+hint: 'git pull' before pushing again.
+hint: See the 'Note about fast-forwards' in 'git push --help' for details.
+To https://github.com/DavidHe137/agentic-robotics
+ ! [rejected]        HEAD -> exp/goal-reach-log (fetch first)
+error: failed to push some refs to 'https://github.com/DavidHe137/agentic-robotics'
+hint: Updates were rejected because the remote contains work that you do not
+hint: have locally. This is usually caused by another repository pushing to
+hint: the same ref. If you want to integrate the remote changes, use
+hint: 'git pull' before pushing again.
+hint: See the 'Note about fast-forwards' in 'git push --help' for details.
+{"frames": {"eval": 80, "heldout_classic": 32, "train": 637}, "gen_s": 1232, "objects_per_frame": 4.0, "label_mean": [55.1, -2.2, 1.6]}
+To https://github.com/DavidHe137/agentic-robotics
+ ! [rejected]        HEAD -> exp/goal-reach-log (fetch first)
+error: failed to push some refs to 'https://github.com/DavidHe137/agentic-robotics'
+hint: Updates were rejected because the remote contains work that you do not
+hint: have locally. This is usually caused by another repository pushing to
+hint: the same ref. If you want to integrate the remote changes, use
+hint: 'git pull' before pushing again.
+hint: See the 'Note about fast-forwards' in 'git push --help' for details.
+{"eval": "base/l90eval/think", "direct": false, "frames": 40, "objects": 152, "missing": 0, "mae_xyz": [16.05, 6.0, 5.12], "bias_xyz": [-15.2, 0.07, 4.71], "median_3d": 17.49, "within3": 0.007, "within5": 0.033, "predict_mean_mae_xyz": [8.87, 16.91, 2.64], "predict_mean_median_3d": 23.95, "gen_tokens": 3448}
+{"eval": "base/l90eval/direct", "direct": true, "frames": 80, "objects": 316, "missing": 3, "mae_xyz": [16.79, 12.68, 5.95], "bias_xyz": [-12.87, 1.03, 5.42], "median_3d": 21.96, "within3": 0.003, "within5": 0.013, "predict_mean_mae_xyz": [10.12, 15.56, 2.65], "predict_mean_median_3d": 21.68, "gen_tokens": 100}
+{"trainer": "requested"}
+{"trainer": "ready", "waited_s": 2}
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+Training for 0604b766-2b94-5c97-be72-aedf3caa25c0:train:0 is paused. Reason: concurrent training clients rate limit hit.
+{"eval": "n312/l90eval/direct", "direct": true, "frames": 80, "objects": 316, "missing": 0, "mae_xyz": [9.59, 4.9, 1.59], "bias_xyz": [-0.06, -0.78, 0.34], "median_3d": 9.64, "within3": 0.092, "within5": 0.218, "predict_mean_mae_xyz": [10.12, 15.56, 2.65], "predict_mean_median_3d": 21.68, "gen_tokens": 101}
+To https://github.com/DavidHe137/agentic-robotics
+ ! [rejected]        HEAD -> exp/goal-reach-log (fetch first)
+error: failed to push some refs to 'https://github.com/DavidHe137/agentic-robotics'
+hint: Updates were rejected because the remote contains work that you do not
+hint: have locally. This is usually caused by another repository pushing to
+hint: the same ref. If you want to integrate the remote changes, use
+hint: 'git pull' before pushing again.
+hint: See the 'Note about fast-forwards' in 'git push --help' for details.
+{"eval": "n632/l90eval/direct", "direct": true, "frames": 80, "objects": 316, "missing": 5, "mae_xyz": [6.87, 3.25, 0.55], "bias_xyz": [0.55, 0.02, -0.25], "median_3d": 7.2, "within3": 0.241, "within5": 0.347, "predict_mean_mae_xyz": [10.12, 15.56, 2.65], "predict_mean_median_3d": 21.68, "gen_tokens": 101}
+{"checkpoint": "tinker://0604b766-2b94-5c97-be72-aedf3caa25c0:train:0/sampler_weights/final", "seen": 1274}
+To https://github.com/DavidHe137/agentic-robotics
+ ! [rejected]          HEAD -> exp/goal-reach-log (fetch first)
+error: failed to push some refs to 'https://github.com/DavidHe137/agentic-robotics'
+hint: Updates were rejected because the remote contains work that you do not
+hint: have locally. This is usually caused by another repository pushing to
+hint: the same ref. If you want to integrate the remote changes, use
+hint: 'git pull' before pushing again.
+hint: See the 'Note about fast-forwards' in 'git push --help' for details.
+{"eval": "trained/l90eval/direct", "direct": true, "frames": 80, "objects": 316, "missing": 12, "mae_xyz": [4.03, 2.69, 0.51], "bias_xyz": [0.1, 0.1, -0.38], "median_3d": 3.01, "within3": 0.497, "within5": 0.694, "predict_mean_mae_xyz": [10.12, 15.56, 2.65], "predict_mean_median_3d": 21.68, "gen_tokens": 101}
+{"eval": "trained/heldout_classic/direct", "direct": true, "frames": 32, "objects": 192, "missing": 0, "mae_xyz": [1.08, 0.78, 0.21], "bias_xyz": [0.06, 0.29, 0.0], "median_3d": 0.67, "within3": 0.906, "within5": 0.953, "predict_mean_mae_xyz": [13.13, 14.42, 2.92], "predict_mean_median_3d": 22.92, "gen_tokens": 149}
+{"eval": "trained/train/direct", "direct": true, "frames": 60, "objects": 380, "missing": 0, "mae_xyz": [1.24, 0.84, 0.14], "bias_xyz": [0.23, 0.11, -0.03], "median_3d": 0.81, "within3": 0.879, "within5": 0.929, "predict_mean_mae_xyz": [12.84, 15.11, 2.86], "predict_mean_median_3d": 22.96, "gen_tokens": 156}
+{"eval": "trained/l90eval/think", "direct": false, "frames": 40, "objects": 152, "missing": 5, "mae_xyz": [3.81, 1.78, 0.42], "bias_xyz": [-1.33, 0.33, -0.42], "median_3d": 3.19, "within3": 0.476, "within5": 0.714, "predict_mean_mae_xyz": [8.87, 16.91, 2.64], "predict_mean_median_3d": 23.95, "gen_tokens": 100}
+{"done": true, "wall_s": 16143}
