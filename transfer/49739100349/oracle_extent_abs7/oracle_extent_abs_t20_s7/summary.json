@@ -1,0 +1,25 @@
+{
+  "variant": "O5_oracle_extent_abs",
+  "env": {
+    "suite": "libero_90",
+    "task_id": 20,
+    "trial_id": 0
+  },
+  "instruction": "turn on the stove",
+  "success": false,
+  "end_reason": "max_rounds",
+  "wall_s": 469.6,
+  "rounds": 40,
+  "gen_tokens": 3988,
+  "think_tokens": 1502,
+  "prompt_tokens": 908986,
+  "cache_hit": 865920,
+  "sample_s": 128.57648038864136,
+  "sim_s": 311.4770188331604,
+  "api_errors": 0,
+  "parse_errors": 0,
+  "actions": 40,
+  "forced": 0,
+  "recovered": 0,
+  "native_steps": 127
+}
