@@ -1,0 +1,25 @@
+{
+  "variant": "L0_control",
+  "env": {
+    "suite": "libero_90",
+    "task_id": 36,
+    "trial_id": 0
+  },
+  "instruction": "put the white bowl on the plate",
+  "success": false,
+  "end_reason": "budget",
+  "wall_s": 752.3,
+  "rounds": 33,
+  "gen_tokens": 17123,
+  "think_tokens": 14612,
+  "prompt_tokens": 877401,
+  "cache_hit": 828416,
+  "sample_s": 281.88740491867065,
+  "sim_s": 401.81370306015015,
+  "api_errors": 0,
+  "parse_errors": 0,
+  "actions": 33,
+  "forced": 0,
+  "recovered": 0,
+  "native_steps": 400
+}
