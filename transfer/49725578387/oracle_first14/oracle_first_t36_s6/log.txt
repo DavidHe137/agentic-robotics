@@ -1,0 +1,21 @@
+[05:53:03] {'suite': 'libero_90', 'task_id': 36, 'trial_id': 0} 'put the white bowl on the plate' variant=O2_oracle_first
+[05:53:03] table_z_cm=-1.200000000000001 eef_px=(np.float64(248.50027061999305), np.float64(124.79008337884882), 0.9508806729390405)
+[05:53:14] r1: prompt 2139 (cached 1024) gen 478 (357 think) 5.0s -> ['reached'] steps [24] state {'x': 63.8, 'y': -26.4, 'z': 30.0, 'roll': -3.13, 'pitch': 0.07, 'yaw': 0.0} w=7.9 held=[]
+[05:53:24] r2: prompt 3529 (cached 2048) gen 271 (183 think) 3.9s -> ['stopped'] steps [10] state {'x': 63.8, 'y': -26.4, 'z': 22.9, 'roll': -3.14, 'pitch': 0.06, 'yaw': 0.0} w=7.9 held=['white_bowl_1']
+[05:53:38] r3: prompt 4718 (cached 3456) gen 141 (51 think) 4.3s -> ['stopped'] steps [22] state {'x': 64.1, 'y': -26.0, 'z': 23.3, 'roll': -3.13, 'pitch': 0.06, 'yaw': 0.01} w=1.1 held=[]
+[05:53:48] r4: prompt 5778 (cached 4608) gen 331 (235 think) 4.5s -> ['reached'] steps [7] state {'x': 64.2, 'y': -26.0, 'z': 29.2, 'roll': -3.13, 'pitch': 0.06, 'yaw': 0.01} w=0.2 held=[]
+[05:54:10] r5: prompt 7021 (cached 5760) gen 2047 (1930 think) 12.7s -> ['reached'] steps [12] state {'x': 64.2, 'y': -26.0, 'z': 29.2, 'roll': -3.13, 'pitch': 0.06, 'yaw': 0.01} w=7.6 held=[]
+[05:54:32] r6: prompt 9980 (cached 6912) gen 1063 (945 think) 9.4s -> ['reached'] steps [9] state {'x': 58.5, 'y': -26.3, 'z': 29.0, 'roll': 3.14, 'pitch': 0.04, 'yaw': 0.01} w=7.8 held=[]
+[05:54:45] r7: prompt 11955 (cached 9856) gen 433 (337 think) 5.7s -> ['reached'] steps [5] state {'x': 60.5, 'y': -26.3, 'z': 29.1, 'roll': -3.14, 'pitch': 0.05, 'yaw': 0.01} w=7.9 held=[]
+[05:54:57] r8: prompt 13300 (cached 11904) gen 287 (202 think) 4.4s -> ['reached'] steps [8] state {'x': 60.4, 'y': -26.3, 'z': 23.6, 'roll': 3.14, 'pitch': 0.04, 'yaw': 0.01} w=7.9 held=[]
+[05:55:12] r9: prompt 14499 (cached 13184) gen 123 (34 think) 6.1s -> ['reached'] steps [12] state {'x': 60.4, 'y': -26.3, 'z': 23.6, 'roll': 3.14, 'pitch': 0.04, 'yaw': 0.01} w=0.4 held=[]
+[05:55:21] r10: prompt 15535 (cached 14464) gen 157 (70 think) 3.0s -> ['reached'] steps [8] state {'x': 60.5, 'y': -26.4, 'z': 30.5, 'roll': 3.14, 'pitch': 0.04, 'yaw': 0.01} w=0.2 held=[]
+[05:56:40] r11: parse error: no ```json block (gen 8192, malformed)
+[05:57:36] r12: parse error: no ```json block (gen 8192, malformed)
+[05:58:35] r13: prompt 33204 (cached 24832) gen 7041 (6940 think) 49.1s -> ['reached'] steps [12] state {'x': 60.5, 'y': -26.4, 'z': 30.5, 'roll': 3.14, 'pitch': 0.04, 'yaw': 0.01} w=7.6 held=[]
+[05:58:53] r14: prompt 41157 (cached 33152) gen 395 (302 think) 5.6s -> ['reached'] steps [8] state {'x': 60.4, 'y': -26.3, 'z': 24.0, 'roll': 3.14, 'pitch': 0.04, 'yaw': 0.01} w=7.8 held=[]
+[05:59:08] r15: prompt 42464 (cached 41088) gen 138 (47 think) 3.5s -> ['reached'] steps [12] state {'x': 60.4, 'y': -26.3, 'z': 24.0, 'roll': 3.14, 'pitch': 0.04, 'yaw': 0.01} w=0.4 held=[]
+[05:59:22] r16: prompt 43515 (cached 42368) gen 193 (107 think) 3.2s -> ['reached'] steps [8] state {'x': 60.4, 'y': -26.4, 'z': 31.0, 'roll': 3.14, 'pitch': 0.04, 'yaw': 0.01} w=0.2 held=[]
+[06:00:09] r17: parse error: no ```json block (gen 8192, malformed)
+[06:00:47] r18: prompt 52938 (cached 44544) gen 4590 (4495 think) 26.6s -> ['reached'] steps [12] state {'x': 60.4, 'y': -26.4, 'z': 31.0, 'roll': 3.14, 'pitch': 0.04, 'yaw': 0.01} w=7.6 held=[]
+[06:00:56] END {'variant': 'O2_oracle_first', 'env': {'suite': 'libero_90', 'task_id': 36, 'trial_id': 0}, 'instruction': 'put the white bowl on the plate', 'success': False, 'end_reason': 'context', 'wall_s': 520.1, 'rounds': 18, 'gen_tokens': 42264, 'think_tokens': 16235, 'prompt_tokens': 387860, 'cache_hit': 334592, 'sample_s': 328.5158357620239, 'sim_s': 132.34761667251587, 'api_errors': 0, 'parse_errors': 3, 'actions': 15, 'forced': 0, 'recovered': 0, 'native_steps': 169}
