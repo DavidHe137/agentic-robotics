@@ -1,0 +1,13 @@
+[06:58:24] {'suite': 'libero_90', 'task_id': 85, 'trial_id': 0} 'pick up the white mug and place it to the left of the caddy' variant=O4_oracle_extent
+[06:58:24] table_z_cm=None eef_px=(np.float64(264.9962527272107), np.float64(154.62375677096293), 0.8655709940862503)
+[06:58:38] r1: prompt 2403 (cached 0) gen 1007 (872 think) 7.8s -> ['reached'] steps [12] state {'x': 55.1, 'y': 2.2, 'z': 26.5, 'roll': 3.14, 'pitch': 0.07, 'yaw': 0.0} w=7.9 held=[]
+[06:58:50] r2: prompt 4321 (cached 2304) gen 202 (120 think) 3.6s -> ['stopped'] steps [20] state {'x': 55.9, 'y': 3.4, 'z': 6.0, 'roll': -3.14, 'pitch': 0.06, 'yaw': 0.01} w=7.0 held=[]
+[06:59:00] r3: prompt 5441 (cached 4224) gen 197 (108 think) 2.5s -> ['stopped'] steps [14] state {'x': 56.3, 'y': 4.2, 'z': 6.7, 'roll': -3.14, 'pitch': 0.06, 'yaw': 0.01} w=2.4 held=[]
+[06:59:08] r4: prompt 6556 (cached 5376) gen 123 (30 think) 2.9s -> ['reached'] steps [16] state {'x': 56.3, 'y': 4.2, 'z': 24.6, 'roll': -3.14, 'pitch': 0.06, 'yaw': 0.01} w=2.0 held=[]
+[06:59:16] r5: prompt 7591 (cached 6528) gen 384 (286 think) 4.5s -> ['reached'] steps [20] state {'x': 35.4, 'y': 13.5, 'z': 26.5, 'roll': -3.13, 'pitch': 0.05, 'yaw': 0.01} w=1.9 held=[]
+[06:59:24] r6: prompt 8887 (cached 7552) gen 248 (164 think) 3.6s -> ['stopped'] steps [8] state {'x': 36.2, 'y': 14.1, 'z': 22.3, 'roll': -3.14, 'pitch': 0.05, 'yaw': 0.01} w=2.0 held=['porcelain_mug_1']
+[06:59:35] r7: prompt 10053 (cached 8832) gen 745 (651 think) 6.2s -> ['reached'] steps [7] state {'x': 36.2, 'y': 14.1, 'z': 28.2, 'roll': -3.14, 'pitch': 0.05, 'yaw': 0.01} w=1.1 held=['porcelain_mug_1']
+[06:59:42] r8: prompt 11710 (cached 9984) gen 163 (70 think) 2.8s -> ['reached'] steps [11] state {'x': 45.9, 'y': 14.1, 'z': 28.2, 'roll': 3.14, 'pitch': 0.06, 'yaw': 0.01} w=1.1 held=['porcelain_mug_1']
+[06:59:48] r9: prompt 12785 (cached 11648) gen 112 (31 think) 3.3s -> ['stopped'] steps [11] state {'x': 47.0, 'y': 14.7, 'z': 20.9, 'roll': 3.14, 'pitch': 0.05, 'yaw': 0.01} w=2.4 held=[]
+[06:59:57] r10: prompt 13815 (cached 12672) gen 592 (497 think) 6.3s -> ['done'] steps [8] state {'x': 47.0, 'y': 14.7, 'z': 27.9, 'roll': 3.14, 'pitch': 0.05, 'yaw': 0.01} w=0.3 held=[]
+[06:59:59] END {'variant': 'O4_oracle_extent', 'env': {'suite': 'libero_90', 'task_id': 85, 'trial_id': 0}, 'instruction': 'pick up the white mug and place it to the left of the caddy', 'success': True, 'end_reason': 'success', 'wall_s': 131.9, 'rounds': 10, 'gen_tokens': 3773, 'think_tokens': 2829, 'prompt_tokens': 83562, 'cache_hit': 69120, 'sample_s': 43.37543964385986, 'sim_s': 49.19581460952759, 'api_errors': 0, 'parse_errors': 0, 'actions': 10, 'forced': 0, 'recovered': 0, 'native_steps': 127}
