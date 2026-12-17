@@ -1,0 +1,28 @@
+{
+  "variant": "T0_explore",
+  "env": {
+    "suite": "libero_90",
+    "task_id": 27,
+    "trial_id": 1
+  },
+  "instruction": "put the wine bottle on the wine rack",
+  "success": false,
+  "end_reason": "context",
+  "wall_s": 451.9,
+  "rounds": 34,
+  "gen_tokens": 13387,
+  "think_tokens": 8962,
+  "prompt_tokens": 795553,
+  "cache_hit": 751488,
+  "sample_s": 187.9349958896637,
+  "sim_s": 227.27815961837769,
+  "api_errors": 0,
+  "parse_errors": 0,
+  "actions": 34,
+  "forced": 0,
+  "recovered": 0,
+  "notes_tokens": 1424,
+  "native_steps": 304,
+  "notes_in": 0,
+  "notes": "Scene notes from exploration (approx., objects may shift a few cm):\n\n- Tabletop is light wood, reference z=0. Robot base/cabinet at the back.\n- Open white/gray drawer on robot-left/front side: black back inside, white slatted drawer front, vertical dark handles on the cabinet and drawer front. Tool reached near the drawer handle but arm stopped/touched when lowering toward it; drawer was never successfully grasped or pushed shut. Approx handle/tool area: x\u224848\u201349, y\u22489\u201310.5, z\u224810\u201316.\n- Wine bottle near center/back of bowl: black body with cork, roughly vertical, about 14\u201316 cm tall. Gripper held it successfully at z\u22487.0, tool x\u224853.3, y\u22483.2; closed to width 0.4\u20130.2, lifted to z\u224816.9 and bottle stayed in fingers, then lowered to z\u22487.0, opened to 7.6, raised to z\u224819.0, bottle stayed standing under tool. Approach: center bottle in wrist image, use only 1\u20132 cm y moves, close fully. Do not close over empty table; width 0.4 with nothing held reads correctly.\n- Patterned bowl near front-center/right of bottle: round, gray/black swirl with yellow rim, larger than gripper opening. Tool approached from x\u224856.4 y\u2248\u22121.8 and x\u224858.4 y\u2248\u22123.8, z\u22485.8\u201316.7; wrist showed bowl forward/up-left/up-center relative tool (image up = +x, image left/right correspond \u2212y/+y). Closing made gripper 0.4 wide but rim was not between fingers; failed. Likely rim/diameter too wide or front-rim grasp mis-aligned. Avoid closing on bowl unless fingers are truly on the near rim and width is sufficient.\n- Stack of wooden boards on robot-right: two light wood slats over a dark reddish brown curved base, tilted. Lower board roughly x\u224858\u201360, y\u2248\u221212 to \u221218, surface near table; upper board is raised/tilted. Tool reached x\u224858.6, y\u2248\u221210.5, z\u224816.7, but moving y\u22128 stopped (contact with board/upper slat) and z was raised to 22.6. No grasp attempted successfully; avoid side moves into stack.\n- Camera behavior: agentview has robot base at top, +x toward bottom, +y toward image left; height rises up image. Wrist camera: +x toward top, +y toward right; fingers are black at bottom edge; spot below fingertips moves toward bottom as gripper lowers; things in image top are in front of/far from fingers (+x), things in image bottom are nearer fingers/backward.\n- Move sense: forward/back in agentview \u2248 x; image-left side \u2248 +y (robot left), image-right \u2248 \u2212y (robot right). Tiny yaw changes image orientation a little but do not compensate without image check. Height mostly shows in agentview; wrist mainly shows x/y layout.\n- Mistakes to avoid: don\u2019t close over objects that are only near the bottom of wrist image; don\u2019t overuse one-axis moves while low; if a move stops, go up 5\u20138 cm and re-approach from high. For bottle: align in wrist, close once, verify hold before lifting. For drawer: keep clear of bottle/handle; avoid lowering directly into handle with low clearance."
+}

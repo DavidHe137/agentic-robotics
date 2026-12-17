@@ -1,0 +1,28 @@
+{
+  "variant": "T0_explore",
+  "env": {
+    "suite": "libero_90",
+    "task_id": 9,
+    "trial_id": 2
+  },
+  "instruction": "put the black bowl on the plate",
+  "success": false,
+  "end_reason": "context",
+  "wall_s": 362.1,
+  "rounds": 25,
+  "gen_tokens": 20910,
+  "think_tokens": 16160,
+  "prompt_tokens": 600542,
+  "cache_hit": 556544,
+  "sample_s": 170.32239198684692,
+  "sim_s": 165.57126188278198,
+  "api_errors": 0,
+  "parse_errors": 0,
+  "actions": 25,
+  "forced": 0,
+  "recovered": 0,
+  "notes_tokens": 2246,
+  "native_steps": 226,
+  "notes_in": 3894,
+  "notes": "Scene notes \u2014 Franka Panda, tabletop simulator (updated after this session).\n\nFrames: robot base at top/back of agentview; +x forward (away from base, toward bottom of agentview); +y toward image-left of agentview (robot's left). Wrist camera: +x toward TOP of wrist image, +y toward wrist RIGHT. Camera yaw \u2248 0 (episode start yaw=0: tool x=46.0 y=-0.6 z=26.9). Height (+z) = up.\n\nObjects:\n- Patterned bowl: silver/black mandala-printed metal with yellow rim stripe, black curved bottom. Center \u2248 x\u224856, y\u22482 to 3, radius \u22486.5\u20137 cm, height \u22486 cm, table at z\u22480. It sits center of the table, left of the drawer, right of the plate.\n- Plate: white with red concentric rings, ~11\u201312 cm diameter, ~1 cm thick. Center \u2248 x\u224855\u201358, y\u224815\u201320 (image-left/below of bowl; +y of bowl in wrist view \u2014 remember +y toward agentview-left). Never successfully pinched (earlier session, rim grasp did not carry it).\n- Black mini-cabinet drawer (right side, image-right = -y side): spans roughly x\u224848\u201352, y\u2248-12 to -19. Three grey cylindrical handle pulls stacked vertically on its robot-side (image-left) edge, protruding toward +y (robot side). Handles ~2\u20133 cm long.\n- Background cabinetry (not interacted): grey drawers left, olive/khaki drawers right with black bar handles, black countertop with stovetop burners.\n\nBehavior confirmed this session:\n- Bowl: narrow/wide-rim grasp never carries. Fingers closing over the bowl interior (fingertips inside ~\u00b14 cm of the tool point) close to 0.1\u20130.4 cm with nothing in between, and a sideways push did not move it (bowl is heavy/stable). Rim pinch attempts fail because bowl (13\u201314 cm dia, 8 cm gripper) puts both fingertips INSIDE the footprint. Do not retry the same pattern.\n- Plate: rim-pinch also fails earlier (0.4 cm close, lift did not carry it). Wrist bottom edge is NOT a reliable carriage cue \u2014 verify in agentview.\n- Drawer handle: at tool y\u2248-13 to -13.6, fingers closed 0.4\u20130.1 cm, no handle between fingers (wrist shows handle at top-left edge, barely clipped), agentview never showed it taken, and pulling in +y did nothing. Handles appear outside the \u00b14 cm finger spread even when vertically aligned (z 3.9\u20136.4) \u2014 the handle likely sits slightly -y/+x of the fingertip plane, or the cylinder orientation doesn't permit a pinch. Treat the drawer/handle as not grabbable with this approach; do not repeat.\n- Fixes/readings: \"reached\" = move completed within limits; \"stopped (the arm touched something)\" = near an object \u2014 go up a few cm and correct. Open gripper \u2248 7.6\u20138.0 cm wide; closed reads 0.1\u20130.4 cm.\n- Wrist-view offsets: object appears at image-top (+x) when the tool is behind it, image-bottom when the tool is at/past it. Tool z\u22486.4 with bowl present fills the upper 2/3 of wrist view. Agentview shows object motion authoritatively.\n\nMoves: long moves 10\u201330 cm in one action; 1\u20133 cm only for final alignment. Arm over the bowl at z\u224814\u201315, z\u22486.4 just above the rim; bowl rim roughly at z\u22485.5\u20136.5.\n\nMistakes to avoid: don't redo rim/center pinches of the bowl or plate (they don't carry); don't re-pinch the drawer handles with the same approach (unproductive); after \"stopped\" don't ram \u2014 lift 1\u20133 cm and re-aim; check agentview before declaring a lift successful; the plate/bowl are stable but NOT graspable with this gripper \u2014 for tasks needing them, consider slide/push moves instead of lifting."
+}

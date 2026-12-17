@@ -1,0 +1,28 @@
+{
+  "variant": "T0_explore",
+  "env": {
+    "suite": "libero_90",
+    "task_id": 22,
+    "trial_id": 2
+  },
+  "instruction": "close the bottom drawer of the cabinet",
+  "success": false,
+  "end_reason": "context",
+  "wall_s": 400.7,
+  "rounds": 36,
+  "gen_tokens": 11088,
+  "think_tokens": 6775,
+  "prompt_tokens": 893878,
+  "cache_hit": 849024,
+  "sample_s": 149.43950510025024,
+  "sim_s": 223.97288274765015,
+  "api_errors": 0,
+  "parse_errors": 1,
+  "actions": 35,
+  "forced": 0,
+  "recovered": 0,
+  "notes_tokens": 1178,
+  "native_steps": 200,
+  "notes_in": 3292,
+  "notes": "Scene notes (exploration, kitchen-table simulator, Franka Panda + 8cm parallel gripper):\n\nWorld: base at back (+y is robot's left / image-left in agentview), +x forward (toward viewer/bottom of agentview), +z up. Camera: agentview fixed front; base + cabinets at top of image, table fills lower 2/3. Wrist camera: +x = top of wrist image, +y = image right; black finger pads at bottom edge; spot below fingertips sits slightly below image center when high, near bottom edge when low. Spot alignment needs nudges in +x and \u00b1y jointly.\n\nObjects (world coords, from where the tool got closest):\n- Bottle (dark green, cork cap, ~13cm tall): around (46, 2, 0-13). Bottle neck/cork appears in wrist image at top-center/left; bottle body ~4cm wide.\n- Patterned bowl (white/black swirl, thin gold rim, ~17cm diameter): center-ish of table, around (55, -4, 0-5) \u2014 in agentview it sits just right of the bottle, lower half of image.\n- Open drawer (left cabinet side, world +y/image-left): white slatted front, dark vertical handle near its right-center edge (toward world -y), pulled out toward +x (toward viewer). Drawer interior visible; front face roughly z 2-10, handle protrudes +x.\n- Wooden planks (right side, world -y/image-right): 2-3 stacked/tilted oak planks (light wood) on a dark reddish-brown slatted mat, around (68-70, -8 to -15, 0-12). Planks are angled; upper plank tilts up toward the robot. Arm gets \"stopped\" when approaching from the front/robot side; lower/narrow contact region near (59, -14, 21) is the edge of the stack. Not 4-5 cm thin planks; grasping them failed.\n- Other: white/gray block at left near drawer; back cabinets with handles left/right.\n\nGrasps/approaches:\n- Drawer handle \u2014 WORKED (earlier, per prior notes): pinch the vertical handle, close to ~0.6cm, pull +x. Drawer moves along +x.\n- Bottle \u2014 FAILED twice earlier at neck (z\u22486.8) and body (z\u22485.8); closed gripper stayed 0.2-0.4cm but bottle never lifted. Tried the neck from above at z\u224814 in this session (gripper to 0.2-0.4cm) but did not actually hook the neck; closed gripper in mid-air and pushed with no result. Do NOT re-pinch the neck/body the same way \u2014 likely can't lift with a thin pinch.\n- Bowl rim \u2014 FAILED earlier (pinch rim from top, closed 0.4cm, bowl stayed). 8-cm parallel gripper can't span the 17-cm rim; no handle.\n- Planks \u2014 FAILED: arm \"stopped\" repeatedly when moving toward them, even at z=20, because the tilted top plank reaches toward the robot. Approach only from the front/low side or side-on would be needed, and still untried successfully.\n- Pushing the drawer front \u2014 attempted: close gripper on the back of the drawer face, push -x. Reached without stopping but did not clearly close it (drawer front still protrudes; wrist image showed the face near the top edge). Pushing while fingers lie behind the ribbed face didn't produce a visible gap change.\n- Pushing the bottle sideways \u2014 attempted (close on neck region, push +y); bottle did not visibly move (gripper closed in mid-air near neck). Don't push bottle sideways from above/neck.\n\nMistakes/avoid:\n- Re-pinching failed targets the same way wastes motor-time. Switch targets.\n- \"Stopped\" (arm touched something) means: lift 3-6cm first, then move sideways, then re-approach.\n- The wrist image is more reliable for fingers alignment; agentview shows layout/height but foreshortens.\n- Don't approach planks head-on from above; they're tall/angled and block the arm at mid-z.\n- Low-z close over a thin object: the fingers extend below the tool point (fingers from tool point down to table or object); a tool point at z=14 means fingers reach ~9cm, i.e., neck zone, not body.\n\nCurrent state: gripper open ~7.8cm; tool point ~(36.8, 0.5, 23.2); bottle at ~(46,2), bowl at ~(55,-4), drawer pulled out on left (world +y), planks on right (world -y), red mat under planks."
+}

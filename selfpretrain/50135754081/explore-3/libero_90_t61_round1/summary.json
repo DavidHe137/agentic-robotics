@@ -1,0 +1,28 @@
+{
+  "variant": "T0_explore",
+  "env": {
+    "suite": "libero_90",
+    "task_id": 61,
+    "trial_id": 2
+  },
+  "instruction": "pick up the chocolate pudding and put it in the tray",
+  "success": false,
+  "end_reason": "context",
+  "wall_s": 410.5,
+  "rounds": 33,
+  "gen_tokens": 13085,
+  "think_tokens": 7607,
+  "prompt_tokens": 789090,
+  "cache_hit": 744192,
+  "sample_s": 152.93851447105408,
+  "sim_s": 223.67536163330078,
+  "api_errors": 0,
+  "parse_errors": 0,
+  "actions": 33,
+  "forced": 0,
+  "recovered": 0,
+  "notes_tokens": 1061,
+  "native_steps": 302,
+  "notes_in": 2266,
+  "notes": "Notes for this scene (updated after this exploration pass):\n\nScene: dark brown round table, Franka-style white arm with black accents, monitor on stand at back-left. Tool point positions are cm in base frame. Gripper opens to ~8 cm wide; a fully closed gripper reads ~0.1\u20130.4 cm wide.\n\nObjects (observed tool-point positions when centered over them):\n- Wooden slatted crate: image-left (+y side), interior confirmed EMPTY via wrist view (tool at x\u224846.8, y\u224830.1, z=26.4). Rough region x 45\u201353, y 28\u201334. Low profile, slatted base, ~8\u201310 cm tall.\n- Two identical silver patterned bowls with gold rim: bowl A (left/center, ~x=41, y=+6) and bowl B (right, ~x=50.8, y=-10). Bowls ~5\u20136 cm tall to rim.\n- White bottle with green cap and orange/citrus label (dressing): located ~x=47, y=-4 behind the right bowl, largely occluded by the arm column from agentview. Never successfully grabbed.\n- \"CHOCOLATE PUDDING\" candy box (small, ~3\u20134 cm tall): ~x=58.9, y=-20.2, bottom-right in image. Centered in wrist view at x=58.9, y=-20.2.\n\nSuccessful grasp: Bowl A placement into the crate was done in an earlier pass (notes: lowered to z\u22484.4, closed to 0.5, lifted, carried to crate, opened \u2014 verified in agentview). In this pass, bowl A at x=40.8, y=6.1: wrist view showed the rim centered under fingers at z=4.6, fingers closed to 0.1\u20130.3, lifted to z\u224820 \u2014 but agentview still showed the bowl on the table, so not verified held. Treat this as unconfirmed.\n\nFailed/unverified grasps in this pass:\n- Bottle (x=46.8 / 54.8, y=-3.6/-9.6): lowered to z=5 and z=9.5, closed to 0.2\u20130.3. Each time, agentview showed the bowls still on the table and the bottle hidden behind the arm; wrist showed empty table or only a bowl sliver. Approach is blocked by the arm's column; the bead/fingertips never visibly gripped it. Avoid direct-above approach; the arm occludes.\n- Bowl B (x=50.8, y=-10.1): lowered to z=3.5, closed to 0.3\u20130.4, lifted \u2014 bowl remained on the table in agentview both times. Wrist view shows only empty table and finger pads; fingers seem to close over the bowl's outer bulge misses the rim. Same failure mode as prior pass; do not repeat identical approach.\n- Candy box (x=58.9, y=-20.2): open approach; closed to 0.4 at z=9.9, lowered to z=5.1, lifted to z=13 \u2014 \"stopped\" at one point with box appearing to catch the fingers' front edge in wrist view (upright, filling lower half), but agentview always showed the box flat on the table. Never verified held. The box stands/tilts in wrist view when the fingers pinch its front edge \u2014 do NOT mistake wrist view for a successful grasp.\n\nCamera behaviors: agentview (fixed front) occludes center-back objects behind the arm column \u2014 never trust it for objects near the arm. Wrist camera: +x is up in image, +y is right; fingers at bottom edge; bowl appears large in wrist view even when on the table far below the tool \u2014 wrist image alone is unreliable; always confirm with agentview after closing.\n\nMistakes to avoid: don't trust a zero-width closed gripper as proof of grasp; don't close at z>6 over small objects; don't repeat an identical failed grasp (bowl B, bottle) without a different angle; verify in agentview before trusting wrist; retreat ~5\u201310 cm before retrying; measure to wrist-center alignment with 1\u20133 cm moves only.\n\nFinal state: everything back on the table; tool open at x=36.8, y=16.2, z=26.4."
+}

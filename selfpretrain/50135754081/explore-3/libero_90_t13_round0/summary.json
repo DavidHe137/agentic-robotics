@@ -1,0 +1,28 @@
+{
+  "variant": "T0_explore",
+  "env": {
+    "suite": "libero_90",
+    "task_id": 13,
+    "trial_id": 1
+  },
+  "instruction": "put the black bowl at the front on the plate",
+  "success": false,
+  "end_reason": "context",
+  "wall_s": 534.7,
+  "rounds": 37,
+  "gen_tokens": 10622,
+  "think_tokens": 5973,
+  "prompt_tokens": 860108,
+  "cache_hit": 814848,
+  "sample_s": 168.37405347824097,
+  "sim_s": 332.9029610157013,
+  "api_errors": 0,
+  "parse_errors": 0,
+  "actions": 37,
+  "forced": 0,
+  "recovered": 0,
+  "notes_tokens": 1098,
+  "native_steps": 286,
+  "notes_in": 0,
+  "notes": "Scene notes (Franka Panda + parallel gripper, tabletop simulator)\n\nLayout (agentview: +x points toward bottom of image, +y toward image left; wrist camera: +x top of image, +y image right, fingers at bottom edge):\n- Wood-grain table; back-left gray cabinets, back-right dark-green drawers with horizontal black handles; dark-brown drawer unit on the image-right (robot's right, -y) with three vertical peg handles on its front face.\n- Objects on table (approx, tool-point coords from exploration):\n  - Small metal patterned bowl, back: tool was at x=47.3 y=2.8 z=5.1 over it; ~1.5-2 cm radius rim height ~4 cm. At hover x=44.9 y=0.2 it appears top-left in agentview (toward bottom of image from tool = +x? actually back of table = smaller +x? Careful: agentview +x toward bottom of image, so back-of-table objects appear higher in the image = smaller x).\n  - Two larger identical metal bowls at front-left, appearing lower in the agentview (larger x, smaller y), roughly around x=42-43, y=+2..+4 region; diameter ~7-8 cm, rim height ~3-4 cm. One wrist-view large bowl sat center-right at tool (44.9,-5.1) and another at (42.9,3.6)/(47.3,2.8).\n  - Flat red-rimmed white plate (~9-10 cm diameter) center-left, in wrist view appears top of image near tool, roughly x=43-46, y=+2..+4.\n  - Dark-brown drawer unit at image-right (-y, robot right), extends toward the robot (+x) edge; top at z~14.9; handles are\u7ad6\u76f4 (vertical) gray pegs on the drawer front face around z 9-12, at tool x~46-49 near the front face.\n\nGripper behavior: open ~8 cm wide (7.6-8.0); closing closes all the way (0.2-0.4 cm). Grasp attempts (closing with fingers over the object) always read \"partly closed\" (~0.4 cm) and the object did NOT move \u2014 the bowls/plate are wider than the finger span, or the fingers pinch inside the rim rather than wrapping it; the gripper never successfully held anything (width went to 0.2 with no lift). There is no single grasp recipe that worked from above for bowls/plate.\n\nDrawer exploration: approaching from above at x=48.4 z=10, closing on the peg and pulling (-x) did not open the drawer; the peg sits in front of/left of the finger plane. Moving +x over the drawer stopped (\"arm touched something\") around x=49.4-49.5 z=9-10, and descending stopped around z=14.9 over the drawer top \u2014 the drawer top blocks descent. Backing off in -x then descending in front (x~41.6, z=10) let the tool sit clear, then +x to x=48.4 z=10 put the peg visible at top of wrist image (slightly left of center), but fingers at z=10 with peg ~1-2 cm forward still didn't pinch it. Approaching with wrist yaw adjusted wasn't tried.\n\nHeights: table is the reference plane (z=0); tool z hovered 5-25 cm. Bowl rim heights roughly 3-4 cm. Drawer top ~14.9 cm.\n\nHow moves showed up: agentview is good for coarse position (+x toward viewer/bottom); wrist view gives fine centering (object at image center = under fingertips, spot directly below fingertips). Moving tool +x made a far plate appear smaller at the top of the wrist view rather than moving toward it \u2014 judging by the wrist image alone can be misleading when approaching forward; use agentview for coarse placement, wrist for fine alignment.\n\nMistakes to avoid: don't assume closing at rim height grabs bowls/plates (it doesn't); don't push +x blindly over the drawer (arm stops on the drawer top); don't repeat the same rim-close grasp more than once (it fails identically); don't expect the drawer peg to be graspable from above \u2014 approach from the front side of the drawer instead. Safe hover position: x=44.9 y=0.2 z=25.0, gripper open ~7.8."
+}

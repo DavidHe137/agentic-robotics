@@ -1,0 +1,28 @@
+{
+  "variant": "T0_explore",
+  "env": {
+    "suite": "libero_90",
+    "task_id": 36,
+    "trial_id": 1
+  },
+  "instruction": "put the white bowl on the plate",
+  "success": false,
+  "end_reason": "budget",
+  "wall_s": 330.3,
+  "rounds": 25,
+  "gen_tokens": 7588,
+  "think_tokens": 3817,
+  "prompt_tokens": 401329,
+  "cache_hit": 369664,
+  "sample_s": 108.10591077804565,
+  "sim_s": 192.78139781951904,
+  "api_errors": 0,
+  "parse_errors": 0,
+  "actions": 25,
+  "forced": 0,
+  "recovered": 0,
+  "notes_tokens": 1609,
+  "native_steps": 400,
+  "notes_in": 0,
+  "notes": "Notes (scene: Franka Panda tabletop)\n\nLayout (base frame, +x forward away from robot, +y robot left, +z up):\n- Table: light-wood textured top, occupies foreground (image lower half). Plate and microwave on it.\n- White plate with red concentric rings, ~1 cm thick, sits at about x=57.8, y=-2 (tool was at x=55.7/57.8, y=-2.2/-2.5 when it was centered-ish). In wrist view it appears as a red-ringed disc in front of (above) the fingers.\n- Black microwave at the image-right / robot's right (-y) side: body roughly x=55-75, y=-10 to -25, ~30 cm tall. White/gray bowl (~10 cm wide, shallow) sits on its top, roughly x=62, y=-12.\n- Microwave door has a gray vertical handle protruding toward the robot (+y side) over the table edge, roughly x=65, y=-8, z from ~10 to ~28. It physically blocks straight-forward/down approach to the plate and bowl \u2014 moves stopped when z was low and tool passed x\u224863-65/y\u2248-2.\n- Background: dark green cabinets, black drawers with horizontal handles (left image edge and right), black speckled countertop, stove top.\n\nCameras: agentview (front): plate near bottom center, microwave at image right (-y), robot at top. Wrist camera (looking down past fingers): +x toward top of wrist image; fingers at bottom edge; anything between fingers appears at bottom edge. Microwave/handle shows on wrist left edge (-y). Objects in wrist image upper half are in front (+x) of the tool point.\n\nGrasps tried:\n- Plate: lowered to z\u22482.9-4.4, closed to ~0.2-0.4 cm wide \u2014 no pickup; plate stayed on table both times (wrist showed fingers closed at plate's near edge but plate not held). Handle blocked low approach repeatedly; raised to z\u224811-14 / y shifted +2 then descended to 4.4, still failed. Plate rim grasp unreliable \u2014 don't keep retrying it the same way.\n- Microwave door handle: SUCCESS. Tool x=65.0, y=-10.5, z=24.8; opened width 7.9, closed to 0.1, pulled toward robot (-x, 12 cm). Wrist then showed handle protruding horizontally out and agentview/wrist showed the door opened. Gripper width after this: 0.1. Opening and retreating with gripper open 7.6 cm, z\u219234.7.\n- Bowl on microwave top: never successfully grasped \u2014 approach stopped by handle/microwave (tool hit at x=66.9, y=-7.6, z=30.8 with closed, 0.1-wide gripper). Don't retry from the plate side; needs approach from the bowl side (+y/right of microwave is blocked by microwave body; needs to come from above/ahead of microwave).\n\nMistakes to avoid:\n- Don't path through the microwave handle (sticks out over table at y\u2248-8): moving forward at z<12 or down at y\u2248-2 runs into it. Raise z to ~10+, shift y toward +2, then descend only over plate center.\n- A closed gripper (0.1-0.4 cm wide) does NOT mean an object is held \u2014 verify with wrist image (object should be between/above the fingers at bottom edge) and check lift. Plate closed with 0.2 cm and did not lift.\n- Agentview and wrist disagree on \"is it grasped\": trust wrist for fingertip contact and agentview for pose.\n\nTool range / motion: moves of 8-12 cm in x/y/z completed fine at z 25-43; some moves \"stopped\" (arm touched something) or \"timeout\" (mid-motion), leaving tool partial. Long moves not always reached \u2014 small chunks safer."
+}

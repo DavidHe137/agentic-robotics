@@ -1,0 +1,28 @@
+{
+  "variant": "T0_explore",
+  "env": {
+    "suite": "libero_90",
+    "task_id": 85,
+    "trial_id": 1
+  },
+  "instruction": "pick up the white mug and place it to the left of the caddy",
+  "success": false,
+  "end_reason": "budget",
+  "wall_s": 369.4,
+  "rounds": 28,
+  "gen_tokens": 10200,
+  "think_tokens": 5995,
+  "prompt_tokens": 520889,
+  "cache_hit": 485248,
+  "sample_s": 137.29559087753296,
+  "sim_s": 197.2348668575287,
+  "api_errors": 0,
+  "parse_errors": 0,
+  "actions": 28,
+  "forced": 0,
+  "recovered": 0,
+  "notes_tokens": 1687,
+  "native_steps": 400,
+  "notes_in": 0,
+  "notes": "Scene notes (table top ~z=0 reference; tool point is what you get in state):\n\nLayout (agentview: robot base at top of image, +x toward bottom of image, +y toward image left):\n- Brown plastic 3-compartment organizer tray near the base (small x), roughly x\u224840-46, y\u2248-4. Left (image-left, +y) section split into two stacked small cells; right (image-right, -y) section is one large empty cell. Height ~8-10 cm.\n- White textured mug with handle on its +y side (wrist image right), thin metal-ish rim, top height ~9-10 cm, outer diameter ~7-8 cm. Tool reached rim at x\u224853, y\u22480.1, z\u224813.5. Rim-grasp FAILED twice (fingers closed to 0.2-0.4 cm inside the rim; mug never came up on lift). Grasp-at-body-mid-height (z=8.4) stopped against rim; closing again stayed inside rim. The rim is too wide to clamp from outside with this parallel gripper.\n- Black book / thick DVD case, standing upright and tilted, spine facing the white mug. Roughly x\u224857-58, y\u2248-6, height ~13-14 cm, thickness ~2 cm. Grasp by spine faces WORKED: fingers spread on the two slab faces, close, lift \u2014 book came along and was carried. It was released back onto the table, leaning against the white mug (final position x\u224855, y\u2248-6, tilted).\n- Red patterned mug with white interior, bottom-left of agentview (large +x, +y). Tool reached rim at x\u224862-67, y\u22487.8-14, z\u224812.6; rim grasp FAILED again (closed inside rim, mug stayed on table). Handle is on -y side (wrist image left), mid-height ~6 cm. No handle grasp successfully completed \u2014 moving toward handle stopped, and the gripper was opened/raised afterward; red mug remains at x\u224862-67, y\u224810-14, rim ~11-12 cm.\n- Background: potted plant top-left back edge, shelving unit top-right back edge.\n\nCamera behavior: agentview +x toward bottom edge, +y toward image left. Wrist: +x toward top of image, +y toward image right; finger pads at bottom edge; the spot straight below fingertips sits slightly below image center when high, moves toward bottom edge as gripper lowers. Yaw=0 throughout.\n\nMoves: \"stopped\" means an object/floor/table was touched \u2014 lift a few cm and correct. Gripper: open=8 cm wide; closed reads 0-0.4 cm; \"partly closed\" during close = contact.\n\nMistakes to avoid: do NOT rely on mug rim grasps with this gripper (fingers close inside the rim, nothing lifts). Book-style slabs (thin, standing) clamp well with fingers on the two slab faces. After a successful close, always lift to confirm the object tagged along; release by moving over open table and opening, then lift away. Book carried at z\u224815-23 was stable but kept the book tilted; placing in the organizer needs care \u2014 the organizer edge collided with the arm/forearm during the attempt, so lift before tilting/placing.\n\nWorking grasp recipe observed: fingers on either face of the slab/body of a thin object, close ~0.1-0.4 cm, lift 8-12 cm, confirm, carry at z\u224815-20."
+}

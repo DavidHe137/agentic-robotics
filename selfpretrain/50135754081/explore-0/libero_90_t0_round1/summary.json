@@ -1,0 +1,28 @@
+{
+  "variant": "T0_explore",
+  "env": {
+    "suite": "libero_90",
+    "task_id": 0,
+    "trial_id": 2
+  },
+  "instruction": "close the top drawer of the cabinet",
+  "success": false,
+  "end_reason": "context",
+  "wall_s": 385.6,
+  "rounds": 26,
+  "gen_tokens": 22761,
+  "think_tokens": 17399,
+  "prompt_tokens": 615984,
+  "cache_hit": 572544,
+  "sample_s": 175.67463064193726,
+  "sim_s": 176.98505115509033,
+  "api_errors": 0,
+  "parse_errors": 0,
+  "actions": 26,
+  "forced": 0,
+  "recovered": 0,
+  "notes_tokens": 2571,
+  "native_steps": 281,
+  "notes_in": 3727,
+  "notes": "Scene notes (observed, this session, no assigned task)\n\nLayout (robot base frame, cm; +x forward/away, +y robot-left, +z up; tabletop z=0 reference):\n- Open dark-brown wood drawer on robot-right side (image right in agentview = -y robot side). Drawer top surface/ridge ~z=15-16 (collision observed at tool z\u224815.3-15.4). A VERTICAL-ish gray handle bar with two horizontal mounting nubs protrudes toward the robot at robot x\u224862, y\u2248-4.5, spanning z\u22488-20. Handle runs along the robot's +x direction (in the wrist view it runs image-vertical).\n- Silver-patterned bowl with glitter/sand, diameter ~9-10 cm, centered robot x\u224856-57, y\u2248+0.5, rim height ~4-5 cm. Too wide for the 8 cm gripper; rim grasp failed every time (bowl stayed on the table; never held). Fingertips straddle the bowl edge when the tool is over the pudding column \u2014 descending into that column always stops at z\u224815.3-15.4 (something in the path: likely the bowl rim/drawer ridge; NOT the box \u2014 the box is only ~4 cm tall).\n- \"Chocolate Pudding\" box (brown/red, cow image, ~5-6 cm wide, ~4 cm tall): robot x\u224862-64, y\u2248+2.5-3.4. Never successfully grasped (blocked during descent). Confirmed tool over it at z=26.7-27 (wrist view: center-top). Pudding sits in front of (away from robot from) the bowl? Actually: pudding is ~8 cm +x and ~2 cm +y relative to the bowl center; bowl is nearer the robot.\n- Two \"Butter Farm Farm Fresh\" boxes (red/orange with cow image, ~5-6 cm wide, ~4 cm tall): stacked along robot x, near box x\u224858-60, far box x\u224863-64, both at robot y\u2248+13 to +13.5. Grasps failed TWICE: fingers around a box (e.g., center tool y=+15.1, z=4.0, close \u2192 0.4 \u2192 lift 10 cm \u2192 0.2, box still on the table; agentview/wrist confirm both boxes remain on the table). The two boxes are so close together (shared y-column, ~5-6 cm apart in x) that centering the fingers on one is hard.\n- Table area otherwise clean, light wood, tabletop spans full image, cabinets dark green in background, stove top behind robot base.\n\nGripper: open reads 7.6-8.0 cm wide; \"close\" drives to 0.2-0.4 cm (clamped reads 0.1-0.2); clamping the handle bar reads 1.3 cm at closure. Fingers' opening axis: along robot +y direction; fingertips sit slightly ahead of the tool point (+x); fingers' tips run along the bottom edge of the wrist image.\n\nGrasps that WORKED: drawer handle \u2014 approach over handle (tool x\u224862.3-62.4, y\u2248-4.5, z=22.7), descend only ~1 cm to z=21.7 (stops: don't descend deeper \u2014 you'll hit the handle top/bar), close gripper (1.3 cm), then pull toward robot (-x) 6 cm \u2192 drawer came along; push +x 10 cm \u2192 drawer returned in. Took ~3 moves. After release (open gripper, back off -x/+y ~10, z 22\u219227), tool at x=60.7, y=5.2, z=27.0.\n\nGrasps that FAILED: bowl rim (too wide), pudding box (blocked at z\u224815.3 in its column \u2014 bowl+drawer region occupy the descent path; tool cannot reach the box before something stops), both butter boxes (box slips through fingers on lift; never held).\n\nCameras:\n- agentview: front, robot base at top of image; +x toward bottom of image, +y toward image left, +z up (foreshortened). Table dominates lower half; drawer at right edge; bowl center; butter boxes lower-left (robot +y); pudding bottom-center.\n- wrist: gripper-mounted, looks down past fingers; yaw 0 \u2192 +x toward top of image, +y toward image right; black finger pads along bottom edge; table spot straight below fingertips sits just above center when high, drifts toward the bottom edge as the tool descends; open-fingers gap spans the bottom-center.\n- Both cameras confirm \"tool position\": in the wrist view, the tool point is ~1/3 from the bottom (center-ish).\n\nMove/approach behavior:\n- Long moves are expensive (~20 cm \u2248 two 3 cm moves); combine gripper changes with moves; avoid moves you must undo (e.g., drifting gripper through empty space wastes budget).\n- Descent works fine over the butter boxes (reach z=4.8-6.5) but stops at z\u224815.3-15.4 when over the pudding/bowl column.\n- After \"stopped (arm touched something)\", go up ~2 cm and correct the approach (e.g., move to an alternate column) rather than forcing down.\n- Wrist-image object positions: pudding = top-center-left; bowl = lower-left/center; two butter boxes = right side, stacked (near box lower, far box upper). Drawer handle = left edge (image left = -y).\n- Gripper \"open\" = read ~7.7-8.0 cm; always re-check width after close; wrist view confirms what is being clamped.\n- Mistakes to avoid: don't target the bowl (too wide); don't descend into the pudding/bowl column (stops at z\u224815.3-15.4; the whole area between the bowl, pudding, and drawer is cramped \u2014 never reach the pudding box this way); don't trust butter-box grasps (box slips on lift); don't over-descend toward the drawer handle (stops at z\u224821.7 by design \u2014 close there). Yaw changes of -0.02 to -0.05 rad occur on long moves without commanding them."
+}

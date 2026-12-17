@@ -1,0 +1,28 @@
+{
+  "variant": "T0_explore",
+  "env": {
+    "suite": "libero_90",
+    "task_id": 13,
+    "trial_id": 2
+  },
+  "instruction": "put the black bowl at the front on the plate",
+  "success": false,
+  "end_reason": "context",
+  "wall_s": 405.1,
+  "rounds": 34,
+  "gen_tokens": 12562,
+  "think_tokens": 7550,
+  "prompt_tokens": 825614,
+  "cache_hit": 781184,
+  "sample_s": 143.01637244224548,
+  "sim_s": 234.838125705719,
+  "api_errors": 0,
+  "parse_errors": 1,
+  "actions": 33,
+  "forced": 0,
+  "recovered": 0,
+  "notes_tokens": 1519,
+  "native_steps": 257,
+  "notes_in": 3584,
+  "notes": "Scene notes (Franka Panda + parallel gripper, tabletop simulator) \u2014 updated after this session's attempts\n\nLayout / tool-point coordinates (cm):\n- Wood-grain table (z=0 reference). Back-left gray cabinets, back-right dark-green drawers with horizontal black handles; image-right = robot -y = dark-brown drawer unit with THREE vertical gray peg handles on its front face (front face faces the viewer / +x).\n- Three identical metal patterned bowls (rim \u2248 3.5\u20134 cm high, diameter ~7\u20139 cm): one smaller back-center bowl around (x\u224846\u201347, y\u2248+2..+4); two larger front-left bowls around (x\u224842\u201344, y\u2248+2..+4 region) \u2014 wrist view keeps showing the front-right-ish large one near tool (48.9, 4.1) and one at (46.5, 4.9); the plate sits roughly (x\u224846\u201347, y\u22480).\n- White plate with red rim (diameter ~9\u201310 cm, flat), roughly x=46\u201347, y\u22480, front-center-left.\n- Drawer unit on robot -y side, extends toward the viewer (+x) edge; top at z\u224814.9 cm; the three vertical pegs sit on the front face around robot y\u2248-12..-14, z\u22489\u201312 (peg cylinders span roughly z 9\u201313, with horizontal mounts protruding toward the viewer).\n\nGripper behavior: open ~7.7\u20138.0 cm wide; \"close\" closes to 0.2\u20130.4 cm and reads \"partly closed\"/\"closed\".\n\nGrasps tried (all failed):\n- Bowl rim grasp: descending to z\u22484.9\u20135.2 with fingers centered over the bowl and closing fails \u2014 fingers pinch the inside of the rim, not the outside; lifting to z\u224815\u201325 shows the bowl still on the table (no lift). Same for the plate \u2014 no successful grasp.\n- Drawer-peg grasp: with yaw 0, tool at x\u224848.5 y\u2248-9..-12 z\u224810.7\u201313.2; the peg stays at the wrist-view left edge (not between the fingertips); closing fails. Rotating yaw = -90\u00b0 so fingers point toward the drawer (image -y) and moving to y\u2248-13.8 z\u224810.8 stops on contact (\"arm touched something\" when pushing -y/+x past ~x=50.1 y=-13.7); the peg still appears at the edge of the wrist view, so the grasp fails again. The drawer stays closed. Peg horizontal mounts protrude toward the viewer (+x), so approach from the front (+x side) at peg height, but the -y side is blocked by arm contact.\n- Movement quirk: +x moves forward (toward viewer); in agentview +x is toward the bottom of the image, +y is toward the image left. In the wrist camera, +x is toward the top of the image and +y toward its right; an object appearing at the edge of the wrist image is NOT under the fingertips.\n\nMistakes to avoid: don't rim-close on bowls or the plate (always fails); don't push -y/+x hard into the drawer (arm stops); don't repeat the same rim-close grasp more than once; don't expect the pegs to be grabbable from above \u2014 the fingers must wrap around the vertical cylinder, which is hard at these distances.\n\nSafe hover: x\u224844.9\u201347, y\u22480\u20131, z\u224825\u201326, gripper open (~7.8), yaw\u22480."
+}

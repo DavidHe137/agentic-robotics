@@ -1,0 +1,28 @@
+{
+  "variant": "T0_explore",
+  "env": {
+    "suite": "libero_90",
+    "task_id": 33,
+    "trial_id": 1
+  },
+  "instruction": "close the microwave",
+  "success": false,
+  "end_reason": "budget",
+  "wall_s": 416.3,
+  "rounds": 31,
+  "gen_tokens": 13938,
+  "think_tokens": 9524,
+  "prompt_tokens": 692322,
+  "cache_hit": 649728,
+  "sample_s": 170.57228994369507,
+  "sim_s": 216.65589118003845,
+  "api_errors": 0,
+  "parse_errors": 0,
+  "actions": 31,
+  "forced": 0,
+  "recovered": 0,
+  "notes_tokens": 1044,
+  "native_steps": 400,
+  "notes_in": 0,
+  "notes": "Notes for this scene (observed during exploration):\n\nScene: tabletop kitchen-like layout; a Franka-style robot arm on a black base, tabletop light wood, speckled backdrop, black microwave/oven-style furniture on the left with an open black mirrored-frame door (grey handle sticking out to image-right of the frame), and two mugs on the table.\n\nObjects and observed reference positions (tool point when the arm touched/reached/held them):\n- Yellow/white mug (white body, yellow rim half and yellow handle, ~10\u201312 cm tall): standing initially at roughly tool x\u224850\u201358, y\u22483\u20139, z\u22482 \u2014 the fingers could be centered over it, but grasping the body failed (closed to 0.4 cm with nothing between fingers). It tipped over onto its side (handle pointing image-right) during aggressive moves; now lying on its side around tool x\u224855\u201360, y\u22485\u201310, z\u22480\u201320 (wrist showed it at bottom-left/front). Grasping it while tipped did NOT work.\n- White speckled mug with white handle (~10\u201312 cm tall): standing on the right side; tool reached it around x\u224866\u201372, y\u2248-9 to -17, z\u22485\u201310. Grasped it once \u2014 closed gripper to 0.2 cm, the speckled rim appeared under the fingertips in the wrist view, and the mug followed the gripper up briefly \u2014 but it dropped during a lateral carry. It was never reliably held.\n- Open black door: left side, big black frame with mirrored center (roughly image-left 20\u201345% area), grey handle protruding; sliding/hinge. Gripper body and fingers repeatedly stopped on it: the fingers hit the top edge of the frame when approaching (tool around x\u224853\u201359, y\u22489.5\u201310, z\u224820). Pushing/grasping the handle was not achieved. The handle direction is roughly tangential to the frame.\n- Table height: table surface is z=0 (fingertip z\u22480.2\u20132 was \"at the table\").\n\nHow moves showed in the two cameras: agentview is roughly top-down; wrist camera looks down past fingers with +x toward image top and +y toward image right. In the wrist view, the table appears below the two thumb-like fingertips at the bottom edge; objects in front appear at the top of the wrist image. Note the sign flip: in agentview +y is image-left; in wrist +y is image-right \u2014 don't mix them. When an item is not between the fingers, the wrist image shows empty table/wall with no rim.\n\nGrasp notes: opening 8 cm max; closed reads ~0 cm. Grasping the upright white speckled mug worked briefly (closed to 0.2 cm) but is very fragile. Pressing too hard down onto the yellow mug's rim pushed the arm into the object and stalled moves (\"stopped\"). Grasping near the rim while fingers are at fingertip-table level works poorly \u2014 better depth relative to rim.\n\nMistakes to avoid: do not move the gripper through the yellow mug (it tips it over); do not push the fingers into the open black door frame; do not expect reliable holding of mugs at 8 cm open with 6\u20138 cm rims; always lift away in wrist-up direction before re-approaching.\n\nMaintenance for later: tipped yellow mug lies near center-bottom of agentview; if the task needs it upright, prefer grasping the upright white mug or draping its handle, and avoid knocking the yellow mug near the door."
+}

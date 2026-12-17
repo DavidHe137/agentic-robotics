@@ -1,0 +1,28 @@
+{
+  "variant": "T0_explore",
+  "env": {
+    "suite": "libero_90",
+    "task_id": 33,
+    "trial_id": 2
+  },
+  "instruction": "close the microwave",
+  "success": false,
+  "end_reason": "context",
+  "wall_s": 411.9,
+  "rounds": 32,
+  "gen_tokens": 14082,
+  "think_tokens": 9482,
+  "prompt_tokens": 747577,
+  "cache_hit": 703360,
+  "sample_s": 163.13037252426147,
+  "sim_s": 220.6669511795044,
+  "api_errors": 0,
+  "parse_errors": 0,
+  "actions": 32,
+  "forced": 0,
+  "recovered": 0,
+  "notes_tokens": 1439,
+  "native_steps": 309,
+  "notes_in": 3103,
+  "notes": "Notes for this scene (updated):\n\nScene: tabletop kitchen-like layout; Franka-style arm on black base; light wood tabletop; speckled backdrop; black microwave/oven furniture on the image-left (robot's +y side) with an open black mirrored-frame door and a grey handle protruding. Two mugs on the table. Table surface is z=0.\n\nObjects and observed coordinates:\n- Yellow/white mug (white body, yellow rim half and yellow handle, ~10\u201312 cm tall): standing, roughly tool x\u224855\u201360, y\u22480 to +4 (agentview center; wrist image top-left/top-center). Its handle is on the -y side. Grasp attempts ALL failed. Closed to 0.1\u20130.4 cm with nothing between fingers each time. Closing at rim level fills the interior \u2014 the fingers converge inside the hollow rather than against the wall (the 8 cm open gripper vs a narrow mug rim leaves the fingertips in the interior, not on the wall). Handle grasp also failed (fingers landed on the mug rim/interior; nothing between fingers). Do NOT trust any rim-level close; if a grasp truly is needed, try descending to mid-body height (z\u22483\u20136 above table) with the tool centered on the mug and accept it may still slip.\n- White speckled mug with white handle (~10\u201312 cm tall): standing on the robot's right (robot's -y side); tool reached it at x\u224858, y\u2248-16 to -22, z\u224810\u201322. Its handle is on the +y side. Grasp attempts: descending with fingers open 8 cm, closing to 0.2\u20130.4 cm \u2014 fingers end up near the rim edge but the mug drops or tips when lifting (it tipped slightly at the bottom edge of the wrist view). Both mugs appear to be slippery/hard to hold with this parallel gripper. Notes from earlier exploration agree the white mug once held briefly then dropped during lateral carry.\n- Open black door: left side (robot's +y); black frame with mirrored center panel tilted/ajar. Fingertips reach the frame edge around y\u2248+11 at z\u224822.5 (probing showed the frame panel visible in the wrist image at bottom-right, i.e. +y side). No collision was registered at y=11.2/z=22.5 (reached, not stopped). Notes from earlier exploration: fingers stop on the top edge of the frame when approaching from lower z; handle grasping not achieved. Do not push fingers into the frame/frame approach from below.\n- Arm/base: no other objects on the table. Empty wood table center; the two mugs are the only items on the wood surface.\n\nCamera behavior: agentview is roughly top-down, +x toward image bottom, +y toward image left. Wrist camera (yaw 0): +x toward image top, +y toward image right; black fingertips sit at the bottom edge; objects in front appear at the top. Sign flips between the two cameras \u2014 do not mix them. At z\u22486\u201311 the wrist view shows the interior of the rim-filled mug; at z\u224822 the exterior stands are visible in agentview.\n\nGrasp notes / mistakes to avoid:\n- Opening 8 cm max; closed reads ~0\u20130.4 cm. Mug grasps fail because fingers converge inside the hollow rim, not against the exterior wall; keep that in mind for later attempts.\n- Do NOT assume a closed gripper held an object just because it reads ~0 cm \u2014 always lift and check.\n- Do NOT pass the fingers through the yellow mug's rim (arm stalls or it tips).\n- Do NOT push the fingertips into the open door frame.\n- The yellow mug tends to tip over if handled aggressively; the white mug drops when lifted.\n- Wrist images at the frame edge are not a valid grip cue \u2014 use agentview for the mugs' positions; wrist view confirms offset (image-left = -y, image-right = +y).\n\nCurrent end state: tool at x=59.2, y=-0.1, z=6.6 cm, gripper open 8 cm, yaw=0.01 rad. Yellow mug standing at roughly tool x\u224856\u201360, y\u22480\u20134; white mug standing at roughly tool x\u224858, y\u2248-16 to -22; door frame at robot's +y (image-left) side."
+}

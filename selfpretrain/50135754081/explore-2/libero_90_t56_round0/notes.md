@@ -1,0 +1,15 @@
+Observed notes (from this episode):
+
+Scene layout (tool-point coordinates; z=0 at table, +x away from robot, +y robot's left):
+- Wooden slatted crate/tray on the image-left of agentview (+y). Tool point was aligned over its opening near x≈51.6, y≈26.7. It has a flat wooden slatted floor and raised slatted walls; in wrist view, its opening faces +x (toward the viewer/top of wrist image), far wall is in front of the fingers. The crate is elongated roughly along the y/x diagonal — initially crate walls filled the wrist image at y≈26.7.
+- Orange-labeled can (orange/green bands, grey/silver lid) with visible label in agentview center-left. Tool near x≈45.7-47.6, y≈5.9-6.4 saw it peeking at the wrist's bottom edge or hidden under the holder. Grasp repeatedly FAILED: close read 0.2-0.4 cm, can never lifted, even after multiple attempts at z≈4.0-9.8 and y shifts.
+- Blue-labeled can (image-right of orange can, blue label, yellow stripe, grey lid). It stayed hidden behind/under the holder from tool positions near x≈47-52, y≈-2 to -3, z≈5-15; never directly grasped.
+- Orange squeeze bottle with grey cap (orange/yellow label, standing upright). Image-right of the cans; roughly x≈57-60, y≈+2; never grasped.
+- Large "Butter Fresh Farm" box (red/yellow/white/blue, posing as a milk-cow-ish label). Tool held the box region around x≈50.6, y≈6.3, z=4.0; gripper closed to 2.5 cm but on lift it fell and box stayed on the table (width dropped to 0.2). Grasp FAILED.
+- Small light-blue/white foil box ("Cream ...", ~4-5 cm). Tool reached x=59.6, y=-21.0, z=4.0; once wrist image showed the box centered at the bottom edge (not at the side), close read 2.1 cm and lift to z=13.9 carried it (1.8 cm width, box visible between the fingers on wrist). Carrying through x 59.6→51.6, y -21→26.7 (and z 13.9→18.0, 10.0) kept it carried. Grasp/carry WORKED.
+
+Cameras: agentview (front): robot base at top, +x toward image bottom, +y toward image left, +z up (foreshortened). wrist (on gripper): +x toward top of image, +y toward image right; black finger pads at bottom edge; object directly under/behind fingers, or behind the holder, shows at the bottom edge or is hidden by the holder — closing then will vacuum-trap the empty space.
+
+Grasp recipe that worked: align so the wrist image shows the object centered (not at the side or behind the fingers), lower to fingertip height near the object's mid-height, close, and check the width reading before lifting. Avoid closing while the target is only a sliver at the bottom edge or behind the holder: that read 0.2-0.4 cm and left nothing gripped. The blue box was first only at the image-left rim (finger couldn't enclose it); it needed lateral +y to align, only then did the close/lift succeed. Responsibility: do not keep descending past the object while misaligned.
+
+Grasp attempts that failed: orange can (never carried), butter box (held 2.5 cm once then slipped off). Worked: small blue foil box (held through ~30 cm lateral carry). Episode ended with the blue box still held, tool point near the crate (x≈51.6, y≈26.7, z≈10) about to be placed.

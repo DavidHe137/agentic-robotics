@@ -1,0 +1,28 @@
+{
+  "variant": "T0_explore",
+  "env": {
+    "suite": "libero_90",
+    "task_id": 18,
+    "trial_id": 2
+  },
+  "instruction": "put the frying pan on the stove",
+  "success": false,
+  "end_reason": "context",
+  "wall_s": 397.2,
+  "rounds": 33,
+  "gen_tokens": 13108,
+  "think_tokens": 8029,
+  "prompt_tokens": 819891,
+  "cache_hit": 775424,
+  "sample_s": 169.74161577224731,
+  "sim_s": 194.03525185585022,
+  "api_errors": 0,
+  "parse_errors": 0,
+  "actions": 33,
+  "forced": 0,
+  "recovered": 0,
+  "notes_tokens": 1958,
+  "native_steps": 174,
+  "notes_in": 3210,
+  "notes": "Scene notes (updated; tool-point coords as the tool actually reached/held them)\n\nLayout (base frame; +x forward/away from robot, +y robot's left, +z up; table height ~0):\n- Robot base at back (low x). Table fills front/lower half in agentview.\n- Induction plate: dark square, ~1-2 cm thick, on robot's LEFT (+y side); coil drawn on top; round black knob (~4-5 cm diameter with vertical handle) sits near the back (+x edge) of the plate. Seen in agentview at image-left, ~x pixel 100-380; knob above it.\n- Moka pot: white, black lid knob (~top maybe ~14 cm), center-ish between plate and pan; spout toward +y (left/robot-left), handle/loop toward -y (robot-right). Tall; lid blocks direct above-approach. In agentview it sits center (~pixel x=420-560), closer to viewer than the plate/knob.\n- Frying pan: dark black, ~14 cm diameter, on robot's RIGHT (-y side), flat handle pointing toward the moka (toward +y/center). Pan rim ~3-4 cm tall. In agentview image-right (~pixel x=690-950). Tool handle wrapper extends over the moka handle region.\n\nCamera cues (observed):\n- agentview: robot base at top, +x toward bottom, +y toward image left. Use for overall layout.\n- wrist: +x toward top of wrist image, +y toward its right; fingers/finger pads at bottom edge; objects directly under tool appear near bottom edge; objects in front (+x) appear higher; objects at same depth but offset appear side-to-side in the upper half.\n\nSession observations this episode (tool actual path):\n- Safe rest: x\u224838.0, y\u2248-1.2, z\u224820.0, gripper open 8.0 cm. Wrist view there: pan top-left edge, plate top-right edge, knob bottom-right edge, empty table center.\n- Pan handle area: tool x\u224855.2, y\u2248-9.2, z\u224812.2 (fingers over the handle, wrist showed handle across/above pads). Closed gripper: width 0.4 cm then 0.2 cm \u2014 but lift (to z\u224816.1) was \"reached\" yet the pan stayed on table; wrist after lift showed handle still in scene, nothing carried. Handle grasp fails: fingers close around air over the handle.\n- Pan bowl/rim attempt: tool x\u224850.0, y\u2248-16.2, z\u224812.0; wrist showed bowl at top-left still off-center (fingers remained bottom-center over empty table). No close attempted; abandoned rather than blind-close. Pan bowl alignment is hard because handle extends toward center so the bowl sits to -y relative to tool.\n- Moka: multiple x/y nudges around x\u224851-66, y\u22480.8-9.7 (z\u224822) never brought the moka down to fingertips in the wrist view (lid stayed near top edge). No successful moka grasp.\n- Induction-plate knob region: tool x\u224859.2, y\u22489.7, z\u224822.0; wrist showed plate at image right and the knob at bottom-right partially under pads. Knob rotation by small dyaw (prior session: dyaw \u2248 +0.6 rad) visually rotated the black handle \u2014 knob grasp is rotation-only, not a secure carry.\n- Mistakes to avoid: don't close over the pan handle hoping it lifts (closes on air, nothing carried); don't close from above the moka expecting the body to be wrapped (lid knob blocks plunge, fingers close on table); don't chase a single object across many moves without confirming it sits under the pads in the wrist view; if a lift \"reaches\" but the object stays put, back up, reopen, re-check wrist view.\n\nConfirmed working actions: induction-plate knob rotation (non-secure). Grasps that closed but did NOT carry: pan handle (both this and prior session), moka mid-body/rim angles. Pan/rim and moka body grasps: not yet achieved.\n\nSafe hover: x\u224838.0, y\u2248-1.2, z\u224820.0, open 8.0 cm."
+}

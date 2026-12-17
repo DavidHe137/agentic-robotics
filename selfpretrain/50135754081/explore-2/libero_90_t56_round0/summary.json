@@ -1,0 +1,28 @@
+{
+  "variant": "T0_explore",
+  "env": {
+    "suite": "libero_90",
+    "task_id": 56,
+    "trial_id": 1
+  },
+  "instruction": "pick up the butter and put it in the tray",
+  "success": false,
+  "end_reason": "context",
+  "wall_s": 477.9,
+  "rounds": 35,
+  "gen_tokens": 13021,
+  "think_tokens": 7998,
+  "prompt_tokens": 812130,
+  "cache_hit": 767232,
+  "sample_s": 185.04636216163635,
+  "sim_s": 250.86545872688293,
+  "api_errors": 0,
+  "parse_errors": 0,
+  "actions": 35,
+  "forced": 0,
+  "recovered": 0,
+  "notes_tokens": 1926,
+  "native_steps": 340,
+  "notes_in": 0,
+  "notes": "Observed notes (from this episode):\n\nScene layout (tool-point coordinates; z=0 at table, +x away from robot, +y robot's left):\n- Wooden slatted crate/tray on the image-left of agentview (+y). Tool point was aligned over its opening near x\u224851.6, y\u224826.7. It has a flat wooden slatted floor and raised slatted walls; in wrist view, its opening faces +x (toward the viewer/top of wrist image), far wall is in front of the fingers. The crate is elongated roughly along the y/x diagonal \u2014 initially crate walls filled the wrist image at y\u224826.7.\n- Orange-labeled can (orange/green bands, grey/silver lid) with visible label in agentview center-left. Tool near x\u224845.7-47.6, y\u22485.9-6.4 saw it peeking at the wrist's bottom edge or hidden under the holder. Grasp repeatedly FAILED: close read 0.2-0.4 cm, can never lifted, even after multiple attempts at z\u22484.0-9.8 and y shifts.\n- Blue-labeled can (image-right of orange can, blue label, yellow stripe, grey lid). It stayed hidden behind/under the holder from tool positions near x\u224847-52, y\u2248-2 to -3, z\u22485-15; never directly grasped.\n- Orange squeeze bottle with grey cap (orange/yellow label, standing upright). Image-right of the cans; roughly x\u224857-60, y\u2248+2; never grasped.\n- Large \"Butter Fresh Farm\" box (red/yellow/white/blue, posing as a milk-cow-ish label). Tool held the box region around x\u224850.6, y\u22486.3, z=4.0; gripper closed to 2.5 cm but on lift it fell and box stayed on the table (width dropped to 0.2). Grasp FAILED.\n- Small light-blue/white foil box (\"Cream ...\", ~4-5 cm). Tool reached x=59.6, y=-21.0, z=4.0; once wrist image showed the box centered at the bottom edge (not at the side), close read 2.1 cm and lift to z=13.9 carried it (1.8 cm width, box visible between the fingers on wrist). Carrying through x 59.6\u219251.6, y -21\u219226.7 (and z 13.9\u219218.0, 10.0) kept it carried. Grasp/carry WORKED.\n\nCameras: agentview (front): robot base at top, +x toward image bottom, +y toward image left, +z up (foreshortened). wrist (on gripper): +x toward top of image, +y toward image right; black finger pads at bottom edge; object directly under/behind fingers, or behind the holder, shows at the bottom edge or is hidden by the holder \u2014 closing then will vacuum-trap the empty space.\n\nGrasp recipe that worked: align so the wrist image shows the object centered (not at the side or behind the fingers), lower to fingertip height near the object's mid-height, close, and check the width reading before lifting. Avoid closing while the target is only a sliver at the bottom edge or behind the holder: that read 0.2-0.4 cm and left nothing gripped. The blue box was first only at the image-left rim (finger couldn't enclose it); it needed lateral +y to align, only then did the close/lift succeed. Responsibility: do not keep descending past the object while misaligned.\n\nGrasp attempts that failed: orange can (never carried), butter box (held 2.5 cm once then slipped off). Worked: small blue foil box (held through ~30 cm lateral carry). Episode ended with the blue box still held, tool point near the crate (x\u224851.6, y\u224826.7, z\u224810) about to be placed."
+}

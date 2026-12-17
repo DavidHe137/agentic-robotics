@@ -1,0 +1,28 @@
+{
+  "variant": "T0_explore",
+  "env": {
+    "suite": "libero_90",
+    "task_id": 28,
+    "trial_id": 2
+  },
+  "instruction": "close the top drawer of the cabinet",
+  "success": false,
+  "end_reason": "context",
+  "wall_s": 409.0,
+  "rounds": 31,
+  "gen_tokens": 15471,
+  "think_tokens": 10026,
+  "prompt_tokens": 747744,
+  "cache_hit": 703616,
+  "sample_s": 145.88720035552979,
+  "sim_s": 229.6751446723938,
+  "api_errors": 0,
+  "parse_errors": 0,
+  "actions": 31,
+  "forced": 0,
+  "recovered": 0,
+  "notes_tokens": 2446,
+  "native_steps": 380,
+  "notes_in": 3330,
+  "notes": "Scene exploration notes (Franka Panda, tabletop kit, yaw\u22480) \u2014 updated from this session:\n\nLayout (base/robot frame, tool-point coords where observed):\n- Hot sauce/ketchup bottle (orange-red body, gray cap, \"Tomato Ketchup\"-style label): approx x\u224860, y\u2248-2. Observed with gripper at x=60.3,y=-1.9 z=24.9. Height ~10-11 cm; fingertips stopped at z\u224813.1-15.5 while descending (collision with cap/neck region), and at z\u22488.8-9.1 around the body. Never successfully grasped (see below). Bottle sits visually below the bowl in agentview (larger... actually bottle is above the bowl in agentview, at smaller x).\n- Crinkled-foil/metal bowl (yellow rim, crumpled-foil interior): approx x\u224860, y\u2248-4 to -5.5. Observed tool at x=58.9, y=-5.2 above it. Rim ~5-6 cm high; descents in earlier/this session stopped mid-move. Never successfully grasped.\n- White plate with red/pink concentric rings: approx x\u224869-71, y\u2248-16.5 to -17.7 (right edge of agentview \u2248 smaller y). Observed tool at x=69.3, y=-16.7 with plate nearly under fingertips. Shallow, ~1-2 cm tall rim. Never successfully grasped.\n- Open drawer: LEFT side of agentview (large +y), approx x\u224842-53, y\u224814-22, black side panels, white wood-grain front, gray cylindrical vertical-post handle with horizontal bar. Drawer front spans the left third of agentview. Cabinet with dark olive/gray drawers and black bar handles sits at back; black speckled stovetop at very back.\n- Cabinet base at top of agentview; +y toward image LEFT in agentview. Drawer front at bottom-left (close to viewer, large y) with handle bar extending outward.\n\nTable/heights: table is z=0 (objects rest on it). Bottle ~10-11 cm tall (cap \u2248 z 11-13). Bowl rim \u2248 5-6 cm. Plate rim \u2248 1-2 cm. Tool reset was x\u224845.5 y\u22480.2 z\u224826.6 yaw\u22480.\n\nFrames/cameras:\n- agentview: static front; base at top, +x toward bottom of image, +y toward image LEFT, +z up (foreshortened).\n- wrist: camera on gripper looking down past fingers; yaw=0 \u2192 +x toward top of wrist image, +y toward image right; black finger pads at bottom edge; spot below fingertips slightly below image center when high, moving toward the bottom edge as gripper lowers.\n\nMove/grasp behavior (observed):\n- Gripper opens to ~7.6-8.0 cm, closes to ~0.1-0.4 cm (a fully-closed reading of ~0 cm means something is not being held; \"partly closed\" \u2248 0.4 cm indicates fingers pinched something or hit near it).\n- Many descents reported \"stopped\" (z clamped ~4.7-9 over plate/bowl area, ~13-15.5 over the bottle). \"Stopped\" = arm touched something: retreat up a few cm, re-center, retry once \u2014 do not repeat the same grasp unchanged.\n- In wrist image, an object in FRONT of the fingertips (image center, above the pads) will never be captured by closing. Fix: move tool toward the object (+x) so the object shifts DOWN in the wrist image toward the finger pads, then descend, close, lift. This is how the plate/bottle alignments were corrected.\n- Bottle grasp: attempted at cap (closed at z\u224813.9, width\u21921.6, lift\u2192dropped) then at body (closed at z\u22489.1, width\u21920.4, lift\u2192dropped). Bottle stayed put both times. Treat bottle grasp as unreliable/failed.\n- Plate grasp: descended to z\u22484.7 and z\u22486.3 with the rim near/under the left finger; closing gave width 0.4 and the plate stayed flat on the table both times. Consistently failing because the rim sits between/under only one finger, not centered.\n- Drawer: closed gripper on the drawer front edge at tool x=53.5,y=22.4,z=23 \u2014 both +x pull and -x push stopped within a few cm (z stayed ~23, gripper stayed 0.1). Drawer front did not move; likely either fingers on the wrong part (front edge rather than the gray handle) or drawer jammed. Drawer handle (gray cylinder) is near image x\u22480.40,y\u22480.47 in agentview.\n- All three grasps (bottle, bowl, plate) failed by the end; the open drawer could not be pushed/pulled.\n\nMistakes to avoid:\n- Don't close the gripper while the target appears above-center / in front of the fingertips in the wrist image; re-center with +x (forward) moves first so the target drops to the finger line.\n- Don't re-attempt the same grasp after it fails; retreat up, re-center, pick a different approach or a different object.\n- Long moves (10-30 cm) are fine when far; use 1-3 cm moves only for final alignment.\n- When a move ends \"stopped\", rise a few cm and correct before pushing again.\n- The bowl, plate, and bottle all sit in the right/center-right half of the table (x\u224859-71, y\u2248-16 to -2); the drawer is on the large-+y (left-in-agentview) side (x\u224842-53, y\u224814-22)."
+}

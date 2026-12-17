@@ -1,0 +1,28 @@
+{
+  "variant": "T0_explore",
+  "env": {
+    "suite": "libero_90",
+    "task_id": 20,
+    "trial_id": 2
+  },
+  "instruction": "turn on the stove",
+  "success": false,
+  "end_reason": "context",
+  "wall_s": 388.0,
+  "rounds": 25,
+  "gen_tokens": 20956,
+  "think_tokens": 16434,
+  "prompt_tokens": 616092,
+  "cache_hit": 572160,
+  "sample_s": 210.16178369522095,
+  "sim_s": 145.83324074745178,
+  "api_errors": 0,
+  "parse_errors": 0,
+  "actions": 25,
+  "forced": 0,
+  "recovered": 0,
+  "notes_tokens": 2061,
+  "native_steps": 285,
+  "notes_in": 3767,
+  "notes": "Goal: none \u2014 episode over. Notes below.\n\nScene notes (observed this session, updated)\n\nCoordinate frames:\n- State positions are the tool point (between fingertips) in robot base frame, cm: +x forward (away from robot), +y robot's left, +z up. Table at z=0.\n- Agent view: robot base at top of image; +x toward bottom, +y toward image left.\n- Wrist camera (on gripper, looking down): +x toward top of wrist image, +y toward image right; finger pads at bottom edge, with white tips; image left = robot -y, image right = +y, image top = +x (away), image bottom = toward robot. The table spot directly below the fingertips sits near image center (\u2248 y 280\u2013300) at z\u224820 cm and near the bottom edge (\u2248 y 420\u2013455, occluded by pads) at z\u22485 cm. A fixed object appears at image position \u2248 (object_y \u2212 tool_y, tool_x \u2212 object_x partially inverted; down = toward robot). Moving the tool forward (+x) shifts fixed objects down in the image; moving +y shifts them left.\n\nObjects (as observed this session, tool-point coordinates taken where gripper was):\n- Frying pan (dark interior, ~20cm wide, black textured handle with oval hanging hole, ~20cm long): pan center roughly x\u224873, y\u2248-9 (robot right/agent image-right). Handle extends from pan toward robot +y/agent image-left, toward the moka pot. Rim height ~4\u20135cm. Closest safe approach: tool around x\u224860-61, y\u2248-3.5 to -6 at z\u224820, descend to z\u22485.\n- Moka pot (white octagonal body ~6cm wide, black knob on lid, black strap handle): roughly robot x\u224870-74, y\u2248+2 to +5 (agent image center, wrist image top-center). Height ~13cm incl. lid. Lid blocks axial descent from above (descends only to z\u224813). The pot's black strap handle swings to the robot -y side; keep the tool well back of it. Drifting forward (+x) over it at z\u22485-6 filled the wrist image with its body; retreating +z/-x fixed it. Never grasped.\n- Stove plate (silver, round spiral coil): image-left/robot +y side, roughly x\u224862-68, y\u2248+8 to +11. Top surface ~2cm tall.\n- Stove knob (black round base + upright black handle): behind the stove plate, robot +y side, roughly x\u224848-55 (closer to robot than the plate), y\u2248+11 to +13 \u2014 from the wrist view it sits bottom-right of the frame, near the robot side of the fingertip spot. Never grasped.\n- Drawer cabinets and marble counter in the background (top of agent view).\n\nGrasps:\n- Open gripper reads ~0.4cm wide and the wrist images are unchanged when closing on empty space. Widths 3\u20134cm+ indicate something gripped.\n- Pan handle: descent to z\u22485.0\u20137.4 over the handle, then closing gave 3.2cm wide ONCE (handle gripped), but a gentle lift dropped the width to 0.2 cm and the pan stayed put \u2014 the fingers gripped the handle's narrow bar/hole edge, not the solid grip, so it slipped out and there was no reliable hold. Later attempts with the tool shifted +x 1.5\u20134cm and -y 2.5cm tried to center the hole under the fingers: first gave 0.4cm (hole still laterally off the fingertip line), then the tool drifted too close to the moka pot (wrist image filled with pot). Pan handle grasp: not reliably achieved.\n- Stove knob: descending to z\u22484.5 above the plate region gave 0.4cm; the knob sits closer to the robot than the fingertip spot and slightly outside the frame bottom-right. Shifting the tool back (-x by 6) and +y by 3 still closed at 0.4cm \u2014 the knob remained over the right finger/just beyond the finger line; re-trying deeper descent seemed low-value. Stove knob: not grasped.\n- Moka pot: never grasped. Lid blocks axial descent; body approach is tricky and drifted into the body when pushing +x forward at low z.\n\nMoves and camera tells:\n- Long moves (10\u201330cm) fine; combined approach-then-descend can stop early on intersections; if a move reaches, verify before closing.\n- Descents \"reached\" at z\u22485 with fingers at the fingertip line is where grasps happen (pan). At z\u224820 the objects appear near image center and the finger-spot is ~image y 280.\n- After a failed grasp, open the gripper, lift ~5cm, re-center, and retry rather than closing again at the same spot.\n- Moving the tool laterally shifts where the handle/knob sit relative to the finger pads; watch the wrist image, not the agent image, to line objects up under the fingers.\n- Avoid pushing +x toward the moka pot at low z; lift first, back off (-x), then re-approach.\n- Yaw is \u22480 throughout; no yaw-change exploration done.\n\nState at end of session: tool near the stove plate side, roughly x\u224855, y\u2248+9, z\u22484.5, gripper open (~7.6cm), moka pot and pan and stove unchanged (pan never moved)."
+}

@@ -1,0 +1,28 @@
+{
+  "variant": "T0_explore",
+  "env": {
+    "suite": "libero_90",
+    "task_id": 27,
+    "trial_id": 2
+  },
+  "instruction": "put the wine bottle on the wine rack",
+  "success": false,
+  "end_reason": "context",
+  "wall_s": 364.2,
+  "rounds": 36,
+  "gen_tokens": 10086,
+  "think_tokens": 5733,
+  "prompt_tokens": 909152,
+  "cache_hit": 864000,
+  "sample_s": 155.80844235420227,
+  "sim_s": 184.16427040100098,
+  "api_errors": 0,
+  "parse_errors": 0,
+  "actions": 36,
+  "forced": 0,
+  "recovered": 0,
+  "notes_tokens": 999,
+  "native_steps": 158,
+  "notes_in": 2849,
+  "notes": "Scene notes (updated from exploration, objects may have shifted cm-level):\n\nTabletop reference z=0, light wood; robot base/cabinet at back (small x). Tool hover ~x=55.8 y=-3.6 z=28.2 confirmed safe, gripper open ~8.0 cm.\n\nObjects:\n- Wine bottle: black glass body ~14-16 cm tall, cork top; held successfully earlier (x\u224853.3 y\u22483.2, tool z\u22487.0, closed to 0.4 then lifted to 16.9 still held). Bottle re-verified in this run: wrist image shows black bottle with cork at lower-right of frame when tool ~x=55.8 y=-3.6; agentview shows it left of bowl at image center (x\u22480.45, y\u22480.46).\n- Patterned bowl: gray/black swirl with yellow rim, diameter ~10-11 cm, ~4 cm tall, on table at image x\u22480.56, y\u22480.62 agentview (world roughly x\u224855-58, y\u2248-2 to -6). Grasp FAILED: centering tool on near rim at z\u22485.3, closed to 0.4 cm, lifted 8 cm \u2014 bowl did NOT come along (agentview showed bowl still on table; wrist showed disc centered but fingers on its bottom rim edge with a gap). Rim likely too wide/awkward or grasp line off.\n- Drawer (robot-left, +y side): open white drawer on cabinet, black back inside, white striped front panel with vertical dark gray handle cylinders; front of drawer is at +y side near image-left edge, handle at image x\u22480.40 (agentview), \u2248y\u22485-10 world, roughly z\u224810-16. Push-shut attempt: tool to (x=46.9, y=8.6, z=14.2), closed gripper, moved -x by 4 cm (reached, no stop); drawer front did not visibly close \u2014 left open.\n- Wood board stack (robot-right, -y side): two light wood slats over dark reddish-brown curved base, tilted; lower board spans x\u224858-60, y\u2248-12 to -18, near table; upper slat raised/tilted. Tool inspected from high hover (x=63.8 y=-11.6 z=22.2, wrist showed slats at image left). No grasp attempted; don't probe side moves low into stack.\n\nMove/camera sense: agentview \u2014 +x toward bottom (away from cabinet toward viewer), +y toward image left, height up. Wrist \u2014 +x toward top, +y toward image right, fingers black at bottom edge; spot below fingertips moves toward bottom as gripper lowers; things at top of wrist image are in front of/forward of fingers (+x), things at bottom are backward (-x toward viewer... in fact toward the gripper). Bowl appears top-left in wrist (+x, -y). Drawer appears at wrist right edge (+y). Boards at wrist left edge (-y). Bottle near center-bottom (slightly -y, -x). Tool moves: moving tool toward an object centers the object in wrist image; moving tool +x makes world content appear lower in wrist, +y makes content appear left.\n\nGrasp recipes: bottle (can-like): align cork in wrist image, use only 1-2 cm y moves, close fully, verify width ~0.4 before lifting. Bowl rim grasp FAILED twice; don't close on bowl rim without verifying rim alignment; may be diameter > gripper opening (8 cm) \u2014 gripper pads at bottom edge of wrist image do not fit rim between pads even when centered.\n\nMistakes avoided/learned: don't close over objects shown near bottom edge of wrist image (not between fingers); don't lower into the drawer handle with low clearance and expect close; don't probe board stack sideways while low; after any \"reached\" move with closed gripper, re-check width/wrist image before trusting hold."
+}

@@ -1,0 +1,15 @@
+Notes on this scene (Franka Panda, tabletop, parallel gripper ~8 cm max opening):
+
+Layout (tool positions observed): red patterned mug (taller, ~10 cm) at back-center-left, tool ~(37.7, ~0-2) before it tipped over; yellow+white mug at left, tool ~(37.7, 10.7), y≈+10, handle pointing -y (agentview image-right); gray textured mug at right, tool ~(35-36, -13 to -16), handle on +y side; red-ringed white plates at far left and far right edges (right plate ~x 39-44, y -30 to -33, z up to ~3); red mug also fell over during one move and lies diagonal near yellow mug since then.
+
+Camera use: agentview, +x toward bottom, +y toward image-left, robot base top-center. Wrist camera: +x toward top of wrist image, +y toward right; black fingerpads at bottom edge; the spot on the table straight below fingertips is just below image center when the gripper is high, moving down toward bottom edge as it lowers. To center the tool over an object, look for the object in the wrist image: objects appearing at top of the wrist image are at larger +x than the tool; image-right = larger +y; image-left = smaller +y.
+
+Table is at z=0 (tool point dropped to z≈3 near the table). All mugs are ~10 cm tall; rims reach z≈9-10. Plates are thin (~1-2 cm) and sit at z≈0-3.
+
+Grasp results (all failed):
+- Yellow mug rim grasp: lowered to z≈8.4, fingers hit inner wall (fingers stopped because opening max 7.9-8.0 cm is about equal to mug inner diameter ~7.5-8 cm), close succeeded to 0.7 cm width but lifting the tool did NOT bring the mug along. Repeated rim grasp likewise. Failed.
+- Gray mug rim: same pattern, close to 2.2/0.2 cm width, lift did nothing — mug stayed put. Failed.
+- Gray handle grasp: fingers landed on mug wall/rim, not the handle (handle at image-center-right in wrist view; fingers stayed low/center). Close+lift left the mug in place. Failed.
+- Right-plate edge: tool reached z≈3.0 with fingers apparently just under/beside the plate edge; lift stopped at z≈11 but the plate never came along (plate appeared at top of wrist image, fingers at bottom — tool was not over the plate's center). Failed.
+
+Mistakes to avoid / confirmed limits: with an 8 cm-max gripper, do not plan a rim grasp of these ~9-10 cm-diameter mugs — fingers always hit the inner wall. Close to a flat plate edge with the fingers sliding under it does not work either; finger padding appears not to clamp a thin plate. "Stopped" during moves means the arm/fingers hit something (table, rim, or the mug body); repeat short moves while re-centering in the wrist view rather than large z-drops. Moves: the arm may knock objects — it tipped the red mug accidentally during a move, so approach slowly and re-check the agentview. Handle grasps were attempted but the tool centers tool point to image-bottom-center; shift y until the handle is centered in the bottom half of the wrist image before closing. Take care with y-displacement sign: in the wrist view, image-right is larger y, but in the agentview, image-right is smaller y; verify against the wrist image, not the agentview, when aligning.

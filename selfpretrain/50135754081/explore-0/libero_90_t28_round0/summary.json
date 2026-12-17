@@ -1,0 +1,28 @@
+{
+  "variant": "T0_explore",
+  "env": {
+    "suite": "libero_90",
+    "task_id": 28,
+    "trial_id": 1
+  },
+  "instruction": "close the top drawer of the cabinet",
+  "success": false,
+  "end_reason": "budget",
+  "wall_s": 464.1,
+  "rounds": 32,
+  "gen_tokens": 13937,
+  "think_tokens": 9354,
+  "prompt_tokens": 738008,
+  "cache_hit": 693632,
+  "sample_s": 170.56524538993835,
+  "sim_s": 255.74065899848938,
+  "api_errors": 0,
+  "parse_errors": 0,
+  "actions": 32,
+  "forced": 0,
+  "recovered": 0,
+  "notes_tokens": 1763,
+  "native_steps": 400,
+  "notes_in": 0,
+  "notes": "**Scene exploration notes (Franka Panda, tabletop kit, yaw\u22480):**\n\n**Layout (base/robot frame, tool-point coords where observed):**\n- Hot sauce/ketchup bottle (orange-red, gray cap, label): roughly x\u224860-64, y\u2248-1.8. Height ~10+ cm; earlier descents stopped at z\u224817-19 before clearing it. Never successfully grasped.\n- Crinkled-foil bowl (yellow rim, metal interior/crumpled foil): x\u224868-72, y\u2248-4 to -6.5; rim ~5-6 cm high. GRASP FAILED repeatedly (see below).\n- White plate with red/pink concentric rings: x\u224872-77, y\u2248-9 to -12 (right edge of agentview), shallow rim, never grasped.\n- Open drawer: left side of agentview; black side panels, white wood-grain front; cylindrical metal pull-handle (vertical post with horizontal bar), handle output roughly image (0.41, 0.46); cabinet with gray drawer fronts to the left and right; dark speckled stovetop at back. Drawer handle likely at left (larger +y in agentview); it was visible in wrist image at the right edge \u2014 coordinate estimates uncertain, verify with wrist image before pushing/pulling.\n- Cabinet base at top of agentview; +y toward image LEFT, +x toward image BOTTOM; +z up (foreshortened).\n\n**Frames / cameras:**\n- agentview: static front view; base at top, +x toward bottom of image, +y toward image left; height (+z) shows as upward on image.\n- wrist: camera on gripper looking down past fingers; with yaw=0, +x toward top of wrist image, +y toward wrist image right; black finger pads at bottom edge; the spot on the table straight below the fingertips sits slightly below image center when gripper is high, and moves toward the bottom edge as gripper lowers.\n\n**Move/grasp behavior:**\n- Gripper closes ~0 cm (\"partly closed\" ~0.4 cm) and opens to ~8 cm.\n- Many descents reported \"stopped\" mid-move (z clamped ~11-21 cm), especially over the bowl/plate area: near table-edge kinematic limits; retreat and re-center, don't repeat the same grasp.\n- Tool at reset: x\u224845.5, y\u22480.2, z\u224826.6, yaw\u22480.\n\n**Grasp attempts:**\n- BOWL (rim grasp, yellow rim): multiple tries \u2014 descend to ~5-6 cm, close at rim, lift. Every attempt: gripper closed to ~0.2-0.4 cm, but bowl stayed on table. Root cause observed: in the wrist image the bowl consistently appears ABOVE/in front of the fingertips (roughly 40-55% image height, centered/upper-left), so closing pinches air/back-rim. Fingers always at the bottom edge. To do this right: shift the tool so the bowl is centered horizontally and sits right at the fingertips (lower part of wrist image), THEN descend, close, lift. Do not re-try the same grasp once it fails; retreat first.\n- Never successfully grasped: bottle, plate, drawer handle (drawer not pushed/pulled).\n\n**Mistakes to avoid:**\n- Don't close the gripper while fingers are clearly in front of/behind the target; re-center first.\n- Long moves OK when far (10-30 cm); 1-3 cm for final alignment.\n- \"stopped\" = arm touched something: rise a few cm, adjust, retry once.\n- Table height is z=0 (objects rest on table); bowl rim ~5-6 cm; grasp rim with fingertips 1-2 cm above table; can grasp rims/plates with fingers straddling the rim.\n\n**Useful next experiments:** grasp the bottle (can-like, x\u224861,y\u2248-1.8, hard tall), grasp the shallow plate (low rim, right side), push the open drawer closed (grasp handle, push toward -x toward base), then open it again \u2014 no failed repeats."
+}

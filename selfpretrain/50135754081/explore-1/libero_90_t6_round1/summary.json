@@ -1,0 +1,28 @@
+{
+  "variant": "T0_explore",
+  "env": {
+    "suite": "libero_90",
+    "task_id": 6,
+    "trial_id": 2
+  },
+  "instruction": "open the bottom drawer of the cabinet",
+  "success": false,
+  "end_reason": "context",
+  "wall_s": 367.4,
+  "rounds": 35,
+  "gen_tokens": 11096,
+  "think_tokens": 6711,
+  "prompt_tokens": 880377,
+  "cache_hit": 835712,
+  "sample_s": 155.6582169532776,
+  "sim_s": 186.78500652313232,
+  "api_errors": 0,
+  "parse_errors": 0,
+  "actions": 35,
+  "forced": 0,
+  "recovered": 0,
+  "notes_tokens": 1231,
+  "native_steps": 170,
+  "notes_in": 2854,
+  "notes": "Scene notes (updated):\n\n- Tabletop kitchen, light wood table, robot base at back/top. Tool-point frame: +x forward/away, +y robot-left, +z up. Gripper: full-open ~8 cm, closed ~0.2 cm; with yaw 0 the wrist camera has +x toward image top and +y toward image right. Agentview has +y toward image left, so front-view left/right are opposite the wrist camera.\n- Front-left-ish object: thin round plate with red/white concentric rings, robot-left/front. State when viewed from gripper (tool near x=49.1,y=10.3,z=20.6) had it at wrist image right, i.e. plate is robot-left/large y, roughly x~56-58, y~23-27, thin (~1 cm). It still appeared large in wrist; earlier simple rim closure did not lift it. Do not repeat that recipe.\n- Front-center object: patterned bowl with light yellow rim and silver/black patterned interior, robot-center/slightly right of plate, roughly x~57-60, y~0-1, ~5-6 cm tall. In wrist it appears top/near fingertips when the gripper is roughly above/behind it. Earlier simple rim/center closure with 8 cm fingers did not lift it; likely too large for full 8 cm enclosure and rim alignment. Do not treat close-with-rim as reliable.\n- Right side: dark brown three-drawer unit/cabinetry at robot-right/front, roughly x~40-47, y~-16 to -27, body height maybe 12-16 cm; three vertical gray handles protrude toward table/left from its front/left face around z~6-13. Earlier path: (42.9,-21.6,z=6.5) attempted close -> narrow closure, no intercepted object in wrist/width; moving forward to (47.2,-21.5,z=6.5) stopped due to arm touching drawer (gripper stayed closed); backoff opened at (44.2,-19.5,z=12.5) and showed a handle/protrusion at wrist top but still not a clean enclosure. Do not force it forward without clearing z or closer view.\n- Background: tall dark green cabinets, black countertop/stove with round controls behind robot; left/front bank of dark gray drawers. No small reachable objects observed on stove/counter.\n- Observations from this session: starting neutral hover (44.8,-0.7,25.5); bowl and plate both visible at wrist top when hovering around center (bowl near top-center/left of plate image-right); drawer at wrist left/top edge near right-side table edge. Trial yaw +0.2 rad rotated wrist frame; yaw -0.2 returned to ~0.\n- Grasps that worked: none for lifting a front object. Plate/bowl: failed/not held. Drawer: never completed; at least one low forward move caused contact with drawer. Lesson: avoid closing just because an object is near the finger edges; larger/flat objects exceed 8 cm enclosure. For drawer, keep z high while aligning, do not move into the drawer face at z~6.5, and expect only wrist-near-top/edge placement.\n- Neutral safe hover: about x=44.1 y=-0.6 z=25.5, yaw~0. Reset there after nearby explorations. Avoid repeated plate/bowl closes and avoid forcing drawer contact."
+}
