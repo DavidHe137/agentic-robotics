@@ -1,0 +1,28 @@
+[20:00:16] {'suite': 'libero_90', 'task_id': 9, 'trial_id': 0} 'put the black bowl on the plate' variant=T1_self_notes
+[20:00:16] table_z_cm=-1.200000000000001 eef_px=(np.float64(251.75855971558633), np.float64(122.99841276792972), 0.9533644002242325)
+[20:00:36] r1: parse error: 'arm' must give exactly its quantities x, y, z, roll, pitch, yaw (gen 3402, stop_sequence)
+[20:00:44] r2: prompt 6602 (cached 3072) gen 93 (14 think) 3.3s -> ['reached'] steps [13] state {'x': 56.0, 'y': -8.0, 'z': 26.0, 'roll': -3.14, 'pitch': 0.07, 'yaw': 0.0} w=7.9 held=[]
+[20:00:57] r3: prompt 7607 (cached 6528) gen 420 (345 think) 5.3s -> ['reached'] steps [18] state {'x': 56.0, 'y': -8.0, 'z': 6.0, 'roll': -3.14, 'pitch': 0.07, 'yaw': 0.0} w=7.9 held=[]
+[20:01:07] r4: prompt 8939 (cached 7552) gen 312 (218 think) 4.3s -> ['reached'] steps [7] state {'x': 56.0, 'y': -2.1, 'z': 6.0, 'roll': 3.14, 'pitch': 0.07, 'yaw': 0.0} w=8.0 held=[]
+[20:01:32] r5: prompt 10163 (cached 8832) gen 2503 (2381 think) 17.8s -> ['reached'] steps [7] state {'x': 56.0, 'y': -7.9, 'z': 6.0, 'roll': -3.14, 'pitch': 0.07, 'yaw': 0.0} w=8.0 held=[]
+[20:01:46] r6: prompt 13578 (cached 10112) gen 656 (557 think) 6.4s -> ['reached'] steps [3] state {'x': 56.0, 'y': -7.9, 'z': 4.6, 'roll': -3.14, 'pitch': 0.07, 'yaw': 0.0} w=8.0 held=[]
+[20:01:53] r7: prompt 15146 (cached 13568) gen 136 (61 think) 2.8s -> ['reached'] steps [5] state {'x': 56.0, 'y': -5.0, 'z': 4.6, 'roll': 3.14, 'pitch': 0.07, 'yaw': 0.0} w=8.0 held=[]
+[20:02:16] r8: prompt 16194 (cached 15104) gen 3545 (3449 think) 15.1s -> ['reached'] steps [6] state {'x': 56.0, 'y': -8.9, 'z': 3.1, 'roll': -3.14, 'pitch': 0.06, 'yaw': 0.0} w=8.0 held=[]
+[20:02:24] r9: prompt 20651 (cached 16128) gen 378 (303 think) 3.4s -> ['reached'] steps [4] state {'x': 56.0, 'y': -6.9, 'z': 3.1, 'roll': 3.14, 'pitch': 0.06, 'yaw': 0.0} w=8.0 held=[]
+[20:02:34] r10: prompt 21941 (cached 20608) gen 866 (789 think) 5.5s -> ['reached'] steps [3] state {'x': 56.0, 'y': -6.9, 'z': 2.2, 'roll': 3.14, 'pitch': 0.06, 'yaw': 0.0} w=8.0 held=[]
+[20:02:43] r11: prompt 23719 (cached 21888) gen 87 (10 think) 2.7s -> ['reached'] steps [5] state {'x': 56.0, 'y': -4.5, 'z': 2.2, 'roll': 3.14, 'pitch': 0.06, 'yaw': 0.0} w=8.0 held=[]
+[20:02:57] r12: prompt 24718 (cached 23680) gen 2172 (2073 think) 9.4s -> ['reached'] steps [8] state {'x': 56.0, 'y': 2.5, 'z': 2.2, 'roll': 3.13, 'pitch': 0.06, 'yaw': 0.0} w=8.0 held=[]
+[20:03:03] r13: prompt 27801 (cached 24704) gen 153 (78 think) 3.1s -> ['reached'] steps [12] state {'x': 56.0, 'y': 2.5, 'z': 2.2, 'roll': 3.13, 'pitch': 0.06, 'yaw': 0.0} w=0.4 held=[]
+[20:03:50] r14: prompt 28866 (cached 27776) gen 7505 (7392 think) 42.7s -> ['reached'] steps [5] state {'x': 56.0, 'y': -0.5, 'z': 3.5, 'roll': 3.13, 'pitch': 0.06, 'yaw': 0.0} w=0.2 held=[]
+[20:04:03] r15: prompt 37283 (cached 28800) gen 847 (772 think) 7.4s -> ['reached'] steps [12] state {'x': 56.0, 'y': 11.5, 'z': 3.5, 'roll': 3.13, 'pitch': 0.06, 'yaw': 0.0} w=0.1 held=[]
+[20:04:18] r16: prompt 39041 (cached 37248) gen 1780 (1682 think) 10.2s -> ['reached'] steps [13] state {'x': 56.0, 'y': 1.0, 'z': 16.4, 'roll': 3.13, 'pitch': 0.07, 'yaw': 0.0} w=7.7 held=[]
+[20:04:32] r17: prompt 41732 (cached 39040) gen 486 (409 think) 6.3s -> ['reached'] steps [3] state {'x': 56.0, 'y': 2.3, 'z': 16.4, 'roll': 3.13, 'pitch': 0.07, 'yaw': 0.0} w=7.8 held=[]
+[20:04:47] r18: prompt 43129 (cached 41728) gen 994 (917 think) 8.0s -> ['reached'] steps [9] state {'x': 55.9, 'y': 2.4, 'z': 8.1, 'roll': 3.13, 'pitch': 0.06, 'yaw': 0.0} w=7.9 held=[]
+[20:04:57] r19: prompt 45034 (cached 43008) gen 155 (78 think) 3.5s -> ['reached'] steps [3] state {'x': 55.9, 'y': 2.4, 'z': 6.5, 'roll': 3.13, 'pitch': 0.06, 'yaw': 0.0} w=7.9 held=[]
+[20:05:06] r20: prompt 46100 (cached 44928) gen 154 (79 think) 3.9s -> ['reached'] steps [12] state {'x': 55.9, 'y': 2.4, 'z': 6.5, 'roll': 3.13, 'pitch': 0.06, 'yaw': 0.0} w=0.4 held=[]
+[20:05:26] r21: prompt 47166 (cached 46080) gen 1565 (1490 think) 15.2s -> ['reached'] steps [7] state {'x': 55.9, 'y': 2.4, 'z': 12.4, 'roll': 3.13, 'pitch': 0.07, 'yaw': 0.0} w=0.2 held=[]
+[20:05:44] r22: prompt 49642 (cached 47104) gen 1457 (1382 think) 10.4s -> ['reached'] steps [12] state {'x': 55.9, 'y': -0.6, 'z': 12.4, 'roll': 3.13, 'pitch': 0.07, 'yaw': 0.0} w=7.6 held=[]
+[20:05:57] r23: prompt 52011 (cached 49536) gen 721 (642 think) 7.3s -> ['reached'] steps [10] state {'x': 55.9, 'y': -8.0, 'z': 2.3, 'roll': 3.13, 'pitch': 0.06, 'yaw': 0.0} w=7.8 held=[]
+[20:06:08] r24: prompt 53644 (cached 51968) gen 114 (39 think) 3.9s -> ['reached'] steps [7] state {'x': 55.9, 'y': -2.1, 'z': 2.3, 'roll': 3.12, 'pitch': 0.06, 'yaw': 0.0} w=7.9 held=[]
+[20:06:33] r25: prompt 54670 (cached 53632) gen 2070 (1993 think) 18.4s -> ['reached'] steps [7] state {'x': 55.9, 'y': -7.9, 'z': 2.3, 'roll': 3.13, 'pitch': 0.06, 'yaw': 0.0} w=7.9 held=[]
+[20:06:35] END {'variant': 'T1_self_notes', 'env': {'suite': 'libero_90', 'task_id': 9, 'trial_id': 0}, 'instruction': 'put the black bowl on the plate', 'success': False, 'end_reason': 'context', 'wall_s': 392.6, 'rounds': 25, 'gen_tokens': 32571, 'think_tokens': 30452, 'prompt_tokens': 738469, 'cache_hit': 683648, 'sample_s': 235.79161071777344, 'sim_s': 134.02393746376038, 'api_errors': 0, 'parse_errors': 1, 'actions': 24, 'forced': 0, 'recovered': 0, 'native_steps': 191, 'notes_in': 3346}

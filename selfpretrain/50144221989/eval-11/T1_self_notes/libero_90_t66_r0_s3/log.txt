@@ -1,0 +1,17 @@
+[20:26:11] {'suite': 'libero_90', 'task_id': 66, 'trial_id': 0} 'put the red mug on the left plate' variant=T1_self_notes
+[20:26:11] table_z_cm=None eef_px=(np.float64(247.1776647093094), np.float64(152.53681285777924), 0.7111794177915001)
+[20:26:38] r1: prompt 3251 (cached 1024) gen 2432 (2262 think) 13.1s -> ['reached'] steps [9] state {'x': 40.0, 'y': -7.0, 'z': 26.5, 'roll': 3.14, 'pitch': 0.05, 'yaw': 0.0} w=7.9 held=[]
+[20:26:54] r2: prompt 6595 (cached 3200) gen 503 (394 think) 4.8s -> ['reached'] steps [12] state {'x': 40.0, 'y': -7.0, 'z': 26.5, 'roll': 3.14, 'pitch': 0.05, 'yaw': 0.0} w=0.4 held=[]
+[20:27:16] r3: prompt 8011 (cached 6528) gen 304 (215 think) 5.5s -> ['stopped'] steps [19] state {'x': 40.5, 'y': -7.0, 'z': 7.5, 'roll': 3.14, 'pitch': 0.04, 'yaw': -0.01} w=0.1 held=[]
+[20:28:13] r4: prompt 9234 (cached 7936) gen 4698 (4579 think) 44.6s -> ['reached'] steps [16] state {'x': 40.5, 'y': -7.0, 'z': 25.4, 'roll': 3.14, 'pitch': 0.04, 'yaw': -0.01} w=0.1 held=[]
+[20:29:14] r5: parse error: no ```json block (gen 8192, malformed)
+[20:30:33] r6: parse error: no ```json block (gen 8192, malformed)
+[20:30:46] r7: prompt 31445 (cached 23040) gen 487 (408 think) 6.0s -> ['reached'] steps [9] state {'x': 33.9, 'y': 0.0, 'z': 25.4, 'roll': 3.14, 'pitch': 0.03, 'yaw': -0.01} w=0.1 held=[]
+[20:31:12] r8: prompt 32844 (cached 31360) gen 1699 (1576 think) 15.4s -> ['reached'] steps [12] state {'x': 35.5, 'y': -5.0, 'z': 25.4, 'roll': 3.14, 'pitch': 0.03, 'yaw': -0.01} w=7.6 held=[]
+[20:31:43] r9: prompt 35456 (cached 32768) gen 1566 (1436 think) 12.0s -> ['stopped'] steps [15] state {'x': 35.9, 'y': -5.0, 'z': 11.7, 'roll': 3.14, 'pitch': 0.03, 'yaw': -0.01} w=7.9 held=[]
+[20:32:39] r10: parse error: no ```json block (gen 8192, malformed)
+[20:33:13] r11: prompt 46241 (cached 37888) gen 2504 (2381 think) 21.9s -> ['reached'] steps [27] state {'x': 35.9, 'y': -5.0, 'z': 21.7, 'roll': 3.14, 'pitch': 0.02, 'yaw': 1.55} w=0.1 held=[]
+[20:34:10] r12: prompt 49657 (cached 46208) gen 4286 (4207 think) 43.5s -> ['reached'] steps [27] state {'x': 35.9, 'y': -5.0, 'z': 21.7, 'roll': 3.14, 'pitch': 0.02, 'yaw': 0.01} w=7.9 held=[]
+[20:34:29] r13: prompt 54855 (cached 49536) gen 250 (175 think) 4.5s -> ['reached'] steps [9] state {'x': 35.8, 'y': -5.0, 'z': 12.8, 'roll': 3.14, 'pitch': 0.02, 'yaw': 0.01} w=7.9 held=[]
+[20:34:53] r14: prompt 56017 (cached 54784) gen 307 (214 think) 4.1s -> ['stopped'] steps [24] state {'x': 39.8, 'y': -6.2, 'z': 11.4, 'roll': -3.07, 'pitch': -0.57, 'yaw': -0.1} w=7.9 held=[]
+[20:34:58] END {'variant': 'T1_self_notes', 'env': {'suite': 'libero_90', 'task_id': 66, 'trial_id': 0}, 'instruction': 'put the red mug on the left plate', 'success': False, 'end_reason': 'context', 'wall_s': 587.8, 'rounds': 14, 'gen_tokens': 43612, 'think_tokens': 17847, 'prompt_tokens': 409537, 'cache_hit': 353664, 'sample_s': 370.76343417167664, 'sim_s': 142.72850489616394, 'api_errors': 0, 'parse_errors': 3, 'actions': 11, 'forced': 0, 'recovered': 0, 'native_steps': 179, 'notes_in': 4102}

@@ -1,0 +1,26 @@
+{
+  "variant": "T1_self_notes",
+  "env": {
+    "suite": "libero_90",
+    "task_id": 27,
+    "trial_id": 0
+  },
+  "instruction": "put the wine bottle on the wine rack",
+  "success": false,
+  "end_reason": "context",
+  "wall_s": 644.4,
+  "rounds": 26,
+  "gen_tokens": 32382,
+  "think_tokens": 29832,
+  "prompt_tokens": 635480,
+  "cache_hit": 583424,
+  "sample_s": 266.2823827266693,
+  "sim_s": 296.205157995224,
+  "api_errors": 0,
+  "parse_errors": 0,
+  "actions": 26,
+  "forced": 0,
+  "recovered": 0,
+  "native_steps": 261,
+  "notes_in": 3173
+}

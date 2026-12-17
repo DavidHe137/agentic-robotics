@@ -1,0 +1,26 @@
+{
+  "variant": "T1_self_notes",
+  "env": {
+    "suite": "libero_90",
+    "task_id": 66,
+    "trial_id": 0
+  },
+  "instruction": "put the red mug on the left plate",
+  "success": false,
+  "end_reason": "context",
+  "wall_s": 841.2,
+  "rounds": 32,
+  "gen_tokens": 33172,
+  "think_tokens": 22073,
+  "prompt_tokens": 903866,
+  "cache_hit": 840704,
+  "sample_s": 315.7139971256256,
+  "sim_s": 441.71398735046387,
+  "api_errors": 0,
+  "parse_errors": 1,
+  "actions": 31,
+  "forced": 0,
+  "recovered": 0,
+  "native_steps": 374,
+  "notes_in": 4102
+}

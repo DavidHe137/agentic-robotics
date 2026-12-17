@@ -1,0 +1,26 @@
+{
+  "variant": "T1_self_notes",
+  "env": {
+    "suite": "libero_90",
+    "task_id": 61,
+    "trial_id": 0
+  },
+  "instruction": "pick up the chocolate pudding and put it in the tray",
+  "success": true,
+  "end_reason": "success",
+  "wall_s": 175.1,
+  "rounds": 10,
+  "gen_tokens": 4863,
+  "think_tokens": 3978,
+  "prompt_tokens": 96177,
+  "cache_hit": 80512,
+  "sample_s": 45.82703733444214,
+  "sim_s": 106.77069807052612,
+  "api_errors": 0,
+  "parse_errors": 0,
+  "actions": 10,
+  "forced": 0,
+  "recovered": 0,
+  "native_steps": 160,
+  "notes_in": 3357
+}

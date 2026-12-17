@@ -1,0 +1,26 @@
+{
+  "variant": "T1_self_notes",
+  "env": {
+    "suite": "libero_90",
+    "task_id": 74,
+    "trial_id": 0
+  },
+  "instruction": "pick up the book and place it in the right compartment of the caddy",
+  "success": false,
+  "end_reason": "context",
+  "wall_s": 461.2,
+  "rounds": 24,
+  "gen_tokens": 31233,
+  "think_tokens": 28546,
+  "prompt_tokens": 607444,
+  "cache_hit": 552704,
+  "sample_s": 257.4889006614685,
+  "sim_s": 168.71875429153442,
+  "api_errors": 0,
+  "parse_errors": 0,
+  "actions": 24,
+  "forced": 0,
+  "recovered": 0,
+  "native_steps": 248,
+  "notes_in": 3514
+}

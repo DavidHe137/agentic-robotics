@@ -1,0 +1,26 @@
+{
+  "variant": "T1_self_notes",
+  "env": {
+    "suite": "libero_90",
+    "task_id": 70,
+    "trial_id": 0
+  },
+  "instruction": "put the chocolate pudding to the left of the plate",
+  "success": false,
+  "end_reason": "context",
+  "wall_s": 880.6,
+  "rounds": 35,
+  "gen_tokens": 23978,
+  "think_tokens": 20694,
+  "prompt_tokens": 939659,
+  "cache_hit": 883840,
+  "sample_s": 234.6132881641388,
+  "sim_s": 550.5237514972687,
+  "api_errors": 0,
+  "parse_errors": 1,
+  "actions": 34,
+  "forced": 0,
+  "recovered": 0,
+  "native_steps": 399,
+  "notes_in": 3304
+}

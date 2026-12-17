@@ -1,0 +1,26 @@
+{
+  "variant": "T1_self_notes",
+  "env": {
+    "suite": "libero_90",
+    "task_id": 85,
+    "trial_id": 0
+  },
+  "instruction": "pick up the white mug and place it to the left of the caddy",
+  "success": false,
+  "end_reason": "context",
+  "wall_s": 751.9,
+  "rounds": 22,
+  "gen_tokens": 33261,
+  "think_tokens": 31031,
+  "prompt_tokens": 687814,
+  "cache_hit": 632064,
+  "sample_s": 336.03297662734985,
+  "sim_s": 329.2117214202881,
+  "api_errors": 0,
+  "parse_errors": 0,
+  "actions": 22,
+  "forced": 0,
+  "recovered": 0,
+  "native_steps": 273,
+  "notes_in": 3383
+}

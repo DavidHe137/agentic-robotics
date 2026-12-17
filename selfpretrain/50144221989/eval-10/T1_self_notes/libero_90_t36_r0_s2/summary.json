@@ -1,0 +1,26 @@
+{
+  "variant": "T1_self_notes",
+  "env": {
+    "suite": "libero_90",
+    "task_id": 36,
+    "trial_id": 0
+  },
+  "instruction": "put the white bowl on the plate",
+  "success": false,
+  "end_reason": "context",
+  "wall_s": 558.1,
+  "rounds": 22,
+  "gen_tokens": 35794,
+  "think_tokens": 33485,
+  "prompt_tokens": 578110,
+  "cache_hit": 524288,
+  "sample_s": 270.4173126220703,
+  "sim_s": 206.65307807922363,
+  "api_errors": 0,
+  "parse_errors": 1,
+  "actions": 21,
+  "forced": 0,
+  "recovered": 0,
+  "native_steps": 231,
+  "notes_in": 3772
+}

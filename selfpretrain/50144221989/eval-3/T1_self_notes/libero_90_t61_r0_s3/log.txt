@@ -1,0 +1,13 @@
+[20:00:47] {'suite': 'libero_90', 'task_id': 61, 'trial_id': 0} 'pick up the chocolate pudding and put it in the tray' variant=T1_self_notes
+[20:00:47] table_z_cm=None eef_px=(np.float64(257.6315599635085), np.float64(150.120949142351), 0.7042917610207311)
+[20:01:01] r1: prompt 3135 (cached 1024) gen 640 (543 think) 5.3s -> ['reached'] steps [17] state {'x': 58.5, 'y': -19.7, 'z': 27.0, 'roll': -3.14, 'pitch': 0.06, 'yaw': 0.0} w=7.9 held=[]
+[20:01:11] r2: prompt 4687 (cached 3072) gen 160 (76 think) 3.2s -> ['reached'] steps [19] state {'x': 58.5, 'y': -19.7, 'z': 5.6, 'roll': -3.14, 'pitch': 0.06, 'yaw': 0.0} w=8.0 held=[]
+[20:01:22] r3: prompt 5759 (cached 4608) gen 293 (206 think) 3.6s -> ['reached'] steps [12] state {'x': 58.5, 'y': -19.7, 'z': 5.6, 'roll': -3.14, 'pitch': 0.06, 'yaw': 0.0} w=0.4 held=[]
+[20:01:36] r4: prompt 6965 (cached 5632) gen 163 (83 think) 3.3s -> ['reached'] steps [14] state {'x': 58.5, 'y': -19.7, 'z': 20.5, 'roll': -3.13, 'pitch': 0.06, 'yaw': 0.0} w=0.1 held=[]
+[20:01:59] r5: prompt 8040 (cached 6912) gen 2289 (2188 think) 13.2s -> ['reached'] steps [12] state {'x': 58.5, 'y': -19.7, 'z': 20.5, 'roll': -3.14, 'pitch': 0.06, 'yaw': 0.0} w=7.6 held=[]
+[20:02:16] r6: prompt 11241 (cached 7936) gen 146 (61 think) 2.8s -> ['reached'] steps [16] state {'x': 58.5, 'y': -19.7, 'z': 3.1, 'roll': -3.14, 'pitch': 0.06, 'yaw': 0.0} w=7.9 held=[]
+[20:02:30] r7: prompt 12299 (cached 11136) gen 273 (190 think) 2.7s -> ['reached'] steps [8] state {'x': 58.5, 'y': -19.7, 'z': 3.1, 'roll': -3.14, 'pitch': 0.06, 'yaw': 0.0} w=4.8 held=['chocolate_pudding_1']
+[20:02:47] r8: prompt 13485 (cached 12288) gen 167 (71 think) 3.5s -> ['reached'] steps [12] state {'x': 58.5, 'y': -19.7, 'z': 15.0, 'roll': -3.13, 'pitch': 0.06, 'yaw': 0.0} w=4.7 held=['chocolate_pudding_1']
+[20:03:05] r9: prompt 14565 (cached 13440) gen 524 (433 think) 4.4s -> ['reached'] steps [41] state {'x': 47.1, 'y': 29.3, 'z': 19.1, 'roll': -3.14, 'pitch': 0.07, 'yaw': 0.0} w=4.6 held=['chocolate_pudding_1']
+[20:03:24] r10: prompt 16001 (cached 14464) gen 208 (127 think) 3.8s -> ['done'] steps [9] state {'x': 47.0, 'y': 29.3, 'z': 10.2, 'roll': -3.14, 'pitch': 0.07, 'yaw': 0.0} w=4.6 held=['chocolate_pudding_1']
+[20:03:25] END {'variant': 'T1_self_notes', 'env': {'suite': 'libero_90', 'task_id': 61, 'trial_id': 0}, 'instruction': 'pick up the chocolate pudding and put it in the tray', 'success': True, 'end_reason': 'success', 'wall_s': 175.1, 'rounds': 10, 'gen_tokens': 4863, 'think_tokens': 3978, 'prompt_tokens': 96177, 'cache_hit': 80512, 'sample_s': 45.82703733444214, 'sim_s': 106.77069807052612, 'api_errors': 0, 'parse_errors': 0, 'actions': 10, 'forced': 0, 'recovered': 0, 'native_steps': 160, 'notes_in': 3357}

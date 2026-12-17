@@ -1,0 +1,11 @@
+[20:01:16] {'suite': 'libero_90', 'task_id': 33, 'trial_id': 0} 'close the microwave' variant=T1_self_notes
+[20:01:16] table_z_cm=-1.200000000000001 eef_px=(np.float64(253.0091169999036), np.float64(119.7132604423951), 0.9313427000788512)
+[20:01:30] r1: prompt 3112 (cached 1024) gen 1020 (910 think) 8.6s -> ['reached'] steps [13] state {'x': 43.5, 'y': 10.3, 'z': 39.3, 'roll': 3.14, 'pitch': 0.06, 'yaw': 0.0} w=7.9 held=[]
+[20:01:45] r2: prompt 5043 (cached 3072) gen 1048 (949 think) 10.0s -> ['reached'] steps [14] state {'x': 48.5, 'y': 13.3, 'z': 24.4, 'roll': -3.14, 'pitch': 0.06, 'yaw': 0.0} w=7.9 held=[]
+[20:01:59] r3: prompt 7002 (cached 4992) gen 1223 (1124 think) 9.5s -> ['stopped'] steps [8] state {'x': 51.4, 'y': 15.4, 'z': 20.1, 'roll': 3.14, 'pitch': 0.05, 'yaw': 0.0} w=8.0 held=[]
+[20:02:18] r4: prompt 9142 (cached 6912) gen 1212 (1117 think) 11.6s -> ['reached'] steps [8] state {'x': 48.4, 'y': 12.4, 'z': 26.0, 'roll': 3.14, 'pitch': 0.04, 'yaw': 0.0} w=8.0 held=[]
+[20:02:31] r5: prompt 11265 (cached 9088) gen 510 (411 think) 6.4s -> ['reached'] steps [12] state {'x': 48.4, 'y': 12.4, 'z': 23.0, 'roll': 3.14, 'pitch': 0.05, 'yaw': 0.0} w=0.4 held=[]
+[20:02:58] r6: prompt 12687 (cached 11264) gen 2358 (2249 think) 21.3s -> ['reached'] steps [13] state {'x': 36.4, 'y': 16.4, 'z': 21.0, 'roll': -3.14, 'pitch': 0.04, 'yaw': 0.0} w=0.1 held=[]
+[20:03:15] r7: prompt 15956 (cached 12672) gen 1582 (1485 think) 14.4s -> ['reached'] steps [20] state {'x': 54.4, 'y': 12.4, 'z': 13.0, 'roll': -3.14, 'pitch': 0.05, 'yaw': 0.0} w=0.1 held=[]
+[20:03:32] r8: prompt 18449 (cached 15872) gen 795 (696 think) 11.0s -> ['done'] steps [4] state {'x': 52.4, 'y': 14.5, 'z': 13.2, 'roll': -3.14, 'pitch': 0.04, 'yaw': -0.02} w=0.1 held=[]
+[20:03:34] END {'variant': 'T1_self_notes', 'env': {'suite': 'libero_90', 'task_id': 33, 'trial_id': 0}, 'instruction': 'close the microwave', 'success': True, 'end_reason': 'success', 'wall_s': 154.0, 'rounds': 8, 'gen_tokens': 9748, 'think_tokens': 8941, 'prompt_tokens': 82656, 'cache_hit': 64896, 'sample_s': 92.77320837974548, 'sim_s': 41.506839752197266, 'api_errors': 0, 'parse_errors': 0, 'actions': 8, 'forced': 0, 'recovered': 0, 'native_steps': 92, 'notes_in': 3685}

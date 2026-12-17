@@ -1,0 +1,26 @@
+{
+  "variant": "T1_self_notes",
+  "env": {
+    "suite": "libero_90",
+    "task_id": 9,
+    "trial_id": 0
+  },
+  "instruction": "put the black bowl on the plate",
+  "success": false,
+  "end_reason": "context",
+  "wall_s": 863.6,
+  "rounds": 36,
+  "gen_tokens": 20740,
+  "think_tokens": 16795,
+  "prompt_tokens": 1147227,
+  "cache_hit": 1090432,
+  "sample_s": 278.40105843544006,
+  "sim_s": 495.93064188957214,
+  "api_errors": 0,
+  "parse_errors": 0,
+  "actions": 36,
+  "forced": 0,
+  "recovered": 0,
+  "native_steps": 224,
+  "notes_in": 3346
+}

@@ -1,0 +1,26 @@
+{
+  "variant": "T1_self_notes",
+  "env": {
+    "suite": "libero_90",
+    "task_id": 47,
+    "trial_id": 0
+  },
+  "instruction": "pick up the cream cheese box and put it in the basket",
+  "success": false,
+  "end_reason": "context",
+  "wall_s": 749.0,
+  "rounds": 33,
+  "gen_tokens": 24355,
+  "think_tokens": 21567,
+  "prompt_tokens": 840268,
+  "cache_hit": 783744,
+  "sample_s": 221.88082218170166,
+  "sim_s": 444.23119473457336,
+  "api_errors": 0,
+  "parse_errors": 1,
+  "actions": 32,
+  "forced": 0,
+  "recovered": 0,
+  "native_steps": 359,
+  "notes_in": 4890
+}

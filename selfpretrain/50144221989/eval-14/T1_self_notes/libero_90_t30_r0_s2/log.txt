@@ -1,0 +1,22 @@
+[20:40:32] {'suite': 'libero_90', 'task_id': 30, 'trial_id': 0} 'put the black bowl on the plate' variant=T1_self_notes
+[20:40:32] table_z_cm=-1.200000000000001 eef_px=(np.float64(256.29731305445057), np.float64(122.4060210659956), 0.9527361348386285)
+[20:40:53] r1: prompt 3176 (cached 1024) gen 1552 (1437 think) 10.7s -> ['reached'] steps [8] state {'x': 50.8, 'y': -2.2, 'z': 20.1, 'roll': 3.14, 'pitch': 0.06, 'yaw': 0.0} w=7.8 held=[]
+[20:41:12] r2: prompt 5640 (cached 3072) gen 525 (426 think) 6.5s -> ['reached'] steps [8] state {'x': 56.8, 'y': -4.2, 'z': 18.1, 'roll': -3.14, 'pitch': 0.08, 'yaw': 0.0} w=7.9 held=[]
+[20:41:29] r3: prompt 7077 (cached 5632) gen 171 (83 think) 3.8s -> ['stopped'] steps [11] state {'x': 58.0, 'y': -4.3, 'z': 9.4, 'roll': 3.14, 'pitch': 0.06, 'yaw': 0.0} w=7.9 held=[]
+[20:41:48] r4: prompt 8166 (cached 7040) gen 1215 (1121 think) 8.4s -> ['reached'] steps [8] state {'x': 58.0, 'y': -4.3, 'z': 16.4, 'roll': 3.14, 'pitch': 0.06, 'yaw': 0.0} w=8.0 held=[]
+[20:42:00] r5: prompt 10293 (cached 8064) gen 175 (82 think) 3.5s -> ['reached'] steps [7] state {'x': 62.0, 'y': -6.8, 'z': 16.4, 'roll': 3.14, 'pitch': 0.08, 'yaw': 0.0} w=8.0 held=[]
+[20:42:18] r6: prompt 11380 (cached 10240) gen 336 (247 think) 3.8s -> ['reached'] steps [9] state {'x': 67.2, 'y': -8.3, 'z': 16.4, 'roll': -3.14, 'pitch': 0.09, 'yaw': 0.0} w=8.0 held=[]
+[20:42:42] r7: prompt 12628 (cached 11264) gen 848 (752 think) 10.9s -> ['stopped'] steps [13] state {'x': 73.5, 'y': -8.3, 'z': 16.4, 'roll': -3.13, 'pitch': 0.14, 'yaw': 0.0} w=8.0 held=[]
+[20:43:08] r8: prompt 14394 (cached 12544) gen 1994 (1904 think) 16.8s -> ['reached'] steps [8] state {'x': 73.5, 'y': -8.3, 'z': 8.5, 'roll': -3.13, 'pitch': 0.14, 'yaw': 0.0} w=8.0 held=[]
+[20:43:22] r9: prompt 17300 (cached 14336) gen 147 (56 think) 3.6s -> ['reached'] steps [12] state {'x': 73.5, 'y': -8.3, 'z': 8.5, 'roll': -3.13, 'pitch': 0.14, 'yaw': 0.0} w=0.4 held=[]
+[20:43:37] r10: prompt 18360 (cached 17280) gen 139 (49 think) 2.7s -> ['reached'] steps [9] state {'x': 73.5, 'y': -8.3, 'z': 17.4, 'roll': -3.14, 'pitch': 0.13, 'yaw': 0.0} w=0.2 held=[]
+[20:44:23] r11: prompt 19411 (cached 18304) gen 4545 (4434 think) 32.1s -> ['reached'] steps [12] state {'x': 73.5, 'y': -8.3, 'z': 17.4, 'roll': -3.14, 'pitch': 0.13, 'yaw': 0.0} w=7.6 held=[]
+[20:44:32] r12: prompt 24868 (cached 19328) gen 253 (165 think) 3.5s -> ['reached'] steps [11] state {'x': 73.5, 'y': -8.3, 'z': 6.5, 'roll': -3.14, 'pitch': 0.13, 'yaw': 0.0} w=7.8 held=[]
+[20:44:52] r13: prompt 26033 (cached 24832) gen 127 (36 think) 2.8s -> ['reached'] steps [12] state {'x': 73.5, 'y': -8.3, 'z': 6.5, 'roll': -3.14, 'pitch': 0.13, 'yaw': 0.0} w=0.4 held=[]
+[20:45:12] r14: prompt 27073 (cached 25984) gen 100 (13 think) 2.6s -> ['reached'] steps [10] state {'x': 73.5, 'y': -8.3, 'z': 16.4, 'roll': -3.14, 'pitch': 0.12, 'yaw': 0.0} w=0.2 held=[]
+[20:45:41] r15: prompt 28085 (cached 27008) gen 1286 (1190 think) 10.2s -> ['reached'] steps [12] state {'x': 73.5, 'y': -8.3, 'z': 26.4, 'roll': -3.14, 'pitch': 0.12, 'yaw': 0.0} w=7.6 held=[]
+[20:46:32] r16: parse error: no ```json block (gen 8192, malformed)
+[20:47:21] r17: parse error: no ```json block (gen 8192, malformed)
+[20:47:50] r18: prompt 46883 (cached 38528) gen 2981 (2868 think) 15.9s -> ['stopped'] steps [13] state {'x': 71.1, 'y': -9.8, 'z': 18.3, 'roll': 3.14, 'pitch': 0.09, 'yaw': 0.0} w=7.9 held=[]
+[20:48:43] r19: prompt 50782 (cached 46848) gen 4637 (4528 think) 34.6s -> ['reached'] steps [9] state {'x': 71.2, 'y': -9.8, 'z': 26.3, 'roll': 3.14, 'pitch': 0.09, 'yaw': 0.0} w=7.9 held=[]
+[20:48:50] END {'variant': 'T1_self_notes', 'env': {'suite': 'libero_90', 'task_id': 30, 'trial_id': 0}, 'instruction': 'put the black bowl on the plate', 'success': False, 'end_reason': 'context', 'wall_s': 559.2, 'rounds': 19, 'gen_tokens': 37415, 'think_tokens': 19391, 'prompt_tokens': 400415, 'cache_hit': 349568, 'sample_s': 271.6092038154602, 'sim_s': 209.77904558181763, 'api_errors': 0, 'parse_errors': 2, 'actions': 17, 'forced': 0, 'recovered': 0, 'native_steps': 172, 'notes_in': 3600}

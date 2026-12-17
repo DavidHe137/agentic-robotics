@@ -1,0 +1,26 @@
+{
+  "variant": "T1_self_notes",
+  "env": {
+    "suite": "libero_90",
+    "task_id": 33,
+    "trial_id": 0
+  },
+  "instruction": "close the microwave",
+  "success": false,
+  "end_reason": "context",
+  "wall_s": 563.8,
+  "rounds": 27,
+  "gen_tokens": 31701,
+  "think_tokens": 29172,
+  "prompt_tokens": 783747,
+  "cache_hit": 726272,
+  "sample_s": 287.8935046195984,
+  "sim_s": 216.4440414905548,
+  "api_errors": 0,
+  "parse_errors": 1,
+  "actions": 26,
+  "forced": 0,
+  "recovered": 0,
+  "native_steps": 251,
+  "notes_in": 3685
+}

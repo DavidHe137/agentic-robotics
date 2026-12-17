@@ -1,0 +1,22 @@
+[20:41:19] {'suite': 'libero_90', 'task_id': 56, 'trial_id': 0} 'pick up the butter and put it in the tray' variant=T1_self_notes
+[20:41:20] table_z_cm=None eef_px=(np.float64(254.99895906461182), np.float64(144.48144362703533), 0.697515302500927)
+[20:41:30] r1: prompt 2962 (cached 0) gen 653 (540 think) 7.2s -> ['reached'] steps [12] state {'x': 51.8, 'y': 2.0, 'z': 15.9, 'roll': 3.14, 'pitch': 0.05, 'yaw': 0.0} w=7.9 held=[]
+[20:41:38] r2: prompt 4526 (cached 2944) gen 177 (77 think) 3.5s -> ['reached'] steps [8] state {'x': 51.8, 'y': 2.0, 'z': 8.0, 'roll': -3.14, 'pitch': 0.05, 'yaw': 0.0} w=7.9 held=[]
+[20:41:48] r3: prompt 5614 (cached 4480) gen 186 (95 think) 3.3s -> ['reached'] steps [4] state {'x': 51.8, 'y': 2.0, 'z': 6.0, 'roll': -3.14, 'pitch': 0.05, 'yaw': 0.0} w=7.9 held=[]
+[20:41:57] r4: prompt 6711 (cached 5504) gen 139 (51 think) 3.3s -> ['reached'] steps [12] state {'x': 51.8, 'y': 2.0, 'z': 6.0, 'roll': -3.14, 'pitch': 0.05, 'yaw': 0.0} w=0.4 held=[]
+[20:42:08] r5: prompt 7762 (cached 6656) gen 457 (364 think) 6.4s -> ['reached'] steps [12] state {'x': 51.8, 'y': 2.0, 'z': 6.0, 'roll': -3.14, 'pitch': 0.05, 'yaw': 0.0} w=7.6 held=[]
+[20:42:18] r6: prompt 9130 (cached 7680) gen 161 (68 think) 4.1s -> ['reached'] steps [5] state {'x': 51.7, 'y': 4.9, 'z': 6.0, 'roll': 3.14, 'pitch': 0.05, 'yaw': 0.0} w=7.8 held=[]
+[20:42:26] r7: prompt 10202 (cached 9088) gen 94 (11 think) 3.0s -> ['reached'] steps [12] state {'x': 51.8, 'y': 4.9, 'z': 6.0, 'roll': 3.14, 'pitch': 0.05, 'yaw': 0.0} w=0.4 held=[]
+[20:42:36] r8: prompt 11208 (cached 10112) gen 98 (12 think) 3.1s -> ['reached'] steps [10] state {'x': 51.8, 'y': 4.9, 'z': 15.9, 'roll': 3.14, 'pitch': 0.05, 'yaw': 0.0} w=0.2 held=[]
+[20:43:00] r9: prompt 12217 (cached 11136) gen 1077 (971 think) 14.8s -> ['reached'] steps [12] state {'x': 51.8, 'y': 4.9, 'z': 12.4, 'roll': 3.14, 'pitch': 0.05, 'yaw': 0.0} w=7.6 held=[]
+[20:43:10] r10: prompt 14205 (cached 12160) gen 185 (99 think) 3.8s -> ['reached'] steps [7] state {'x': 51.7, 'y': 4.9, 'z': 6.0, 'roll': 3.14, 'pitch': 0.04, 'yaw': 0.0} w=7.8 held=[]
+[20:43:19] r11: prompt 15301 (cached 14080) gen 145 (57 think) 2.8s -> ['reached'] steps [12] state {'x': 51.7, 'y': 5.0, 'z': 6.0, 'roll': 3.14, 'pitch': 0.04, 'yaw': 0.0} w=0.4 held=[]
+[20:43:33] r12: prompt 16358 (cached 15232) gen 127 (48 think) 3.5s -> ['reached'] steps [9] state {'x': 51.7, 'y': 4.9, 'z': 14.0, 'roll': 3.14, 'pitch': 0.05, 'yaw': 0.0} w=0.2 held=[]
+[20:43:47] r13: prompt 17396 (cached 16256) gen 607 (502 think) 6.1s -> ['reached'] steps [12] state {'x': 51.7, 'y': 5.0, 'z': 11.0, 'roll': 3.14, 'pitch': 0.05, 'yaw': 0.0} w=7.6 held=[]
+[20:44:03] r14: prompt 18914 (cached 17280) gen 483 (390 think) 7.9s -> ['reached'] steps [9] state {'x': 51.7, 'y': 5.0, 'z': 2.6, 'roll': 3.14, 'pitch': 0.04, 'yaw': 0.0} w=7.8 held=[]
+[20:44:12] r15: prompt 20308 (cached 18816) gen 103 (17 think) 3.1s -> ['reached'] steps [8] state {'x': 51.7, 'y': 5.0, 'z': 2.7, 'roll': 3.14, 'pitch': 0.04, 'yaw': 0.0} w=3.9 held=['butter_1']
+[20:44:28] r16: prompt 21323 (cached 20224) gen 149 (50 think) 3.3s -> ['reached'] steps [12] state {'x': 51.7, 'y': 5.0, 'z': 14.6, 'roll': 3.14, 'pitch': 0.05, 'yaw': 0.0} w=3.9 held=['butter_1']
+[20:44:42] r17: prompt 22384 (cached 21248) gen 190 (104 think) 4.0s -> ['reached'] steps [14] state {'x': 46.7, 'y': 18.9, 'z': 17.6, 'roll': 3.13, 'pitch': 0.05, 'yaw': 0.0} w=3.9 held=['butter_1']
+[20:44:58] r18: prompt 23486 (cached 22272) gen 311 (221 think) 4.0s -> ['reached'] steps [7] state {'x': 44.7, 'y': 21.9, 'z': 11.7, 'roll': 3.13, 'pitch': 0.05, 'yaw': 0.0} w=3.9 held=['butter_1']
+[20:45:14] r19: prompt 24709 (cached 23424) gen 249 (159 think) 4.7s -> ['done'] steps [2] state {'x': 44.7, 'y': 22.7, 'z': 10.0, 'roll': 3.13, 'pitch': 0.05, 'yaw': 0.0} w=3.9 held=['butter_1']
+[20:45:18] END {'variant': 'T1_self_notes', 'env': {'suite': 'libero_90', 'task_id': 56, 'trial_id': 0}, 'instruction': 'pick up the butter and put it in the tray', 'success': True, 'end_reason': 'success', 'wall_s': 287.4, 'rounds': 19, 'gen_tokens': 5591, 'think_tokens': 3836, 'prompt_tokens': 264716, 'cache_hit': 238592, 'sample_s': 91.9133083820343, 'sim_s': 133.25370526313782, 'api_errors': 0, 'parse_errors': 0, 'actions': 19, 'forced': 0, 'recovered': 0, 'native_steps': 179, 'notes_in': 2933}

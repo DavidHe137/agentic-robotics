@@ -1,0 +1,26 @@
+{
+  "variant": "T1_self_notes",
+  "env": {
+    "suite": "libero_90",
+    "task_id": 28,
+    "trial_id": 0
+  },
+  "instruction": "close the top drawer of the cabinet",
+  "success": false,
+  "end_reason": "context",
+  "wall_s": 594.9,
+  "rounds": 20,
+  "gen_tokens": 35398,
+  "think_tokens": 33441,
+  "prompt_tokens": 545742,
+  "cache_hit": 492160,
+  "sample_s": 230.06797552108765,
+  "sim_s": 288.78234696388245,
+  "api_errors": 0,
+  "parse_errors": 0,
+  "actions": 20,
+  "forced": 0,
+  "recovered": 0,
+  "native_steps": 209,
+  "notes_in": 4494
+}

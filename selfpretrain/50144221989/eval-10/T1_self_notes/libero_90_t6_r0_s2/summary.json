@@ -1,0 +1,26 @@
+{
+  "variant": "T1_self_notes",
+  "env": {
+    "suite": "libero_90",
+    "task_id": 6,
+    "trial_id": 0
+  },
+  "instruction": "open the bottom drawer of the cabinet",
+  "success": false,
+  "end_reason": "context",
+  "wall_s": 624.8,
+  "rounds": 26,
+  "gen_tokens": 30416,
+  "think_tokens": 27746,
+  "prompt_tokens": 742028,
+  "cache_hit": 685696,
+  "sample_s": 248.76163721084595,
+  "sim_s": 294.7241928577423,
+  "api_errors": 0,
+  "parse_errors": 0,
+  "actions": 26,
+  "forced": 0,
+  "recovered": 0,
+  "native_steps": 225,
+  "notes_in": 2834
+}

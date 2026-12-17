@@ -1,0 +1,26 @@
+{
+  "variant": "T1_self_notes",
+  "env": {
+    "suite": "libero_90",
+    "task_id": 20,
+    "trial_id": 0
+  },
+  "instruction": "turn on the stove",
+  "success": true,
+  "end_reason": "success",
+  "wall_s": 195.9,
+  "rounds": 12,
+  "gen_tokens": 8490,
+  "think_tokens": 7302,
+  "prompt_tokens": 148233,
+  "cache_hit": 126848,
+  "sample_s": 80.73781490325928,
+  "sim_s": 91.95535326004028,
+  "api_errors": 0,
+  "parse_errors": 0,
+  "actions": 12,
+  "forced": 0,
+  "recovered": 0,
+  "native_steps": 103,
+  "notes_in": 4500
+}

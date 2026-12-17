@@ -1,0 +1,26 @@
+{
+  "variant": "T1_self_notes",
+  "env": {
+    "suite": "libero_90",
+    "task_id": 56,
+    "trial_id": 0
+  },
+  "instruction": "pick up the butter and put it in the tray",
+  "success": true,
+  "end_reason": "success",
+  "wall_s": 287.4,
+  "rounds": 19,
+  "gen_tokens": 5591,
+  "think_tokens": 3836,
+  "prompt_tokens": 264716,
+  "cache_hit": 238592,
+  "sample_s": 91.9133083820343,
+  "sim_s": 133.25370526313782,
+  "api_errors": 0,
+  "parse_errors": 0,
+  "actions": 19,
+  "forced": 0,
+  "recovered": 0,
+  "native_steps": 179,
+  "notes_in": 2933
+}
