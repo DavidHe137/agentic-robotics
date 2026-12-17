@@ -6,5 +6,6 @@
  "eval_samples": 8,
  "eval_per_job": 8,
  "eval_parallel": 5,
+ "reuse_notes": "notes_run50135754081.json",
  "push": "exp/self-pretrain-log"
 }

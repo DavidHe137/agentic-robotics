@@ -10,13 +10,13 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
-import harness
-import variants as V
-
 CONF = json.loads((Path(__file__).parent / "selfpretrain.json").read_text())
 
 
 def explore(index, n, out):
+    import harness
+    import variants as V
+
     tasks = CONF["tasks"].split(",")[index::n]
     cfg = V.get("T0_explore")
     model = harness.Model()
@@ -34,7 +34,8 @@ def explore(index, n, out):
                 res = {"variant": cfg["name"], "env": env, "success": False, "end_reason": f"crash: {exc!r}"[:300]}
             res["round"] = k
             rows.append(res)
-            notes = res.get("notes") or notes
+            if len(res.get("notes", "")) >= 800:  # a rewrite that collapsed into an action keeps the round before
+                notes = res["notes"]
         return item, notes, rows
 
     out.mkdir(parents=True, exist_ok=True)

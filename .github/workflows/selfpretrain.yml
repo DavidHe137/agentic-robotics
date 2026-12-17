@@ -25,6 +25,7 @@ jobs:
     outputs:
       explore: ${{ steps.plan.outputs.explore }}
       chunks: ${{ steps.plan.outputs.chunks }}
+      reuse: ${{ steps.plan.outputs.reuse }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -33,6 +34,7 @@ jobs:
       - id: plan
         run: |
           C=inkling_harness/selfpretrain.json
+          echo "reuse=$(jq -r '.reuse_notes // ""' $C)" >> "$GITHUB_OUTPUT"
           echo "explore=$(jq -c '[range(.explore_chunks)]' $C)" >> "$GITHUB_OUTPUT"
           export VARIANTS=$(jq -r .eval_variants $C) EPISODES=$(jq -r '.tasks | split(",") | map(. + ":0") | join(",")' $C)
           export SAMPLES=$(jq -r .eval_samples $C) PER_JOB=$(jq -r .eval_per_job $C) TRIALS=1 MAX_PARALLEL=1
@@ -40,6 +42,7 @@ jobs:
 
   explore:
     needs: plan
+    if: needs.plan.outputs.reuse == ''
     runs-on: ubuntu-latest
     timeout-minutes: 240
     strategy:
@@ -64,7 +67,7 @@ jobs:
         run: cd ~/pear && WORK_DIR=~/pearwork bash scripts/install.sh libero
       - run: pip install tinker tinker-cookbook tml-renderers pillow numpy
       - run: sudo fallocate -l 10G /swap2 && sudo chmod 600 /swap2 && sudo mkswap /swap2 && sudo swapon /swap2 && free -g
-      - run: python -u inkling_harness/selfpretrain.py explore ${{ matrix.chunk }} ${{ strategy.job-total }} out 2>&1 | grep -v '^\['
+      - run: python -u inkling_harness/selfpretrain.py explore ${{ matrix.chunk }} ${{ strategy.job-total }} out 2>&1 | { grep -v '^\[' || true; }
       - if: always()
         run: find out -name '*.png' -delete; find out -name sim_log -type d -prune -exec rm -rf {} +
       - if: always()
@@ -75,6 +78,7 @@ jobs:
 
   eval:
     needs: [plan, explore]
+    if: ${{ !cancelled() && needs.plan.result == 'success' && (needs.explore.result == 'success' || needs.explore.result == 'skipped') }}
     runs-on: ubuntu-latest
     timeout-minutes: 300
     strategy:
@@ -87,11 +91,16 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - uses: actions/download-artifact@v4
+      - if: needs.plan.outputs.reuse == ''
+        uses: actions/download-artifact@v4
         with:
           pattern: explore-*
           path: explore
-      - run: python inkling_harness/selfpretrain.py merge explore > inkling_harness/notes.json && jq 'map_values(length)' inkling_harness/notes.json
+      - run: |
+          R="${{ needs.plan.outputs.reuse }}"
+          if [ -n "$R" ]; then cp "inkling_harness/$R" inkling_harness/notes.json; else python inkling_harness/selfpretrain.py merge explore > inkling_harness/notes.json; fi
+          jq 'map_values(length)' inkling_harness/notes.json
+          test "$(jq length inkling_harness/notes.json)" -eq "$(jq -r '.tasks | split(",") | length' inkling_harness/selfpretrain.json)"
       - run: |
           git clone https://github.com/mit-han-lab/pear ~/pear
           git -C ~/pear checkout "$PEAR_COMMIT"
@@ -109,7 +118,7 @@ jobs:
           C=inkling_harness/selfpretrain.json
           export VARIANTS=$(jq -r .eval_variants $C) EPISODES=$(jq -r '.tasks | split(",") | map(. + ":0") | join(",")' $C)
           export SAMPLES=$(jq -r .eval_samples $C) PER_JOB=$(jq -r .eval_per_job $C) TRIALS=1 MAX_PARALLEL=1
-          python -u inkling_harness/sweep.py run ${{ matrix.chunk }} out 2>&1 | grep -v '^\['
+          python -u inkling_harness/sweep.py run ${{ matrix.chunk }} out 2>&1 | { grep -v '^\[' || true; }
       - if: always()
         run: find out -name '*.png' -delete; find out -name sim_log -type d -prune -exec rm -rf {} +
       - if: always()
@@ -134,6 +143,7 @@ jobs:
           git fetch origin "$B" && git worktree add log "origin/$B" || { git worktree add --orphan -b "$B" log; }
           D=log/selfpretrain/$RUN && mkdir -p $D && cp -r all/* $D/
           cat all/explore-*/results.jsonl > $D/explore_results.jsonl || true
+          cp inkling_harness/$(jq -r '.reuse_notes // "none"' inkling_harness/selfpretrain.json) $D/notes_used.json || true
           cat all/eval-*/results.jsonl > $D/eval_results.jsonl || true
           python inkling_harness/selfpretrain.py merge all > $D/notes.json || true
           python inkling_harness/analyze.py $D/eval_results.jsonl $D/explore_results.jsonl --by-suite > $D/summary.md 2>&1 || true
