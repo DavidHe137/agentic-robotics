@@ -1,0 +1,1 @@
+{"suite": "libero_goal", "task_id": 2, "trial_id": 0, "dist": 10, "dz_sign": -1, "seed": 342673051, "sample": 7, "goal_outcome": "stopped", "start": [45.0, -1.4, 25.0], "goal": [49.0, -8.3, 20.0], "final": [49.7, -8.2, 21.6], "d_start": 9.41, "d_final": 1.75, "d_min": 1.27, "success": true, "end": "done", "moves": 8, "gen_tokens": 11535, "wall_s": 115.0}

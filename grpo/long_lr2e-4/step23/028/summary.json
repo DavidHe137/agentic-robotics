@@ -1,0 +1,1 @@
+{"suite": "libero_10", "task_id": 4, "trial_id": 0, "dist": 15, "dz_sign": -1, "seed": 15113954, "sample": 4, "goal_outcome": "reached", "start": [45.7, -1.1, 26.7], "goal": [45.5, 13.2, 22.5], "final": [44.2, 12.6, 21.7], "d_start": 14.91, "d_final": 1.64, "d_min": 1.64, "success": true, "end": "done", "moves": 3, "gen_tokens": 16700, "wall_s": 162.2}
