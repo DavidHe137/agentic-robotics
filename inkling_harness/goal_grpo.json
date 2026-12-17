@@ -16,7 +16,12 @@
  "push": "exp/goal-reach-log",
  "launch": 1,
  "arms": {
-  "long_lr2e-4": {
+  "overfit_lr2e-4": {
+   "goals": 1,
+   "group": 32,
+   "steps": 20,
+   "fixed": true,
+   "eval_every": 0,
    "resume": true
   }
  }

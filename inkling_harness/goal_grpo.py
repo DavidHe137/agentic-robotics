@@ -131,6 +131,8 @@ def main():
     sampler = base = trainer.save_weights_and_get_sampling_client().result()
     log("config.json", {**C, "model": harness.MODEL, "cfg": G.CFG})
     eval_eps = [{**g, "sample": j} for g in goals(EVAL_SCENES, C["eval_goals"], 12345) for j in range(C["eval_samples"])]
+    if C.get("fixed"):
+        eval_eps = [{**g, "sample": j} for g in goals(TRAIN_SCENES, C["goals"], 1000 * C.get("seed", 0)) for j in range(C["group"])]
     if "base" in C["eval_models"] and not first:
         evaluate("base", base, eval_eps, 0)
     for step in range(first, C["steps"]):
@@ -141,7 +143,7 @@ def main():
         if C.get("eval_every") and step and step % C["eval_every"] == 0 and step not in [r.get("at_step") for r in prev]:
             evaluate(f"step{step}", sampler, eval_eps, step)
         t0 = time.time()
-        gs = goals(TRAIN_SCENES, C["goals"], 1000 * C.get("seed", 0) + step)
+        gs = goals(TRAIN_SCENES, C["goals"], 1000 * C.get("seed", 0) + (0 if C.get("fixed") else step))
         eps = [{**g, "sample": j} for g in gs for j in range(C["group"])]
         res = rollouts(sampler, eps, OUT / f"step{step}")
         t1 = time.time()
