@@ -14,16 +14,10 @@
  "eval_every": 10,
  "budget_s": 16500,
  "push": "exp/goal-reach-log",
- "launch": 2,
+ "launch": 3,
  "arms": {
-  "overfit_answer_only": {
-   "goals": 1,
-   "group": 32,
-   "steps": 20,
-   "fixed": true,
-   "eval_every": 0,
-   "resume": true,
-   "answer_only": true
+  "long_lr2e-4": {
+   "resume": true
   }
  }
 }
