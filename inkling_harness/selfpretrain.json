@@ -1,0 +1,10 @@
+{
+ "tasks": "libero_90:0,libero_90:6,libero_90:9,libero_90:13,libero_90:18,libero_90:20,libero_90:22,libero_90:27,libero_90:28,libero_90:30,libero_90:33,libero_90:36,libero_90:39,libero_90:47,libero_90:56,libero_90:61,libero_90:66,libero_90:70,libero_90:74,libero_90:85",
+ "explore_trials": [1, 2],
+ "explore_chunks": 4,
+ "eval_variants": "T1_self_notes",
+ "eval_samples": 8,
+ "eval_per_job": 8,
+ "eval_parallel": 5,
+ "push": "exp/self-pretrain-log"
+}

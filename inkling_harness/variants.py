@@ -158,3 +158,21 @@ add("O5_oracle_extent_abs", "O4_oracle_extent", action_format="abs_json")  # the
 add("O6_oracle_noise2", "O2_oracle_first", oracle_noise=2.0)   # how accurate must localization be? Gaussian noise per coordinate, cm
 add("O7_oracle_noise5", "O2_oracle_first", oracle_noise=5.0)
 add("O8_oracle_names", "L0_control", oracle_objects="names")   # object names only, first observation: separates knowing what from knowing where
+
+# test-time self-pretraining, step 0 (2026-12-17): explore a scene with no task, write notes, use the notes in context
+EXPLORE = ("There is no assigned task in this episode. Explore the scene to learn where things are and how they behave, so "
+           "that later you can do any task in this scene quickly. Set yourself small goals, one at a time, and try them: for "
+           "example, move the tool point onto an object to learn its position, grasp an object and lift it, set it down on "
+           "something, open a drawer or turn a knob. When a goal works or fails, pick a different one; do not repeat a goal "
+           "you already did. Start each reply's answer with a line 'Goal: ...' naming your current goal, then the action. "
+           "The episode ends by itself after a fixed number of motor steps; until then, keep exploring.")
+WRITE_NOTES = ("The exploration is over. Write notes about this scene for yourself. Later you will be put in this same scene "
+               "with a task you do not know yet (objects may be shifted by a few cm), and these notes are all you will "
+               "remember. Write facts you actually observed, not guesses: each object you identified and where it is, as "
+               "tool-point coordinates in cm, taken from where the tool point actually was when the gripper touched, "
+               "reached or held it (say which), the table height and object heights, which grasps worked or failed and "
+               "why (height, opening, approach), how moves showed up in the two cameras, and mistakes to avoid. If you "
+               "already had notes, rewrite them as one complete updated version. Plain text, at most about 600 words, "
+               "no action.")
+add("T0_explore", "L0_control", instruction_override=EXPLORE, write_notes=WRITE_NOTES, done_hint=False, reserve=12000)
+add("T1_self_notes", "L0_control", notes_file="notes.json")   # the notes T0 wrote, first observation only

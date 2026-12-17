@@ -703,6 +703,10 @@ def parse_skill(answer: str, state, calib, depth, version: int = 1, objs=None, r
 # ------------------------------------------------------------------------------------------------------------------
 # model
 # ------------------------------------------------------------------------------------------------------------------
+NOTES_HEAD = ("Notes you wrote yourself earlier, while exploring this same scene with no task (from a different start, "
+              "so objects may sit a few cm away from where the notes say):\n")
+
+
 class ContextFull(RuntimeError):
     pass
 
@@ -833,7 +837,14 @@ def run_episode(cfg: dict[str, Any], env_args: dict[str, Any], out: Path, fake: 
     model = model or (FakeModel() if fake else Model())
     sim = Sim(env_args, out / "sim_log")
     first = sim.call(None)
-    instruction = first["instruction"]
+    task_instruction = first["instruction"]
+    # self-pretraining exploration: the real task is hidden and replaced by an exploration brief
+    instruction = cfg.get("instruction_override") or task_instruction
+    notes = cfg.get("notes_text", "")
+    if cfg.get("notes_file"):
+        key = f"{env_args['suite']}:{env_args['task_id']}"
+        nf = Path(cfg["notes_file"])
+        notes = json.loads((nf if nf.is_absolute() else Path(__file__).parent / nf).read_text()).get(key, "")
     if cfg.get("dump_first"):
         pickle.dump({k: v for k, v in first.items() if k != "images"}, open(out / "first.pkl", "wb"))
     calib = Calib(first["extras"]) if first.get("extras") and "K" in first["extras"] else None
@@ -897,6 +908,8 @@ def run_episode(cfg: dict[str, Any], env_args: dict[str, Any], out: Path, fake: 
                 pos = {}
             if pos:
                 note = head + "; ".join(f"{k}: x={p[0]} y={p[1]} z={p[2]}" + size.get(k, "") for k, p in pos.items()) + ("\n" + note if note else "")
+        if notes and result is first:
+            note = (NOTES_HEAD + notes.strip() + "\n[end of notes]") + ("\n" + note if note else "")
         text, uv = prompts.observation_text(cfg, state, ex, calib, result.get("outcome"), note)
         if cfg.get("drop_line") and calib is not None:
             ex_w2p = (result.get("extras") or {}).get("wrist_world_to_pixel")
@@ -1166,17 +1179,31 @@ def run_episode(cfg: dict[str, Any], env_args: dict[str, Any], out: Path, fake: 
         if history_mode == "full":
             turns.append({"role": "assistant", "content": a_content})
             turns.append({"role": "user", "content": content})
-            if s["prompt_tokens"] + s["gen_tokens"] + 2000 + cfg.get("max_tokens", 8192) > CONTEXT_LIMIT:
+            if s["prompt_tokens"] + s["gen_tokens"] + 2000 + cfg.get("max_tokens", 8192) + cfg.get("reserve", 0) > CONTEXT_LIMIT:
                 end_reason = "context"
                 break
         else:
             turns = [{"role": "user", "content": content}]
 
     sim.close()
+    written = ""
+    if cfg.get("write_notes") and history_mode == "full" and not fake:
+        # the model writes its own document about the scene, with the whole exploration in context
+        msgs = base_msgs + turns + [{"role": "user", "content": [{"type": "text", "text": cfg["write_notes"]}]}]
+        if turns[-1]["role"] == "user":  # the last observation stays; the request goes after it
+            msgs = base_msgs + turns[:-1] + [{"role": "user", "content": turns[-1]["content"] + [{"type": "text", "text": "\n\n" + cfg["write_notes"]}]}]
+        try:
+            s = model.sample(msgs, cfg.get("effort", 0.9), cfg.get("notes_tokens", 6144), cfg.get("temperature", 1.0), log)
+            written = s["text"].strip() or s["thinking"][-3000:]
+            stats["gen_tokens"] += s["gen_tokens"]
+            stats["notes_tokens"] = s["gen_tokens"]
+            (out / "notes.md").write_text(written)
+        except Exception as exc:
+            log(f"notes failed: {exc!r}")
     summary = {
-        "variant": cfg["name"], "env": env_args, "instruction": instruction, "success": success,
+        "variant": cfg["name"], "env": env_args, "instruction": task_instruction, "success": success,
         "end_reason": end_reason, "wall_s": round(time.time() - t_start, 1), **stats,
-        "native_steps": len(sim.history),
+        "native_steps": len(sim.history), "notes_in": len(notes), **({"notes": written} if cfg.get("write_notes") else {}),
     }
     (out / "summary.json").write_text(json.dumps(summary, indent=2))
     log(f"END {summary}")

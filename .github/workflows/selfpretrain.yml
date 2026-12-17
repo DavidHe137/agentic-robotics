@@ -1,0 +1,141 @@
+name: selfpretrain
+
+# step 0 of test-time self-pretraining: explore each LIBERO-90 scene with no task (2 rounds, notes rewritten after each),
+# then run the real tasks with those notes in the first observation. Results and notes are pushed to the log branch.
+on:
+  push:
+    branches: [exp/self-pretrain]
+    paths: [inkling_harness/selfpretrain.json]
+
+permissions:
+  contents: write
+
+env:
+  PEAR_COMMIT: dfcd661046bc4407b98760c41b2fc4356484fbed
+  PEAR_ROOT: /home/runner/pear
+  LIBERO_PYTHON: /home/runner/pearwork/envs/libero/bin/python
+  LIBERO_MESA_DIR: /home/runner/pearwork/envs/mesa
+  LIBERO_CONFIG_PATH: /home/runner/pearwork/envs/libero/etc/libero
+  TINKER_API_KEY: ${{ secrets.TINKER_API_KEY }}
+  RUN: ${{ github.run_id }}
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      explore: ${{ steps.plan.outputs.explore }}
+      chunks: ${{ steps.plan.outputs.chunks }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - id: plan
+        run: |
+          C=inkling_harness/selfpretrain.json
+          echo "explore=$(jq -c '[range(.explore_chunks)]' $C)" >> "$GITHUB_OUTPUT"
+          export VARIANTS=$(jq -r .eval_variants $C) EPISODES=$(jq -r '.tasks | split(",") | map(. + ":0") | join(",")' $C)
+          export SAMPLES=$(jq -r .eval_samples $C) PER_JOB=$(jq -r .eval_per_job $C) TRIALS=1 MAX_PARALLEL=1
+          python inkling_harness/sweep.py plan | grep chunks >> "$GITHUB_OUTPUT"
+
+  explore:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    strategy:
+      fail-fast: false
+      matrix:
+        chunk: ${{ fromJSON(needs.plan.outputs.explore) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: |
+          git clone https://github.com/mit-han-lab/pear ~/pear
+          git -C ~/pear checkout "$PEAR_COMMIT"
+          cp inkling_harness/harness_env.py ~/pear/pear/envs/libero/
+      - id: cache
+        uses: actions/cache@v4
+        with:
+          path: ~/pearwork
+          key: pearwork-${{ env.PEAR_COMMIT }}-v1
+      - if: steps.cache.outputs.cache-hit != 'true'
+        run: cd ~/pear && WORK_DIR=~/pearwork bash scripts/install.sh libero
+      - run: pip install tinker tinker-cookbook tml-renderers pillow numpy
+      - run: sudo fallocate -l 10G /swap2 && sudo chmod 600 /swap2 && sudo mkswap /swap2 && sudo swapon /swap2 && free -g
+      - run: python -u inkling_harness/selfpretrain.py explore ${{ matrix.chunk }} ${{ strategy.job-total }} out 2>&1 | grep -v '^\['
+      - if: always()
+        run: find out -name '*.png' -delete; find out -name sim_log -type d -prune -exec rm -rf {} +
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: explore-${{ matrix.chunk }}
+          path: out
+
+  eval:
+    needs: [plan, explore]
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix:
+        chunk: ${{ fromJSON(needs.plan.outputs.chunks) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: explore-*
+          path: explore
+      - run: python inkling_harness/selfpretrain.py merge explore > inkling_harness/notes.json && jq 'map_values(length)' inkling_harness/notes.json
+      - run: |
+          git clone https://github.com/mit-han-lab/pear ~/pear
+          git -C ~/pear checkout "$PEAR_COMMIT"
+          cp inkling_harness/harness_env.py ~/pear/pear/envs/libero/
+      - id: cache
+        uses: actions/cache@v4
+        with:
+          path: ~/pearwork
+          key: pearwork-${{ env.PEAR_COMMIT }}-v1
+      - if: steps.cache.outputs.cache-hit != 'true'
+        run: cd ~/pear && WORK_DIR=~/pearwork bash scripts/install.sh libero
+      - run: pip install tinker tinker-cookbook tml-renderers pillow numpy
+      - run: sudo fallocate -l 10G /swap2 && sudo chmod 600 /swap2 && sudo mkswap /swap2 && sudo swapon /swap2 && free -g
+      - run: |
+          C=inkling_harness/selfpretrain.json
+          export VARIANTS=$(jq -r .eval_variants $C) EPISODES=$(jq -r '.tasks | split(",") | map(. + ":0") | join(",")' $C)
+          export SAMPLES=$(jq -r .eval_samples $C) PER_JOB=$(jq -r .eval_per_job $C) TRIALS=1 MAX_PARALLEL=1
+          python -u inkling_harness/sweep.py run ${{ matrix.chunk }} out 2>&1 | grep -v '^\['
+      - if: always()
+        run: find out -name '*.png' -delete; find out -name sim_log -type d -prune -exec rm -rf {} +
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: eval-${{ matrix.chunk }}
+          path: out
+
+  log:
+    needs: eval
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: all
+      - run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          B=$(jq -r .push inkling_harness/selfpretrain.json)
+          git fetch origin "$B" && git worktree add log "origin/$B" || { git worktree add --orphan -b "$B" log; }
+          D=log/selfpretrain/$RUN && mkdir -p $D && cp -r all/* $D/
+          cat all/explore-*/results.jsonl > $D/explore_results.jsonl || true
+          cat all/eval-*/results.jsonl > $D/eval_results.jsonl || true
+          python inkling_harness/selfpretrain.py merge all > $D/notes.json || true
+          python inkling_harness/analyze.py $D/eval_results.jsonl $D/explore_results.jsonl --by-suite > $D/summary.md 2>&1 || true
+          cd log && git add -A . && git commit -qm "selfpretrain $RUN" || true
+          for i in 1 2 3 4 5; do git push -q origin HEAD:$B && break; git pull -q --rebase origin $B; sleep 5; done
