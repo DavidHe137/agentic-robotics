@@ -96,17 +96,17 @@ def log(name, row):
     with open(OUT / name, "a") as f:
         f.write(json.dumps(row) + "\n")
     print(json.dumps(row), flush=True)
-    if C.get("push"):
+    if C.get("push") and name != "episodes.jsonl" and name != "eval.jsonl":
         os.system(f"cd {OUT} && git add *.json *.jsonl && git commit -qm 'goal grpo progress' && "
                   f"(git push -q origin HEAD:{C['push']} || (git pull -q --rebase origin {C['push']} && git push -q origin HEAD:{C['push']}))")
 
 
-def evaluate(name, smp, eps):
+def evaluate(name, smp, eps, step=None):
     res = rollouts(smp, eps, OUT / f"eval_{name}")
     for s, _ in res:
         log("eval.jsonl", {"model": name, **s})
     ok = [s for s, _ in res if "d_final" in s]
-    log("steps.jsonl", {"eval": name, "n": len(ok), "success": sum(s["success"] for s in ok),
+    log("steps.jsonl", {"eval": name, "at_step": step, "n": len(ok), "success": sum(s["success"] for s in ok),
                         "mean_reward": sum(map(reward, ok)) / max(1, len(ok)),
                         "mean_d_final": sum(s["d_final"] for s in ok) / max(1, len(ok)),
                         "gen_tokens": sum(s.get("gen_tokens", 0) for s in ok)})
@@ -115,19 +115,37 @@ def evaluate(name, smp, eps):
 def main():
     since = dt.datetime.now(dt.timezone.utc).replace(hour=0, minute=0, second=0, microsecond=0)
     service = tinker.ServiceClient()
-    trainer = service.create_lora_training_client(base_model=harness.MODEL, rank=C["rank"]).result()
+    t_start, first = time.time(), 0
+    prev = [json.loads(l) for l in open(OUT / "steps.jsonl")] if C.get("resume") and (OUT / "steps.jsonl").exists() else []
+    states = [r for r in prev if "state" in r]
+    if any("done" in r for r in prev):
+        return
+    if states:
+        first = states[-1]["next_step"]
+        make = getattr(service, "create_training_client_from_state_with_optimizer", None) or service.create_training_client_from_state
+        trainer = make(states[-1]["state"])
+        trainer = trainer.result() if hasattr(trainer, "result") else trainer
+        log("steps.jsonl", {"resumed": states[-1]["state"], "from_step": first})
+    else:
+        trainer = service.create_lora_training_client(base_model=harness.MODEL, rank=C["rank"]).result()
     sampler = base = trainer.save_weights_and_get_sampling_client().result()
     log("config.json", {**C, "model": harness.MODEL, "cfg": G.CFG})
     eval_eps = [{**g, "sample": j} for g in goals(EVAL_SCENES, C["eval_goals"], 12345) for j in range(C["eval_samples"])]
-    if "base" in C["eval_models"]:
-        evaluate("base", base, eval_eps)
-    for step in range(C["steps"]):
+    if "base" in C["eval_models"] and not first:
+        evaluate("base", base, eval_eps, 0)
+    for step in range(first, C["steps"]):
+        if time.time() - t_start > C.get("budget_s", 10 ** 9):
+            log("steps.jsonl", {"state": trainer.save_state(name=f"step{step}").result().path, "next_step": step})
+            service.close("success")
+            return
+        if C.get("eval_every") and step and step % C["eval_every"] == 0 and step not in [r.get("at_step") for r in prev]:
+            evaluate(f"step{step}", sampler, eval_eps, step)
         t0 = time.time()
         gs = goals(TRAIN_SCENES, C["goals"], 1000 * C.get("seed", 0) + step)
         eps = [{**g, "sample": j} for g in gs for j in range(C["group"])]
         res = rollouts(sampler, eps, OUT / f"step{step}")
         t1 = time.time()
-        data, spread, means = [], [], []
+        data, spread, means, mixed = [], [], [], 0
         for i in range(len(gs)):
             grp = [(s, t) for s, t in res[i * C["group"]:(i + 1) * C["group"]] if reward(s) is not None and t]
             r = [reward(s) for s, _ in grp]
@@ -136,6 +154,7 @@ def main():
             b = sum(r) / len(r)
             means.append(b)
             spread.append(max(r) - min(r))
+            mixed += 0 < sum(s["success"] for s, _ in grp) < len(grp)
             if spread[-1] < 0.01:
                 continue
             for (s, turns), ri in zip(grp, r):
@@ -150,7 +169,7 @@ def main():
         ok = [s for s, _ in res if "d_final" in s]
         b = billing(since)
         log("steps.jsonl", {"step": step, "mean_reward": sum(means) / max(1, len(means)), "group_means": means,
-                            "group_spread": spread, "success": sum(s["success"] for s in ok), "n": len(ok),
+                            "group_spread": spread, "mixed_groups": mixed, "groups": len(means), "success": sum(s["success"] for s in ok), "n": len(ok),
                             "mean_d_final": sum(s["d_final"] for s in ok) / max(1, len(ok)), "datums": len(data),
                             "train_tokens": sum(d.model_input.length for d in data),
                             "gen_tokens": sum(s.get("gen_tokens", 0) for s in ok), "rollout_s": round(t1 - t0),
@@ -161,7 +180,7 @@ def main():
     if C["steps"]:
         log("steps.jsonl", {"checkpoint": trainer.save_weights_for_sampler(name="final", ttl_seconds=7 * 86400).result().path})
         if "trained" in C["eval_models"]:
-            evaluate("trained", sampler, eval_eps)
+            evaluate("trained", sampler, eval_eps, C["steps"])
     log("steps.jsonl", {"done": True, "billing": billing(since)})
     service.close("success")
 

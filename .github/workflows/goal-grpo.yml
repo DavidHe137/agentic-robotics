@@ -57,12 +57,15 @@ jobs:
           git config --global user.name "github-actions[bot]"
           git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git fetch origin exp/goal-reach-log && git worktree add log origin/exp/goal-reach-log
-          mkdir -p log/grpo/${{ github.run_id }}_${{ matrix.arm }}
+          DIR=log/grpo/${{ github.run_id }}_${{ matrix.arm }}
+          if [ "$(jq -r ".arms[\"$NAME\"].resume // false" inkling_harness/goal_grpo.json)" = true ]; then DIR=log/grpo/$NAME; fi
+          mkdir -p $DIR
+          echo "DIR=$DIR" >> "$GITHUB_ENV"
       - run: echo "ARM=$(jq -c ".arms[\"$NAME\"]" inkling_harness/goal_grpo.json)" >> "$GITHUB_ENV"
-      - run: python -u inkling_harness/goal_grpo.py log/grpo/${{ github.run_id }}_${{ matrix.arm }} 2>&1 | grep -v '^\[' | tee log/grpo/${{ github.run_id }}_${{ matrix.arm }}/stdout.txt
+      - run: python -u inkling_harness/goal_grpo.py $DIR 2>&1 | grep -v '^\[' | tee -a $DIR/stdout_${{ github.run_id }}.txt
       - if: always()
         run: |
-          cd log/grpo/${{ github.run_id }}_${{ matrix.arm }}
+          cd $DIR
           find . -name sim_log -type d -prune -exec rm -rf {} +
           git add -A . && git commit -qm "goal grpo ${{ github.run_id }} transcripts" || true
           for i in 1 2 3 4 5; do git push -q origin HEAD:exp/goal-reach-log && break; git pull -q --rebase origin exp/goal-reach-log; sleep 5; done
