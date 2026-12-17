@@ -72,8 +72,21 @@ def to_data(turns, adv):
     tr = [Transition(ob=p, ac=TokensWithLogprobs(list(s.tokens), list(s.logprobs)), reward=0.0, episode_done=False)
           for p, s in turns]
     data = trajectory_to_data(Trajectory(tr, tinker.ModelInput.empty()), adv, include_provenance=False)
+    if C.get("answer_only"):
+        keep = [x for _, s in turns for x in answer_mask(list(s.tokens))]
+        for d in data:
+            a = d.loss_fn_inputs["advantages"].to_numpy()
+            idx = [i for i, m in enumerate(d.loss_fn_inputs["mask"].to_numpy()) if m > 0]
+            a[idx] = a[idx] * keep[:len(idx)]
+            keep = keep[len(idx):]
+            d.loss_fn_inputs["advantages"] = tinker.TensorData.from_numpy(a)
     return [tinker.Datum(model_input=d.model_input, loss_fn_inputs={k: v for k, v in d.loss_fn_inputs.items() if k != "mask"})
             for d in data]
+
+
+def answer_mask(tokens):
+    k = max([i for i, t in enumerate(tokens) if t == 200004], default=-1)
+    return [float(i > k) for i in range(len(tokens))]
 
 
 def billing(since):
