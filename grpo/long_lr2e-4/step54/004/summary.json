@@ -1,0 +1,1 @@
+{"suite": "libero_spatial", "task_id": 1, "trial_id": 0, "dist": 15, "dz_sign": 1, "seed": 955455307, "sample": 4, "goal_outcome": "reached", "start": [45.1, 0.5, 27.3], "goal": [57.3, 7.7, 32.6], "final": [58.4, 6.5, 31.1], "d_start": 15.13, "d_final": 2.21, "d_min": 1.88, "success": false, "end": "done", "moves": 9, "gen_tokens": 30003, "wall_s": 278.9}
