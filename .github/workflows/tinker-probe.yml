@@ -20,13 +20,15 @@ jobs:
           service = tinker.ServiceClient()
           rest = service.create_rest_client()
           runs = rest.list_training_runs().result()
-          print("training runs:", str(runs)[:3000])
+          for r in sorted(runs.training_runs, key=lambda r: r.last_request_time):
+              print("RUN", r.training_run_id[:8], r.lora_rank, r.last_request_time.isoformat()[:19], r.last_checkpoint is not None)
           try:
-              print("sessions:", str(rest.list_sessions().result())[:1500])
+              print("sessions:", len(rest.list_sessions().result().sessions))
           except Exception as exc:
               print("sessions failed", exc)
           t = time.time()
           fut = service.create_lora_training_client_async(base_model="thinkingmachines/Inkling-2-Mini:peft:65536:free", rank=8)
+          print('now', time.strftime('%H:%M:%S', time.gmtime()))
           try:
               import asyncio
               tc = asyncio.run(asyncio.wait_for(fut, 300))
