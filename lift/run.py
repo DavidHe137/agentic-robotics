@@ -23,7 +23,7 @@ C = {
     "eval_seeds": "0:50", "sft_seeds": "1000:1100", "sft_steps": 0, "sft_batch": 32, "sft_lr": 2e-4,
     "rl_seeds": "2000:2100", "rl_steps": 0, "group": 8, "groups": 4, "lr": 4e-5, "rank": 32,
     "load": "", "eval_every": 0, "push": "", "noise_frac": 0.0, "noise_cm": 4.0, "noise_turns": 1,
-    "dagger_seeds": "", "dagger_rounds": 0, "dagger_steps": 20, "dagger_frac": 0.5,
+    "dagger_seeds": "", "dagger_rounds": 0, "dagger_steps": 20, "dagger_frac": 0.5, "rationale": 0,
 }
 C.update({k: type(C[k])(v) for k, v in (a.split("=", 1) for a in sys.argv[2:])})
 OUT = Path(sys.argv[1])
@@ -34,6 +34,7 @@ Axes: +x points toward the front camera (down in the front image), +y points to 
 Reply with one JSON action on the last line: {"dx": cm, "dy": cm, "dz": cm, "gripper": "open" or "close"}. The arm moves by (dx, dy, dz), then sets the gripper.
 The episode ends when the task is done, or after %d actions."""
 LOCK = threading.Lock()
+RATIONALE_SAMPLER = []
 TOK = tokenizer_utils.get_tokenizer("thinkingmachines/Inkling-2-Mini")
 RENDERER = renderers.get_renderer("tml_v0", TOK)
 JSON_RE = re.compile(r"\{[^{}]*\}")
@@ -62,9 +63,35 @@ def parse(text):
     return None
 
 
-def expert_tokens(a):
+def expert_tokens(a, thinking=""):
     text = json.dumps(a)
-    return [200001, 200008, 200010, 200001, 200004] + TOK.encode(text, add_special_tokens=False) + [200010, END]
+    return [200001, 200008] + TOK.encode(thinking, add_special_tokens=False) + [200010, 200001, 200004] + \
+        TOK.encode(text, add_special_tokens=False) + [200010, END]
+
+
+RATIONALE = """You are writing training data for a robot policy. Below is what the policy sees this turn, then privileged simulator facts the policy cannot see, then the correct action.
+Privileged facts: %s
+Correct action: %s
+Write the policy's short reasoning (1-3 sentences) that leads to this action. Use only what can be seen in the two images and the tool point line; describe positions as they appear in the images, never quote the privileged numbers or mention that you were told anything. Reply with the reasoning only."""
+
+
+def rationale(sampler, o, priv, a):
+    m = obs_msg(o, 1)
+    msgs = [{"role": "system", "content": "Answer directly."},
+            {"role": "user", "content": m["content"] + [{"type": "text", "text": RATIONALE % (priv, json.dumps(a))}]}]
+    prompt = RENDERER.build_generation_prompt(msgs, effort=0.1)
+    for attempt in range(6):
+        try:
+            res = sampler.sample(prompt, 1, tinker.SamplingParams(max_tokens=1024, temperature=1.0,
+                                                                stop=RENDERER.get_stop_sequences())).result()
+            msg, _ = RENDERER.parse_response(list(res.sequences[0].tokens))
+            c = msg["content"]
+            text = c if isinstance(c, str) else "".join(x.get("text", "") for x in c if x.get("type") == "text")
+            return " ".join(text.split())[:800]
+        except Exception as exc:
+            print("rationale error", repr(exc)[:200], flush=True)
+            time.sleep(2 ** attempt)
+    return ""
 
 
 def episode(sampler, seed, expert=False, label=False):
@@ -120,7 +147,7 @@ def episode(sampler, seed, expert=False, label=False):
             a = parse(text) or parse(thinking[-400:])
         if label:
             with LOCK:
-                labels.append(env.expert())
+                labels.append((env.expert(), env.privileged(), o))
         st["gen_tokens"] += len(toks)
         st["prompt_tokens"] += prompt.length
         turns.append((prompt, toks) + ((lps,) if lps else ()))
@@ -148,7 +175,7 @@ def run(sampler, seed_list, tag, expert=False, write=True, label=False):
         res = list(ex.map(lambda s: episode(sampler, s, expert, label), seed_list))
     if write:
         for st, _, lg in res:
-            out(f"{tag}.jsonl", {**st, "log": lg})
+            out(f"{tag}.jsonl", {**st, "labels": [l[0] for l in st["labels"]], "log": lg})
     return res
 
 
@@ -246,8 +273,15 @@ def dagger(trainer, data):
     for i in range(C["dagger_rounds"]):
         sampler = trainer.save_weights_and_get_sampling_client().result()
         res = run(sampler, ds[i * per:(i + 1) * per], f"dagger{i}", label=True)
-        new = [d for st, turns, _ in res for t, lab in zip(turns, st["labels"])
-               for d in to_data([(t[0], expert_tokens(lab))], 1.0, sft=True)]
+        items = [(t, lab) for st, turns, _ in res for t, lab in zip(turns, st["labels"])]
+        why = [""] * len(items)
+        if C["rationale"]:
+            base = RATIONALE_SAMPLER[0]
+            with cf.ThreadPoolExecutor(32) as ex:
+                why = list(ex.map(lambda it: rationale(base, it[1][2], it[1][1], it[1][0]), items))
+            for (t, lab), w in list(zip(items, why))[:20]:
+                out(f"rationales{i}.jsonl", {"priv": lab[1], "action": lab[0], "why": w})
+        new = [d for (t, lab), w in zip(items, why) for d in to_data([(t[0], expert_tokens(lab[0], w))], 1.0, sft=True)]
         agg += new
         out("summary.jsonl", {"dagger_round": i, "rollouts": len(res), "rollout_success": sum(s["success"] for s, _, _ in res),
                               "new_datums": len(new), "agg_datums": len(agg), "tokens": sum(d.model_input.length for d in new)}, echo=True)
@@ -269,6 +303,8 @@ def main():
         out("summary.jsonl", {"billing_usd_today": billing(since)}, echo=True)
         service.close("success")
         return
+    if C["rationale"]:
+        RATIONALE_SAMPLER.append(service.create_sampling_client(base_model=C["model"]).result())
     trainer = (service.create_training_client_from_state(C["load"]) if C["load"] else
                service.create_lora_training_client(base_model=C["model"], rank=C["rank"])).result()
     if C["sft_steps"] or C["dagger_rounds"]:

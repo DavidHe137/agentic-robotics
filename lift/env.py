@@ -140,6 +140,18 @@ class Lift:
             return d(p + np.array([err[0], err[1], -0.02 if np.linalg.norm(err) < 0.008 else 0.0]), "close")
         return d(p, "open")
 
+    def privileged(self):
+        """True object positions relative to the tool point (cm), for writing rationales only; never shown to the policy."""
+        o, p = self.obs, self.obs["robot0_eef_pos"]
+        rel = lambda v: "dx=%.1f dy=%.1f dz=%.1f" % tuple((np.asarray(v) - p) * 100)
+        keys = {"Lift": ["cube_pos"], "Stack": ["cubeA_pos", "cubeB_pos"], "PickPlaceCan": ["Can_pos"],
+                "NutAssemblySquare": ["SquareNut_pos"]}[TASK]
+        out = [f"{k[:-4]} is at {rel(o[k])} cm from the tool point" for k in keys]
+        if TASK == "PickPlaceCan":
+            out.append(f"target compartment is at {rel(self.env.target_bin_placements[self.env.object_id])} cm")
+        out.append("the object is held" if self.held() else "the object is not held")
+        return "; ".join(out) + "."
+
     def expert(self):
         if TASK == "NutAssemblySquare":
             return self.nut_expert()
