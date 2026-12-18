@@ -8,3 +8,4 @@
 {"step": 7, "success": [0.25, 0.125], "mean_success": 0.1875, "mixed_groups": 2, "datums": 16, "train_tokens": 564861, "gen_tokens": 48585, "prompt_tokens": 10855743, "max_seq": 41321, "context_ends": 0, "rollout_s": 1320, "train_s": 63, "loss": [-1001.25, 890.0, 778.75, 890.0], "billing": {"thinkingmachines/Inkling-2-Mini:peft:65536:free/sampling_prefill": [31788996, 0.0], "thinkingmachines/Inkling-2-Mini:peft:65536:free/sampling_sample": [4038906, 0.0], "None/storage": [90.816419644, 0.0], "thinkingmachines/Inkling-2-Mini:peft:65536:free/checkpoint": [11, 0.0], "thinkingmachines/Inkling-2-Mini:peft:65536:free/training": [6016787, 0.0]}}
 {"checkpoint": "tinker://a74122d9-597c-5dae-8bf3-6d31d1428fd0:train:0/sampler_weights/final"}
 {"eval": "base", "success": 2, "n": 10, "gen_tokens": 31061}
+{"eval": "trained", "success": 1, "n": 10, "gen_tokens": 29814}
