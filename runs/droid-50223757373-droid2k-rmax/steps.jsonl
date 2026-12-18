@@ -2,3 +2,4 @@
 {"setup_retry": 1, "error": "TimeoutError: "}
 {"setup_retry": 2, "error": "TimeoutError: "}
 {"setup_retry": 3, "error": "TimeoutError: "}
+{"setup_retry": 4, "error": "TimeoutError: "}
