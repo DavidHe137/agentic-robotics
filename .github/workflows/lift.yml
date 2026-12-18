@@ -44,7 +44,9 @@ jobs:
           git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git fetch origin exp/lift-log && git worktree add log origin/exp/lift-log || git worktree add --orphan -b exp/lift-log log
           mkdir -p log/runs/${{ github.run_id }}-${{ matrix.job.name }}
-      - run: cd lift && timeout 330m python -u ${{ matrix.job.script || 'run.py' }} ../log/runs/${{ github.run_id }}-${{ matrix.job.name }} push=exp/lift-log ${{ matrix.job.args }} 2>&1 | grep -vE 'robosuite (WARNING|INFO)'
+      - run: set -o pipefail; (while sleep 60; do free -m | awk 'NR==2{print "MEM used", $3, "avail", $7}'; done) & cd lift && timeout 330m python -u ${{ matrix.job.script || 'run.py' }} ../log/runs/${{ github.run_id }}-${{ matrix.job.name }} push=exp/lift-log ${{ matrix.job.args }} 2>&1 | grep -vE 'robosuite (WARNING|INFO)'
+      - if: always()
+        run: sudo dmesg | grep -iE 'killed|oom' | tail -5 || true
       - if: always()
         run: |
           cd log/runs/${{ github.run_id }}-${{ matrix.job.name }}

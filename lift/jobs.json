@@ -1,4 +1,4 @@
 [
-  {"name": "lift-img512", "task": "Lift", "img": 512, "args": "sft_seeds=1000:2000 sft_steps=120 eval_every=60 noise_frac=0.5 eval_seeds=200:400"},
-  {"name": "bread-more80", "task": "PickPlaceBread", "args": "load=tinker://2616df75-7180-5880-9ae4-85fa6697dddc:train:0/weights/sft sft_seeds=1000:2000 sft_steps=80 eval_every=40 noise_frac=0.5 noise_turns=3 max_actions=12 eval_seeds=0:100"}
+  {"name": "stack-dart", "task": "Stack", "args": "sft_seeds=1000:2000 sft_steps=120 eval_every=40 noise_frac=0.5 noise_turns=3 max_actions=12"},
+  {"name": "nut-dart", "task": "NutAssemblySquare", "args": "sft_seeds=1000:2000 sft_steps=120 eval_every=40 noise_frac=0.5 noise_turns=3 max_actions=16"}
 ]
