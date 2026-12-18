@@ -1,4 +1,4 @@
 [
-  {"name": "nut-base", "task": "NutAssemblySquare", "args": "eval_seeds=0:50 max_actions=16"},
-  {"name": "nut-dart", "task": "NutAssemblySquare", "args": "sft_seeds=1000:2000 sft_steps=120 eval_every=40 noise_frac=0.5 noise_turns=3 max_actions=16"}
+  {"name": "milk-dart", "task": "PickPlaceMilk", "args": "sft_seeds=1000:2000 sft_steps=120 eval_every=40 noise_frac=0.5 noise_turns=3 max_actions=12"},
+  {"name": "bread-dart", "task": "PickPlaceBread", "args": "sft_seeds=1000:2000 sft_steps=120 eval_every=40 noise_frac=0.5 noise_turns=3 max_actions=12"}
 ]

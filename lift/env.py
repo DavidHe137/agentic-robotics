@@ -18,8 +18,14 @@ INSTRUCTIONS = {
     "Stack": "pick up the red cube and stack it on top of the green cube",
     "PickPlaceCan": "pick up the red can and place it in the front-right compartment of the right bin (the one nearest the front camera, with a gray can picture in it)",
     "NutAssemblySquare": "pick up the square nut by its handle and put it onto the square peg",
+    "PickPlaceMilk": "pick up the milk carton and place it in the back-left compartment of the right bin (with a gray milk carton picture in it)",
+    "PickPlaceBread": "pick up the bread and place it in the front-left compartment of the right bin (the one nearest the front camera on the left, with a gray bread picture in it)",
+    "PickPlaceCereal": "pick up the cereal box and place it in the back-right compartment of the right bin (with a gray cereal box picture in it)",
 }
-YAW = TASK in ("NutAssemblySquare",)
+PP = TASK.startswith("PickPlace")
+YAW = TASK in ("NutAssemblySquare", "PickPlaceCereal")
+GRASP_YAW = float(os.environ.get("GRASP_YAW", 90))
+SLOW = TASK in ("PickPlaceMilk", "PickPlaceCereal")
 
 
 class Lift:
@@ -49,7 +55,7 @@ class Lift:
 
     def _act(self, target):
         a = np.zeros(7)
-        a[:3] = np.clip((target - self.obs["robot0_eef_pos"]) / 0.05, -1, 1)
+        a[:3] = np.clip((target - self.obs["robot0_eef_pos"]) / 0.05, -1, 1) * (0.4 if self.grip > 0 and SLOW else 1.0)
         if YAW:
             err = T.quat_multiply(self.quat, T.quat_inverse(self.obs["robot0_eef_quat"]))
             a[3:6] = np.clip(T.quat2axisangle(err) / 0.5, -1, 1)
@@ -103,7 +109,8 @@ class Lift:
 
     def held(self):
         e = self.env
-        obj = {"Lift": lambda: e.cube, "Stack": lambda: e.cubeA, "PickPlaceCan": lambda: e.objects[e.object_id],
+        obj = {"Lift": lambda: e.cube, "Stack": lambda: e.cubeA, "PickPlaceCan": lambda: e.objects[e.object_id], "PickPlaceMilk": lambda: e.objects[e.object_id],
+               "PickPlaceBread": lambda: e.objects[e.object_id], "PickPlaceCereal": lambda: e.objects[e.object_id],
                "NutAssemblySquare": lambda: [g for g in e.nuts[e.nut_id].contact_geoms]}[TASK]()
         return e._check_grasp(gripper=e.robots[0].gripper, object_geoms=obj)
 
@@ -145,25 +152,32 @@ class Lift:
             return self.nut_expert()
         o, e = self.obs, self.env
         p = o["robot0_eef_pos"]
-        d = lambda t, g: {**{k: round(float(v) * 100, 1) for k, v in zip(("dx", "dy", "dz"), t - p)}, "gripper": g}
-        c = {"Lift": "cube_pos", "Stack": "cubeA_pos", "PickPlaceCan": "Can_pos"}[TASK]
-        c = o[c]
+        d = lambda t, g, dyaw=None: {**{k: round(float(v) * 100, 1) for k, v in zip(("dx", "dy", "dz"), t - p)}, "gripper": g,
+                                     **({"dyaw": round(float(dyaw or 0.0), 1)} if YAW else {})}
+        name = {"Lift": "cube", "Stack": "cubeA"}.get(TASK, TASK[len("PickPlace"):])
+        c = o[name + "_pos"]
+        hh = e.objects[e.object_id].get_bounding_box_half_size()[2] if TASK in ("PickPlaceMilk", "PickPlaceCereal") else 0.0
+        above, gz = max(0.08, hh + 0.05), max(0.0, hh - 0.04)
         if self.grip > 0 and not self.held():
             return d(p + np.array([0, 0, 0.06]), "open")
         if TASK == "Stack":
             goal, drop = o["cubeB_pos"], 0.025 + 0.02 + 0.006
-        elif TASK == "PickPlaceCan":
-            goal, drop = np.array(e.target_bin_placements[e.object_id]), 0.09
+        elif PP:
+            goal, drop = np.array(e.target_bin_placements[e.object_id]), max(0.09, hh + 0.03)
         if self.grip < 0 and TASK != "Lift" and np.linalg.norm((goal - c)[:2]) < 0.03 and c[2] < goal[2] + drop:
             return d(p + np.array([0, 0, 0.10]), "open")
         if self.grip < 0:
-            if np.linalg.norm((c - p)[:2]) > 0.01 or p[2] - c[2] > 0.10:
-                return d(c + np.array([0, 0, 0.08]), "open")
-            return d(c, "close")
+            dyaw = 0.0
+            if YAW:
+                oy = np.degrees(T.mat2euler(T.quat2mat(o[name + "_quat"]))[2])
+                dyaw = (oy + GRASP_YAW - np.degrees(self.yaw()) + 90) % 180 - 90
+            if abs(dyaw) > 4 or np.linalg.norm((c - p)[:2]) > 0.01 or p[2] - c[2] > above + 0.02:
+                return d(c + np.array([0, 0, above]), "open", dyaw)
+            return d(c + np.array([0, 0, gz]), "close")
         if TASK == "Lift":
             return d(p + np.array([0, 0, 0.15]), "close")
         if np.linalg.norm((goal - c)[:2]) > 0.01:
-            hover = max(p[2], goal[2] + drop + 0.06)
+            hover = max(p[2], goal[2] + drop + (0.10 if SLOW else 0.06))
             if p[2] < goal[2] + drop + 0.04:
                 return d(np.array([p[0], p[1], hover]), "close")
             return d(np.array([p[0] + goal[0] - c[0], p[1] + goal[1] - c[1], hover]), "close")
