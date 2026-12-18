@@ -1,1 +1,5 @@
-[{"name": "debug-ckpt", "script": "debug.py", "args": ""}]
+[
+  {"name": "clean400", "args": "sft_seeds=1000:1400 sft_steps=60 eval_every=20"},
+  {"name": "dart400", "args": "sft_seeds=1000:1400 sft_steps=60 eval_every=20 noise_frac=0.5"},
+  {"name": "dart1000", "args": "sft_seeds=1000:2000 sft_steps=120 eval_every=40 noise_frac=0.5"}
+]

@@ -22,7 +22,7 @@ C = {
     "effort": 0.5, "temperature": 1.0, "max_tokens": 8192, "max_actions": 8, "parallel": 16,
     "eval_seeds": "0:50", "sft_seeds": "1000:1100", "sft_steps": 0, "sft_batch": 32, "sft_lr": 2e-4,
     "rl_seeds": "2000:2100", "rl_steps": 0, "group": 8, "groups": 4, "lr": 4e-5, "rank": 32,
-    "load": "", "eval_every": 0, "push": "",
+    "load": "", "eval_every": 0, "push": "", "noise_frac": 0.0, "noise_cm": 4.0,
 }
 C.update({k: type(C[k])(v) for k, v in (a.split("=", 1) for a in sys.argv[2:])})
 OUT = Path(sys.argv[1])
@@ -71,7 +71,9 @@ def episode(sampler, seed, expert=False):
         env = Lift()
         o = env.reset(seed)
     msgs = [{"role": "system", "content": SYSTEM % C["max_actions"]}, obs_msg(o, 1)]
-    turns, log = [], []
+    turns, log, noisy = [], [], []
+    rng = random.Random(seed)
+    noise = expert and rng.random() < C["noise_frac"]
     st = {"seed": seed, "success": False, "actions": 0, "gen_tokens": 0, "prompt_tokens": 0, "cache_hit": 0, "parse_fail": 0,
           "sample_s": 0.0}
     for k in range(C["max_actions"]):
@@ -84,6 +86,9 @@ def episode(sampler, seed, expert=False):
         if expert:
             with LOCK:
                 a = env.expert()
+            if noise and k == 0:
+                a = {**a, "dx": round(a["dx"] + rng.gauss(0, C["noise_cm"]), 1), "dy": round(a["dy"] + rng.gauss(0, C["noise_cm"]), 1)}
+            noisy.append(noise and k == 0)
             toks, lps, text, thinking = expert_tokens(a), None, json.dumps(a), ""
         else:
             t0 = time.time()
@@ -124,6 +129,7 @@ def episode(sampler, seed, expert=False):
     with LOCK:
         env.env.close()
     st["final"] = o["state"]
+    st["noisy"] = noisy
     return st, turns, log
 
 
@@ -159,6 +165,16 @@ def to_data(turns, adv, sft=False):
                                                                          "weights": d.loss_fn_inputs["mask"]}) for d in data]
     return [tinker.Datum(model_input=d.model_input, loss_fn_inputs={k: v for k, v in d.loss_fn_inputs.items() if k != "mask"})
             for d in data]
+
+
+def mask_noisy(d, turns, noisy):
+    w = d.loss_fn_inputs["weights"].tolist()
+    for t, z in zip(turns, noisy):
+        if z:
+            a = t[0].length - 1
+            assert all(x == 1.0 for x in w[a:a + len(t[1])])
+            w[a:a + len(t[1])] = [0.0] * len(t[1])
+    return tinker.Datum(model_input=d.model_input, loss_fn_inputs={"target_tokens": d.loss_fn_inputs["target_tokens"], "weights": w})
 
 
 def billing(since):
@@ -213,8 +229,9 @@ def main():
         out("summary.jsonl", {"trainer_ready_s": round(time.time() - T0)}, echo=True)
         push()
         demos = run(None, seeds(C["sft_seeds"]), "sft_demos", expert=True, write=False)
-        data = [d for st, turns, _ in demos if st["success"] for d in to_data(turns, 1.0, sft=True)]
+        data = [mask_noisy(d, turns, st["noisy"]) for st, turns, _ in demos if st["success"] for d in to_data(turns, 1.0, sft=True)]
         out("summary.jsonl", {"sft_demos": len(demos), "demo_success": sum(s["success"] for s, _, _ in demos), "datums": len(data),
+                              "noisy_demos": sum(any(s["noisy"]) for s, _, _ in demos), "actions_per_demo": round(sum(s["actions"] for s, _, _ in demos) / len(demos), 2),
                               "tokens": sum(d.model_input.length for d in data)}, echo=True)
         for k in range(C["sft_steps"]):
             batch = random.Random(k).sample(data, min(C["sft_batch"], len(data)))
