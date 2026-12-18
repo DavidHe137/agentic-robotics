@@ -1,0 +1,51 @@
+name: dagger
+
+on:
+  push:
+    branches: [exp/dagger]
+    paths: [dagger/jobs.json, .github/workflows/dagger.yml]
+
+permissions:
+  contents: write
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      jobs: ${{ steps.p.outputs.jobs }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: p
+        run: echo "jobs=$(jq -c . dagger/jobs.json)" >> "$GITHUB_OUTPUT"
+  run:
+    needs: plan
+    strategy:
+      fail-fast: false
+      matrix:
+        job: ${{ fromJSON(needs.plan.outputs.jobs) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      TINKER_API_KEY: ${{ secrets.TINKER_API_KEY }}
+      MUJOCO_GL: egl
+      LIFT_IMG: ${{ matrix.job.img || 256 }}
+      LIFT_TASK: ${{ matrix.job.task || 'Lift' }}
+      PYOPENGL_PLATFORM: egl
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: sudo apt-get install -y -qq libegl1 libgl1 > /dev/null
+      - run: pip install -q robosuite "mujoco==3.3.7" tinker tinker-cookbook tml-renderers pillow && pip install -q -U "numpy>=2" && python -c "import numpy, robosuite; print(numpy.__version__)"
+      - run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin exp/dagger-log && git worktree add log origin/exp/dagger-log || git worktree add --orphan -b exp/dagger-log log
+          mkdir -p log/runs/${{ github.run_id }}-${{ matrix.job.name }}
+      - run: cd lift && timeout 330m python -u ${{ matrix.job.script || 'run.py' }} ../log/runs/${{ github.run_id }}-${{ matrix.job.name }} push=exp/dagger-log ${{ matrix.job.args }} 2>&1 | grep -vE 'robosuite (WARNING|INFO)'
+      - if: always()
+        run: |
+          cd log/runs/${{ github.run_id }}-${{ matrix.job.name }}
+          git add *.json *.jsonl || true
+          git commit -qm "dagger ${{ github.run_id }} ${{ matrix.job.name }}" && (git push -q origin HEAD:exp/dagger-log || (git pull -q --rebase origin exp/dagger-log && git push -q origin HEAD:exp/dagger-log)) || true

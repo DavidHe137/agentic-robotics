@@ -23,6 +23,7 @@ C = {
     "eval_seeds": "0:50", "sft_seeds": "1000:1100", "sft_steps": 0, "sft_batch": 32, "sft_lr": 2e-4,
     "rl_seeds": "2000:2100", "rl_steps": 0, "group": 8, "groups": 4, "lr": 4e-5, "rank": 32,
     "load": "", "eval_every": 0, "push": "", "noise_frac": 0.0, "noise_cm": 4.0, "noise_turns": 1,
+    "dagger_seeds": "", "dagger_rounds": 0, "dagger_steps": 20, "dagger_frac": 0.5,
 }
 C.update({k: type(C[k])(v) for k, v in (a.split("=", 1) for a in sys.argv[2:])})
 OUT = Path(sys.argv[1])
@@ -39,8 +40,7 @@ JSON_RE = re.compile(r"\{[^{}]*\}")
 
 
 def seeds(s):
-    a, b = map(int, s.split(":"))
-    return list(range(a, b))
+    return [x for r in s.split(",") for x in range(*map(int, r.split(":")))]
 
 
 def obs_msg(o, k):
@@ -67,7 +67,7 @@ def expert_tokens(a):
     return [200001, 200008, 200010, 200001, 200004] + TOK.encode(text, add_special_tokens=False) + [200010, END]
 
 
-def episode(sampler, seed, expert=False):
+def episode(sampler, seed, expert=False, label=False):
     with LOCK:
         env = Lift()
         o = env.reset(seed)
@@ -76,7 +76,7 @@ def episode(sampler, seed, expert=False):
         system = system.replace('"gripper": "open" or "close"}', '"dyaw": degrees, "gripper": "open" or "close"}').replace(
             "The arm moves by (dx, dy, dz)", "The arm moves by (dx, dy, dz) and turns the gripper by dyaw about the vertical axis")
     msgs = [{"role": "system", "content": system}, obs_msg(o, 1)]
-    turns, log, noisy = [], [], []
+    turns, log, noisy, labels = [], [], [], []
     rng = random.Random(seed)
     noise = expert and rng.random() < C["noise_frac"]
     nk = rng.randrange(C["noise_turns"])
@@ -118,6 +118,9 @@ def episode(sampler, seed, expert=False):
             text = content if isinstance(content, str) else "".join(c.get("text", "") for c in content if c.get("type") == "text")
             thinking = "" if isinstance(content, str) else "".join(c.get("thinking", "") for c in content if c.get("type") == "thinking")
             a = parse(text) or parse(thinking[-400:])
+        if label:
+            with LOCK:
+                labels.append(env.expert())
         st["gen_tokens"] += len(toks)
         st["prompt_tokens"] += prompt.length
         turns.append((prompt, toks) + ((lps,) if lps else ()))
@@ -136,12 +139,13 @@ def episode(sampler, seed, expert=False):
         env.env.close()
     st["final"] = o["state"]
     st["noisy"] = noisy
+    st["labels"] = labels
     return st, turns, log
 
 
-def run(sampler, seed_list, tag, expert=False, write=True):
+def run(sampler, seed_list, tag, expert=False, write=True, label=False):
     with cf.ThreadPoolExecutor(C["parallel"]) as ex:
-        res = list(ex.map(lambda s: episode(sampler, s, expert), seed_list))
+        res = list(ex.map(lambda s: episode(sampler, s, expert, label), seed_list))
     if write:
         for st, _, lg in res:
             out(f"{tag}.jsonl", {**st, "log": lg})
@@ -214,6 +218,42 @@ def heartbeat():
         os.system(f"cd {OUT} && git add stack.txt && git commit -qm stack && git push -q origin HEAD:{C['push']}")
 
 
+def sft_steps(trainer, data, n, tag, extra=None):
+    """n optimizer steps of cross-entropy; with extra, a dagger_frac share of each batch comes from it."""
+    for k in range(n):
+        r = random.Random(f"{tag}{k}")
+        if extra:
+            m = round(C["sft_batch"] * C["dagger_frac"])
+            batch = r.sample(extra, min(m, len(extra))) + r.sample(data, min(C["sft_batch"] - m, len(data)))
+        else:
+            batch = r.sample(data, min(C["sft_batch"], len(data)))
+        fb = [trainer.forward_backward([d], loss_fn="cross_entropy") for d in batch]
+        loss = sum(f.result().metrics.get("loss:sum", 0) for f in fb)
+        trainer.optim_step(tinker.AdamParams(learning_rate=C["sft_lr"], beta1=0.9, beta2=0.95, eps=1e-8)).result()
+        w = sum(sum(d.loss_fn_inputs["weights"].tolist()) for d in batch)
+        out("sft.jsonl", {"tag": tag, "step": k, "loss_per_token": round(loss / max(w, 1), 4),
+                          "tokens": sum(d.model_input.length for d in batch), "t": round(time.time() - T0)}, echo=True)
+        push()
+        if C["eval_every"] and (k + 1) % C["eval_every"] == 0 and k + 1 < n:
+            evaluate(trainer.save_weights_and_get_sampling_client().result(), f"eval_{tag}{k + 1}")
+
+
+def dagger(trainer, data):
+    """Roll out the current policy, label every visited state with the expert's action, aggregate, train."""
+    ds = seeds(C["dagger_seeds"])
+    per = len(ds) // C["dagger_rounds"]
+    agg = []
+    for i in range(C["dagger_rounds"]):
+        sampler = trainer.save_weights_and_get_sampling_client().result()
+        res = run(sampler, ds[i * per:(i + 1) * per], f"dagger{i}", label=True)
+        new = [d for st, turns, _ in res for t, lab in zip(turns, st["labels"])
+               for d in to_data([(t[0], expert_tokens(lab))], 1.0, sft=True)]
+        agg += new
+        out("summary.jsonl", {"dagger_round": i, "rollouts": len(res), "rollout_success": sum(s["success"] for s, _, _ in res),
+                              "new_datums": len(new), "agg_datums": len(agg), "tokens": sum(d.model_input.length for d in new)}, echo=True)
+        sft_steps(trainer, data, C["dagger_steps"], f"dagger{i}", extra=agg)
+
+
 def main():
     global T0
     T0 = time.time()
@@ -223,7 +263,7 @@ def main():
     out("config.json", C)
     push()
     service = tinker.ServiceClient()
-    if not C["sft_steps"] and not C["rl_steps"]:
+    if not C["sft_steps"] and not C["rl_steps"] and not C["dagger_rounds"]:
         sampler = (service.create_sampling_client(model_path=C["load"]) if C["load"] else service.create_sampling_client(base_model=C["model"])).result()
         evaluate(sampler, "eval_base" if not C["load"] else "eval_loaded")
         out("summary.jsonl", {"billing_usd_today": billing(since)}, echo=True)
@@ -231,28 +271,23 @@ def main():
         return
     trainer = (service.create_training_client_from_state(C["load"]) if C["load"] else
                service.create_lora_training_client(base_model=C["model"], rank=C["rank"])).result()
-    if C["sft_steps"]:
+    if C["sft_steps"] or C["dagger_rounds"]:
         out("summary.jsonl", {"trainer_ready_s": round(time.time() - T0)}, echo=True)
         push()
         demos = run(None, seeds(C["sft_seeds"]), "sft_demos", expert=True, write=False)
+        if C["load"]:
+            evaluate(trainer.save_weights_and_get_sampling_client().result(), "eval_start")
         data = [mask_noisy(d, turns, st["noisy"]) for st, turns, _ in demos if st["success"] for d in to_data(turns, 1.0, sft=True)]
         out("summary.jsonl", {"sft_demos": len(demos), "demo_success": sum(s["success"] for s, _, _ in demos), "datums": len(data),
                               "noisy_demos": sum(any(s["noisy"]) for s, _, _ in demos), "actions_per_demo": round(sum(s["actions"] for s, _, _ in demos) / len(demos), 2),
                               "tokens": sum(d.model_input.length for d in data)}, echo=True)
-        for k in range(C["sft_steps"]):
-            batch = random.Random(k).sample(data, min(C["sft_batch"], len(data)))
-            fb = [trainer.forward_backward([d], loss_fn="cross_entropy") for d in batch]
-            loss = sum(f.result().metrics.get("loss:sum", 0) for f in fb)
-            trainer.optim_step(tinker.AdamParams(learning_rate=C["sft_lr"], beta1=0.9, beta2=0.95, eps=1e-8)).result()
-            w = sum(sum(d.loss_fn_inputs["weights"].tolist()) for d in batch)
-            out("sft.jsonl", {"step": k, "loss_per_token": round(loss / max(w, 1), 4), "t": round(time.time() - T0)}, echo=True)
-            push()
-            if C["eval_every"] and (k + 1) % C["eval_every"] == 0 and k + 1 < C["sft_steps"]:
-                evaluate(trainer.save_weights_and_get_sampling_client().result(), f"eval_sft{k + 1}")
+        sft_steps(trainer, data, C["sft_steps"], "sft")
+        if C["dagger_rounds"]:
+            dagger(trainer, data)
         out("summary.jsonl", {"sft_ckpt": trainer.save_state(name="sft", ttl_seconds=14 * 86400).result().path,
                               "sft_sampler": trainer.save_weights_for_sampler(name="sft_s", ttl_seconds=14 * 86400).result().path}, echo=True)
     sampler = trainer.save_weights_and_get_sampling_client().result()
-    evaluate(sampler, "eval_sft" if C["sft_steps"] else "eval_start")
+    evaluate(sampler, "eval_sft" if C["sft_steps"] or C["dagger_rounds"] else "eval_start")
     rl = seeds(C["rl_seeds"])
     for step in range(C["rl_steps"]):
         t0 = time.time()
