@@ -1,1 +1,2 @@
 {"ground_qa": 1600, "ground_tokens": 528038}
+{"ground_eval": "ground_mid", "n": 100, "parsed": 100, "mae_cm_xyz": [1.93, 1.06, 0.46], "within_2cm_xy": 56, "by_pose_mae_xy": [1.16, 1.97, 1.62, 1.23], "gen_tokens": 35}
