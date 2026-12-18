@@ -1,0 +1,25 @@
+{
+  "variant": "L0_control",
+  "env": {
+    "suite": "libero_goal",
+    "task_id": 5,
+    "trial_id": 0
+  },
+  "instruction": "push the plate to the front of the stove",
+  "success": false,
+  "end_reason": "budget",
+  "wall_s": 592.8,
+  "rounds": 38,
+  "gen_tokens": 3382,
+  "think_tokens": 0,
+  "prompt_tokens": 782495,
+  "cache_hit": 745344,
+  "sample_s": 121.05414748191833,
+  "sim_s": 453.03962087631226,
+  "api_errors": 0,
+  "parse_errors": 0,
+  "actions": 38,
+  "forced": 0,
+  "recovered": 0,
+  "native_steps": 300
+}

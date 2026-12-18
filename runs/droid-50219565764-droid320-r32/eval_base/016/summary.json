@@ -1,0 +1,25 @@
+{
+  "variant": "L0_control",
+  "env": {
+    "suite": "libero_goal",
+    "task_id": 8,
+    "trial_id": 10
+  },
+  "instruction": "put the bowl on the plate",
+  "success": false,
+  "end_reason": "budget",
+  "wall_s": 410.3,
+  "rounds": 31,
+  "gen_tokens": 2759,
+  "think_tokens": 0,
+  "prompt_tokens": 528535,
+  "cache_hit": 496896,
+  "sample_s": 91.91206955909729,
+  "sim_s": 301.4343569278717,
+  "api_errors": 0,
+  "parse_errors": 0,
+  "actions": 31,
+  "forced": 0,
+  "recovered": 0,
+  "native_steps": 300
+}

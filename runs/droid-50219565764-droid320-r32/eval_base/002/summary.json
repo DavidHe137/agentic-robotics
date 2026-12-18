@@ -1,0 +1,25 @@
+{
+  "variant": "L0_control",
+  "env": {
+    "suite": "libero_object",
+    "task_id": 6,
+    "trial_id": 10
+  },
+  "instruction": "pick up the butter and place it in the basket",
+  "success": false,
+  "end_reason": "max_rounds",
+  "wall_s": 527.1,
+  "rounds": 40,
+  "gen_tokens": 3440,
+  "think_tokens": 3280,
+  "prompt_tokens": 868388,
+  "cache_hit": 820480,
+  "sample_s": 154.65171647071838,
+  "sim_s": 352.25726675987244,
+  "api_errors": 0,
+  "parse_errors": 0,
+  "actions": 40,
+  "forced": 0,
+  "recovered": 40,
+  "native_steps": 204
+}

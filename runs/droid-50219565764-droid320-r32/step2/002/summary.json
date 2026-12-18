@@ -1,0 +1,25 @@
+{
+  "variant": "L0_control",
+  "env": {
+    "suite": "libero_object",
+    "task_id": 5,
+    "trial_id": 0
+  },
+  "instruction": "pick up the tomato sauce and place it in the basket",
+  "success": false,
+  "end_reason": "max_rounds",
+  "wall_s": 513.6,
+  "rounds": 40,
+  "gen_tokens": 3560,
+  "think_tokens": 0,
+  "prompt_tokens": 863934,
+  "cache_hit": 824704,
+  "sample_s": 134.77381563186646,
+  "sim_s": 357.39241433143616,
+  "api_errors": 0,
+  "parse_errors": 0,
+  "actions": 40,
+  "forced": 0,
+  "recovered": 0,
+  "native_steps": 204
+}

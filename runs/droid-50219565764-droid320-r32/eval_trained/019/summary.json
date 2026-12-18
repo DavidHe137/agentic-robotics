@@ -1,0 +1,25 @@
+{
+  "variant": "L0_control",
+  "env": {
+    "suite": "libero_goal",
+    "task_id": 9,
+    "trial_id": 11
+  },
+  "instruction": "put the wine bottle on the rack",
+  "success": false,
+  "end_reason": "budget",
+  "wall_s": 620.9,
+  "rounds": 40,
+  "gen_tokens": 3560,
+  "think_tokens": 0,
+  "prompt_tokens": 863614,
+  "cache_hit": 824192,
+  "sample_s": 121.4156174659729,
+  "sim_s": 478.61833453178406,
+  "api_errors": 0,
+  "parse_errors": 0,
+  "actions": 40,
+  "forced": 0,
+  "recovered": 0,
+  "native_steps": 300
+}

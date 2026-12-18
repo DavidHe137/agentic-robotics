@@ -1,0 +1,25 @@
+{
+  "variant": "L0_control",
+  "env": {
+    "suite": "libero_goal",
+    "task_id": 6,
+    "trial_id": 10
+  },
+  "instruction": "put the cream cheese in the bowl",
+  "success": false,
+  "end_reason": "max_rounds",
+  "wall_s": 544.8,
+  "rounds": 40,
+  "gen_tokens": 3560,
+  "think_tokens": 0,
+  "prompt_tokens": 862898,
+  "cache_hit": 865238,
+  "sample_s": 183.82156419754028,
+  "sim_s": 343.3646032810211,
+  "api_errors": 0,
+  "parse_errors": 0,
+  "actions": 40,
+  "forced": 0,
+  "recovered": 0,
+  "native_steps": 224
+}

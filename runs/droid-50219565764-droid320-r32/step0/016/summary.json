@@ -1,0 +1,25 @@
+{
+  "variant": "L0_control",
+  "env": {
+    "suite": "libero_spatial",
+    "task_id": 5,
+    "trial_id": 0
+  },
+  "instruction": "pick up the black bowl on the ramekin and place it on the plate",
+  "success": false,
+  "end_reason": "max_rounds",
+  "wall_s": 669.9,
+  "rounds": 40,
+  "gen_tokens": 3558,
+  "think_tokens": 0,
+  "prompt_tokens": 849652,
+  "cache_hit": 810240,
+  "sample_s": 132.37629508972168,
+  "sim_s": 518.2890985012054,
+  "api_errors": 0,
+  "parse_errors": 1,
+  "actions": 39,
+  "forced": 0,
+  "recovered": 0,
+  "native_steps": 205
+}
