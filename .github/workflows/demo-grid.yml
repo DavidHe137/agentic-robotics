@@ -1,0 +1,135 @@
+name: demo-grid
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  PEAR_COMMIT: dfcd661046bc4407b98760c41b2fc4356484fbed
+  PEAR_ROOT: /home/runner/pear
+  LIBERO_PYTHON: /home/runner/pearwork/envs/libero/bin/python
+  LIBERO_MESA_DIR: /home/runner/pearwork/envs/mesa
+  LIBERO_CONFIG_PATH: /home/runner/pearwork/envs/libero/etc/libero
+  BANK_TASKS: 8,7,29,44,19,11,26,75,41,57,48,70,50,84,1,34,22,6,37,43,23,47,24,79,72,83,88,52,10,55,2,54,67,82,14,77,4,81,15,21
+
+jobs:
+  bank:
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          git clone https://github.com/mit-han-lab/pear ~/pear
+          git -C ~/pear checkout "$PEAR_COMMIT"
+      - id: cache
+        uses: actions/cache@v4
+        with:
+          path: ~/pearwork
+          key: pearwork-${{ env.PEAR_COMMIT }}-v1
+      - if: steps.cache.outputs.cache-hit != 'true'
+        run: cd ~/pear && WORK_DIR=~/pearwork bash scripts/install.sh libero
+      - run: |
+          pip install uv
+          uv pip install --python "$LIBERO_PYTHON" h5py
+          export USER=runner M=$LIBERO_MESA_DIR
+          export LD_LIBRARY_PATH=$M/lib __EGL_VENDOR_LIBRARY_FILENAMES=$M/share/glvnd/egl_vendor.d/50_mesa.json LIBGL_DRIVERS_PATH=$M/lib/dri GALLIUM_DRIVER=llvmpipe LIBGL_ALWAYS_SOFTWARE=1 XDG_RUNTIME_DIR=/tmp/xdg OMP_NUM_THREADS=1
+          mkdir -p /tmp/xdg ~/demos/bank
+          IFS=, read -ra T <<< "$BANK_TASKS"
+          for rank in $(seq ${{ matrix.shard }} 10 39); do
+            id=${T[$rank]}
+            n=$([ $rank -lt 10 ] && echo 40 || echo 10)
+            name=$($LIBERO_PYTHON -c "from libero.libero import benchmark; print(benchmark.get_benchmark_dict()['libero_90']().get_task($id).name)" 2>/dev/null | tail -1)
+            (curl -sL -o ~/demos/t$id.hdf5 "https://huggingface.co/datasets/yifengzhu-hf/LIBERO-datasets/resolve/main/libero_90/${name}_demo.hdf5" \
+              && $LIBERO_PYTHON inkling_harness/demo_keyframes.py ~/demos/t$id.hdf5 libero_90 $id ~/demos/bank/r$(printf %02d $rank)_t$id 0 $n 2>&1 | grep '^{'; rm -f ~/demos/t$id.hdf5) &
+          done
+          wait
+          cat ~/demos/bank/*/demos.jsonl | python -c "import json,sys; rs=[json.loads(l) for l in sys.stdin]; print(sum(r['success'] for r in rs), 'of', len(rs), 'demos replay')"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: demo-bank-${{ matrix.shard }}
+          path: ~/demos/bank
+
+  grid:
+    needs: bank
+    if: always()
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {sft_tasks: 0, sft_n: 0}
+          - {sft_tasks: 1, sft_n: 1}
+          - {sft_tasks: 1, sft_n: 5}
+          - {sft_tasks: 1, sft_n: 20}
+          - {sft_tasks: 10, sft_n: 1}
+          - {sft_tasks: 10, sft_n: 5}
+          - {sft_tasks: 10, sft_n: 20}
+          - {sft_tasks: 40, sft_n: 1}
+          - {sft_tasks: 40, sft_n: 5}
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      TINKER_API_KEY: ${{ secrets.TINKER_API_KEY }}
+      SFT_N: ${{ matrix.sft_n }}
+      SFT_TASKS: ${{ matrix.sft_tasks }}
+      SFT_DEMOS: /home/runner/demos/bank.jsonl
+      SFT_PARALLEL: 8
+      TASKS: libero_object:5:0,libero_goal:5:0,libero_spatial:5:0
+      STEPS: 4
+      PARALLEL: 6
+      EVAL: libero_object:5:10,libero_object:6:10,libero_object:7:10,libero_object:8:10,libero_object:9:10,libero_goal:5:10,libero_goal:6:10,libero_goal:7:10,libero_goal:8:10,libero_goal:9:10,libero_spatial:5:10,libero_spatial:6:10,libero_spatial:7:10,libero_spatial:8:10,libero_spatial:9:10
+      EVAL_TRIALS: 2
+      RUN: grid-${{ github.run_id }}-t${{ matrix.sft_tasks }}-n${{ matrix.sft_n }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: |
+          git clone https://github.com/mit-han-lab/pear ~/pear
+          git -C ~/pear checkout "$PEAR_COMMIT"
+          cp inkling_harness/harness_env.py inkling_harness/demo_env.py ~/pear/pear/envs/libero/
+      - id: cache
+        uses: actions/cache@v4
+        with:
+          path: ~/pearwork
+          key: pearwork-${{ env.PEAR_COMMIT }}-v1
+      - if: steps.cache.outputs.cache-hit != 'true'
+        run: cd ~/pear && WORK_DIR=~/pearwork bash scripts/install.sh libero
+      - run: pip install tinker tinker-cookbook tml-renderers pillow numpy
+      - if: matrix.sft_n > 0
+        uses: actions/download-artifact@v4
+        with:
+          pattern: demo-bank-*
+          merge-multiple: true
+          path: /home/runner/demos/bank
+      - if: matrix.sft_n > 0
+        run: |
+          python - <<'PY'
+          import glob, json, os
+          rows = [json.loads(l) for f in sorted(glob.glob("/home/runner/demos/bank/r*/demos.jsonl")) for l in open(f)]
+          open(os.environ["SFT_DEMOS"], "w").write("".join(json.dumps(r) + "\n" for r in rows))
+          print(len(rows), "demos,", sum(r["success"] for r in rows), "replay,", len({r["task_id"] for r in rows}), "tasks")
+          PY
+      - run: sudo fallocate -l 10G /swap2 && sudo chmod 600 /swap2 && sudo mkswap /swap2 && sudo swapon /swap2 && free -g
+      - run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin exp/demo-prior-log:refs/remotes/origin/exp/demo-prior-log && git worktree add log origin/exp/demo-prior-log
+          mkdir -p log/runs/$RUN
+      - run: (while sleep 30; do free -m | awk 'NR==2{print "MEM used", $3, "avail", $7}'; done) & python -u inkling_harness/grpo.py log/runs/$RUN
+      - if: always()
+        run: |
+          cd log/runs/$RUN
+          git add $(find . \( -name '*.jsonl' -o -name summary.json \)) || true
+          git commit -qm "grid $RUN transcripts" && (git push -q origin HEAD:exp/demo-prior-log || (git pull -q --rebase origin exp/demo-prior-log && git push -q origin HEAD:exp/demo-prior-log)) || true
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ env.RUN }}
+          path: log/runs/${{ env.RUN }}

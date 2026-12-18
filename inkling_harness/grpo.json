@@ -20,5 +20,8 @@
   "sft_n": 0,
   "sft_demos": "/home/runner/demos/out/demos.jsonl",
   "sft_steps": 20,
-  "sft_lr": 0.0002
+  "sft_lr": 0.0002,
+  "sft_tasks": 1,
+  "sft_parallel": 5,
+  "sft_batch": 16
 }

@@ -2,6 +2,7 @@ import concurrent.futures as cf
 import datetime as dt
 import json
 import os
+import random
 import re
 import sys
 import time
@@ -101,8 +102,8 @@ def episode(sampler, cfg, env, out):
     return s, m.client.turns
 
 
-def rollouts(sampler, cfg, envs, out):
-    with cf.ThreadPoolExecutor(C["parallel"]) as ex:
+def rollouts(sampler, cfg, envs, out, parallel=None):
+    with cf.ThreadPoolExecutor(parallel or C["parallel"]) as ex:
         return list(ex.map(lambda ie: episode(sampler, cfg, ie[1], out / f"{ie[0]:03d}"), enumerate(envs)))
 
 
@@ -154,9 +155,10 @@ def main():
     log("config.json", {**C, "cfg": cfg, "model": harness.MODEL})
     if C.get("sft_n", 0):
         demos = [json.loads(line) for line in open(C["sft_demos"])]
-        demos = [d for d in demos if d["success"]][:C["sft_n"]]
+        order = list(dict.fromkeys((d["suite"], d["task_id"]) for d in demos))[:C.get("sft_tasks", 1)]
+        demos = [d for t in order for d in [d for d in demos if d["success"] and (d["suite"], d["task_id"]) == t][:C["sft_n"]]]
         envs = [{"suite": d["suite"], "task_id": d["task_id"], "trial_id": 0, "init": d["init"], "targets": d["targets"]} for d in demos]
-        res = rollouts(None, cfg, envs, OUT / "sft_demos")
+        res = rollouts(None, cfg, envs, OUT / "sft_demos", C.get("sft_parallel"))
         data = []
         for s, turns in res:
             log("sft_demos.jsonl", {k: v for k, v in s.items() if k != "variant"})
@@ -164,10 +166,10 @@ def main():
                 data += [tinker.Datum(model_input=d.model_input, loss_fn_inputs={"target_tokens": d.loss_fn_inputs["target_tokens"], "weights": d.loss_fn_inputs["mask"]})
                          for d in to_data(turns, 1.0, keep_mask=True)]
         for k in range(C["sft_steps"]):
-            fb = [trainer.forward_backward([d], loss_fn="cross_entropy") for d in data]
+            fb = [trainer.forward_backward([d], loss_fn="cross_entropy") for d in random.Random(k).sample(data, min(C.get("sft_batch", 16), len(data)))]
             m = [f.result().metrics for f in fb]
             trainer.optim_step(tinker.AdamParams(learning_rate=C["sft_lr"], beta1=0.9, beta2=0.95, eps=1e-8)).result()
-            log("sft.jsonl", {"step": k, "demos_used": sum(s["success"] for s, _ in res), "datums": len(data),
+            log("sft.jsonl", {"step": k, "tasks": len(order), "demos_used": sum(s["success"] for s, _ in res), "datums": len(data),
                               "tokens": sum(d.model_input.length for d in data), "loss": [x.get("loss:sum") for x in m]})
         sampler = base = trainer.save_weights_and_get_sampling_client().result()
     for step in range(C["steps"]):

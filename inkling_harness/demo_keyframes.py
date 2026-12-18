@@ -10,6 +10,7 @@ sys.path.insert(0, os.environ["PEAR_ROOT"])
 from pear.envs.libero.controller import MotionController  # noqa: E402
 from pear.envs.libero.env import LiberoEnv  # noqa: E402
 
+LiberoEnv.MAX_STEP_N_BY_SUITE = {**LiberoEnv.MAX_STEP_N_BY_SUITE, "libero_90": 400}
 STRIDE = int(os.environ.get("STRIDE", 15))
 NEAR = [int(d) for d in os.environ.get("NEAR", "4,8").split(",") if d]
 ARM = MotionController.SCHEMA["arm"]
