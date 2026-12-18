@@ -1,5 +1,3 @@
 [
-  {"name": "base", "args": "eval_seeds=0:50"},
-  {"name": "sft100", "args": "sft_seeds=1000:1100 sft_steps=30 eval_every=10"},
-  {"name": "sft400", "args": "sft_seeds=1000:1400 sft_steps=60 eval_every=20"}
+  {"name": "sft100b", "args": "sft_seeds=1000:1100 sft_steps=30 eval_every=10"}
 ]

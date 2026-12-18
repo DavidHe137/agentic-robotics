@@ -184,8 +184,11 @@ def evaluate(sampler, tag):
 
 
 def main():
+    global T0
+    T0 = time.time()
     since = dt.datetime.now(dt.timezone.utc).replace(hour=0, minute=0, second=0, microsecond=0)
     out("config.json", C)
+    push()
     service = tinker.ServiceClient()
     if not C["sft_steps"] and not C["rl_steps"]:
         sampler = (service.create_sampling_client(model_path=C["load"]) if C["load"] else service.create_sampling_client(base_model=C["model"])).result()
@@ -196,6 +199,8 @@ def main():
     trainer = (service.create_training_client_from_state(C["load"]) if C["load"] else
                service.create_lora_training_client(base_model=C["model"], rank=C["rank"])).result()
     if C["sft_steps"]:
+        out("summary.jsonl", {"trainer_ready_s": round(time.time() - T0)}, echo=True)
+        push()
         demos = run(None, seeds(C["sft_seeds"]), "sft_demos", expert=True, write=False)
         data = [d for st, turns, _ in demos if st["success"] for d in to_data(turns, 1.0, sft=True)]
         out("summary.jsonl", {"sft_demos": len(demos), "demo_success": sum(s["success"] for s, _, _ in demos), "datums": len(data),
@@ -206,7 +211,8 @@ def main():
             trainer.optim_step(tinker.AdamParams(learning_rate=C["sft_lr"], beta1=0.9, beta2=0.95, eps=1e-8)).result()
             m = fb.result().metrics
             w = sum(sum(d.loss_fn_inputs["weights"].tolist()) for d in batch)
-            out("sft.jsonl", {"step": k, "loss_per_token": round(m.get("loss:sum", 0) / max(w, 1), 4)}, echo=True)
+            out("sft.jsonl", {"step": k, "loss_per_token": round(m.get("loss:sum", 0) / max(w, 1), 4), "t": round(time.time() - T0)}, echo=True)
+            push()
             if C["eval_every"] and (k + 1) % C["eval_every"] == 0 and k + 1 < C["sft_steps"]:
                 evaluate(trainer.save_weights_and_get_sampling_client().result(), f"eval_sft{k + 1}")
         out("summary.jsonl", {"sft_ckpt": trainer.save_state(name="sft", ttl_seconds=14 * 86400).result().path,
