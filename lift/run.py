@@ -79,7 +79,7 @@ def episode(sampler, seed, expert=False):
         if turns and turns[-1][1][-1] == END:
             new = _flatten_chunks(prompt.chunks)
             ends = [i for i, x in enumerate(new) if x == END]
-            p, s = turns[-1]
+            p, s = turns[-1][:2]
             prompt = _flat_ob_to_model_input(_flatten_chunks(p.chunks) + list(s) + new[ends[len(turns) - 1] + 1:])
         if expert:
             with LOCK:
