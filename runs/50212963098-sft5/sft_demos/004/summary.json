@@ -1,0 +1,26 @@
+{
+  "variant": "L0_control",
+  "env": {
+    "suite": "libero_object",
+    "task_id": 2,
+    "trial_id": 0,
+    "init": "/home/runner/demos/out1/init_5.npy"
+  },
+  "instruction": "pick up the salad dressing and place it in the basket",
+  "success": true,
+  "end_reason": "success",
+  "wall_s": 124.4,
+  "rounds": 13,
+  "gen_tokens": 1157,
+  "think_tokens": 0,
+  "prompt_tokens": 104634,
+  "cache_hit": 0,
+  "sample_s": 0.008808135986328125,
+  "sim_s": 111.1964704990387,
+  "api_errors": 0,
+  "parse_errors": 0,
+  "actions": 13,
+  "forced": 0,
+  "recovered": 0,
+  "native_steps": 103
+}
