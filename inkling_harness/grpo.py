@@ -2,8 +2,10 @@ import concurrent.futures as cf
 import datetime as dt
 import json
 import os
+import re
 import sys
 import time
+import types
 from pathlib import Path
 
 import tinker
@@ -46,9 +48,52 @@ class Tape:
         return f
 
 
+class DemoSim(harness.Sim):
+    def __init__(self, env_args, log_dir):
+        from pear.envs.libero.demo_env import DemoLiberoEnv
+        self.env_args = env_args
+        self.history = []
+        log_dir.mkdir(parents=True, exist_ok=True)
+        config = {"env_class": "pear.envs.libero.demo_env.DemoLiberoEnv", "log_dir": str(log_dir)}
+        [self.process], _ = DemoLiberoEnv.setup_env(harness.ServerContext(config, log_dir, [], print))
+        self.process.start()
+        if not self.process.wait_ready(harness.LiberoEnv.START_TIMEOUT_S):
+            raise RuntimeError(f"simulator failed to start; see {self.process.log_path}")
+
+
+harness.Sim = DemoSim
+TOOL_RE = re.compile(r"Tool point: x=(\S+) y=(\S+) z=(\S+) cm, yaw=(\S+) rad")
+
+
+class Script:
+    def __init__(self, targets):
+        self.targets, self.queue = list(targets), []
+
+    def sample(self, prompt, n, params):
+        if not self.queue:
+            pose, grip = self.targets.pop(0)
+            tail = TOK.decode([x for x in _flatten_chunks(prompt.chunks)[-600:] if isinstance(x, int)])
+            cur = dict(zip(("x", "y", "z", "yaw"), map(float, TOOL_RE.findall(tail)[-1])))
+            arm = {q: round(pose[q] - cur[q], 1) for q in "xyz"}
+            arm = {"x": arm["x"], "y": arm["y"], "z": arm["z"], "roll": 0.0, "pitch": 0.0,
+                   "yaw": round((pose["yaw"] - cur["yaw"] + 3.141592653589793) % 6.283185307179586 - 3.141592653589793, 2)}
+            self.queue = [{"arm": arm, "gripper": {"width": 0.0}}]
+            if grip:
+                self.queue.append({"arm": {q: 0.0 for q in arm}, "gripper": {"width": grip}})
+        text = "```json\n" + json.dumps(self.queue.pop(0)) + "\n```"
+        toks = [200001, 200008, 200010, 200001, 200004] + TOK.encode(text, add_special_tokens=False) + [200010, END]
+        f = cf.Future()
+        f.set_result(types.SimpleNamespace(prompt_cache_hit_tokens=0, sequences=[
+            types.SimpleNamespace(tokens=toks, logprobs=[0.0] * len(toks), stop_reason="stop")]))
+        return f
+
+
 def episode(sampler, cfg, env, out):
     m = harness.Model.__new__(harness.Model)
-    m.tinker, m.tok, m.renderer, m.client = tinker, TOK, RENDERER, Tape(sampler)
+    m.tinker, m.tok, m.renderer = tinker, TOK, RENDERER
+    if "targets" in env:
+        sampler, env = Script(env["targets"]), {k: v for k, v in env.items() if k != "targets"}
+    m.client = Tape(sampler)
     try:
         s = harness.run_episode(cfg, env, out, model=m)
     except Exception as exc:
@@ -61,10 +106,12 @@ def rollouts(sampler, cfg, envs, out):
         return list(ex.map(lambda ie: episode(sampler, cfg, ie[1], out / f"{ie[0]:03d}"), enumerate(envs)))
 
 
-def to_data(turns, adv):
+def to_data(turns, adv, keep_mask=False):
     tr = [Transition(ob=p, ac=TokensWithLogprobs(list(s.tokens), list(s.logprobs)), reward=0.0, episode_done=False)
           for p, s in turns]
     data = trajectory_to_data(Trajectory(tr, tinker.ModelInput.empty()), adv, include_provenance=False)
+    if keep_mask:
+        return data
     return [tinker.Datum(model_input=d.model_input, loss_fn_inputs={k: v for k, v in d.loss_fn_inputs.items() if k != "mask"})
             for d in data]
 
@@ -105,6 +152,24 @@ def main():
     trainer = service.create_lora_training_client(base_model=harness.MODEL, rank=C["rank"]).result()
     sampler = base = trainer.save_weights_and_get_sampling_client().result()
     log("config.json", {**C, "cfg": cfg, "model": harness.MODEL})
+    if C.get("sft_n", 0):
+        demos = [json.loads(line) for line in open(C["sft_demos"])]
+        demos = [d for d in demos if d["success"]][:C["sft_n"]]
+        envs = [{"suite": d["suite"], "task_id": d["task_id"], "trial_id": 0, "init": d["init"], "targets": d["targets"]} for d in demos]
+        res = rollouts(None, cfg, envs, OUT / "sft_demos")
+        data = []
+        for s, turns in res:
+            log("sft_demos.jsonl", {k: v for k, v in s.items() if k != "variant"})
+            if s["success"]:
+                data += [tinker.Datum(model_input=d.model_input, loss_fn_inputs={"target_tokens": d.loss_fn_inputs["target_tokens"], "weights": d.loss_fn_inputs["mask"]})
+                         for d in to_data(turns, 1.0, keep_mask=True)]
+        for k in range(C["sft_steps"]):
+            fb = [trainer.forward_backward([d], loss_fn="cross_entropy") for d in data]
+            m = [f.result().metrics for f in fb]
+            trainer.optim_step(tinker.AdamParams(learning_rate=C["sft_lr"], beta1=0.9, beta2=0.95, eps=1e-8)).result()
+            log("sft.jsonl", {"step": k, "demos_used": sum(s["success"] for s, _ in res), "datums": len(data),
+                              "tokens": sum(d.model_input.length for d in data), "loss": [x.get("loss:sum") for x in m]})
+        sampler = base = trainer.save_weights_and_get_sampling_client().result()
     for step in range(C["steps"]):
         t0 = time.time()
         envs = [t for t in tasks for _ in range(C["group"])]

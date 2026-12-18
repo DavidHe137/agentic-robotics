@@ -1,20 +1,24 @@
 {
-  "variant": "v36_final_eff05",
+  "variant": "L0_control",
   "overrides": {},
-  "tasks": "libero_10:1:0,libero_spatial:1:0",
+  "tasks": "libero_object:2:0,libero_object:2:1",
   "group": 8,
-  "steps": 6,
+  "steps": 8,
   "baseline": -1,
   "lr": 5e-05,
   "rank": 32,
   "parallel": 5,
-  "eval": "libero_10:5:2,libero_10:6:2,libero_10:7:2,libero_10:8:2,libero_10:9:2,libero_spatial:5:2,libero_spatial:6:2,libero_spatial:7:2,libero_spatial:8:2,libero_spatial:9:2",
-  "eval_trials": 2,
-  "push": "rl/tiny-grpo-log",
+  "eval": "libero_object:2:10",
+  "eval_trials": 10,
+  "push": "exp/demo-prior-log",
   "debug": false,
   "budget_mult": 1,
   "eval_models": [
     "base",
     "trained"
-  ]
+  ],
+  "sft_n": 0,
+  "sft_demos": "/home/runner/demos/out/demos.jsonl",
+  "sft_steps": 20,
+  "sft_lr": 0.0002
 }
