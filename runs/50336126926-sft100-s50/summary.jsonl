@@ -1,2 +1,4 @@
 {"trainer_ready_s": 1}
 {"sft_demos": 100, "demo_success": 100, "datums": 100, "noisy_demos": 0, "actions_per_demo": 3.0, "tokens": 75665}
+{"sft_ckpt": "tinker://d7e0bf10-a7c8-5327-94d6-2f66f9a28653:train:0/weights/sft", "sft_sampler": "tinker://d7e0bf10-a7c8-5327-94d6-2f66f9a28653:train:0/sampler_weights/sft_s"}
+{"ground_eval": "ground_after_sft", "n": 100, "parsed": 100, "mae_cm_xyz": [6.13, 2.06, 2.66], "within_2cm_xy": 17, "by_pose_mae_xy": [5.67, 4.03, 3.72, 2.95], "gen_tokens": 35}
