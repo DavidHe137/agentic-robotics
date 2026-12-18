@@ -6,3 +6,4 @@
 {"step": 5, "loss_per_token": 0.2342, "t": 2350}
 {"step": 6, "loss_per_token": 0.2222, "t": 2381}
 {"step": 7, "loss_per_token": 0.2125, "t": 2410}
+{"step": 8, "loss_per_token": 0.1998, "t": 2435}
