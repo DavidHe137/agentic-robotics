@@ -1,1 +1,2 @@
 {"step": 0, "success": [0.0, 0.0], "mean_success": 0.0, "mixed_groups": 0, "datums": 0, "train_tokens": 0, "gen_tokens": 51166, "prompt_tokens": 11372970, "max_seq": 0, "context_ends": 0, "rollout_s": 1574, "train_s": 20, "loss": [], "billing": {}}
+{"step": 1, "success": [0.0, 0.0], "mean_success": 0.0, "mixed_groups": 0, "datums": 0, "train_tokens": 0, "gen_tokens": 56480, "prompt_tokens": 12336906, "max_seq": 0, "context_ends": 0, "rollout_s": 1651, "train_s": 19, "loss": [], "billing": {}}
