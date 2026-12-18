@@ -29,6 +29,7 @@ jobs:
       TINKER_API_KEY: ${{ secrets.TINKER_API_KEY }}
       MUJOCO_GL: egl
       LIFT_IMG: ${{ matrix.job.img || 256 }}
+      LIFT_TASK: ${{ matrix.job.task || 'Lift' }}
       PYOPENGL_PLATFORM: egl
     steps:
       - uses: actions/checkout@v4

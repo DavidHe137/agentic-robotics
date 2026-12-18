@@ -1,4 +1,7 @@
 [
-  {"name": "dart1000-confirm", "args": "load=tinker://d221eab8-8bc9-5fe4-8174-e77b73bebbbb:train:0/sampler_weights/sft_s eval_seeds=200:400"},
-  {"name": "clean1000", "args": "sft_seeds=1000:2000 sft_steps=120 eval_every=40"}
+  {"name": "lift-recover", "task": "Lift", "args": "sft_seeds=1000:2000 sft_steps=120 eval_every=40 noise_frac=0.5 noise_turns=2 max_actions=10 eval_seeds=200:400"},
+  {"name": "stack-base", "task": "Stack", "args": "eval_seeds=0:50 max_actions=12"},
+  {"name": "stack-dart", "task": "Stack", "args": "sft_seeds=1000:2000 sft_steps=120 eval_every=40 noise_frac=0.5 noise_turns=3 max_actions=12"},
+  {"name": "can-base", "task": "PickPlaceCan", "args": "eval_seeds=0:50 max_actions=12"},
+  {"name": "can-dart", "task": "PickPlaceCan", "args": "sft_seeds=1000:2000 sft_steps=120 eval_every=40 noise_frac=0.5 noise_turns=3 max_actions=12"}
 ]

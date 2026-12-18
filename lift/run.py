@@ -15,23 +15,23 @@ from tinker_cookbook.completers import TokensWithLogprobs
 from tinker_cookbook.rl.data_processing import _flat_ob_to_model_input, _flatten_chunks, trajectory_to_data
 from tinker_cookbook.rl.types import Trajectory, Transition
 
-from env import Lift
+from env import INSTRUCTIONS, TASK, Lift
 
 C = {
     "model": "thinkingmachines/Inkling-2-Mini:peft:65536:free",
     "effort": 0.5, "temperature": 1.0, "max_tokens": 8192, "max_actions": 8, "parallel": 16,
     "eval_seeds": "0:50", "sft_seeds": "1000:1100", "sft_steps": 0, "sft_batch": 32, "sft_lr": 2e-4,
     "rl_seeds": "2000:2100", "rl_steps": 0, "group": 8, "groups": 4, "lr": 4e-5, "rank": 32,
-    "load": "", "eval_every": 0, "push": "", "noise_frac": 0.0, "noise_cm": 4.0,
+    "load": "", "eval_every": 0, "push": "", "noise_frac": 0.0, "noise_cm": 4.0, "noise_turns": 1,
 }
 C.update({k: type(C[k])(v) for k, v in (a.split("=", 1) for a in sys.argv[2:])})
 OUT = Path(sys.argv[1])
 END = 200006
-SYSTEM = """You control a Franka robot arm with a parallel gripper. Task: pick up the red cube and lift it.
+SYSTEM = """You control a Franka robot arm with a parallel gripper. Task: %s.
 Each turn you see two camera images (first the front camera, then the wrist camera) and the gripper's tool point in cm, where z is the height above the table.
 Axes: +x points toward the front camera (down in the front image), +y points to the right in the front image, +z points up.
 Reply with one JSON action on the last line: {"dx": cm, "dy": cm, "dz": cm, "gripper": "open" or "close"}. The arm moves by (dx, dy, dz), then sets the gripper.
-The episode ends when the cube is lifted, or after %d actions."""
+The episode ends when the task is done, or after %d actions."""
 LOCK = threading.Lock()
 TOK = tokenizer_utils.get_tokenizer("thinkingmachines/Inkling-2-Mini")
 RENDERER = renderers.get_renderer("tml_v0", TOK)
@@ -70,10 +70,11 @@ def episode(sampler, seed, expert=False):
     with LOCK:
         env = Lift()
         o = env.reset(seed)
-    msgs = [{"role": "system", "content": SYSTEM % C["max_actions"]}, obs_msg(o, 1)]
+    msgs = [{"role": "system", "content": SYSTEM % (INSTRUCTIONS[TASK], C["max_actions"])}, obs_msg(o, 1)]
     turns, log, noisy = [], [], []
     rng = random.Random(seed)
     noise = expert and rng.random() < C["noise_frac"]
+    nk = rng.randrange(C["noise_turns"])
     st = {"seed": seed, "success": False, "actions": 0, "gen_tokens": 0, "prompt_tokens": 0, "cache_hit": 0, "parse_fail": 0,
           "sample_s": 0.0}
     for k in range(C["max_actions"]):
@@ -86,9 +87,9 @@ def episode(sampler, seed, expert=False):
         if expert:
             with LOCK:
                 a = env.expert()
-            if noise and k == 0:
+            if noise and k == nk:
                 a = {**a, "dx": round(a["dx"] + rng.gauss(0, C["noise_cm"]), 1), "dy": round(a["dy"] + rng.gauss(0, C["noise_cm"]), 1)}
-            noisy.append(noise and k == 0)
+            noisy.append(noise and k == nk)
             toks, lps, text, thinking = expert_tokens(a), None, json.dumps(a), ""
         else:
             t0 = time.time()
