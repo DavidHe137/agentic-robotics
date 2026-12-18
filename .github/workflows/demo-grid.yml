@@ -2,6 +2,9 @@ name: demo-grid
 
 on:
   workflow_dispatch:
+  push:
+    branches: [exp/demo-prior]
+    paths: [.github/workflows/demo-grid.yml]
 
 permissions:
   contents: write
