@@ -1,0 +1,1 @@
+{"ground_eval": "ground_base", "n": 100, "parsed": 100, "mae_cm_xyz": [3.48, 1.61, 1.69], "within_2cm_xy": 24, "by_pose_mae_xy": [3.95, 3.16, 1.41, 1.65], "gen_tokens": 1869}
