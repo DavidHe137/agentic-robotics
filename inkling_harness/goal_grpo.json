@@ -14,7 +14,7 @@
  "eval_every": 10,
  "budget_s": 16500,
  "push": "exp/goal-reach-log",
- "launch": 4,
+ "launch": 5,
  "arms": {
   "long_lr2e-4": {
    "resume": true
