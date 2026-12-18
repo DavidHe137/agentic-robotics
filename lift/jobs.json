@@ -1,3 +1,1 @@
-[
-  {"name": "sft100d", "args": "sft_seeds=1000:1100 sft_steps=30 eval_every=10"}
-]
+[{"name": "debug", "script": "debug.py", "args": ""}]

@@ -3,7 +3,7 @@ name: lift
 on:
   push:
     branches: [exp/lift]
-    paths: [lift/jobs.json, lift/env.py, lift/run.py, .github/workflows/lift.yml]
+    paths: [lift/jobs.json, lift/env.py, lift/run.py, lift/debug.py, .github/workflows/lift.yml]
 
 permissions:
   contents: write
@@ -41,7 +41,7 @@ jobs:
           git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git fetch origin exp/lift-log && git worktree add log origin/exp/lift-log || git worktree add --orphan -b exp/lift-log log
           mkdir -p log/runs/${{ github.run_id }}-${{ matrix.job.name }}
-      - run: cd lift && python -u run.py ../log/runs/${{ github.run_id }}-${{ matrix.job.name }} push=exp/lift-log ${{ matrix.job.args }} 2>&1 | grep -vE 'robosuite (WARNING|INFO)'
+      - run: cd lift && timeout 330m python -u ${{ matrix.job.script || 'run.py' }} ../log/runs/${{ github.run_id }}-${{ matrix.job.name }} push=exp/lift-log ${{ matrix.job.args }} 2>&1 | grep -vE 'robosuite (WARNING|INFO)'
       - if: always()
         run: |
           cd log/runs/${{ github.run_id }}-${{ matrix.job.name }}
