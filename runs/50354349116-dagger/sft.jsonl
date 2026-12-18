@@ -7,3 +7,4 @@
 {"tag": "sft", "step": 6, "loss_per_token": 0.2305, "tokens": 26809, "t": 10123}
 {"tag": "sft", "step": 7, "loss_per_token": 0.2115, "tokens": 27942, "t": 10150}
 {"tag": "sft", "step": 8, "loss_per_token": 0.1957, "tokens": 27384, "t": 10178}
+{"tag": "sft", "step": 9, "loss_per_token": 0.1801, "tokens": 27192, "t": 10204}
