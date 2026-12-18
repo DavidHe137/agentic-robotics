@@ -5,3 +5,4 @@
 {"dagger_round": 1, "rollouts": 200, "rollout_success": 141, "new_datums": 1096, "agg_datums": 2142, "tokens": 951177}
 {"sft_ckpt": "tinker://ce061e59-84c2-57c0-8f29-6592ba5ecad4:train:0/weights/sft", "sft_sampler": "tinker://ce061e59-84c2-57c0-8f29-6592ba5ecad4:train:0/sampler_weights/sft_s"}
 {"eval": "eval_sft", "success": 175, "n": 200, "gen_tokens_per_ep": 228, "actions_per_ep": 5.18, "parse_fail": 0, "prompt_tokens_per_ep": 4058, "sample_s_per_action": 2.37}
+{"billing_usd_today": 0.0}
