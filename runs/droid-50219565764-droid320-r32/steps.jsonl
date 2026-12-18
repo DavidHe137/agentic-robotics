@@ -4,3 +4,4 @@
 {"step": 3, "success": [0.0, 0.0, 0.0], "mean_success": 0.0, "mixed_groups": 0, "datums": 0, "train_tokens": 0, "gen_tokens": 73053, "prompt_tokens": 15873935, "max_seq": 0, "context_ends": 0, "rollout_s": 2104, "train_s": 30, "loss": [], "billing": {"thinkingmachines/Inkling-2-Mini:peft:65536:free/sampling_prefill": [31788996, 0.0], "thinkingmachines/Inkling-2-Mini:peft:65536:free/sampling_sample": [4038906, 0.0], "None/storage": [90.816419644, 0.0], "thinkingmachines/Inkling-2-Mini:peft:65536:free/checkpoint": [11, 0.0], "thinkingmachines/Inkling-2-Mini:peft:65536:free/training": [6016787, 0.0]}}
 {"checkpoint": "tinker://942cef95-fbe1-5e87-94d2-036295c1b9af:train:0/sampler_weights/final"}
 {"eval": "base", "success": 0, "n": 30, "gen_tokens": 86433}
+{"eval": "trained", "success": 0, "n": 30, "gen_tokens": 93316}
