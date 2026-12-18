@@ -2,3 +2,4 @@
 {"step": 1, "loss_per_token": 0.8161, "t": 1942}
 {"step": 2, "loss_per_token": 0.3671, "t": 1968}
 {"step": 3, "loss_per_token": 0.2805, "t": 1999}
+{"step": 4, "loss_per_token": 0.2475, "t": 2028}
