@@ -218,11 +218,11 @@ def main():
                               "tokens": sum(d.model_input.length for d in data)}, echo=True)
         for k in range(C["sft_steps"]):
             batch = random.Random(k).sample(data, min(C["sft_batch"], len(data)))
-            fb = trainer.forward_backward(batch, loss_fn="cross_entropy")
+            fb = [trainer.forward_backward([d], loss_fn="cross_entropy") for d in batch]
+            loss = sum(f.result().metrics.get("loss:sum", 0) for f in fb)
             trainer.optim_step(tinker.AdamParams(learning_rate=C["sft_lr"], beta1=0.9, beta2=0.95, eps=1e-8)).result()
-            m = fb.result().metrics
             w = sum(sum(d.loss_fn_inputs["weights"].tolist()) for d in batch)
-            out("sft.jsonl", {"step": k, "loss_per_token": round(m.get("loss:sum", 0) / max(w, 1), 4), "t": round(time.time() - T0)}, echo=True)
+            out("sft.jsonl", {"step": k, "loss_per_token": round(loss / max(w, 1), 4), "t": round(time.time() - T0)}, echo=True)
             push()
             if C["eval_every"] and (k + 1) % C["eval_every"] == 0 and k + 1 < C["sft_steps"]:
                 evaluate(trainer.save_weights_and_get_sampling_client().result(), f"eval_sft{k + 1}")
@@ -245,9 +245,9 @@ def main():
             for (s, turns, _), ri in zip(g, r):
                 data += to_data(turns, ri - sum(r) / len(r))
         if data:
-            fb = trainer.forward_backward(data, loss_fn="importance_sampling")
+            fb = [trainer.forward_backward([d], loss_fn="importance_sampling") for d in data]
+            [f.result() for f in fb]
             trainer.optim_step(tinker.AdamParams(learning_rate=C["lr"], beta1=0.9, beta2=0.95, eps=1e-8)).result()
-            fb.result()
             sampler = trainer.save_weights_and_get_sampling_client().result()
         out("rl.jsonl", {"step": step, "rates": rates, "mean": round(sum(rates) / len(rates), 3),
                          "mixed": sum(0 < x < 1 for x in rates), "datums": len(data),
