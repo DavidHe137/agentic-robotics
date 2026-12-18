@@ -1,0 +1,37 @@
+name: tinker-probe
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [exp/droid-prior]
+    paths: [.github/workflows/tinker-probe.yml]
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      TINKER_API_KEY: ${{ secrets.TINKER_API_KEY }}
+    steps:
+      - run: pip install tinker
+      - run: |
+          timeout 600 python - <<'PY'
+          import concurrent.futures as cf, time, tinker
+          service = tinker.ServiceClient()
+          rest = service.create_rest_client()
+          runs = rest.list_training_runs().result()
+          print("training runs:", str(runs)[:3000])
+          try:
+              print("sessions:", str(rest.list_sessions().result())[:1500])
+          except Exception as exc:
+              print("sessions failed", exc)
+          t = time.time()
+          fut = service.create_lora_training_client_async(base_model="thinkingmachines/Inkling-2-Mini:peft:65536:free", rank=8)
+          try:
+              import asyncio
+              tc = asyncio.run(asyncio.wait_for(fut, 300))
+              print("created in", round(time.time() - t), "s")
+          except Exception as exc:
+              print("create failed after", round(time.time() - t), "s:", type(exc).__name__, str(exc)[:500])
+          service.close("success")
+          PY
