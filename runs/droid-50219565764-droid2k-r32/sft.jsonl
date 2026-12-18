@@ -58,3 +58,4 @@
 {"step": 57, "episodes": 2000, "datums": 16, "tokens": 246255, "trained_tokens": 31239.0, "loss_per_token": 0.15706352561883033, "fails": []}
 {"step": 58, "episodes": 2000, "datums": 16, "tokens": 255393, "trained_tokens": 32485.0, "loss_per_token": 0.16069882595302398, "fails": []}
 {"step": 59, "episodes": 2000, "datums": 16, "tokens": 246953, "trained_tokens": 31328.0, "loss_per_token": 0.16473555686646754, "fails": []}
+{"step": 60, "episodes": 2000, "datums": 16, "tokens": 225448, "trained_tokens": 28391.0, "loss_per_token": 0.16467500781841626, "fails": []}
