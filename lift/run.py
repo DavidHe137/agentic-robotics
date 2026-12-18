@@ -23,7 +23,7 @@ C = {
     "eval_seeds": "0:50", "sft_seeds": "1000:1100", "sft_steps": 0, "sft_batch": 32, "sft_lr": 2e-4,
     "rl_seeds": "2000:2100", "rl_steps": 0, "group": 8, "groups": 4, "lr": 4e-5, "rank": 32,
     "load": "", "eval_every": 0, "push": "", "noise_frac": 0.0, "noise_cm": 4.0, "noise_turns": 1,
-    "dagger_seeds": "", "dagger_rounds": 0, "dagger_steps": 20, "dagger_frac": 0.5, "rationale": 0,
+    "dagger_seeds": "", "dagger_rounds": 0, "dagger_steps": 20, "dagger_frac": 0.5, "rationale": 0, "dagger_policy": "learner",
 }
 C.update({k: type(C[k])(v) for k, v in (a.split("=", 1) for a in sys.argv[2:])})
 OUT = Path(sys.argv[1])
@@ -271,9 +271,11 @@ def dagger(trainer, data):
     per = len(ds) // C["dagger_rounds"]
     agg = []
     for i in range(C["dagger_rounds"]):
-        sampler = trainer.save_weights_and_get_sampling_client().result()
-        res = run(sampler, ds[i * per:(i + 1) * per], f"dagger{i}", label=True)
-        items = [(t, lab) for st, turns, _ in res for t, lab in zip(turns, st["labels"])]
+        if C["dagger_policy"] == "expert":  # control: the noisy expert drives, as in DART; the same per-turn datums
+            res = run(None, ds[i * per:(i + 1) * per], f"dagger{i}", expert=True, label=True)
+        else:
+            res = run(trainer.save_weights_and_get_sampling_client().result(), ds[i * per:(i + 1) * per], f"dagger{i}", label=True)
+        items = [(t, lab) for st, turns, _ in res for t, lab, z in zip(turns, st["labels"], st["noisy"] or [False] * len(turns)) if not z]
         why = [""] * len(items)
         if C["rationale"]:
             base = RATIONALE_SAMPLER[0]
