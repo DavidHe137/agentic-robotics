@@ -1,0 +1,141 @@
+name: droid-prior
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [exp/droid-prior]
+    paths: [.github/workflows/droid-prior.yml]
+
+permissions:
+  contents: write
+
+env:
+  PEAR_COMMIT: dfcd661046bc4407b98760c41b2fc4356484fbed
+  PEAR_ROOT: /home/runner/pear
+  LIBERO_PYTHON: /home/runner/pearwork/envs/libero/bin/python
+  LIBERO_MESA_DIR: /home/runner/pearwork/envs/mesa
+  LIBERO_CONFIG_PATH: /home/runner/pearwork/envs/libero/etc/libero
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    outputs:
+      max_rank: ${{ steps.r.outputs.max_rank }}
+    env:
+      TINKER_API_KEY: ${{ secrets.TINKER_API_KEY }}
+    steps:
+      - run: pip install tinker
+      - id: r
+        run: |
+          python - <<'PY'
+          import os, tinker
+          model = "thinkingmachines/Inkling-2-Mini:peft:65536:free"
+          service = tinker.ServiceClient()
+          caps = service.get_server_capabilities()
+          print([m for m in caps.supported_models if "Inkling" in str(m)])
+          best = 32
+          for r in (64, 128, 256, 512, 1024, 2048):
+              try:
+                  tc = service.create_lora_training_client(base_model=model, rank=r).result()
+                  print("rank", r, "ok")
+                  best = r
+              except Exception as exc:
+                  print("rank", r, "failed:", type(exc).__name__, str(exc)[:300])
+                  break
+          open(os.environ["GITHUB_OUTPUT"], "a").write(f"max_rank={best}\n")
+          print("MAX RANK", best)
+          service.close("success")
+          PY
+
+  bank:
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install tfrecord pillow numpy protobuf
+      - run: python inkling_harness/droid_bank.py ~/bank $(seq $((${{ matrix.shard }} * 11)) $((${{ matrix.shard }} * 11 + 10)))
+      - run: wc -l ~/bank/bank.jsonl && du -sh ~/bank
+      - uses: actions/upload-artifact@v4
+        with:
+          name: droid-bank-${{ matrix.shard }}
+          path: ~/bank
+
+  grid:
+    needs: [bank, probe]
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {arm: droid320-r32, sft_n: 320, sft_steps: 20, rank: "32"}
+          - {arm: droid2k-r32, sft_n: 2000, sft_steps: 125, rank: "32"}
+          - {arm: droid2k-rmax, sft_n: 2000, sft_steps: 125, rank: max}
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      TINKER_API_KEY: ${{ secrets.TINKER_API_KEY }}
+      SFT_N: ${{ matrix.sft_n }}
+      SFT_STEPS: ${{ matrix.sft_steps }}
+      SFT_DROID: /home/runner/droid/bank.jsonl
+      RANK: ${{ matrix.rank == 'max' && needs.probe.outputs.max_rank || matrix.rank }}
+      SFT_PARALLEL: 8
+      TASKS: libero_object:5:0,libero_goal:5:0,libero_spatial:5:0
+      STEPS: 4
+      PARALLEL: 6
+      EVAL: libero_object:5:10,libero_object:6:10,libero_object:7:10,libero_object:8:10,libero_object:9:10,libero_goal:5:10,libero_goal:6:10,libero_goal:7:10,libero_goal:8:10,libero_goal:9:10,libero_spatial:5:10,libero_spatial:6:10,libero_spatial:7:10,libero_spatial:8:10,libero_spatial:9:10
+      EVAL_TRIALS: 2
+      RUN: droid-${{ github.run_id }}-${{ matrix.arm }}
+      PUSH: exp/droid-prior-log
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: |
+          git clone https://github.com/mit-han-lab/pear ~/pear
+          git -C ~/pear checkout "$PEAR_COMMIT"
+          cp inkling_harness/harness_env.py inkling_harness/demo_env.py ~/pear/pear/envs/libero/
+      - id: cache
+        uses: actions/cache@v4
+        with:
+          path: ~/pearwork
+          key: pearwork-${{ env.PEAR_COMMIT }}-v1
+      - if: steps.cache.outputs.cache-hit != 'true'
+        run: cd ~/pear && WORK_DIR=~/pearwork bash scripts/install.sh libero
+      - run: pip install tinker tinker-cookbook tml-renderers pillow numpy
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: droid-bank-*
+          path: /home/runner/droid
+      - run: |
+          python - <<'PY'
+          import glob, json, os, random
+          rows = []
+          for f in sorted(glob.glob("/home/runner/droid/droid-bank-*/bank.jsonl")):
+              d = os.path.dirname(f)
+              rows += [{**r, "droid": os.path.join(d, os.path.basename(r["droid"]))} for r in map(json.loads, open(f))]
+          random.Random(0).shuffle(rows)
+          open(os.environ["SFT_DROID"], "w").write("".join(json.dumps(r) + "\n" for r in rows))
+          print(len(rows), "DROID episodes,", sum(r["actions"] for r in rows) / len(rows), "actions each; RANK", os.environ["RANK"])
+          PY
+      - run: sudo fallocate -l 10G /swap2 && sudo chmod 600 /swap2 && sudo mkswap /swap2 && sudo swapon /swap2 && free -g
+      - run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin exp/droid-prior-log:refs/remotes/origin/exp/droid-prior-log && git worktree add log origin/exp/droid-prior-log
+          mkdir -p log/runs/$RUN
+      - run: (while sleep 30; do free -m | awk 'NR==2{print "MEM used", $3, "avail", $7}'; done) & python -u inkling_harness/grpo.py log/runs/$RUN
+      - if: always()
+        run: |
+          cd log/runs/$RUN
+          git add $(find . -path ./sft_droid -prune -o \( -name '*.jsonl' -o -name summary.json \) -print) || true
+          git commit -qm "droid $RUN transcripts" && (git push -q origin HEAD:exp/droid-prior-log || (git pull -q --rebase origin exp/droid-prior-log && git push -q origin HEAD:exp/droid-prior-log)) || true
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ env.RUN }}
+          path: log/runs/${{ env.RUN }}

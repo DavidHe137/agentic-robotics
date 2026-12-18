@@ -23,5 +23,6 @@
   "sft_lr": 0.0002,
   "sft_tasks": 1,
   "sft_parallel": 5,
-  "sft_batch": 16
+  "sft_batch": 16,
+  "sft_droid": ""
 }

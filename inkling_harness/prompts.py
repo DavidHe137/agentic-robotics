@@ -290,7 +290,12 @@ def system_prompt(cfg: dict[str, Any], instruction: str, calib, first: dict[str,
         parts.append(cfg["extra_system"])
     parts.append(action_text(cfg))
     parts.append(f"## TASK\n\n{instruction}")
-    return "\n\n".join(parts) + "\n"
+    text = "\n\n".join(parts) + "\n"
+    if cfg.get("droid_frames"):
+        text = text.replace(", in a tabletop simulator,", ", in a real scene,").replace(
+            "a fixed camera looking at the robot from the front: the robot base is at the top of the image; +x points toward the bottom of the image and +y toward the image's left.",
+            "a fixed camera looking at the robot and the scene from one side; where it stands varies from scene to scene.")
+    return text
 
 
 # ------------------------------------------------------------------------------------------------------------------

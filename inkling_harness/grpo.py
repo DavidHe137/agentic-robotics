@@ -10,6 +10,7 @@ import types
 from pathlib import Path
 
 import tinker
+from PIL import Image
 from tinker_cookbook import renderers, tokenizer_utils
 from tinker_cookbook.completers import TokensWithLogprobs
 from tinker_cookbook.rl.data_processing import _flat_ob_to_model_input, _flatten_chunks, trajectory_to_data
@@ -62,7 +63,29 @@ class DemoSim(harness.Sim):
             raise RuntimeError(f"simulator failed to start; see {self.process.log_path}")
 
 
-harness.Sim = DemoSim
+DROID = {}
+
+
+class DroidSim:
+    def __init__(self, env_args, log_dir):
+        self.row, self.history, self.i = DROID[env_args["droid"]], [], 0
+
+    def call(self, action):
+        r, i = self.row, self.i
+        self.i += 1
+        last = i == len(r["obs"]) - 1
+        imgs = [Image.open(f"{r['droid']}/{i:02d}_{c}.jpg").convert("RGB").resize(s, Image.BICUBIC)
+                for c, s in (("agentview", (1024, 576)), ("wrist", (512, 288)))]
+        o = r["obs"][i]
+        return {"instruction": r["instruction"], "images": imgs, "extras": {}, "executed": 1, "actions": [],
+                "state": {"arm": {q: o[q] for q in ("x", "y", "z", "roll", "pitch", "yaw")}, "gripper": {"width": o["width"]}},
+                "outcome": None if i == 0 else "reached", "done": last, "rewards": [float(last)]}
+
+    def close(self):
+        pass
+
+
+harness.Sim = lambda env_args, log_dir: DroidSim(env_args, log_dir) if "droid" in env_args else DemoSim(env_args, log_dir)
 TOOL_RE = re.compile(r"Tool point: x=(\S+) y=(\S+) z=(\S+) cm, yaw=(\S+) rad")
 
 
@@ -153,7 +176,24 @@ def main():
     trainer = service.create_lora_training_client(base_model=harness.MODEL, rank=C["rank"]).result()
     sampler = base = trainer.save_weights_and_get_sampling_client().result()
     log("config.json", {**C, "cfg": cfg, "model": harness.MODEL})
-    if C.get("sft_n", 0):
+    if C.get("sft_droid"):
+        rows = [json.loads(line) for line in open(C["sft_droid"])][:C["sft_n"]]
+        DROID.update((r["droid"], r) for r in rows)
+        dcfg = {**cfg, "droid_frames": True}
+        for k in range(C["sft_steps"]):
+            batch = [rows[(k * C["sft_batch"] + j) % len(rows)] for j in range(C["sft_batch"])]
+            res = rollouts(None, dcfg, [{"droid": r["droid"], "targets": r["targets"]} for r in batch], OUT / "sft_droid" / f"{k:04d}", C.get("sft_parallel"))
+            data = [tinker.Datum(model_input=d.model_input, loss_fn_inputs={"target_tokens": d.loss_fn_inputs["target_tokens"], "weights": d.loss_fn_inputs["mask"]})
+                    for s, turns in res if s["success"] for d in to_data(turns, 1.0, keep_mask=True)]
+            fb = [trainer.forward_backward([d], loss_fn="cross_entropy") for d in data]
+            m = [f.result().metrics for f in fb]
+            trainer.optim_step(tinker.AdamParams(learning_rate=C["sft_lr"], beta1=0.9, beta2=0.95, eps=1e-8)).result()
+            w = sum(sum(d.loss_fn_inputs["weights"].tolist()) for d in data)
+            log("sft.jsonl", {"step": k, "episodes": len(rows), "datums": len(data), "tokens": sum(d.model_input.length for d in data),
+                              "trained_tokens": w, "loss_per_token": sum(x.get("loss:sum", 0) for x in m) / max(w, 1),
+                              "fails": [s["end_reason"] for s, _ in res if not s["success"]][:3]})
+        sampler = base = trainer.save_weights_and_get_sampling_client().result()
+    if C.get("sft_n", 0) and not C.get("sft_droid"):
         demos = [json.loads(line) for line in open(C["sft_demos"])]
         order = list(dict.fromkeys((d["suite"], d["task_id"]) for d in demos))[:C.get("sft_tasks", 1)]
         demos = [d for t in order for d in [d for d in demos if d["success"] and (d["suite"], d["task_id"]) == t][:C["sft_n"]]]
