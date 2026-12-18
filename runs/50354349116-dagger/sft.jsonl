@@ -59,3 +59,4 @@
 {"tag": "sft", "step": 58, "loss_per_token": 0.111, "tokens": 28678, "t": 11615}
 {"tag": "sft", "step": 59, "loss_per_token": 0.1091, "tokens": 26795, "t": 11640}
 {"tag": "dagger0", "step": 0, "loss_per_token": 0.1751, "tokens": 28107, "t": 12161}
+{"tag": "dagger0", "step": 1, "loss_per_token": 0.1656, "tokens": 28304, "t": 12190}
