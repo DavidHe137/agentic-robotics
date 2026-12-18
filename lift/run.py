@@ -33,6 +33,7 @@ Axes: +x points toward the front camera (down in the front image), +y points to 
 Reply with one JSON action on the last line: {"dx": cm, "dy": cm, "dz": cm, "gripper": "open" or "close"}. The arm moves by (dx, dy, dz), then sets the gripper.
 The episode ends when the task is done, or after %d actions."""
 LOCK = threading.Lock()
+TL = threading.local()
 TOK = tokenizer_utils.get_tokenizer("thinkingmachines/Inkling-2-Mini")
 RENDERER = renderers.get_renderer("tml_v0", TOK)
 JSON_RE = re.compile(r"\{[^{}]*\}")
@@ -69,7 +70,9 @@ def expert_tokens(a):
 
 def episode(sampler, seed, expert=False):
     with LOCK:
-        env = Lift()
+        if not hasattr(TL, "env"):
+            TL.env = Lift()
+        env = TL.env
         o = env.reset(seed)
     system = SYSTEM % (INSTRUCTIONS[TASK], C["max_actions"])
     if YAW:
@@ -132,8 +135,6 @@ def episode(sampler, seed, expert=False):
             st["success"] = True
             break
         msgs += [{"role": "assistant", "content": text}, obs_msg(o, k + 2)]
-    with LOCK:
-        env.env.close()
     st["final"] = o["state"]
     st["noisy"] = noisy
     return st, turns, log
