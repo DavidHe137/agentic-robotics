@@ -22,7 +22,7 @@ C = {
     "effort": 0.5, "temperature": 1.0, "max_tokens": 8192, "max_actions": 8, "parallel": 16,
     "eval_seeds": "0:50", "sft_seeds": "1000:1100", "sft_steps": 0, "sft_batch": 32, "sft_lr": 2e-4,
     "rl_seeds": "2000:2100", "rl_steps": 0, "group": 8, "groups": 4, "lr": 4e-5, "rank": 32,
-    "load": "", "eval_every": 0, "push": "", "noise_frac": 0.0, "noise_cm": 4.0, "noise_turns": 1,
+    "load": "", "eval_every": 0, "push": "", "demo_parallel": 4, "noise_frac": 0.0, "noise_cm": 4.0, "noise_turns": 1,
 }
 C.update({k: type(C[k])(v) for k, v in (a.split("=", 1) for a in sys.argv[2:])})
 OUT = Path(sys.argv[1])
@@ -140,7 +140,7 @@ def episode(sampler, seed, expert=False):
 
 
 def run(sampler, seed_list, tag, expert=False, write=True):
-    with cf.ThreadPoolExecutor(C["parallel"]) as ex:
+    with cf.ThreadPoolExecutor(C["demo_parallel"] if expert else C["parallel"]) as ex:
         res = list(ex.map(lambda s: episode(sampler, s, expert), seed_list))
     if write:
         for st, _, lg in res:
