@@ -4,3 +4,4 @@
 {"eval": "eval_sft80", "success": 45, "n": 50, "gen_tokens_per_ep": 180, "actions_per_ep": 4.08, "parse_fail": 0, "prompt_tokens_per_ep": 2757, "sample_s_per_action": 2.32}
 {"sft_ckpt": "tinker://d221eab8-8bc9-5fe4-8174-e77b73bebbbb:train:0/weights/sft", "sft_sampler": "tinker://d221eab8-8bc9-5fe4-8174-e77b73bebbbb:train:0/sampler_weights/sft_s"}
 {"eval": "eval_sft", "success": 47, "n": 50, "gen_tokens_per_ep": 175, "actions_per_ep": 3.98, "parse_fail": 0, "prompt_tokens_per_ep": 2581, "sample_s_per_action": 2.44}
+{"billing_usd_today": 0.0}
