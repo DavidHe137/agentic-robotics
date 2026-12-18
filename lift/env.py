@@ -6,6 +6,7 @@ os.environ.setdefault("PYOPENGL_PLATFORM", os.environ["MUJOCO_GL"])
 import numpy as np
 import robosuite as suite
 from PIL import Image
+import robosuite.utils.transform_utils as T
 from robosuite.utils.placement_samplers import UniformRandomSampler
 
 TASK = os.environ.get("LIFT_TASK", "Lift")
@@ -16,7 +17,9 @@ INSTRUCTIONS = {
     "Lift": "pick up the red cube and lift it",
     "Stack": "pick up the red cube and stack it on top of the green cube",
     "PickPlaceCan": "pick up the red can and place it in the front-right compartment of the right bin (the one nearest the front camera, with a gray can picture in it)",
+    "NutAssemblySquare": "pick up the square nut by its handle and put it onto the square peg",
 }
+YAW = TASK in ("NutAssemblySquare",)
 
 
 class Lift:
@@ -39,6 +42,7 @@ class Lift:
         e.rng = np.random.default_rng(seed)
         self.obs = e.reset()
         self.grip = -1.0
+        self.quat = self.obs["robot0_eef_quat"].copy()
         for _ in range(10):
             self.obs, *_ = e.step(self._act(self.obs["robot0_eef_pos"]))
         return self.observe()
@@ -46,8 +50,14 @@ class Lift:
     def _act(self, target):
         a = np.zeros(7)
         a[:3] = np.clip((target - self.obs["robot0_eef_pos"]) / 0.05, -1, 1)
+        if YAW:
+            err = T.quat_multiply(self.quat, T.quat_inverse(self.obs["robot0_eef_quat"]))
+            a[3:6] = np.clip(T.quat2axisangle(err) / 0.5, -1, 1)
         a[6] = self.grip
         return a
+
+    def yaw(self):
+        return float(T.mat2euler(T.quat2mat(self.obs["robot0_eef_quat"]))[2])
 
     def table_z(self):
         e = self.env
@@ -56,8 +66,11 @@ class Lift:
     def state(self):
         p = (self.obs["robot0_eef_pos"] - np.array([0, 0, self.table_z()])) * 100
         w = float(self.obs["robot0_gripper_qpos"][0] - self.obs["robot0_gripper_qpos"][1]) * 100
-        return {"x": round(float(p[0]), 1), "y": round(float(p[1]), 1), "z": round(float(p[2]), 1),
-                "gripper": "closed" if self.grip > 0 else "open", "width": round(w, 1)}
+        s = {"x": round(float(p[0]), 1), "y": round(float(p[1]), 1), "z": round(float(p[2]), 1),
+             "gripper": "closed" if self.grip > 0 else "open", "width": round(w, 1)}
+        if YAW:
+            s["yaw"] = round(float(np.degrees(T.mat2euler(T.quat2mat(self.quat))[2])), 1)
+        return s
 
     def images(self):
         out = []
@@ -74,8 +87,11 @@ class Lift:
         cur = self.obs["robot0_eef_pos"]
         target = cur + np.array([a.get("dx", 0.0), a.get("dy", 0.0), a.get("dz", 0.0)], dtype=float) / 100
         target = np.clip(target, [-0.35, -0.6, tz + 0.0], [0.35, 0.6, tz + 0.45])
+        if YAW and a.get("dyaw"):
+            self.quat = T.quat_multiply(T.axisangle2quat(np.array([0, 0, np.radians(float(a["dyaw"]))])), self.quat)
         for k in range(MAX_STEPS_PER_MOVE):
-            if np.linalg.norm(target - self.obs["robot0_eef_pos"]) < 0.004 and k > 3:
+            rot = np.linalg.norm(T.quat2axisangle(T.quat_multiply(self.quat, T.quat_inverse(self.obs["robot0_eef_quat"])))) if YAW else 0
+            if np.linalg.norm(target - self.obs["robot0_eef_pos"]) < 0.004 and rot < 0.03 and k > 3:
                 break
             self.obs, *_ = self.env.step(self._act(target))
         g = {"open": -1.0, "close": 1.0}.get(a.get("gripper"), self.grip)
@@ -87,10 +103,46 @@ class Lift:
 
     def held(self):
         e = self.env
-        obj = {"Lift": lambda: e.cube, "Stack": lambda: e.cubeA, "PickPlaceCan": lambda: e.objects[e.object_id]}[TASK]()
+        obj = {"Lift": lambda: e.cube, "Stack": lambda: e.cubeA, "PickPlaceCan": lambda: e.objects[e.object_id],
+               "NutAssemblySquare": lambda: [g for g in e.nuts[e.nut_id].contact_geoms]}[TASK]()
         return e._check_grasp(gripper=e.robots[0].gripper, object_geoms=obj)
 
+    def nut_expert(self):
+        o, e = self.obs, self.env
+        m, sd = e.sim.model, e.sim.data
+        p = o["robot0_eef_pos"]
+        c = o["SquareNut_pos"]
+        h = sd.site_xpos[m.site_name2id("SquareNut_handle_site")]
+        peg = sd.body_xpos[e.peg1_body_id]
+        wrap = lambda x, per: (x + per / 2) % per - per / 2
+        d = lambda t, g, dyaw=0.0: {**{k: round(float(v) * 100, 1) for k, v in zip(("dx", "dy", "dz"), t - p)}, "gripper": g,
+                                    "dyaw": round(float(dyaw), 1)}
+        gy = np.degrees(self.yaw())
+        ny = np.degrees(T.mat2euler(T.quat2mat(o["SquareNut_quat"]))[2])
+        if self.grip > 0 and not self.held():
+            return d(p + np.array([0, 0, 0.06]), "open")
+        if self.grip < 0:
+            if e.on_peg(c, 0):
+                return d(p + np.array([0, 0, 0.10]), "open")
+            hd = np.degrees(np.arctan2(*(h - c)[1::-1]))
+            dyaw = wrap(hd + 90 - gy, 180)
+            if abs(dyaw) > 4 or np.linalg.norm((h - p)[:2]) > 0.008 or p[2] - h[2] > 0.10:
+                return d(h + np.array([0, 0, 0.08]), "open", dyaw)
+            return d(h, "close")
+        hover = peg[2] + 0.17
+        rot = min([wrap(t - ny, 360) for t in (90, 180, -90)], key=abs)
+        err = (peg - c)[:2]
+        if c[2] < hover - 0.03 and (abs(rot) > 3 or np.linalg.norm(err) > 0.008):
+            return d(np.array([p[0], p[1], p[2] + hover - c[2]]), "close")
+        if abs(rot) > 3:
+            return d(p, "close", rot)
+        if np.linalg.norm(err) > 0.008 or c[2] > peg[2] + 0.115:
+            return d(p + np.array([err[0], err[1], -0.02 if np.linalg.norm(err) < 0.008 else 0.0]), "close")
+        return d(p, "open")
+
     def expert(self):
+        if TASK == "NutAssemblySquare":
+            return self.nut_expert()
         o, e = self.obs, self.env
         p = o["robot0_eef_pos"]
         d = lambda t, g: {**{k: round(float(v) * 100, 1) for k, v in zip(("dx", "dy", "dz"), t - p)}, "gripper": g}
@@ -127,7 +179,7 @@ if __name__ == "__main__":
         if s == seeds[0]:
             o["images"][0].save(f"/tmp/{TASK}_agent0.png"); o["images"][1].save(f"/tmp/{TASK}_wrist0.png")
         acts = []
-        for t in range(10):
+        for t in range(int(os.environ.get("MAXA", 10))):
             a = env.expert()
             o = env.step(a)
             acts.append(a)

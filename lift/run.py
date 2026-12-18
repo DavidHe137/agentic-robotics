@@ -15,7 +15,7 @@ from tinker_cookbook.completers import TokensWithLogprobs
 from tinker_cookbook.rl.data_processing import _flat_ob_to_model_input, _flatten_chunks, trajectory_to_data
 from tinker_cookbook.rl.types import Trajectory, Transition
 
-from env import INSTRUCTIONS, TASK, Lift
+from env import INSTRUCTIONS, TASK, YAW, Lift
 
 C = {
     "model": "thinkingmachines/Inkling-2-Mini:peft:65536:free",
@@ -45,7 +45,8 @@ def seeds(s):
 
 def obs_msg(o, k):
     s = o["state"]
-    text = f"Action {k}. Tool point: x={s['x']} y={s['y']} z={s['z']} cm. Gripper {s['gripper']}, width {s['width']} cm."
+    text = f"Action {k}. Tool point: x={s['x']} y={s['y']} z={s['z']} cm" + (f", yaw={s['yaw']} deg" if YAW else "") + \
+        f". Gripper {s['gripper']}, width {s['width']} cm."
     return {"role": "user", "content": [{"type": "image", "image": o["images"][0]}, {"type": "image", "image": o["images"][1]},
                                         {"type": "text", "text": text}]}
 
@@ -55,7 +56,7 @@ def parse(text):
         try:
             a = json.loads(m)
             return {"dx": float(a.get("dx", 0)), "dy": float(a.get("dy", 0)), "dz": float(a.get("dz", 0)),
-                    "gripper": a.get("gripper", "open")}
+                    "gripper": a.get("gripper", "open"), **({"dyaw": float(a.get("dyaw", 0))} if YAW else {})}
         except Exception:
             continue
     return None
@@ -70,7 +71,11 @@ def episode(sampler, seed, expert=False):
     with LOCK:
         env = Lift()
         o = env.reset(seed)
-    msgs = [{"role": "system", "content": SYSTEM % (INSTRUCTIONS[TASK], C["max_actions"])}, obs_msg(o, 1)]
+    system = SYSTEM % (INSTRUCTIONS[TASK], C["max_actions"])
+    if YAW:
+        system = system.replace('"gripper": "open" or "close"}', '"dyaw": degrees, "gripper": "open" or "close"}').replace(
+            "The arm moves by (dx, dy, dz)", "The arm moves by (dx, dy, dz) and turns the gripper by dyaw about the vertical axis")
+    msgs = [{"role": "system", "content": system}, obs_msg(o, 1)]
     turns, log, noisy = [], [], []
     rng = random.Random(seed)
     noise = expert and rng.random() < C["noise_frac"]
