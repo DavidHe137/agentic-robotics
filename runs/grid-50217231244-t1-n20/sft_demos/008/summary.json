@@ -1,0 +1,26 @@
+{
+  "variant": "L0_control",
+  "env": {
+    "suite": "libero_90",
+    "task_id": 8,
+    "trial_id": 0,
+    "init": "/home/runner/demos/bank/r00_t8/init_35.npy"
+  },
+  "instruction": "open the top drawer of the cabinet and put the bowl in it",
+  "success": false,
+  "end_reason": "api: sampling failed 10 times: {'t': 0.0, 'err': 'IndexError: pop from empty list'}",
+  "wall_s": 456.7,
+  "rounds": 22,
+  "gen_tokens": 1869,
+  "think_tokens": 0,
+  "prompt_tokens": 253131,
+  "cache_hit": 0,
+  "sample_s": 0.060793161392211914,
+  "sim_s": 128.86315894126892,
+  "api_errors": 0,
+  "parse_errors": 0,
+  "actions": 21,
+  "forced": 0,
+  "recovered": 0,
+  "native_steps": 193
+}
