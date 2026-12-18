@@ -5,3 +5,4 @@
 {"step": 4, "demos_used": 1, "datums": 1, "tokens": 15173, "loss": [226.8951873779297]}
 {"step": 5, "demos_used": 1, "datums": 1, "tokens": 15173, "loss": [214.5042724609375]}
 {"step": 6, "demos_used": 1, "datums": 1, "tokens": 15173, "loss": [204.83091735839844]}
+{"step": 7, "demos_used": 1, "datums": 1, "tokens": 15173, "loss": [198.58377075195312]}
