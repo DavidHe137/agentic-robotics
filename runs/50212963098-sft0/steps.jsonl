@@ -1,0 +1,1 @@
+{"step": 0, "success": [0.25, 0.0], "mean_success": 0.125, "mixed_groups": 1, "datums": 8, "train_tokens": 296689, "gen_tokens": 218312, "prompt_tokens": 8731774, "max_seq": 44449, "context_ends": 0, "rollout_s": 1230, "train_s": 55, "loss": [3118.25, 4368.0, 4141.5, 2120.5], "billing": {}}
