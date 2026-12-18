@@ -173,9 +173,15 @@ def main():
     cfg = {**variants.get(C["variant"]), "save_frames": False, **C["overrides"]}
     tasks = [dict(zip(("suite", "task_id", "trial_id"), (t.split(":")[0], *map(int, t.split(":")[1:])))) for t in C["tasks"].split(",")]
     service = tinker.ServiceClient()
-    trainer = service.create_lora_training_client(base_model=harness.MODEL, rank=C["rank"]).result()
-    sampler = base = trainer.save_weights_and_get_sampling_client().result()
     log("config.json", {**C, "cfg": cfg, "model": harness.MODEL})
+    for attempt in range(5):
+        try:
+            trainer = service.create_lora_training_client(base_model=harness.MODEL, rank=C["rank"]).result(timeout=300)
+            sampler = base = trainer.save_weights_and_get_sampling_client().result(timeout=600)
+            break
+        except Exception as exc:
+            log("steps.jsonl", {"setup_retry": attempt, "error": f"{type(exc).__name__}: {str(exc)[:300]}"})
+    log("steps.jsonl", {"trainer": "ready", "time": time.strftime("%H:%M:%S", time.gmtime())})
     if C.get("sft_droid"):
         rows = [json.loads(line) for line in open(C["sft_droid"])][:C["sft_n"]]
         DROID.update((r["droid"], r) for r in rows)
