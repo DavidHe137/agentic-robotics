@@ -1,1 +1,1 @@
-[{"name": "sft100-s50", "args": "ground_eval=9000:9025 sft_seeds=1000:1100 sft_steps=50"}]
+[{"name": "ckpt-delete", "script": "ckpt.py", "args": "delete keep=d221eab8-8bc9-5fe4-8174-e77b73bebbbb,5c555e81-caf6-5ecc-955d-65c36b827a6c keep_after=2026-12-18T16:00"}]
