@@ -35,7 +35,7 @@ jobs:
         with:
           python-version: "3.12"
       - run: sudo apt-get install -y -qq libegl1 libgl1 > /dev/null
-      - run: pip install -q robosuite "mujoco==3.3.7" tinker tinker-cookbook tml-renderers pillow
+      - run: pip install -q robosuite "mujoco==3.3.7" tinker tinker-cookbook tml-renderers pillow && pip install -q -U "numpy>=2" && python -c "import numpy, robosuite; print(numpy.__version__)"
       - run: |
           git config --global user.name "github-actions[bot]"
           git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
