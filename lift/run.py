@@ -9,6 +9,7 @@ import threading
 import time
 from pathlib import Path
 
+import numpy as np
 import tinker
 from tinker_cookbook import renderers, tokenizer_utils
 from tinker_cookbook.completers import TokensWithLogprobs
@@ -23,6 +24,7 @@ C = {
     "eval_seeds": "0:50", "sft_seeds": "1000:1100", "sft_steps": 0, "sft_batch": 32, "sft_lr": 2e-4,
     "rl_seeds": "2000:2100", "rl_steps": 0, "group": 8, "groups": 4, "lr": 4e-5, "rank": 32,
     "load": "", "eval_every": 0, "push": "", "noise_frac": 0.0, "noise_cm": 4.0,
+    "ground_seeds": "", "ground_steps": 0, "ground_eval": "", "ground_lr": 2e-4,
 }
 C.update({k: type(C[k])(v) for k, v in (a.split("=", 1) for a in sys.argv[2:])})
 OUT = Path(sys.argv[1])
@@ -32,6 +34,11 @@ Each turn you see two camera images (first the front camera, then the wrist came
 Axes: +x points toward the front camera (down in the front image), +y points to the right in the front image, +z points up.
 Reply with one JSON action on the last line: {"dx": cm, "dy": cm, "dz": cm, "gripper": "open" or "close"}. The arm moves by (dx, dy, dz), then sets the gripper.
 The episode ends when the cube is lifted, or after %d actions."""
+GROUND = """You see a Franka robot arm with a parallel gripper and a red cube on a table.
+You see two camera images (first the front camera, then the wrist camera) and the gripper's tool point in cm, where z is the height above the table.
+Axes: +x points toward the front camera (down in the front image), +y points to the right in the front image, +z points up.
+Answer the question with one JSON object on the last line."""
+Q_WHERE = 'Where is the center of the red cube relative to the tool point? Answer {"dx": cm, "dy": cm, "dz": cm}.'
 LOCK = threading.Lock()
 TOK = tokenizer_utils.get_tokenizer("thinkingmachines/Inkling-2-Mini")
 RENDERER = renderers.get_renderer("tml_v0", TOK)
@@ -133,6 +140,90 @@ def episode(sampler, seed, expert=False):
     return st, turns, log
 
 
+def ground_scene(seed):
+    """Four pointing QAs from one random scene: no demos, labels read from the simulator.
+    Poses: anywhere in the workspace, near the cube, after a noisy grasp, after lifting."""
+    rng = np.random.default_rng(seed)
+    qa = []
+    with LOCK:
+        env = Lift()
+        o = env.reset(seed)
+
+        def ask(o):
+            r = (env.obs["cube_pos"] - env.obs["robot0_eef_pos"]) * 100
+            msg = obs_msg(o, 1)
+            msg["content"][-1]["text"] = msg["content"][-1]["text"].replace("Action 1. ", "") + " " + Q_WHERE
+            qa.append(([{"role": "system", "content": GROUND}, msg],
+                       {"dx": round(float(r[0]), 1), "dy": round(float(r[1]), 1), "dz": round(float(r[2]), 1)}))
+
+        def go(tgt, g):
+            return env.step({**{k: float(v) * 100 for k, v in zip(("dx", "dy", "dz"), tgt - env.obs["robot0_eef_pos"])}, "gripper": g})
+
+        o = go(np.array([*rng.uniform(-0.18, 0.18, 2), env.table_z() + rng.uniform(0.03, 0.30)]), "close" if rng.random() < 0.3 else "open")
+        ask(o)
+        c = env.obs["cube_pos"]
+        o = go(c + np.array([*rng.uniform(-0.06, 0.06, 2), rng.uniform(0.02, 0.14)]), "open")
+        ask(o)
+        c = env.obs["cube_pos"]
+        o = go(c + np.array([*rng.normal(0, 0.02, 2), 0.08]), "open")
+        o = go(np.array([*env.obs["robot0_eef_pos"][:2], c[2]]), "close")
+        ask(o)
+        o = env.step({"dx": 0, "dy": 0, "dz": float(rng.uniform(4, 12)), "gripper": "close"})
+        ask(o)
+        env.env.close()
+    return qa
+
+
+def ground_data(seed_list):
+    with cf.ThreadPoolExecutor(C["parallel"]) as ex:
+        qa = [x for q in ex.map(ground_scene, seed_list) for x in q]
+    data = [to_data([(RENDERER.build_generation_prompt(m, effort=C["effort"]), expert_tokens(a))], 1.0, sft=True)[0] for m, a in qa]
+    return qa, data
+
+
+def ground_eval(sampler, tag):
+    qa, _ = ground_data(seeds(C["ground_eval"]))
+    def one(x):
+        m, a = x
+        prompt = RENDERER.build_generation_prompt(m, effort=C["effort"])
+        for attempt in range(6):
+            try:
+                seq = sampler.sample(prompt, 1, tinker.SamplingParams(max_tokens=C["max_tokens"], temperature=C["temperature"],
+                                                                    stop=RENDERER.get_stop_sequences())).result().sequences[0]
+                break
+            except Exception as exc:
+                time.sleep(2 ** attempt)
+        else:
+            return a, None, 0
+        msg, _ = RENDERER.parse_response(list(seq.tokens))
+        ct = msg["content"]
+        text = ct if isinstance(ct, str) else "".join(c.get("text", "") + c.get("thinking", "")[-400:] for c in ct)
+        p = None
+        for mm in reversed(JSON_RE.findall(text)):
+            try:
+                p = json.loads(mm); break
+            except Exception:
+                pass
+        return a, p, len(seq.tokens)
+    with cf.ThreadPoolExecutor(32) as ex:
+        res = list(ex.map(one, qa))
+    err = []
+    for a, p, n in res:
+        out(f"{tag}.jsonl", {"truth": a, "pred": p, "gen_tokens": n})
+        try:
+            err.append([abs(float(p[k]) - a[k]) for k in ("dx", "dy", "dz")])
+        except Exception:
+            pass
+    row = {"ground_eval": tag, "n": len(res), "parsed": len(err),
+           "mae_cm_xyz": [round(sum(e[i] for e in err) / max(1, len(err)), 2) for i in range(3)],
+           "within_2cm_xy": sum(e[0] < 2 and e[1] < 2 for e in err),
+           "by_pose_mae_xy": [round(sum(e[0] + e[1] for e in err[i::4]) / 2 / max(1, len(err[i::4])), 2) for i in range(4)],
+           "gen_tokens": round(sum(n for _, _, n in res) / len(res))}
+    out("summary.jsonl", row, echo=True)
+    push()
+    return row
+
+
 def run(sampler, seed_list, tag, expert=False, write=True):
     with cf.ThreadPoolExecutor(C["parallel"]) as ex:
         res = list(ex.map(lambda s: episode(sampler, s, expert), seed_list))
@@ -217,14 +308,38 @@ def main():
     out("config.json", C)
     push()
     service = tinker.ServiceClient()
-    if not C["sft_steps"] and not C["rl_steps"]:
+    if not C["sft_steps"] and not C["rl_steps"] and not C["ground_steps"]:
         sampler = (service.create_sampling_client(model_path=C["load"]) if C["load"] else service.create_sampling_client(base_model=C["model"])).result()
-        evaluate(sampler, "eval_base" if not C["load"] else "eval_loaded")
+        if C["ground_eval"]:
+            ground_eval(sampler, "ground_base" if not C["load"] else "ground_loaded")
+        if C["eval_seeds"]:
+            evaluate(sampler, "eval_base" if not C["load"] else "eval_loaded")
         out("summary.jsonl", {"billing_usd_today": billing(since)}, echo=True)
         service.close("success")
         return
     trainer = (service.create_training_client_from_state(C["load"]) if C["load"] else
                service.create_lora_training_client(base_model=C["model"], rank=C["rank"])).result()
+    if C["ground_steps"]:
+        qa, gdata = ground_data(seeds(C["ground_seeds"]))
+        out("summary.jsonl", {"ground_qa": len(qa),
+                              "ground_tokens": sum(d.model_input.length for d in gdata)}, echo=True)
+        for k in range(C["ground_steps"]):
+            batch = random.Random(10_000 + k).sample(gdata, min(C["sft_batch"], len(gdata)))
+            fb = [trainer.forward_backward([d], loss_fn="cross_entropy") for d in batch]
+            loss = sum(f.result(timeout=900).metrics.get("loss:sum", 0) for f in fb)
+            trainer.optim_step(tinker.AdamParams(learning_rate=C["ground_lr"], beta1=0.9, beta2=0.95, eps=1e-8)).result(timeout=900)
+            w = sum(sum(d.loss_fn_inputs["weights"].tolist()) for d in batch)
+            out("ground.jsonl", {"step": k, "loss_per_token": round(loss / max(w, 1), 4), "t": round(time.time() - T0)}, echo=True)
+            push()
+        gs = trainer.save_weights_and_get_sampling_client().result()
+        if C["ground_eval"]:
+            ground_eval(gs, "ground_mid")
+        out("summary.jsonl", {"ground_ckpt": trainer.save_state(name="ground", ttl_seconds=14 * 86400).result().path}, echo=True)
+        if not C["sft_steps"] and not C["rl_steps"]:
+            if C["eval_seeds"]:
+                evaluate(gs, "eval_ground_only")
+            service.close("success")
+            return
     if C["sft_steps"]:
         out("summary.jsonl", {"trainer_ready_s": round(time.time() - T0)}, echo=True)
         push()
@@ -246,6 +361,8 @@ def main():
         out("summary.jsonl", {"sft_ckpt": trainer.save_state(name="sft", ttl_seconds=14 * 86400).result().path,
                               "sft_sampler": trainer.save_weights_for_sampler(name="sft_s", ttl_seconds=14 * 86400).result().path}, echo=True)
     sampler = trainer.save_weights_and_get_sampling_client().result()
+    if C["ground_eval"] and C["sft_steps"]:
+        ground_eval(sampler, "ground_after_sft")
     evaluate(sampler, "eval_sft" if C["sft_steps"] else "eval_start")
     rl = seeds(C["rl_seeds"])
     for step in range(C["rl_steps"]):

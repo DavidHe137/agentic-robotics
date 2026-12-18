@@ -1,4 +1,9 @@
 [
-  {"name": "dart1000-confirm", "args": "load=tinker://d221eab8-8bc9-5fe4-8174-e77b73bebbbb:train:0/sampler_weights/sft_s eval_seeds=200:400"},
-  {"name": "clean1000", "args": "sft_seeds=1000:2000 sft_steps=120 eval_every=40"}
+  {"name": "ckpt-list", "script": "ckpt.py", "args": "list"},
+  {"name": "ground-base", "args": "ground_eval=9000:9025 eval_seeds="},
+  {"name": "ground-only", "args": "ground_seeds=5000:5400 ground_steps=60 ground_eval=9000:9025"},
+  {"name": "ground-sft100", "args": "ground_seeds=5000:5400 ground_steps=60 ground_eval=9000:9025 sft_seeds=1000:1100 sft_steps=30"},
+  {"name": "sft100", "args": "ground_eval=9000:9025 sft_seeds=1000:1100 sft_steps=30"},
+  {"name": "sft100-s50", "args": "ground_eval=9000:9025 sft_seeds=1000:1100 sft_steps=50"},
+  {"name": "ground-dart1000", "args": "ground_seeds=5000:5400 ground_steps=60 ground_eval=9000:9025 sft_seeds=1000:2000 sft_steps=120 noise_frac=0.5 eval_seeds=200:400"}
 ]
