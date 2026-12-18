@@ -1,2 +1,4 @@
 {"trainer_ready_s": 9830}
 {"eval": "eval_start", "success": 137, "n": 200, "gen_tokens_per_ep": 228, "actions_per_ep": 5.18, "parse_fail": 0, "prompt_tokens_per_ep": 4171, "sample_s_per_action": 2.26}
+{"sft_demos": 400, "demo_success": 400, "datums": 400, "noisy_demos": 221, "actions_per_demo": 3.54, "tokens": 342435}
+{"dagger_round": 0, "rollouts": 200, "rollout_success": 138, "new_datums": 1046, "agg_datums": 1046, "tokens": 891581}
