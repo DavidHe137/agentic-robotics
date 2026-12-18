@@ -17,3 +17,4 @@
 {"step": 16, "demos_used": 1, "datums": 1, "tokens": 15173, "loss": [82.05197143554688]}
 {"step": 17, "demos_used": 1, "datums": 1, "tokens": 15173, "loss": [67.3287353515625]}
 {"step": 18, "demos_used": 1, "datums": 1, "tokens": 15173, "loss": [52.22772216796875]}
+{"step": 19, "demos_used": 1, "datums": 1, "tokens": 15173, "loss": [39.294700622558594]}
