@@ -1,1 +1,2 @@
 {"tag": "sft", "step": 0, "loss_per_token": 1.2864, "tokens": 26831, "t": 14117}
+{"tag": "sft", "step": 1, "loss_per_token": 0.6258, "tokens": 28131, "t": 14153}
