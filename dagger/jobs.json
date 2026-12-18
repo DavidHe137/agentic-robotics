@@ -1,5 +1,6 @@
 [
-  {"name": "ctrl-expert", "args": "sft_seeds=1000:1400 noise_frac=0.5 sft_steps=60 dagger_rounds=2 dagger_seeds=3000:3400 dagger_steps=20 dagger_policy=expert eval_seeds=400:600"},
-  {"name": "dagger", "args": "sft_seeds=1000:1400 noise_frac=0.5 sft_steps=60 dagger_rounds=2 dagger_seeds=3000:3400 dagger_steps=20 dagger_policy=learner eval_seeds=400:600"},
-  {"name": "dagger-why", "args": "sft_seeds=1000:1400 noise_frac=0.5 sft_steps=60 dagger_rounds=2 dagger_seeds=3000:3400 dagger_steps=20 dagger_policy=learner rationale=1 eval_seeds=400:600"}
+ {
+  "name": "dagger-why2",
+  "args": "sft_seeds=1000:1400 noise_frac=0.5 sft_steps=60 dagger_rounds=2 dagger_seeds=3000:3400 dagger_steps=20 dagger_policy=learner rationale=1 eval_seeds=400:600"
+ }
 ]
