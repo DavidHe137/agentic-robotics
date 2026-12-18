@@ -88,3 +88,33 @@ Thread 0x00007fee6cf84bc0 (most recent call first):
   File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/tinker/lib/sync_only.py", line 94 in wrapper
   File "/home/runner/work/agentic-robotics/agentic-robotics/lift/run.py", line 322 in main
   File "/home/runner/work/agentic-robotics/agentic-robotics/lift/run.py", line 403 in <module>
+Timeout (0:05:00)!
+Thread 0x00007fed491fc6c0 (most recent call first):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/concurrent/futures/thread.py", line 90 in _worker
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py", line 1012 in run
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py", line 1075 in _bootstrap_inner
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py", line 1032 in _bootstrap
+
+Thread 0x00007fed4a1fd6c0 (most recent call first):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/selectors.py", line 468 in select
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/base_events.py", line 1961 in _run_once
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/base_events.py", line 645 in run_forever
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/tinker/lib/internal_client_holder.py", line 138 in _background_thread_func
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py", line 1012 in run
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py", line 1075 in _bootstrap_inner
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py", line 1032 in _bootstrap
+
+Thread 0x00007fed4c1ff6c0 (most recent call first):
+  File "/home/runner/work/agentic-robotics/agentic-robotics/lift/run.py", line 299 in heartbeat
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py", line 1012 in run
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py", line 1075 in _bootstrap_inner
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py", line 1032 in _bootstrap
+
+Thread 0x00007fee6cf84bc0 (most recent call first):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py", line 355 in wait
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/concurrent/futures/_base.py", line 451 in result
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/tinker/lib/public_interfaces/api_future.py", line 151 in result
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/tinker/lib/public_interfaces/backcompat_client_future.py", line 36 in result
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/tinker/lib/sync_only.py", line 94 in wrapper
+  File "/home/runner/work/agentic-robotics/agentic-robotics/lift/run.py", line 322 in main
+  File "/home/runner/work/agentic-robotics/agentic-robotics/lift/run.py", line 403 in <module>
