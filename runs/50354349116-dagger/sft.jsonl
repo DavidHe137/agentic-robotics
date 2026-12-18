@@ -85,3 +85,4 @@
 {"tag": "dagger1", "step": 4, "loss_per_token": 0.13, "tokens": 28138, "t": 13348}
 {"tag": "dagger1", "step": 5, "loss_per_token": 0.1177, "tokens": 27742, "t": 13374}
 {"tag": "dagger1", "step": 6, "loss_per_token": 0.1338, "tokens": 23995, "t": 13400}
+{"tag": "dagger1", "step": 7, "loss_per_token": 0.1305, "tokens": 30550, "t": 13426}
