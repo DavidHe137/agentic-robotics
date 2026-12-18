@@ -1,8 +1,14 @@
 import sys, time, tinker
-sys.argv = [sys.argv[0], sys.argv[1]]
+MODEL_ARG = sys.argv[2:]
+sys.argv = [sys.argv[0], sys.argv[1]] + MODEL_ARG[:0]
 import run
 svc = tinker.ServiceClient()
-tr = svc.create_lora_training_client(base_model=run.C["model"], rank=32).result()
+try:
+    cps = tinker.RestClient().list_user_checkpoints().result()
+    print("checkpoints", len(getattr(cps, "checkpoints", cps) or []), str(cps)[:300], flush=True)
+except Exception as e:
+    print("checkpoints ERR", repr(e)[:300], flush=True)
+tr = svc.create_lora_training_client(base_model=sys.argv[2] if len(sys.argv) > 2 else run.C["model"], rank=32).result()
 print("trainer", type(tr).__name__, flush=True)
 toks = run.TOK.encode("The cube is red. The cube is red.", add_special_tokens=False)
 d0 = tinker.Datum(model_input=tinker.ModelInput.from_ints(toks[:-1]),
