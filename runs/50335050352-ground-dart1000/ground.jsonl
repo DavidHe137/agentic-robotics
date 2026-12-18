@@ -23,3 +23,4 @@
 {"step": 22, "loss_per_token": 0.294, "t": 1200}
 {"step": 23, "loss_per_token": 0.2958, "t": 1230}
 {"step": 24, "loss_per_token": 0.2871, "t": 1259}
+{"step": 25, "loss_per_token": 0.2824, "t": 1289}
