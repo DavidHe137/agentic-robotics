@@ -65,7 +65,7 @@ jobs:
           name: droid-bank-${{ matrix.shard }}
           path: ~/bank
 
-  grid:
+  arms:
     needs: [bank, probe]
     strategy:
       fail-fast: false
