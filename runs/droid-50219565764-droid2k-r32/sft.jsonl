@@ -1,1 +1,2 @@
 {"step": 0, "episodes": 2000, "datums": 16, "tokens": 231974, "trained_tokens": 29281.0, "loss_per_token": 0.41687951498818826, "fails": []}
+{"step": 1, "episodes": 2000, "datums": 16, "tokens": 246358, "trained_tokens": 31239.0, "loss_per_token": 0.31577238625496173, "fails": []}
