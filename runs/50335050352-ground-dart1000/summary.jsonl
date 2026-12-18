@@ -1,2 +1,4 @@
 {"ground_qa": 1600, "ground_tokens": 528038}
 {"ground_eval": "ground_mid", "n": 100, "parsed": 100, "mae_cm_xyz": [1.93, 1.06, 0.46], "within_2cm_xy": 56, "by_pose_mae_xy": [1.16, 1.97, 1.62, 1.23], "gen_tokens": 35}
+{"ground_ckpt": "tinker://548aecb9-de96-50aa-a1c2-6815c5faae15:train:0/weights/ground"}
+{"trainer_ready_s": 2338}
