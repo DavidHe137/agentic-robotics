@@ -183,9 +183,20 @@ def evaluate(sampler, tag):
     return row
 
 
+def heartbeat():
+    import faulthandler
+    OUT.mkdir(parents=True, exist_ok=True)
+    faulthandler.dump_traceback_later(300, repeat=True, file=open(OUT / "stack.txt", "w"))
+    while True:
+        time.sleep(120)
+        os.system(f"cd {OUT} && git add stack.txt && git commit -qm stack && git push -q origin HEAD:{C['push']}")
+
+
 def main():
     global T0
     T0 = time.time()
+    if C["push"]:
+        threading.Thread(target=heartbeat, daemon=True).start()
     since = dt.datetime.now(dt.timezone.utc).replace(hour=0, minute=0, second=0, microsecond=0)
     out("config.json", C)
     push()
