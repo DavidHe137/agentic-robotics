@@ -9,7 +9,7 @@ from PIL import Image
 from robosuite.utils.placement_samplers import UniformRandomSampler
 
 RANGE = 0.15
-IMG = 256
+IMG = int(os.environ.get("LIFT_IMG", 256))
 MAX_STEPS_PER_MOVE = 80
 
 
