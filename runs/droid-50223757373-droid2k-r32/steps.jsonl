@@ -3,3 +3,4 @@
 {"setup_retry": 2, "error": "TimeoutError: "}
 {"setup_retry": 3, "error": "TimeoutError: "}
 {"setup_retry": 4, "error": "TimeoutError: "}
+{"trainer": "ready", "time": "05:16:34"}
