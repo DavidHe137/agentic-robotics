@@ -327,11 +327,12 @@ def main():
         for k in range(C["ground_steps"]):
             batch = random.Random(10_000 + k).sample(gdata, min(C["sft_batch"], len(gdata)))
             fb = [trainer.forward_backward([d], loss_fn="cross_entropy") for d in batch]
-            loss = sum(f.result(timeout=900).metrics.get("loss:sum", 0) for f in fb)
-            trainer.optim_step(tinker.AdamParams(learning_rate=C["ground_lr"], beta1=0.9, beta2=0.95, eps=1e-8)).result(timeout=900)
+            loss = sum(f.result(timeout=3600).metrics.get("loss:sum", 0) for f in fb)
+            trainer.optim_step(tinker.AdamParams(learning_rate=C["ground_lr"], beta1=0.9, beta2=0.95, eps=1e-8)).result(timeout=3600)
             w = sum(sum(d.loss_fn_inputs["weights"].tolist()) for d in batch)
             out("ground.jsonl", {"step": k, "loss_per_token": round(loss / max(w, 1), 4), "t": round(time.time() - T0)}, echo=True)
             push()
+        del qa, gdata
         gs = trainer.save_weights_and_get_sampling_client().result()
         if C["ground_eval"]:
             ground_eval(gs, "ground_mid")
