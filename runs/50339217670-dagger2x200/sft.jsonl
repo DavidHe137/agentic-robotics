@@ -2,3 +2,4 @@
 {"tag": "dagger0", "step": 1, "loss_per_token": 0.2402, "tokens": 26622, "t": 11441}
 {"tag": "dagger0", "step": 2, "loss_per_token": 0.1489, "tokens": 24925, "t": 11466}
 {"tag": "dagger0", "step": 3, "loss_per_token": 0.1423, "tokens": 25877, "t": 11491}
+{"tag": "dagger0", "step": 4, "loss_per_token": 0.136, "tokens": 27560, "t": 11521}
