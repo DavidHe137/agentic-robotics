@@ -1,3 +1,4 @@
 {"trainer_ready_s": 1}
 {"sft_demos": 400, "demo_success": 400, "datums": 400, "noisy_demos": 221, "actions_per_demo": 3.54, "tokens": 342435}
 {"dagger_round": 0, "rollouts": 200, "rollout_success": 77, "new_datums": 1303, "agg_datums": 1303, "tokens": 1240303}
+{"dagger_round": 1, "rollouts": 200, "rollout_success": 130, "new_datums": 1140, "agg_datums": 2443, "tokens": 1010590}
