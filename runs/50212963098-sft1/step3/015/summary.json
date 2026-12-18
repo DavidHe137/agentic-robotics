@@ -1,0 +1,25 @@
+{
+  "variant": "L0_control",
+  "env": {
+    "suite": "libero_object",
+    "task_id": 2,
+    "trial_id": 1
+  },
+  "instruction": "pick up the salad dressing and place it in the basket",
+  "success": false,
+  "end_reason": "max_rounds",
+  "wall_s": 415.8,
+  "rounds": 40,
+  "gen_tokens": 3487,
+  "think_tokens": 0,
+  "prompt_tokens": 855110,
+  "cache_hit": 816768,
+  "sample_s": 133.4121708869934,
+  "sim_s": 264.39263343811035,
+  "api_errors": 0,
+  "parse_errors": 1,
+  "actions": 39,
+  "forced": 0,
+  "recovered": 0,
+  "native_steps": 263
+}
