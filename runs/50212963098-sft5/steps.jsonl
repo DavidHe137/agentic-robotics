@@ -9,3 +9,4 @@
 {"checkpoint": "tinker://a74122d9-597c-5dae-8bf3-6d31d1428fd0:train:0/sampler_weights/final"}
 {"eval": "base", "success": 2, "n": 10, "gen_tokens": 31061}
 {"eval": "trained", "success": 1, "n": 10, "gen_tokens": 29814}
+{"done": true, "billing": {"thinkingmachines/Inkling-2-Mini:peft:65536:free/sampling_prefill": [31788996, 0.0], "thinkingmachines/Inkling-2-Mini:peft:65536:free/sampling_sample": [4038906, 0.0], "None/storage": [90.816419644, 0.0], "thinkingmachines/Inkling-2-Mini:peft:65536:free/checkpoint": [11, 0.0], "thinkingmachines/Inkling-2-Mini:peft:65536:free/training": [6016787, 0.0]}}
