@@ -12,3 +12,4 @@
 {"tag": "sft", "step": 11, "loss_per_token": 0.153, "tokens": 26998, "t": 14446}
 {"tag": "sft", "step": 12, "loss_per_token": 0.1581, "tokens": 28122, "t": 14475}
 {"tag": "sft", "step": 13, "loss_per_token": 0.1566, "tokens": 27191, "t": 14503}
+{"tag": "sft", "step": 14, "loss_per_token": 0.1452, "tokens": 27938, "t": 14535}
