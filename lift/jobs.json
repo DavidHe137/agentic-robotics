@@ -1,1 +1,5 @@
-[{"name": "ckpt-delete", "script": "ckpt.py", "args": "delete keep=d221eab8-8bc9-5fe4-8174-e77b73bebbbb,5c555e81-caf6-5ecc-955d-65c36b827a6c keep_after=2026-12-18T16:00"}]
+[
+  {"name": "ground-only", "args": "ground_seeds=5000:5400 ground_steps=60 ground_eval=9000:9025"},
+  {"name": "ground-sft100", "args": "load=tinker://548aecb9-de96-50aa-a1c2-6815c5faae15:train:0/weights/ground ground_eval=9000:9025 sft_seeds=1000:1100 sft_steps=30"},
+  {"name": "ground-dart400", "args": "load=tinker://548aecb9-de96-50aa-a1c2-6815c5faae15:train:0/weights/ground ground_eval=9000:9025 sft_seeds=1000:1400 sft_steps=60 noise_frac=0.5"}
+]

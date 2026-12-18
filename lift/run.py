@@ -40,6 +40,7 @@ Axes: +x points toward the front camera (down in the front image), +y points to 
 Answer the question with one JSON object on the last line."""
 Q_WHERE = 'Where is the center of the red cube relative to the tool point? Answer {"dx": cm, "dy": cm, "dz": cm}.'
 LOCK = threading.Lock()
+TLS = threading.local()
 TOK = tokenizer_utils.get_tokenizer("thinkingmachines/Inkling-2-Mini")
 RENDERER = renderers.get_renderer("tml_v0", TOK)
 JSON_RE = re.compile(r"\{[^{}]*\}")
@@ -146,7 +147,7 @@ def ground_scene(seed):
     rng = np.random.default_rng(seed)
     qa = []
     with LOCK:
-        env = Lift()
+        env = TLS.env
         o = env.reset(seed)
 
         def ask(o):
@@ -170,13 +171,13 @@ def ground_scene(seed):
         ask(o)
         o = env.step({"dx": 0, "dy": 0, "dz": float(rng.uniform(4, 12)), "gripper": "close"})
         ask(o)
-        env.env.close()
     return qa
 
 
 def ground_data(seed_list):
-    with cf.ThreadPoolExecutor(C["parallel"]) as ex:
-        qa = [x for q in ex.map(ground_scene, seed_list) for x in q]
+    TLS.env = Lift()
+    qa = [x for sd in seed_list for x in ground_scene(sd)]
+    TLS.env.env.close()
     data = [to_data([(RENDERER.build_generation_prompt(m, effort=C["effort"]), expert_tokens(a))], 1.0, sft=True)[0] for m, a in qa]
     return qa, data
 
