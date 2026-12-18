@@ -2,3 +2,4 @@
 {"step": 1, "rates": [0.625, 0.875, 0.875, 0.75], "mean": 0.781, "mixed": 4, "datums": 32, "gen_tokens": 7040, "s": 126}
 {"step": 2, "rates": [0.75, 0.875, 0.75, 1.0], "mean": 0.844, "mixed": 3, "datums": 24, "gen_tokens": 7199, "s": 115}
 {"step": 3, "rates": [0.125, 0.0, 0.75, 0.875], "mean": 0.438, "mixed": 3, "datums": 24, "gen_tokens": 9381, "s": 129}
+{"step": 4, "rates": [0.875, 0.75, 0.375, 0.5], "mean": 0.625, "mixed": 4, "datums": 32, "gen_tokens": 8712, "s": 132}
