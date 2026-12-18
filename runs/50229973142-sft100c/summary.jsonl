@@ -1,3 +1,4 @@
 {"trainer_ready_s": 1}
 {"sft_demos": 100, "demo_success": 100, "datums": 100, "tokens": 75665}
 {"eval": "eval_sft10", "success": 1, "n": 50, "gen_tokens_per_ep": 527, "actions_per_ep": 7.9, "parse_fail": 0, "prompt_tokens_per_ep": 8140, "sample_s_per_action": 2.28}
+{"eval": "eval_sft20", "success": 9, "n": 50, "gen_tokens_per_ep": 310, "actions_per_ep": 7.16, "parse_fail": 7, "prompt_tokens_per_ep": 6863, "sample_s_per_action": 2.29}
