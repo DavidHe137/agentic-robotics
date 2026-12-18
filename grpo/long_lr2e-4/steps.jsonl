@@ -72,3 +72,4 @@
 {"step": 59, "mean_reward": 0.7236414034074558, "group_means": [0.7745694022289766, 0.7690960640426951, 0.6980942828485457, 0.6528058645096056], "group_spread": [0.5177304964539007, 0.25817211474316204, 0.25175526579739227, 0.5267947421638018], "mixed_groups": 3, "groups": 4, "success": 9, "n": 32, "mean_d_final": 3.0325, "datums": 37, "train_tokens": 834965, "gen_tokens": 485751, "rollout_s": 784, "train_s": 53, "billing": {}}
 {"checkpoint": "tinker://bc5d4d17-b002-522b-ac46-ce6294f13f5e:train:0/sampler_weights/final"}
 {"eval": "trained", "at_step": 60, "n": 40, "success": 9, "mean_reward": 0.6572639016258757, "mean_d_final": 4.0765, "gen_tokens": 584219}
+{"done": true, "billing": {}}
