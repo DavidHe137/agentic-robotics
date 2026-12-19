@@ -1,3 +1,4 @@
 [
-  {"name": "nut-dart", "task": "NutAssemblySquare", "args": "sft_seeds=1000:2000 sft_steps=120 eval_every=40 noise_frac=0.5 noise_turns=3 max_actions=16"}
+  {"name": "can-more120", "task": "PickPlaceCan", "args": "load=tinker://d3e5acbc-a074-5d0e-b910-f1735b036e6d:train:0/weights/sft sft_seeds=1000:2000 sft_steps=120 eval_every=60 noise_frac=0.5 noise_turns=3 max_actions=12"},
+  {"name": "milk-more120", "task": "PickPlaceMilk", "args": "load=tinker://f83ebf2c-b987-5611-9c91-fca88e454b24:train:0/weights/sft sft_seeds=1000:2000 sft_steps=120 eval_every=60 noise_frac=0.5 noise_turns=3 max_actions=12"}
 ]
