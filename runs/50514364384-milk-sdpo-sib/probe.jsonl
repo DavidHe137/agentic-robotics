@@ -146,3 +146,17 @@
 {"step": 16, "student_err": 3.26, "teacher_err": 3.16, "teacher_action": {"dx": 0.2, "dy": -0.0, "dz": -8.9, "gripper": "close"}, "student_action": {"dx": 0.3, "dy": 0.0, "dz": -8.9, "gripper": "close"}}
 {"step": 16, "student_err": 11.44, "teacher_err": 2.47, "teacher_action": {"dx": -9.2, "dy": -0.0, "dz": -0.0, "gripper": "open"}, "student_action": {"dx": -0.1, "dy": -0.0, "dz": -9.1, "gripper": "close"}}
 {"step": 16, "student_err": 4.31, "teacher_err": 4.2, "teacher_action": {"dx": 0.1, "dy": 0.1, "dz": -9.0, "gripper": "close"}, "student_action": {"dx": 0.2, "dy": -0.1, "dz": -9.1, "gripper": "close"}}
+{"step": 17, "student_err": 3.8, "teacher_err": 3.8, "teacher_action": {"dx": 0.3, "dy": -0.0, "dz": -9.0, "gripper": "close"}, "student_action": {"dx": 0.3, "dy": 0.0, "dz": -9.0, "gripper": "close"}}
+{"step": 17, "student_err": 2.91, "teacher_err": 2.82, "teacher_action": {"dx": 0.1, "dy": -0.1, "dz": -9.0, "gripper": "close"}, "student_action": {"dx": 0.0, "dy": -0.0, "dz": -9.0, "gripper": "close"}}
+{"step": 17, "student_err": 4.92, "teacher_err": 4.88, "teacher_action": {"dx": -0.2, "dy": -0.0, "dz": -9.2, "gripper": "close"}, "student_action": {"dx": -0.1, "dy": -0.0, "dz": -9.2, "gripper": "close"}}
+{"step": 17, "student_err": 7.5, "teacher_err": 7.6, "teacher_action": {"dx": 0.3, "dy": -0.1, "dz": -9.1, "gripper": "close"}, "student_action": {"dx": 0.2, "dy": -0.2, "dz": -9.1, "gripper": "close"}}
+{"step": 17, "student_err": 2.9, "teacher_err": 3.0, "teacher_action": {"dx": -0.2, "dy": 0.1, "dz": -9.4, "gripper": "close"}, "student_action": {"dx": -0.3, "dy": -0.0, "dz": -6.0, "gripper": "close"}}
+{"step": 17, "student_err": 2.7, "teacher_err": 2.8, "teacher_action": {"dx": 0.2, "dy": -0.0, "dz": -9.1, "gripper": "close"}, "student_action": {"dx": 0.3, "dy": -0.1, "dz": -9.1, "gripper": "close"}}
+{"step": 17, "student_err": 4.0, "teacher_err": 3.9, "teacher_action": {"dx": 0.3, "dy": -0.0, "dz": -9.0, "gripper": "close"}, "student_action": {"dx": 0.3, "dy": 0.1, "dz": -9.0, "gripper": "close"}}
+{"step": 17, "student_err": 9.28, "teacher_err": 6.3, "teacher_action": {"dx": -5.6, "dy": -1.8, "dz": -0.2, "gripper": "open"}, "student_action": {"dx": 0.2, "dy": 0.0, "dz": -8.2, "gripper": "close"}}
+{"step": 17, "student_err": 6.38, "teacher_err": 6.46, "teacher_action": {"dx": 0.3, "dy": 0.0, "dz": -9.0, "gripper": "close"}, "student_action": {"dx": 0.2, "dy": -0.1, "dz": -9.0, "gripper": "close"}}
+{"step": 17, "student_err": 7.63, "teacher_err": 8.19, "teacher_action": {"dx": 4.5, "dy": -0.1, "dz": 0.0, "gripper": "open"}, "student_action": {"dx": -0.2, "dy": -0.1, "dz": -9.0, "gripper": "close"}}
+{"step": 17, "student_err": 6.61, "teacher_err": 6.58, "teacher_action": {"dx": 0.3, "dy": -0.1, "dz": -9.0, "gripper": "close"}, "student_action": {"dx": 0.2, "dy": -0.1, "dz": -9.1, "gripper": "close"}}
+{"step": 17, "student_err": 8.58, "teacher_err": 8.58, "teacher_action": {"dx": -0.0, "dy": -0.0, "dz": -9.0, "gripper": "close"}, "student_action": {"dx": 0.0, "dy": -0.0, "dz": -9.0, "gripper": "close"}}
+{"step": 17, "student_err": 6.6, "teacher_err": 6.48, "teacher_action": {"dx": 0.2, "dy": -0.1, "dz": -9.1, "gripper": "close"}, "student_action": {"dx": 0.1, "dy": -0.0, "dz": -9.1, "gripper": "close"}}
+{"step": 17, "student_err": 7.95, "teacher_err": 7.82, "teacher_action": {"dx": 0.4, "dy": -0.1, "dz": -9.0, "gripper": "close"}, "student_action": {"dx": 0.1, "dy": -0.0, "dz": -9.0, "gripper": "close"}}
