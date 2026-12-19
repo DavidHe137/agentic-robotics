@@ -1,4 +1,1 @@
-[
-  {"name": "ground-only", "args": "ground_seeds=5000:5400 ground_steps=60 ground_eval=9000:9025"},
-  {"name": "ground-dart1000", "args": "load=tinker://548aecb9-de96-50aa-a1c2-6815c5faae15:train:0/weights/ground parallel=10 ground_eval=9000:9025 sft_seeds=1000:2000 sft_steps=120 noise_frac=0.5 eval_seeds=200:400"}
-]
+[{"name": "ckpt-delete-ground", "script": "ckpt.py", "args": "delete keep=d221eab8-8bc9-5fe4-8174-e77b73bebbbb only=548aecb9-de96-50aa-a1c2-6815c5faae15,e9bb4640-f17e-5f94-8347-bd0f60b7a6fd,d7e0bf10-a7c8-5327-94d6-2f66f9a28653,7687de37-2acc-55cd-a394-e5eaf5e22b6d,60551fdf-cb0f-5522-a008-8f02f8ac0784,440c1d26-c3b1-54a5-8784-840130c14068"}]
