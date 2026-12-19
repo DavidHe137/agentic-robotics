@@ -44,3 +44,4 @@
 {"step": 43, "loss_per_token": 0.0755, "t": 7783}
 {"step": 44, "loss_per_token": 0.0794, "t": 7815}
 {"step": 45, "loss_per_token": 0.0809, "t": 7848}
+{"step": 46, "loss_per_token": 0.0767, "t": 7886}
