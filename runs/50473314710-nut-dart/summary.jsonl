@@ -1,1 +1,2 @@
 {"trainer_ready_s": 1}
+{"sft_demos": 1000, "demo_success": 944, "datums": 944, "noisy_demos": 525, "actions_per_demo": 10.86, "tokens": 2259412}
