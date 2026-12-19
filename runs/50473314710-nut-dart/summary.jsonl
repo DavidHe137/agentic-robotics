@@ -2,3 +2,5 @@
 {"sft_demos": 1000, "demo_success": 944, "datums": 944, "noisy_demos": 525, "actions_per_demo": 10.86, "tokens": 2259412}
 {"eval": "eval_sft40", "success": 0, "n": 50, "gen_tokens_per_ep": 863, "actions_per_ep": 16.0, "parse_fail": 1, "prompt_tokens_per_ep": 30724, "sample_s_per_action": 2.78}
 {"eval": "eval_sft80", "success": 4, "n": 50, "gen_tokens_per_ep": 845, "actions_per_ep": 15.64, "parse_fail": 2, "prompt_tokens_per_ep": 29629, "sample_s_per_action": 2.22}
+{"sft_ckpt": "tinker://28b04ec6-a0f3-5084-8c5d-8985bc0d11fc:train:0/weights/sft", "sft_sampler": "tinker://28b04ec6-a0f3-5084-8c5d-8985bc0d11fc:train:0/sampler_weights/sft_s"}
+{"eval": "eval_sft", "success": 7, "n": 50, "gen_tokens_per_ep": 828, "actions_per_ep": 15.34, "parse_fail": 1, "prompt_tokens_per_ep": 28735, "sample_s_per_action": 2.06}
