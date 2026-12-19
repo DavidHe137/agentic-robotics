@@ -45,7 +45,7 @@ jobs:
           git fetch origin exp/lift-log && git worktree add log origin/exp/lift-log || git worktree add --orphan -b exp/lift-log log
           mkdir -p log/runs/${{ github.run_id }}-${{ matrix.job.name }}
       - run: sudo sysctl -w kernel.core_pattern=/tmp/core.%p
-      - run: set -o pipefail; ulimit -c unlimited; (while sleep 60; do free -m | awk 'NR==2{print "MEM used", $3, "avail", $7}'; done) & cd lift && timeout 330m python -u ${{ matrix.job.script || 'run.py' }} ../log/runs/${{ github.run_id }}-${{ matrix.job.name }} push=exp/lift-log ${{ matrix.job.args }} 2>&1 | grep -vE 'robosuite (WARNING|INFO)'
+      - run: set -o pipefail; (while sleep 60; do free -m | awk 'NR==2{print "MEM used", $3, "avail", $7}'; done) & cd lift && timeout 330m python -u ${{ matrix.job.script || 'run.py' }} ../log/runs/${{ github.run_id }}-${{ matrix.job.name }} push=exp/lift-log ${{ matrix.job.args }} 2>&1 | grep -vE 'robosuite (WARNING|INFO)'
       - if: failure()
         run: sudo apt-get install -y -qq gdb > /dev/null; for c in /tmp/core.*; do gdb -batch -ex 'info threads' -ex 'bt 40' -ex 'py-bt' $(which python) $c 2>&1 | tail -120; done || true
       - if: always()
