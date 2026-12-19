@@ -10,3 +10,4 @@
 {"step": 9, "rates": [0.0, 0.0, 0.125, 0.0], "mean": 0.031, "mixed": 1, "datums": 8, "gen_tokens": 16589, "s": 103}
 {"step": 10, "rates": [0.0, 0.0, 0.0, 0.0], "mean": 0.0, "mixed": 0, "datums": 0, "gen_tokens": 16893, "s": 65}
 {"step": 11, "rates": [0.0, 0.0, 0.0, 0.0], "mean": 0.0, "mixed": 0, "datums": 0, "gen_tokens": 16886, "s": 68}
+{"step": 12, "rates": [0.0, 0.0, 0.0, 0.0], "mean": 0.0, "mixed": 0, "datums": 0, "gen_tokens": 16895, "s": 66}
