@@ -2,3 +2,4 @@
 {"eval": "eval_rl10", "success": 1, "n": 50, "gen_tokens_per_ep": 522, "actions_per_ep": 11.88, "parse_fail": 4, "prompt_tokens_per_ep": 16504, "sample_s_per_action": 2.04}
 {"rl_ckpt": "tinker://48482439-facc-5a11-aa3e-8875b4e5c369:train:0/weights/rl", "rl_sampler": "tinker://48482439-facc-5a11-aa3e-8875b4e5c369:train:0/sampler_weights/rl_s"}
 {"eval": "eval_rl", "success": 1, "n": 50, "gen_tokens_per_ep": 522, "actions_per_ep": 11.86, "parse_fail": 0, "prompt_tokens_per_ep": 16467, "sample_s_per_action": 2.11}
+{"billing_usd_today": 0.0}
