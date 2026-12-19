@@ -101,3 +101,4 @@
 {"step": 100, "loss_per_token": 0.0389, "t": 11356}
 {"step": 101, "loss_per_token": 0.0324, "t": 11388}
 {"step": 102, "loss_per_token": 0.0343, "t": 11416}
+{"step": 103, "loss_per_token": 0.029, "t": 11441}
