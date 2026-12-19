@@ -1,3 +1,5 @@
 {"trainer_ready_s": 3403}
 {"sft_demos": 1000, "demo_success": 918, "datums": 918, "noisy_demos": 525, "actions_per_demo": 6.36, "tokens": 2495986}
 {"eval": "eval_sft60", "success": 38, "n": 50, "gen_tokens_per_ep": 310, "actions_per_ep": 7.02, "parse_fail": 15, "prompt_tokens_per_ep": 15196, "sample_s_per_action": 3.17}
+{"sft_ckpt": "tinker://77997896-a0a0-534a-a08d-ecb87f2a200c:train:0/weights/sft", "sft_sampler": "tinker://77997896-a0a0-534a-a08d-ecb87f2a200c:train:0/sampler_weights/sft_s"}
+{"eval": "eval_sft", "success": 42, "n": 50, "gen_tokens_per_ep": 295, "actions_per_ep": 6.7, "parse_fail": 0, "prompt_tokens_per_ep": 13658, "sample_s_per_action": 2.51}
