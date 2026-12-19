@@ -1043,3 +1043,74 @@ Thread 0x00007eff02ceebc0 (most recent call first):
   File "/home/runner/work/agentic-robotics/agentic-robotics/lift/run.py", line 145 in run
   File "/home/runner/work/agentic-robotics/agentic-robotics/lift/run.py", line 238 in main
   File "/home/runner/work/agentic-robotics/agentic-robotics/lift/run.py", line 292 in <module>
+Timeout (0:05:00)!
+Thread 0x00007efdabfff6c0 (most recent call first):
+  File "/home/runner/work/agentic-robotics/agentic-robotics/lift/run.py", line 96 in episode
+  File "/home/runner/work/agentic-robotics/agentic-robotics/lift/run.py", line 145 in <lambda>
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/concurrent/futures/thread.py", line 59 in run
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/concurrent/futures/thread.py", line 93 in _worker
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py", line 1012 in run
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py", line 1075 in _bootstrap_inner
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py", line 1032 in _bootstrap
+
+Thread 0x00007efdc9ffd6c0 (most recent call first):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/robosuite/utils/binding_utils.py", line 172 in read_pixels
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/robosuite/utils/binding_utils.py", line 1143 in render
+  File "/home/runner/work/agentic-robotics/agentic-robotics/lift/env.py", line 84 in images
+  File "/home/runner/work/agentic-robotics/agentic-robotics/lift/env.py", line 89 in observe
+  File "/home/runner/work/agentic-robotics/agentic-robotics/lift/env.py", line 108 in step
+  File "/home/runner/work/agentic-robotics/agentic-robotics/lift/run.py", line 132 in episode
+  File "/home/runner/work/agentic-robotics/agentic-robotics/lift/run.py", line 145 in <lambda>
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/concurrent/futures/thread.py", line 59 in run
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/concurrent/futures/thread.py", line 93 in _worker
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py", line 1012 in run
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py", line 1075 in _bootstrap_inner
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py", line 1032 in _bootstrap
+
+Thread 0x00007efdcaffe6c0 (most recent call first):
+  File "/home/runner/work/agentic-robotics/agentic-robotics/lift/run.py", line 131 in episode
+  File "/home/runner/work/agentic-robotics/agentic-robotics/lift/run.py", line 145 in <lambda>
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/concurrent/futures/thread.py", line 59 in run
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/concurrent/futures/thread.py", line 93 in _worker
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py", line 1012 in run
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py", line 1075 in _bootstrap_inner
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py", line 1032 in _bootstrap
+
+Thread 0x00007efdcbfff6c0 (most recent call first):
+  File "/home/runner/work/agentic-robotics/agentic-robotics/lift/run.py", line 131 in episode
+  File "/home/runner/work/agentic-robotics/agentic-robotics/lift/run.py", line 145 in <lambda>
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/concurrent/futures/thread.py", line 59 in run
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/concurrent/futures/thread.py", line 93 in _worker
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py", line 1012 in run
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py", line 1075 in _bootstrap_inner
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py", line 1032 in _bootstrap
+
+Thread 0x00007efdd9ffd6c0 (most recent call first):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/concurrent/futures/thread.py", line 90 in _worker
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py", line 1012 in run
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py", line 1075 in _bootstrap_inner
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py", line 1032 in _bootstrap
+
+Thread 0x00007efddaffe6c0 (most recent call first):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/selectors.py", line 468 in select
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/base_events.py", line 1961 in _run_once
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/base_events.py", line 645 in run_forever
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/tinker/lib/internal_client_holder.py", line 138 in _background_thread_func
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py", line 1012 in run
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py", line 1075 in _bootstrap_inner
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py", line 1032 in _bootstrap
+
+Thread 0x00007efde1fff6c0 (most recent call first):
+  File "/home/runner/work/agentic-robotics/agentic-robotics/lift/run.py", line 214 in heartbeat
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py", line 1012 in run
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py", line 1075 in _bootstrap_inner
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py", line 1032 in _bootstrap
+
+Thread 0x00007eff02ceebc0 (most recent call first):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py", line 355 in wait
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/concurrent/futures/_base.py", line 451 in result
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/concurrent/futures/_base.py", line 317 in _result_or_cancel
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/concurrent/futures/_base.py", line 619 in result_iterator
+  File "/home/runner/work/agentic-robotics/agentic-robotics/lift/run.py", line 145 in run
+  File "/home/runner/work/agentic-robotics/agentic-robotics/lift/run.py", line 238 in main
+  File "/home/runner/work/agentic-robotics/agentic-robotics/lift/run.py", line 292 in <module>
