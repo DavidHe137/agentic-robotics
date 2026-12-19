@@ -8,3 +8,4 @@
 {"step": 7, "rates": [0.25, 0.0, 0.125, 0.125], "mean": 0.125, "mixed": 3, "datums": 24, "gen_tokens": 15710, "s": 106}
 {"step": 8, "rates": [0.0, 0.0, 0.0, 0.125], "mean": 0.031, "mixed": 1, "datums": 8, "gen_tokens": 16676, "s": 94}
 {"step": 9, "rates": [0.0, 0.0, 0.125, 0.0], "mean": 0.031, "mixed": 1, "datums": 8, "gen_tokens": 16589, "s": 103}
+{"step": 10, "rates": [0.0, 0.0, 0.0, 0.0], "mean": 0.0, "mixed": 0, "datums": 0, "gen_tokens": 16893, "s": 65}
