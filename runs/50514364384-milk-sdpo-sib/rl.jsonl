@@ -1,0 +1,1 @@
+{"step": 0, "rates": [0.75, 0.375, 0.75, 0.75], "mean": 0.656, "mixed": 4, "datums": 11, "gen_tokens": 10426, "s": 122, "teacher_entropy": 0.0541, "teacher_lp": -0.0772, "student_lp": -0.0507, "distill_tokens": 5808.0, "probe_n": 11, "probe_student_err": 3.0, "probe_teacher_err": 3.03, "probe_teacher_better": 1}
