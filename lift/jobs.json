@@ -1,3 +1,5 @@
 [
-  {"name": "wandb-smoke2", "task": "Lift", "args": "load=tinker://d221eab8-8bc9-5fe4-8174-e77b73bebbbb:train:0/sampler_weights/sft_s eval_seeds=0:8"}
+  {"name": "ckpts-delete", "task": "Lift", "script": "ckpts.py", "args": "delete=tinker://2045d625-5293-5678-a66e-f435526c473f:train:0/weights/sft"},
+  {"name": "nut-more240", "task": "NutAssemblySquare", "args": "load=tinker://28b04ec6-a0f3-5084-8c5d-8985bc0d11fc:train:0/weights/sft sft_seeds=1000:2000 sft_steps=240 eval_every=80 noise_frac=0.5 noise_turns=3 max_actions=16"},
+  {"name": "milk512-more120", "task": "PickPlaceMilk", "img": 512, "args": "load=tinker://41bc8bcc-eebc-581e-8a3d-1466a43d8a25:train:0/weights/sft sft_seeds=1000:2000 sft_steps=120 eval_every=60 noise_frac=0.5 noise_turns=3 max_actions=12"}
 ]
