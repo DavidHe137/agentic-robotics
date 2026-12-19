@@ -1,5 +1,3 @@
 [
-  {"name": "ckpts-delete", "task": "Lift", "script": "ckpts.py", "args": "delete=tinker://f80535b0-69e3-5f86-beb9-a079e9d3c31e:train:0/weights/rl,tinker://f80535b0-69e3-5f86-beb9-a079e9d3c31e:train:0/sampler_weights/rl_s,tinker://40afb226-1913-5302-bc65-9ffc15df6603:train:0/weights/sft"},
-  {"name": "stack-confirm", "task": "Stack", "args": "load=tinker://73858dbf-364b-54e5-ad8a-2e7748e2184f:train:0/sampler_weights/sft_s max_actions=12 eval_seeds=200:400"},
-  {"name": "milk-img512", "task": "PickPlaceMilk", "img": 512, "args": "sft_seeds=1000:2000 sft_steps=240 eval_every=80 noise_frac=0.5 noise_turns=3 max_actions=12"}
+  {"name": "wandb-smoke", "task": "Lift", "args": "load=tinker://d221eab8-8bc9-5fe4-8174-e77b73bebbbb:train:0/sampler_weights/sft_s eval_seeds=0:8"}
 ]

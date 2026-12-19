@@ -35,6 +35,8 @@ The episode ends when the task is done, or after %d actions."""
 LOCK = threading.Lock()
 TL = threading.local()
 POOL = cf.ThreadPoolExecutor(C["parallel"])
+WB = None
+SFT_STEP = [0]
 TOK = tokenizer_utils.get_tokenizer("thinkingmachines/Inkling-2-Mini")
 RENDERER = renderers.get_renderer("tml_v0", TOK)
 JSON_RE = re.compile(r"\{[^{}]*\}")
@@ -153,6 +155,12 @@ def out(name, row, echo=False):
     OUT.mkdir(parents=True, exist_ok=True)
     with open(OUT / name, "a") as f:
         f.write(json.dumps(row) + "\n")
+    if WB and name in ("sft.jsonl", "rl.jsonl", "summary.jsonl"):
+        tag = row.get("eval", name.split(".")[0])
+        m = {f"{tag}/{k}": v for k, v in row.items() if isinstance(v, (int, float)) and not isinstance(v, bool)}
+        if "eval" in row:
+            m = {"eval/success_rate": row["success"] / row["n"], "eval/sft_step": SFT_STEP[0], **m}
+        WB.log(m)
     if echo:
         print(json.dumps(row), flush=True)
 
@@ -210,7 +218,10 @@ def evaluate(sampler, tag):
 
 
 def main():
-    global T0
+    global T0, WB
+    if os.environ.get("WANDB_API_KEY"):
+        import wandb
+        WB = wandb.init(project="agentic-robotics", group=TASK, name=OUT.name, config={**C, "task": TASK, "img": int(os.environ.get("LIFT_IMG", 256))})
     import faulthandler
     faulthandler.enable()
     T0 = time.time()
@@ -243,6 +254,7 @@ def main():
             loss = sum(f.result().metrics.get("loss:sum", 0) for f in fb)
             trainer.optim_step(tinker.AdamParams(learning_rate=C["sft_lr"], beta1=0.9, beta2=0.95, eps=1e-8)).result()
             w = sum(sum(d.loss_fn_inputs["weights"].tolist()) for d in batch)
+            SFT_STEP[0] = k + 1
             out("sft.jsonl", {"step": k, "loss_per_token": round(loss / max(w, 1), 4), "t": round(time.time() - T0)}, echo=True)
             push()
             if C["eval_every"] and (k + 1) % C["eval_every"] == 0 and k + 1 < C["sft_steps"]:
@@ -283,6 +295,8 @@ def main():
     out("summary.jsonl", {"billing_usd_today": billing(since)}, echo=True)
     push()
     service.close("success")
+    if WB:
+        WB.finish()
 
 
 if __name__ == "__main__":
