@@ -1,0 +1,4 @@
+[
+  {"name": "milk-sdpo-sim", "task": "PickPlaceMilk", "args": "load=tinker://2045d625-5293-5678-a66e-f435526c473f:train:0/weights/sft algo=sdpo feedback=sim rl_steps=20 max_actions=12 eval_every=10 lr=1e-4"},
+  {"name": "milk-sdpo-sib", "task": "PickPlaceMilk", "args": "load=tinker://2045d625-5293-5678-a66e-f435526c473f:train:0/weights/sft algo=sdpo feedback=sib rl_steps=20 max_actions=12 eval_every=10 lr=1e-4"}
+]
