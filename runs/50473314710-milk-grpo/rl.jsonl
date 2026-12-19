@@ -17,3 +17,4 @@
 {"step": 16, "rates": [0.875, 0.875, 0.875, 0.125], "mean": 0.688, "mixed": 4, "datums": 32, "gen_tokens": 10472, "s": 129}
 {"step": 17, "rates": [0.25, 0.25, 0.75, 0.75], "mean": 0.5, "mixed": 4, "datums": 32, "gen_tokens": 12760, "s": 124}
 {"step": 18, "rates": [0.5, 0.875, 1.0, 0.25], "mean": 0.656, "mixed": 3, "datums": 24, "gen_tokens": 10604, "s": 120}
+{"step": 19, "rates": [1.0, 1.0, 0.875, 0.125], "mean": 0.75, "mixed": 2, "datums": 16, "gen_tokens": 10164, "s": 109}
