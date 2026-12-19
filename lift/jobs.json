@@ -1,6 +1,6 @@
 [
-  {"name": "can-confirm", "task": "PickPlaceCan", "args": "load=tinker://f4a71776-aee2-5f2d-a1dc-d76816691367:train:0/weights/sft sft_steps=0 max_actions=12 eval_seeds=200:400"},
-  {"name": "milk-more120b", "task": "PickPlaceMilk", "args": "load=tinker://2045d625-5293-5678-a66e-f435526c473f:train:0/weights/sft sft_seeds=1000:2000 sft_steps=120 eval_every=60 noise_frac=0.5 noise_turns=3 max_actions=12"},
-  {"name": "bread-more80", "task": "PickPlaceBread", "args": "load=tinker://2616df75-7180-5880-9ae4-85fa6697dddc:train:0/weights/sft sft_seeds=1000:2000 sft_steps=80 eval_every=40 noise_frac=0.5 noise_turns=3 max_actions=12"},
-  {"name": "nut-dart", "task": "NutAssemblySquare", "args": "sft_seeds=1000:2000 sft_steps=120 eval_every=40 noise_frac=0.5 noise_turns=3 max_actions=16"}
+  {"name": "milk-grpo", "task": "PickPlaceMilk", "args": "load=tinker://2045d625-5293-5678-a66e-f435526c473f:train:0/weights/sft rl_steps=20 eval_every=10 group=8 groups=4 max_actions=12"},
+  {"name": "demos-milk", "task": "PickPlaceMilk", "script": "demos.py", "args": "sft_seeds=1000:2000 noise_frac=0.5 noise_turns=3 max_actions=12"},
+  {"name": "demos-nut", "task": "NutAssemblySquare", "script": "demos.py", "args": "sft_seeds=1000:2000 noise_frac=0.5 noise_turns=3 max_actions=16"},
+  {"name": "demos-stack", "task": "Stack", "script": "demos.py", "args": "sft_seeds=1000:2000 noise_frac=0.5 noise_turns=3 max_actions=12"}
 ]
