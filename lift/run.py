@@ -225,7 +225,10 @@ def main():
     push()
     service = tinker.ServiceClient()
     if not C["sft_steps"] and not C["rl_steps"]:
-        sampler = (service.create_sampling_client(model_path=C["load"]) if C["load"] else service.create_sampling_client(base_model=C["model"])).result()
+        if "/weights/" in C["load"]:
+            sampler = service.create_training_client_from_state(C["load"]).result().save_weights_and_get_sampling_client().result()
+        else:
+            sampler = (service.create_sampling_client(model_path=C["load"]) if C["load"] else service.create_sampling_client(base_model=C["model"])).result()
         evaluate(sampler, "eval_base" if not C["load"] else "eval_loaded")
         out("summary.jsonl", {"billing_usd_today": billing(since)}, echo=True)
         service.close("success")
