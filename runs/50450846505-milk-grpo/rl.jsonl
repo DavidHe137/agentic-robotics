@@ -1,1 +1,2 @@
 {"step": 0, "rates": [0.875, 0.25, 0.75, 1.0], "mean": 0.719, "mixed": 3, "datums": 24, "gen_tokens": 9856, "s": 130}
+{"step": 1, "rates": [0.375, 0.375, 0.75, 0.875], "mean": 0.594, "mixed": 4, "datums": 32, "gen_tokens": 11660, "s": 265}
