@@ -33,7 +33,8 @@ Axes: +x points toward the front camera (down in the front image), +y points to 
 Reply with one JSON action on the last line: {"dx": cm, "dy": cm, "dz": cm, "gripper": "open" or "close"}. The arm moves by (dx, dy, dz), then sets the gripper.
 The episode ends when the task is done, or after %d actions."""
 LOCK = threading.Lock()
-ENVS = []
+TL = threading.local()
+POOL = cf.ThreadPoolExecutor(C["parallel"])
 TOK = tokenizer_utils.get_tokenizer("thinkingmachines/Inkling-2-Mini")
 RENDERER = renderers.get_renderer("tml_v0", TOK)
 JSON_RE = re.compile(r"\{[^{}]*\}")
@@ -70,7 +71,9 @@ def expert_tokens(a):
 
 def episode(sampler, seed, expert=False):
     with LOCK:
-        env = ENVS.pop() if ENVS else Lift()
+        if not hasattr(TL, "env"):
+            TL.env = Lift()
+        env = TL.env
         o = env.reset(seed)
     system = SYSTEM % (INSTRUCTIONS[TASK], C["max_actions"])
     if YAW:
@@ -135,14 +138,11 @@ def episode(sampler, seed, expert=False):
         msgs += [{"role": "assistant", "content": text}, obs_msg(o, k + 2)]
     st["final"] = o["state"]
     st["noisy"] = noisy
-    with LOCK:
-        ENVS.append(env)
     return st, turns, log
 
 
 def run(sampler, seed_list, tag, expert=False, write=True):
-    with cf.ThreadPoolExecutor(C["demo_parallel"] if expert else C["parallel"]) as ex:
-        res = list(ex.map(lambda s: episode(sampler, s, expert), seed_list))
+    res = list(POOL.map(lambda s: episode(sampler, s, expert), seed_list))
     if write:
         for st, _, lg in res:
             out(f"{tag}.jsonl", {**st, "log": lg})
@@ -206,13 +206,7 @@ def evaluate(sampler, tag):
     return row
 
 
-def heartbeat():
-    import faulthandler
-    OUT.mkdir(parents=True, exist_ok=True)
-    faulthandler.dump_traceback_later(300, repeat=True, file=open(OUT / "stack.txt", "w"))
-    while True:
-        time.sleep(120)
-        os.system(f"cd {OUT} && git add stack.txt && git commit -qm stack && git push -q origin HEAD:{C['push']}")
+
 
 
 def main():
@@ -220,8 +214,6 @@ def main():
     import faulthandler
     faulthandler.enable()
     T0 = time.time()
-    if C["push"]:
-        threading.Thread(target=heartbeat, daemon=True).start()
     since = dt.datetime.now(dt.timezone.utc).replace(hour=0, minute=0, second=0, microsecond=0)
     out("config.json", C)
     push()
