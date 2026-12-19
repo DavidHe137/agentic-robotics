@@ -1,1 +1,2 @@
 {"eval": "eval_start", "success": 34, "n": 50, "gen_tokens_per_ep": 327, "actions_per_ep": 7.44, "parse_fail": 0, "prompt_tokens_per_ep": 8152, "sample_s_per_action": 2.52}
+{"eval": "eval_rl10", "success": 0, "n": 50, "gen_tokens_per_ep": 528, "actions_per_ep": 12.0, "parse_fail": 0, "prompt_tokens_per_ep": 16737, "sample_s_per_action": 2.24}
