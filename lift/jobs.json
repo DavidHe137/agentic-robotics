@@ -1,5 +1,4 @@
 [
-  {"name": "ckpts-delete", "task": "Lift", "script": "ckpts.py", "args": "delete=tinker://2ebb05e2-8c5d-5476-b681-f4eb934b40ba:train:0/weights/sft,tinker://2ebb05e2-8c5d-5476-b681-f4eb934b40ba:train:0/sampler_weights/sft_s,tinker://a608d103-41a7-56d1-9856-df62f918092b:train:0/weights/sft,tinker://a608d103-41a7-56d1-9856-df62f918092b:train:0/sampler_weights/sft_s"},
-  {"name": "milk-confirm", "task": "PickPlaceMilk", "img": 512, "args": "load=tinker://e780b22b-83ba-5d88-8516-a77460d1124a:train:0/sampler_weights/sft_s max_actions=12 eval_seeds=200:400"},
-  {"name": "nut-fresh1000b", "task": "NutAssemblySquare", "args": "load=tinker://fa4f550c-4eca-5584-8559-a776e1ef82c1:train:0/weights/sft sft_seeds=4000:5000 sft_steps=120 eval_every=60 noise_frac=0.5 noise_turns=3 max_actions=16"}
+  {"name": "ckpts-delete", "task": "Lift", "script": "ckpts.py", "args": "delete=tinker://fa4f550c-4eca-5584-8559-a776e1ef82c1:train:0/weights/sft,tinker://fa4f550c-4eca-5584-8559-a776e1ef82c1:train:0/sampler_weights/sft_s"},
+  {"name": "nut-fresh1000c", "task": "NutAssemblySquare", "args": "load=tinker://d4af4d50-2df0-5d9e-94f1-9b7abab76b32:train:0/weights/sft sft_seeds=5000:6000 sft_steps=120 eval_every=60 noise_frac=0.5 noise_turns=3 max_actions=16"}
 ]
