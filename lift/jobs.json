@@ -1,5 +1,5 @@
 [
-  {"name": "ckpts-delete", "task": "Lift", "script": "ckpts.py", "args": "delete=tinker://5b973b5f-eacb-5242-933e-070f91225c21:train:0/weights/sft,tinker://5b973b5f-eacb-5242-933e-070f91225c21:train:0/sampler_weights/sft_s,tinker://77997896-a0a0-534a-a08d-ecb87f2a200c:train:0/weights/sft,tinker://77997896-a0a0-534a-a08d-ecb87f2a200c:train:0/sampler_weights/sft_s"},
-  {"name": "nut-fresh1000", "task": "NutAssemblySquare", "args": "load=tinker://a608d103-41a7-56d1-9856-df62f918092b:train:0/weights/sft sft_seeds=3000:4000 sft_steps=120 eval_every=60 noise_frac=0.5 noise_turns=3 max_actions=16"},
-  {"name": "milk512-fresh1000", "task": "PickPlaceMilk", "img": 512, "args": "load=tinker://2ebb05e2-8c5d-5476-b681-f4eb934b40ba:train:0/weights/sft sft_seeds=3000:4000 sft_steps=120 eval_every=60 noise_frac=0.5 noise_turns=3 max_actions=12"}
+  {"name": "ckpts-delete", "task": "Lift", "script": "ckpts.py", "args": "delete=tinker://2ebb05e2-8c5d-5476-b681-f4eb934b40ba:train:0/weights/sft,tinker://2ebb05e2-8c5d-5476-b681-f4eb934b40ba:train:0/sampler_weights/sft_s,tinker://a608d103-41a7-56d1-9856-df62f918092b:train:0/weights/sft,tinker://a608d103-41a7-56d1-9856-df62f918092b:train:0/sampler_weights/sft_s"},
+  {"name": "milk-confirm", "task": "PickPlaceMilk", "img": 512, "args": "load=tinker://e780b22b-83ba-5d88-8516-a77460d1124a:train:0/sampler_weights/sft_s max_actions=12 eval_seeds=200:400"},
+  {"name": "nut-fresh1000b", "task": "NutAssemblySquare", "args": "load=tinker://fa4f550c-4eca-5584-8559-a776e1ef82c1:train:0/weights/sft sft_seeds=4000:5000 sft_steps=120 eval_every=60 noise_frac=0.5 noise_turns=3 max_actions=16"}
 ]
