@@ -1,4 +1,4 @@
 [
-  {"name": "ckpts-delete", "task": "Lift", "script": "ckpts.py", "args": "delete=tinker://fa4f550c-4eca-5584-8559-a776e1ef82c1:train:0/weights/sft,tinker://fa4f550c-4eca-5584-8559-a776e1ef82c1:train:0/sampler_weights/sft_s"},
-  {"name": "nut-fresh1000c", "task": "NutAssemblySquare", "args": "load=tinker://d4af4d50-2df0-5d9e-94f1-9b7abab76b32:train:0/weights/sft sft_seeds=5000:6000 sft_steps=120 eval_every=60 noise_frac=0.5 noise_turns=3 max_actions=16"}
+  {"name": "ckpts-delete", "task": "Lift", "script": "ckpts.py", "args": "delete=tinker://d4af4d50-2df0-5d9e-94f1-9b7abab76b32:train:0/weights/sft,tinker://d4af4d50-2df0-5d9e-94f1-9b7abab76b32:train:0/sampler_weights/sft_s"},
+  {"name": "nut-confirm", "task": "NutAssemblySquare", "args": "load=tinker://228013bf-09de-5cc7-996a-1d637e2de33e:train:0/sampler_weights/sft_s max_actions=16 eval_seeds=200:400"}
 ]
