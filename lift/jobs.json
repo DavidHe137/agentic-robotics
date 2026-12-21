@@ -1,3 +1,3 @@
 [
-  {"name": "nut-fresh1000d", "task": "NutAssemblySquare", "args": "load=tinker://228013bf-09de-5cc7-996a-1d637e2de33e:train:0/weights/sft sft_seeds=6000:7000 sft_steps=120 eval_every=60 noise_frac=0.5 noise_turns=3 max_actions=16 eval_seeds=400:600"}
+  {"name": "watch-smoke", "task": "Lift", "args": "load=tinker://d221eab8-8bc9-5fe4-8174-e77b73bebbbb:train:0/sampler_weights/sft_s eval_seeds=0:8 watch=3 watch_fails=2"}
 ]

@@ -22,7 +22,7 @@ C = {
     "effort": 0.5, "temperature": 1.0, "max_tokens": 8192, "max_actions": 8, "parallel": 16,
     "eval_seeds": "0:50", "sft_seeds": "1000:1100", "sft_steps": 0, "sft_batch": 32, "sft_lr": 2e-4,
     "rl_seeds": "2000:2100", "rl_steps": 0, "group": 8, "groups": 4, "lr": 4e-5, "rank": 32,
-    "load": "", "eval_every": 0, "push": "", "demo_parallel": 1, "noise_frac": 0.0, "noise_cm": 4.0, "noise_turns": 1,
+    "load": "", "eval_every": 0, "push": "", "demo_parallel": 1, "noise_frac": 0.0, "noise_cm": 4.0, "noise_turns": 1, "watch": 4, "watch_fails": 4,
 }
 C.update({k: type(C[k])(v) for k, v in (a.split("=", 1) for a in sys.argv[2:])})
 OUT = Path(sys.argv[1])
@@ -128,12 +128,16 @@ def episode(sampler, seed, expert=False):
         st["prompt_tokens"] += prompt.length
         turns.append((prompt, toks) + ((lps,) if lps else ()))
         log.append({"k": k + 1, "state": o["state"], "thinking": thinking[-1500:], "text": text[-500:], "action": a})
+        if WB and not expert:
+            log[-1]["img"] = o["images"][0].resize((160, 160))
         if a is None:
             st["parse_fail"] += 1
             a = {"dx": 0.0, "dy": 0.0, "dz": 0.0, "gripper": o["state"]["gripper"].replace("closed", "close")}
         with LOCK:
             o = env.step(a)
         st["actions"] += 1
+        if WB and not expert:
+            st["last_img"] = o["images"][0].resize((160, 160))
         if o["success"]:
             st["success"] = True
             break
@@ -147,7 +151,7 @@ def run(sampler, seed_list, tag, expert=False, write=True):
     res = list(POOL.map(lambda s: episode(sampler, s, expert), seed_list))
     if write:
         for st, _, lg in res:
-            out(f"{tag}.jsonl", {**st, "log": lg})
+            out(f"{tag}.jsonl", {**{k: v for k, v in st.items() if k != "last_img"}, "log": [{k: v for k, v in x.items() if k != "img"} for x in lg]})
     return res
 
 
@@ -159,8 +163,8 @@ def out(name, row, echo=False):
         tag = row.get("eval", name.split(".")[0])
         m = {f"{tag}/{k}": v for k, v in row.items() if isinstance(v, (int, float)) and not isinstance(v, bool)}
         if "eval" in row:
-            m = {"eval/success_rate": row["success"] / row["n"], "eval/sft_step": SFT_STEP[0], **m}
-        WB.log(m)
+            m = {"eval/success_rate": row["success"] / row["n"], **{f"eval/{k}": v for k, v in row.items() if k in ("gen_tokens_per_ep", "actions_per_ep", "parse_fail")}}
+        WB.log({**m, "train_step": SFT_STEP[0]})
     if echo:
         print(json.dumps(row), flush=True)
 
@@ -210,8 +214,33 @@ def evaluate(sampler, tag):
            "prompt_tokens_per_ep": round(sum(s["prompt_tokens"] for s, _, _ in res) / n),
            "sample_s_per_action": round(sum(s["sample_s"] for s, _, _ in res) / max(1, sum(s["actions"] for s, _, _ in res)), 2)}
     out("summary.jsonl", row, echo=True)
+    if WB:
+        rollouts(res, tag)
     push()
     return row
+
+
+def rollouts(res, tag):
+    import wandb
+    from PIL import Image
+    fails = [r for r in res[C["watch"]:] if not r[0]["success"]][:C["watch_fails"]]
+    table = wandb.Table(columns=["train_step", "eval", "seed", "success", "actions", "gen_tokens", "frames", "transcript"])
+    media = {}
+    for i, (st, _, lg) in enumerate(res[:C["watch"]] + fails):
+        frames = [x["img"] for x in lg] + [st[k] for k in ("last_img",) if k in st]
+        if not frames:
+            continue
+        cols = min(len(frames), 9)
+        strip = Image.new("RGB", (160 * cols, 160 * ((len(frames) + cols - 1) // cols)))
+        for j, f in enumerate(frames):
+            strip.paste(f, (160 * (j % cols), 160 * (j // cols)))
+        cap = f"seed {st['seed']} {'success' if st['success'] else 'fail'} in {st['actions']} actions: " + " | ".join(
+            json.dumps(x["action"]) for x in lg)
+        transcript = "\n\n".join(f"[{x['k']}] {x['state']}\n{x['thinking'][-600:]}\n{x['text'][-200:]}\n-> {json.dumps(x['action'])}" for x in lg)
+        table.add_data(SFT_STEP[0], tag, st["seed"], st["success"], st["actions"], st["gen_tokens"], wandb.Image(strip), transcript)
+        if i < C["watch"]:
+            media[f"watch/seed{st['seed']}"] = wandb.Image(strip, caption=cap)
+    WB.log({**media, f"rollouts/{tag}": table, "train_step": SFT_STEP[0]})
 
 
 
@@ -222,6 +251,9 @@ def main():
     if os.environ.get("WANDB_API_KEY"):
         import wandb
         WB = wandb.init(project="agentic-robotics", group=TASK, name=OUT.name, config={**C, "task": TASK, "img": int(os.environ.get("LIFT_IMG", 256))})
+        WB.define_metric("train_step")
+        WB.define_metric("*", step_metric="train_step")
+        out("summary.jsonl", {"wandb_url": WB.url}, echo=True)
     import faulthandler
     faulthandler.enable()
     T0 = time.time()
@@ -282,6 +314,7 @@ def main():
             [f.result() for f in fb]
             trainer.optim_step(tinker.AdamParams(learning_rate=C["lr"], beta1=0.9, beta2=0.95, eps=1e-8)).result()
             sampler = trainer.save_weights_and_get_sampling_client().result()
+        SFT_STEP[0] = C["sft_steps"] + step + 1
         out("rl.jsonl", {"step": step, "rates": rates, "mean": round(sum(rates) / len(rates), 3),
                          "mixed": sum(0 < x < 1 for x in rates), "datums": len(data),
                          "gen_tokens": sum(s["gen_tokens"] for s, _, _ in res), "s": round(time.time() - t0)}, echo=True)
