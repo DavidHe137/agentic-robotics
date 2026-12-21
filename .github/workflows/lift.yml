@@ -53,6 +53,6 @@ jobs:
         run: sudo dmesg | grep -iE 'killed|oom' | tail -5 || true
       - if: always()
         run: |
-          cd log/runs/${{ github.run_id }}-${{ matrix.job.name }}
-          git add *.json *.jsonl || true
+          cd log
+          git add runs/${{ github.run_id }}-${{ matrix.job.name }} || true
           git commit -qm "lift ${{ github.run_id }} ${{ matrix.job.name }}" && (git push -q origin HEAD:exp/lift-log || (git pull -q --rebase origin exp/lift-log && git push -q origin HEAD:exp/lift-log)) || true

@@ -171,7 +171,7 @@ def out(name, row, echo=False):
 
 def push():
     if C["push"]:
-        os.system(f"cd {OUT} && git add *.json *.jsonl && git commit -qm progress && (git push -q origin HEAD:{C['push']} || "
+        os.system(f"cd {OUT.parent.parent} && git add {OUT.parent.name}/{OUT.name} && git commit -qm progress && (git push -q origin HEAD:{C['push']} || "
                   f"(git pull -q --rebase origin {C['push']} && git push -q origin HEAD:{C['push']}))")
 
 
