@@ -137,14 +137,122 @@ def round1(seed, scenes, size):
     return out
 
 
-BUILD = {"round1": round1}
-TASKS = {"round1": ["Lift", "Stack"]}
+def round2(seed, scenes, size):
+    rng = np.random.default_rng([seed, 1])
+    s = scenes["Lift"]
+    s.reset(seed)
+    tz = s.lift.table_z()
+    out = []
+    while True:
+        s.go(free_pose(s, rng), "open")
+        if s.mask().sum() >= 60 and in_frame(s, s.tool):
+            break
+    tool, cube = s.tool, s.pos()
+    m = {"tool": s.cm(tool), "cube": s.cm(cube)}
+    rel = np.round((cube - tool) * 100, 1).tolist()
+    q = ' Where is the center of the red cube relative to the tool point? Answer {"dx": cm, "dy": cm, "dz": cm}.'
+    marks = [(0, 0), (-20, -20), (-20, 20), (20, -20), (20, 20)]
+    calib = " Calibration, for points on the table surface (z=0): " + ", ".join(
+        "x={} y={} cm is at u={:.0f} v={:.0f}".format(x, y, *s.pixel(np.array([x / 100, y / 100, tz]))) for x, y in marks) + \
+        ". u runs from 0 (left edge) to 1000 (right edge) and v from 0 (top edge) to 1000 (bottom edge) of the front image."
+    sim = s.lift.env.sim
+    cam = sim.model.camera_name2id(FRONT)
+    look = -sim.data.cam_xmat[cam].reshape(3, 3)[:, 2]
+    cp = s.cm(sim.data.cam_xpos[cam])
+    camera = f" The front camera is at x={cp[0]} y={cp[1]} z={cp[2]} cm, looks along the direction ({look[0]:.2f}, {look[1]:.2f}, {look[2]:.2f}) and has a {sim.model.cam_fovy[cam]:.0f} degree field of view."
+    front, wrist, st = s.image(FRONT, size), s.image(WRIST, size), s.state()
+    out.append(item("where_calib", [front, wrist], VIEWS + st + calib + q, rel, **m))
+    out.append(item("where_camera", [front, wrist], VIEWS + st + camera + q, rel, **m))
+    out.append(item("where_nostate", [front, wrist], VIEWS + q.strip(), rel, **m))
+    out.append(item("spot_below", [front], f"{st} Point to the spot on the table straight below the tool point in the front image. {PX}", s.pixel(np.array([tool[0], tool[1], tz])), before=s.pixel(tool), **m))
+    abs_q = ' Where is the center of the red cube? Answer {"x": cm, "y": cm, "z": cm}.'
+    out.append(item("cube_abs", [front], "Front camera image. " + st + abs_q, s.cm(cube), **m))
+    out.append(item("cube_abs_calib", [front], "Front camera image. " + st + calib + abs_q, s.cm(cube), **m))
+    if s.mask(cam="birdview").sum() >= 30:
+        top = "Images: a camera looking straight down at the table (+x points {}, +y points {} in it), then the wrist camera. "
+        a, b = (np.array(s.pixel(np.array(v), "birdview")) - s.pixel(np.array([0, 0, tz]), "birdview") for v in ([0.1, 0, tz], [0, 0.1, tz]))
+        way = lambda v: ("right" if v[0] > 0 else "left") if abs(v[0]) > abs(v[1]) else ("down" if v[1] > 0 else "up")
+        out.append(item("where_top", [s.image("birdview", size), wrist], top.format(way(a), way(b)) + st + q, rel, **m))
+
+    for _ in range(50):
+        p = np.array([*rng.uniform(-0.18, 0.18, 2), tz + 0.03])
+        if np.linalg.norm((p - cube)[:2]) < 0.10:
+            continue
+        s.go(np.array([p[0], p[1], tz + 0.2]), "open")
+        s.go(p, "open")
+        if s.mask().sum() >= 60:
+            break
+    out.append(item("where_low", [s.image(FRONT, size), s.image(WRIST, size)], VIEWS + s.state() + q, np.round((s.pos() - s.tool) * 100, 1).tolist(), tool=s.cm(s.tool), cube=s.cm(s.pos())))
+
+    s.reset(seed)
+    s.go(np.array([*rng.uniform(-0.1, 0.1, 2), tz + rng.uniform(0.1, 0.2)]), "open")
+    before = s.image(FRONT, size)
+    ways = {"toward the front camera": (1, 0, 0), "away from the front camera": (-1, 0, 0), "left in the image": (0, -1, 0), "right in the image": (0, 1, 0), "straight up": (0, 0, 1), "straight down": (0, 0, -1)}
+    w = list(ways)[seed % 6]
+    s.act(np.array(ways[w]) * 7.0, "open")
+    out.append(item("move_direction", [before, s.image(FRONT, size)], "Two front camera images, before and after the gripper made one straight 7 cm move. Which way did it move? Options: " +
+                    "; ".join(f"{'ABCDEF'[i]}. {k}" for i, k in enumerate(ways)) + '. Answer {"answer": letter}.', "ABCDEF"[seed % 6], phase=w))
+
+    s.reset(seed)
+    k = seed % 5
+    names = ["centered above the cube", "needs to move toward the front camera", "needs to move away from the front camera", "needs to move left (in the front image)", "needs to move right (in the front image)"]
+    off = np.array([(0, 0, 0), (-1, 0, 0), (1, 0, 0), (0, 1, 0), (0, -1, 0)][k]) * rng.uniform(0.025, 0.04)
+    s.go(s.pos() + off + [0, 0, 0.08], "open")
+    out.append(item("center", [s.image(FRONT, size), s.image(WRIST, size)], VIEWS + "The gripper is about 8 cm above the red cube and will go straight down to grasp it. Is it centered, or which way must it move first?\n" +
+                    "\n".join(f"{'ABCDE'[i]}. {n}" for i, n in enumerate(names)) + '\nAnswer {"answer": letter}.', "ABCDE"[k], phase=names[k], off=float(np.abs(off).max() * 100)))
+
+    s.reset(seed)
+    close, near = bool(rng.integers(2)), bool(rng.integers(2))
+    s.go(cube + [0, 0, 0.08] if near else tool, "open")
+    if close:
+        s.act([0, 0, 0], "close")
+    im = [s.image(FRONT, size), s.image(WRIST, size)]
+    out.append(item("gripper_open", im, VIEWS + 'Are the gripper fingers open or closed? Answer {"answer": "open" or "closed"}.', "closed" if close else "open", near=near))
+    return out
+
+
+def judge(seed, scenes, size):
+    case = json.loads((Path(__file__).parent / "cases.jsonl").read_text().splitlines()[seed])
+    s = scenes["Lift"]
+    s.reset(case["seed"])
+    views = lambda: [s.image(FRONT, size), s.image(WRIST, size)]
+    first = views()
+    frames, lines, trace = [], [f"Start. {s.state()}"], []
+    for k, a in enumerate(case["actions"]):
+        s.lift.step(a)
+        frames.append(views())
+        lines.append(f"After action {k + 1} {json.dumps(a)}. {s.state()}")
+        trace.append({"state": s.lift.state(), "cube": s.cm(s.pos()), "held": bool(s.lift.held())})
+    truth = "yes" if case["success"] else "no"
+    meta = {"run": case["run"], "seed_env": case["seed"], "cause": case["cause"], "first_close_offset": case["first_close_offset"], "trace": trace, "actions": case["actions"]}
+    task = "Task: pick up the red cube and lift it off the table. "
+    ask = 'Did the robot succeed? Answer {"answer": "yes" or "no"}.'
+    out = [item("judge_final", frames[-1], VIEWS + task + "These are the last frames of the episode. " + ask, truth, **meta),
+           item("judge_final_state", frames[-1], VIEWS + task + "These are the last frames of the episode. " + s.state() + " " + ask, truth, **meta),
+           item("judge_first_final", first + frames[-1], task + "Images 1 and 2 are the front and wrist cameras at the start, images 3 and 4 at the end of the episode. " + ask, truth, **meta)]
+    if not case["success"]:
+        every = first + [im for f in frames for im in f]
+        opts = {"missed": "the gripper closed without the cube between its fingers and never held it", "dropped": "the gripper held the cube at some point but lost it", "not_lifted": "the gripper holds the cube at the end but has not lifted it",
+                "never_closed": "the gripper never closed"}
+        order = [list(opts)[i] for i in np.random.default_rng(seed).permutation(4)]
+        text = task + "The robot failed. The images are the front and wrist cameras at the start and after every action.\n" + "\n".join(lines) + "\nWhat went wrong?\n" + \
+            "\n".join(f"{'ABCD'[i]}. {t}" for i, t in enumerate(opts[o] for o in order)) + '\nAnswer {"answer": letter, "why": "one sentence"}.'
+        out.append(item("diagnose", every, text, "ABCD"[order.index(case["cause"])], phase=case["cause"], opts=order, **meta))
+        o = case["first_close_offset"]
+        if case["cause"] == "missed" and max(abs(o[0]), abs(o[1])) > 2:
+            out.append(item("diagnose_offset", every, task + "The robot failed: it closed the gripper beside the cube. The images are the front and wrist cameras at the start and after every action.\n" + "\n".join(lines) +
+                            '\nAt the moment the gripper first closed, where was the center of the red cube relative to the tool point? Answer {"dx": cm, "dy": cm, "dz": cm}.', [-v for v in o], **meta))
+    return out
+
+
+BUILD = {"round1": round1, "round2": round2, "judge": judge}
+TASKS = {"round1": ["Lift", "Stack"], "round2": ["Lift"], "judge": ["Lift"]}
 
 
 def parse(text):
     for m in reversed(re.findall(r"\{[^{}]*\}", text)):
         try:
-            return json.loads(m)
+            return json.loads(re.sub(r"\+?(-?[\d.]+) *cm", r"\1", m))
         except ValueError:
             continue
     return None
@@ -180,7 +288,7 @@ def main():
             parts = [{"type": "text", "text": content}] if isinstance(content, str) else content
             text = "".join(c.get("text", "") for c in parts if c.get("type") == "text")
             think = "".join(c.get("thinking", "") for c in parts if c.get("type") == "thinking")
-            rows.append({k: v for k, v in x.items() if k != "images"} | {"pred": parse(text) or parse(think[-400:]), "answer": text[-300:], "thinking": think[-3000:],
+            rows.append({k: v for k, v in x.items() if k != "images"} | {"pred": parse(text) or parse(think[-400:]), "answer": text[-300:], "thinking": think[-3000:], "effort": C["effort"],
                                                                          "gen_tokens": len(seq.tokens), "prompt_tokens": prompt.length, "size": C["size"]})
         return rows
 

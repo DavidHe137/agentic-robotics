@@ -1,22 +1,66 @@
 [
  {
-  "name": "attr-sft-0",
-  "script": "attribute.py",
-  "args": "seeds=20000:20025 load=tinker://d221eab8-8bc9-5fe4-8174-e77b73bebbbb:train:0/sampler_weights/sft_s samples=8"
+  "name": "r2-1024-0",
+  "args": "seeds=10000:10025 size=1024 round=round2"
  },
  {
-  "name": "attr-base-0",
-  "script": "attribute.py",
-  "args": "seeds=20000:20025 samples=2"
+  "name": "r2-1024-25",
+  "args": "seeds=10025:10050 size=1024 round=round2"
  },
  {
-  "name": "attr-sft-25",
-  "script": "attribute.py",
-  "args": "seeds=20025:20050 load=tinker://d221eab8-8bc9-5fe4-8174-e77b73bebbbb:train:0/sampler_weights/sft_s samples=8"
+  "name": "r2-1024-50",
+  "args": "seeds=10050:10075 size=1024 round=round2"
  },
  {
-  "name": "attr-base-25",
-  "script": "attribute.py",
-  "args": "seeds=20025:20050 samples=2"
+  "name": "r2-1024-75",
+  "args": "seeds=10075:10100 size=1024 round=round2"
+ },
+ {
+  "name": "judge-0",
+  "args": "seeds=0:36 size=1024 round=judge"
+ },
+ {
+  "name": "judge-36",
+  "args": "seeds=36:72 size=1024 round=judge"
+ },
+ {
+  "name": "judge-72",
+  "args": "seeds=72:108 size=1024 round=judge"
+ },
+ {
+  "name": "judge-108",
+  "args": "seeds=108:142 size=1024 round=judge"
+ },
+ {
+  "name": "r1-280-0",
+  "args": "seeds=10000:10025 size=280 round=round1"
+ },
+ {
+  "name": "r1-280-25",
+  "args": "seeds=10025:10050 size=280 round=round1"
+ },
+ {
+  "name": "r1-280-50",
+  "args": "seeds=10050:10075 size=280 round=round1"
+ },
+ {
+  "name": "r1-280-75",
+  "args": "seeds=10075:10100 size=280 round=round1"
+ },
+ {
+  "name": "r1-1024-low-0",
+  "args": "seeds=10000:10025 size=1024 effort=0.1 round=round1"
+ },
+ {
+  "name": "r1-1024-low-25",
+  "args": "seeds=10025:10050 size=1024 effort=0.1 round=round1"
+ },
+ {
+  "name": "r1-1024-low-50",
+  "args": "seeds=10050:10075 size=1024 effort=0.1 round=round1"
+ },
+ {
+  "name": "r1-1024-low-75",
+  "args": "seeds=10075:10100 size=1024 effort=0.1 round=round1"
  }
 ]

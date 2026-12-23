@@ -1,10 +1,22 @@
 import json
+import re
 import sys
 from collections import defaultdict
 
 import numpy as np
 
 rng = np.random.default_rng(0)
+
+
+def reparse(r):
+    if r["pred"] is None:
+        for m in reversed(re.findall(r"\{[^{}]*\}", r["answer"])):
+            try:
+                r["pred"] = json.loads(re.sub(r"\+?(-?[\d.]+) *cm", r"\1", m))
+                break
+            except ValueError:
+                continue
+    return r
 
 
 def vec(pred, keys):
@@ -84,7 +96,7 @@ if __name__ == "__main__":
     groups = defaultdict(list)
     for f in sys.argv[1:]:
         for line in open(f):
-            r = json.loads(line)
+            r = reparse(json.loads(line))
             groups[r["probe"], r["size"], r.get("effort", 0.5)].append(r)
     for (p, size, eff), rows in sorted(groups.items()):
         print(f"{p} @{size} e{eff} n={len(rows)} unparsed={sum(r['pred'] is None for r in rows)} tok={np.mean([r['gen_tokens'] for r in rows]):.0f}\n    {score(rows)}")
