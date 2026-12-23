@@ -86,7 +86,7 @@ class Lift:
         return out
 
     def observe(self):
-        return {"state": self.state(), "images": self.images(), "cube": [round(float(v) * 100, 1) for v in self.obs["cube_pos"] - [0, 0, self.table_z()]], "success": bool(self.env._check_success())}
+        return {"state": self.state(), "images": self.images(), "cube": [round(float(v) * 100, 1) for v in self.obs.get("cube_pos", np.zeros(3)) - [0, 0, self.table_z()]], "success": bool(self.env._check_success())}
 
     def step(self, a):
         tz = self.table_z()

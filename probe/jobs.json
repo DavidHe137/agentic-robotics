@@ -1,98 +1,10 @@
 [
  {
-  "name": "lift-compute-0",
-  "script": "rollout.py",
-  "img": 1024,
-  "args": "camera=1 compute=1 max_tokens=16384 eval_seeds=0:25"
- },
- {
-  "name": "lift-compute-25",
-  "script": "rollout.py",
-  "img": 1024,
-  "args": "camera=1 compute=1 max_tokens=16384 eval_seeds=25:50"
- },
- {
-  "name": "lift-compute-200",
-  "script": "rollout.py",
-  "img": 1024,
-  "args": "camera=1 compute=1 max_tokens=16384 eval_seeds=200:225"
- },
- {
-  "name": "lift-compute-225",
-  "script": "rollout.py",
-  "img": 1024,
-  "args": "camera=1 compute=1 max_tokens=16384 eval_seeds=225:250"
- },
- {
-  "name": "lift-oracle-0",
-  "script": "rollout.py",
-  "img": 1024,
-  "args": "oracle=1 max_tokens=16384 eval_seeds=0:25"
- },
- {
-  "name": "lift-oracle-25",
-  "script": "rollout.py",
-  "img": 1024,
-  "args": "oracle=1 max_tokens=16384 eval_seeds=25:50"
- },
- {
-  "name": "lift-oracle-200",
-  "script": "rollout.py",
-  "img": 1024,
-  "args": "oracle=1 max_tokens=16384 eval_seeds=200:225"
- },
- {
-  "name": "lift-oracle-225",
-  "script": "rollout.py",
-  "img": 1024,
-  "args": "oracle=1 max_tokens=16384 eval_seeds=225:250"
- },
- {
-  "name": "lift-1024-cam-200",
-  "script": "rollout.py",
-  "img": 1024,
-  "args": "camera=1 max_tokens=16384 eval_seeds=200:225"
- },
- {
-  "name": "lift-1024-cam-225",
-  "script": "rollout.py",
-  "img": 1024,
-  "args": "camera=1 max_tokens=16384 eval_seeds=225:250"
- },
- {
-  "name": "lift-1024-none-200",
-  "script": "rollout.py",
-  "img": 1024,
-  "args": "camera=0 max_tokens=16384 eval_seeds=200:225"
- },
- {
-  "name": "lift-1024-none-225",
-  "script": "rollout.py",
-  "img": 1024,
-  "args": "camera=0 max_tokens=16384 eval_seeds=225:250"
- },
- {
   "name": "held-round1-0",
   "args": "seeds=30000:30050 size=1024 round=round1"
  },
  {
   "name": "held-round1-50",
   "args": "seeds=30050:30100 size=1024 round=round1"
- },
- {
-  "name": "held-round2-0",
-  "args": "seeds=30000:30050 size=1024 round=round2"
- },
- {
-  "name": "held-round2-50",
-  "args": "seeds=30050:30100 size=1024 round=round2"
- },
- {
-  "name": "held-round3-0",
-  "args": "seeds=30000:30050 size=1024 round=round3"
- },
- {
-  "name": "held-round3-50",
-  "args": "seeds=30050:30100 size=1024 round=round3"
  }
 ]
