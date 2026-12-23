@@ -1,98 +1,74 @@
 [
  {
-  "name": "lift-xy-0",
+  "name": "lift-camheight-0",
   "script": "rollout.py",
   "img": 1024,
-  "args": "oracle_xy=1 max_tokens=16384 eval_seeds=0:25"
+  "args": "camera=1 height=1 max_tokens=16384 eval_seeds=0:25"
  },
  {
-  "name": "lift-xy-25",
+  "name": "lift-camheight-25",
   "script": "rollout.py",
   "img": 1024,
-  "args": "oracle_xy=1 max_tokens=16384 eval_seeds=25:50"
+  "args": "camera=1 height=1 max_tokens=16384 eval_seeds=25:50"
  },
  {
-  "name": "lift-xy-200",
+  "name": "lift-camheight-200",
   "script": "rollout.py",
   "img": 1024,
-  "args": "oracle_xy=1 max_tokens=16384 eval_seeds=200:225"
+  "args": "camera=1 height=1 max_tokens=16384 eval_seeds=200:225"
  },
  {
-  "name": "lift-xy-225",
+  "name": "lift-camheight-225",
   "script": "rollout.py",
   "img": 1024,
-  "args": "oracle_xy=1 max_tokens=16384 eval_seeds=225:250"
+  "args": "camera=1 height=1 max_tokens=16384 eval_seeds=225:250"
  },
  {
-  "name": "lift-height-0",
+  "name": "lift-full512-0",
   "script": "rollout.py",
-  "img": 1024,
+  "img": 512,
   "args": "camera=1 compute=1 height=1 max_tokens=16384 eval_seeds=0:25"
  },
  {
-  "name": "lift-height-25",
+  "name": "lift-full512-25",
   "script": "rollout.py",
-  "img": 1024,
+  "img": 512,
   "args": "camera=1 compute=1 height=1 max_tokens=16384 eval_seeds=25:50"
  },
  {
-  "name": "lift-height-200",
+  "name": "lift-full512-200",
   "script": "rollout.py",
-  "img": 1024,
+  "img": 512,
   "args": "camera=1 compute=1 height=1 max_tokens=16384 eval_seeds=200:225"
  },
  {
-  "name": "lift-height-225",
+  "name": "lift-full512-225",
   "script": "rollout.py",
-  "img": 1024,
+  "img": 512,
   "args": "camera=1 compute=1 height=1 max_tokens=16384 eval_seeds=225:250"
  },
  {
-  "name": "lift-nocam-0",
+  "name": "lift-full256-0",
   "script": "rollout.py",
-  "img": 1024,
-  "args": "compute=1 max_tokens=16384 eval_seeds=0:25"
+  "img": 256,
+  "args": "camera=1 compute=1 height=1 max_tokens=16384 eval_seeds=0:25"
  },
  {
-  "name": "lift-nocam-25",
+  "name": "lift-full256-25",
   "script": "rollout.py",
-  "img": 1024,
-  "args": "compute=1 max_tokens=16384 eval_seeds=25:50"
+  "img": 256,
+  "args": "camera=1 compute=1 height=1 max_tokens=16384 eval_seeds=25:50"
  },
  {
-  "name": "lift-nocam-200",
+  "name": "lift-full256-200",
   "script": "rollout.py",
-  "img": 1024,
-  "args": "compute=1 max_tokens=16384 eval_seeds=200:225"
+  "img": 256,
+  "args": "camera=1 compute=1 height=1 max_tokens=16384 eval_seeds=200:225"
  },
  {
-  "name": "lift-nocam-225",
+  "name": "lift-full256-225",
   "script": "rollout.py",
-  "img": 1024,
-  "args": "compute=1 max_tokens=16384 eval_seeds=225:250"
- },
- {
-  "name": "lift-heightonly-0",
-  "script": "rollout.py",
-  "img": 1024,
-  "args": "height=1 max_tokens=16384 eval_seeds=0:25"
- },
- {
-  "name": "lift-heightonly-25",
-  "script": "rollout.py",
-  "img": 1024,
-  "args": "height=1 max_tokens=16384 eval_seeds=25:50"
- },
- {
-  "name": "lift-heightonly-200",
-  "script": "rollout.py",
-  "img": 1024,
-  "args": "height=1 max_tokens=16384 eval_seeds=200:225"
- },
- {
-  "name": "lift-heightonly-225",
-  "script": "rollout.py",
-  "img": 1024,
-  "args": "height=1 max_tokens=16384 eval_seeds=225:250"
+  "img": 256,
+  "args": "camera=1 compute=1 height=1 max_tokens=16384 eval_seeds=225:250"
  }
 ]
