@@ -22,7 +22,7 @@ C = {
     "effort": 0.5, "temperature": 1.0, "max_tokens": 8192, "max_actions": 8, "parallel": 16,
     "eval_seeds": "0:50", "sft_seeds": "1000:1100", "sft_steps": 0, "sft_batch": 32, "sft_lr": 2e-4,
     "rl_seeds": "2000:2100", "rl_steps": 0, "group": 8, "groups": 4, "lr": 4e-5, "rank": 32,
-    "load": "", "eval_every": 0, "push": "", "demo_parallel": 1, "noise_frac": 0.0, "noise_cm": 4.0, "noise_turns": 1, "watch": 4, "watch_fails": 4, "camera": 0, "compute": 0, "oracle": 0,
+    "load": "", "eval_every": 0, "push": "", "demo_parallel": 1, "noise_frac": 0.0, "noise_cm": 4.0, "noise_turns": 1, "watch": 4, "watch_fails": 4, "camera": 0, "compute": 0, "oracle": 0, "oracle_xy": 0, "height": 0,
 }
 C.update({k: type(C[k])(v) for k, v in (a.split("=", 1) for a in sys.argv[2:])})
 OUT = Path(sys.argv[1])
@@ -50,7 +50,7 @@ def seeds(s):
 def obs_msg(o, k):
     s = o["state"]
     text = f"Action {k}. Tool point: x={s['x']} y={s['y']} z={s['z']} cm" + (f", yaw={s['yaw']} deg" if YAW else "") + \
-        f". Gripper {s['gripper']}, width {s['width']} cm." + (" Center of the red cube: x={} y={} z={} cm.".format(*o["cube"]) if C["oracle"] else "")
+        f". Gripper {s['gripper']}, width {s['width']} cm." + (" Center of the red cube: x={} y={} z={} cm.".format(*o["cube"]) if C["oracle"] else " Center of the red cube: x={} y={} cm.".format(*o["cube"][:2]) if C["oracle_xy"] else "")
     return {"role": "user", "content": [{"type": "image", "image": o["images"][0]}, {"type": "image", "image": o["images"][1]},
                                         {"type": "text", "text": text}]}
 
@@ -80,8 +80,10 @@ def episode(sampler, seed, expert=False):
     system = SYSTEM % (INSTRUCTIONS[TASK], C["max_actions"])
     if C["camera"]:
         system = system.replace("\nReply with", "\nThe front camera is at x=50.0 y=0.0 z=55.0 cm, looks along the direction (-0.71, 0.00, -0.71) and has a 45 degree field of view.\nReply with")
+    if C["height"]:
+        system = system.replace("\nReply with", "\nThe cube's center is 2 cm above the table while it rests there; to grasp it, the tool point must be at that height when the gripper closes.\nReply with")
     if C["compute"]:
-        system = system.replace("\nReply with", "\nBefore each move, compute the x and y of the cube's center from where it appears in the front image and the camera pose above.\nReply with")
+        system = system.replace("\nReply with", "\nBefore each move, compute the x and y of the cube's center from where it appears in the front image" + (" and the camera pose above" if C["camera"] else "") + ".\nReply with")
     if YAW:
         system = system.replace('"gripper": "open" or "close"}', '"dyaw": degrees, "gripper": "open" or "close"}').replace(
             "The arm moves by (dx, dy, dz)", "The arm moves by (dx, dy, dz) and turns the gripper by dyaw about the vertical axis")
