@@ -37,7 +37,7 @@ jobs:
           python-version: "3.12"
       - run: sudo apt-get install -y -qq libegl1 libgl1 > /dev/null
       - run: pip install -q "robosuite==1.5.2" "mujoco==3.3.7" h5py tinker tinker-cookbook tml-renderers pillow && pip install -q -U "numpy>=2"
-      - run: cd probe && timeout 80m python -u probe.py ../out/${{ github.run_id }}-${{ matrix.job.name }} ${{ matrix.job.args }}
+      - run: cd probe && timeout 80m python -u ${{ matrix.job.script || 'probe.py' }} ../out/${{ github.run_id }}-${{ matrix.job.name }} ${{ matrix.job.args }}
       - if: always()
         run: |
           git config --global user.name "github-actions[bot]"

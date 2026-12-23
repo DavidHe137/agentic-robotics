@@ -1,35 +1,22 @@
 [
  {
-  "name": "r1-256-0",
-  "args": "seeds=10000:10025 size=256 round=round1"
+  "name": "attr-sft-0",
+  "script": "attribute.py",
+  "args": "seeds=20000:20025 load=tinker://d221eab8-8bc9-5fe4-8174-e77b73bebbbb:train:0/sampler_weights/sft_s samples=8"
  },
  {
-  "name": "r1-256-25",
-  "args": "seeds=10025:10050 size=256 round=round1"
+  "name": "attr-base-0",
+  "script": "attribute.py",
+  "args": "seeds=20000:20025 samples=2"
  },
  {
-  "name": "r1-256-50",
-  "args": "seeds=10050:10075 size=256 round=round1"
+  "name": "attr-sft-25",
+  "script": "attribute.py",
+  "args": "seeds=20025:20050 load=tinker://d221eab8-8bc9-5fe4-8174-e77b73bebbbb:train:0/sampler_weights/sft_s samples=8"
  },
  {
-  "name": "r1-256-75",
-  "args": "seeds=10075:10100 size=256 round=round1"
- },
- {
-  "name": "r1-1024-0",
-  "args": "seeds=10000:10025 size=1024 round=round1"
- },
- {
-  "name": "r1-1024-25",
-  "args": "seeds=10025:10050 size=1024 round=round1"
- },
- {
-  "name": "r1-1024-50",
-  "args": "seeds=10050:10075 size=1024 round=round1"
- },
- {
-  "name": "r1-1024-75",
-  "args": "seeds=10075:10100 size=1024 round=round1"
+  "name": "attr-base-25",
+  "script": "attribute.py",
+  "args": "seeds=20025:20050 samples=2"
  }
 ]
-
