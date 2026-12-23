@@ -1,4 +1,9 @@
 [
-  {"name": "smoke-dart1000", "args": "model=tinker://d221eab8-8bc9-5fe4-8174-e77b73bebbbb:train:0/sampler_weights/sft_s eval_seeds=200:206"},
-  {"name": "smoke-base", "args": "eval_seeds=200:203 conds=base,named"}
+  {"name": "untrained", "args": ""},
+  {"name": "demos100-a", "args": "model=tinker://621439be-a377-52d5-83b5-ec7cc38d2b8d:train:0/sampler_weights/sft_s"},
+  {"name": "demos100-b", "args": "model=tinker://88e826c8-180d-5818-aefd-614c10954668:train:0/sampler_weights/sft_s"},
+  {"name": "demos100-c", "args": "model=tinker://47a40a95-ffdd-56bc-bffe-241be85f60fc:train:0/sampler_weights/sft_s"},
+  {"name": "demos400-clean", "args": "model=tinker://04da6fa6-ccd4-5617-aa8b-ed929f809f83:train:0/sampler_weights/sft_s"},
+  {"name": "demos400-noisy", "args": "model=tinker://5c555e81-caf6-5ecc-955d-65c36b827a6c:train:0/sampler_weights/sft_s"},
+  {"name": "demos1000-noisy", "args": "model=tinker://d221eab8-8bc9-5fe4-8174-e77b73bebbbb:train:0/sampler_weights/sft_s"}
 ]
