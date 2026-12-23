@@ -1,3 +1,15 @@
-[{"name":"smoke","args":"target=next steps=2 wm_steps=1 eval_every=1 demo_seeds=1000:1034 wm_seeds=5000:5024 eval_seeds=400:404 probe_seeds=9000:9002"},
-{"name":"smoke-mix","args":"target=next_robot schedule=mix steps=2 eval_every=1 demo_seeds=1000:1034 wm_seeds=5000:5024 eval_seeds=400:404 probe_seeds=9000:9002"},
-{"name":"base","args":"steps=0"}]
+[
+  {"name": "action-s0", "args": "target=none seed=0 demo_seeds=1000:1100"},
+  {"name": "next-s0", "args": "target=next seed=0 demo_seeds=1000:1100"},
+  {"name": "now-s0", "args": "target=now seed=0 demo_seeds=1000:1100"},
+  {"name": "robot-s0", "args": "target=next_robot seed=0 demo_seeds=1000:1100"},
+  {"name": "mix-s0", "args": "target=next schedule=mix seed=0 demo_seeds=1000:1100"},
+  {"name": "action-s1", "args": "target=none seed=1 demo_seeds=1100:1200"},
+  {"name": "next-s1", "args": "target=next seed=1 demo_seeds=1100:1200"},
+  {"name": "now-s1", "args": "target=now seed=1 demo_seeds=1100:1200"},
+  {"name": "robot-s1", "args": "target=next_robot seed=1 demo_seeds=1100:1200"},
+  {"name": "mix-s1", "args": "target=next schedule=mix seed=1 demo_seeds=1100:1200"},
+  {"name": "action-s2", "args": "target=none seed=2 demo_seeds=1200:1300"},
+  {"name": "next-s2", "args": "target=next seed=2 demo_seeds=1200:1300"},
+  {"name": "now-s2", "args": "target=now seed=2 demo_seeds=1200:1300"}
+]

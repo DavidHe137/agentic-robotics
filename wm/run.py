@@ -21,7 +21,7 @@ C = {
     "model": "thinkingmachines/Inkling-2-Mini:peft:65536:free", "rank": 32, "lr": 2e-4, "effort": 0.5, "temperature": 1.0,
     "max_tokens": 8192, "max_actions": 8, "parallel": 12, "seed": 0, "push": "",
     "target": "none", "schedule": "stage", "steps": 60, "wm_steps": 30, "batch": 32, "eval_every": 30,
-    "demo_seeds": "1000:1100", "wm_seeds": "5000:5600", "eval_seeds": "400:600", "probe_seeds": "9000:9050", "noise_frac": 0.5, "noise_cm": 4.0,
+    "demo_seeds": "1000:1100", "wm_seeds": "5000:5800", "eval_seeds": "400:600", "probe_seeds": "9000:9050", "noise_frac": 0.5, "noise_cm": 4.0,
 }
 C.update({k: type(C[k])(v) for k, v in (a.split("=", 1) for a in sys.argv[2:])})
 OUT = Path(sys.argv[1])
@@ -38,7 +38,7 @@ An action {{"dx": cm, "dy": cm, "dz": cm, "gripper": "open" or "close"}} moves t
 Answer the question with one JSON object on the last line."""
 ASK = {
     "next": 'What is the state after this action? Answer {"tool": [x, y, z], "width": cm, "red cube": [x, y, z]}.',
-    "next_robot": 'What is the state of the gripper after this action? Answer {"tool": [x, y, z], "width": cm}.',
+    "next_robot": 'Where is the tool point after this action? Answer {"tool": [x, y, z]}.',
     "now": 'What is the state before this action? Answer {"tool": [x, y, z], "width": cm, "red cube": [x, y, z]}.',
 }
 LOCK = threading.Lock()
@@ -204,7 +204,8 @@ def transitions(seed):
         e.reset(seed)
         o = go(np.array([*rng.uniform(-0.18, 0.18, 2), tz + rng.uniform(0.08, 0.28)]), grip(0.3))
         target = np.array([*rng.uniform(-0.18, 0.18, 2), tz + rng.uniform(0.08, 0.28)])
-        record("free", o, (target - e.obs["robot0_eef_pos"]) * 100, grip(0.3))
+        if seed % 3 == 0:
+            record("free", o, (target - e.obs["robot0_eef_pos"]) * 100, grip(0.3))
         go(e.obs["robot0_eef_pos"], "open")
         c = e.obs["cube_pos"]
         o = go(c + [*rng.normal(0, 0.015, 2), rng.uniform(0.05, 0.12)], "open")
@@ -226,7 +227,7 @@ def wm_msgs(r, target):
 
 def wm_answer(r, target):
     a = r["now" if target == "now" else "next"]
-    return {k: a[k] for k in (("tool", "width") if target == "next_robot" else a)}
+    return {k: a[k] for k in (("tool",) if target == "next_robot" else a)}
 
 
 def probe(sampler, tag, target):
@@ -274,7 +275,7 @@ def main():
     out("config.jsonl", C)
     push()
     service = tinker.ServiceClient()
-    probes = ["next", "now"] if C["target"] == "none" else sorted({C["target"], "next"})
+    probes = ["next", "now"] if C["target"] == "none" else sorted({C["target"], "next", "now"})
     if not C["steps"]:
         sampler = service.create_sampling_client(base_model=C["model"])
         for t in probes:
@@ -289,10 +290,12 @@ def main():
     if C["target"] != "none":
         def scene(s):
             return [(to_datum([(RENDERER.build_generation_prompt(wm_msgs(r, C["target"]), effort=C["effort"]), answer_tokens(wm_answer(r, C["target"])), False)]),
-                     bool(np.linalg.norm(np.subtract(r["next"]["red cube"], r["now"]["red cube"])) > 1)) for r in transitions(s)]
+                     bool(np.linalg.norm(np.subtract(r["next"]["red cube"], r["now"]["red cube"])) > 1), {k: v for k, v in r.items() if k != "obs"} | {"state": r["obs"]["state"]}) for r in transitions(s)]
         rows = [x for xs in POOL.map(scene, seeds(C["wm_seeds"])) for x in xs]
-        wm = [d for d, _ in rows]
-        out("summary.jsonl", {"transitions": len(wm), "cube_moved": sum(m for _, m in rows), "tokens": sum(d.model_input.length for d in wm)})
+        wm = [d for d, _, _ in rows]
+        for _, _, r in rows:
+            out("transitions.jsonl", r)
+        out("summary.jsonl", {"transitions": len(wm), "cube_moved": sum(m for _, m, _ in rows), "tokens": sum(d.model_input.length for d in wm)})
     out("summary.jsonl", {"demos": len(data), "demo_tokens": sum(d.model_input.length for d in data), "t": round(time.time() - t0)})
     push()
     order, trained = [], {"action": 0, "wm": 0}
