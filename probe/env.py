@@ -85,8 +85,23 @@ class Lift:
             out.append(Image.fromarray(np.ascontiguousarray(im)))
         return out
 
+    def objects(self):
+        e, z = self.env, np.array([0, 0, self.table_z()])
+        names = {"Lift": {"red cube": "cube"}, "Stack": {"red cube": "cubeA", "green cube": "cubeB"}}.get(TASK) or {INSTRUCTIONS[TASK].split(" and place")[0].split("up the ")[1]: TASK[len("PickPlace"):]}
+        out = {k: self.obs[v + "_pos"] - z for k, v in names.items()}
+        if PP:
+            out["target compartment floor"] = np.array(e.target_bin_placements[e.object_id]) - z
+        return {k: [round(float(v) * 100, 1) for v in p] for k, p in out.items()}
+
+    def camera(self):
+        sim = self.env.sim
+        cam = sim.model.camera_name2id("agentview")
+        p = (sim.data.cam_xpos[cam] - np.array([0, 0, self.table_z()])) * 100
+        look = -sim.data.cam_xmat[cam].reshape(3, 3)[:, 2] + 0.0
+        return f"The front camera is at x={p[0]:.1f} y={p[1]:.1f} z={p[2]:.1f} cm, looks along the direction ({look[0]:.2f}, {look[1]:.2f}, {look[2]:.2f}) and has a {sim.model.cam_fovy[cam]:.0f} degree field of view."
+
     def observe(self):
-        return {"state": self.state(), "images": self.images(), "cube": [round(float(v) * 100, 1) for v in self.obs.get("cube_pos", np.zeros(3)) - [0, 0, self.table_z()]], "success": bool(self.env._check_success())}
+        return {"state": self.state(), "images": self.images(), "objects": self.objects(), "success": bool(self.env._check_success())}
 
     def step(self, a):
         tz = self.table_z()

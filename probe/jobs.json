@@ -1,74 +1,282 @@
 [
  {
-  "name": "lift-camheight-0",
+  "name": "stack-all-0",
+  "task": "Stack",
   "script": "rollout.py",
   "img": 1024,
-  "args": "camera=1 height=1 max_tokens=16384 eval_seeds=0:25"
+  "args": "camera=1 compute=1 height=1 max_actions=12 max_tokens=16384 eval_seeds=0:25"
  },
  {
-  "name": "lift-camheight-25",
+  "name": "stack-all-25",
+  "task": "Stack",
   "script": "rollout.py",
   "img": 1024,
-  "args": "camera=1 height=1 max_tokens=16384 eval_seeds=25:50"
+  "args": "camera=1 compute=1 height=1 max_actions=12 max_tokens=16384 eval_seeds=25:50"
  },
  {
-  "name": "lift-camheight-200",
+  "name": "stack-all-200",
+  "task": "Stack",
   "script": "rollout.py",
   "img": 1024,
-  "args": "camera=1 height=1 max_tokens=16384 eval_seeds=200:225"
+  "args": "camera=1 compute=1 height=1 max_actions=12 max_tokens=16384 eval_seeds=200:225"
  },
  {
-  "name": "lift-camheight-225",
+  "name": "stack-all-225",
+  "task": "Stack",
   "script": "rollout.py",
   "img": 1024,
-  "args": "camera=1 height=1 max_tokens=16384 eval_seeds=225:250"
+  "args": "camera=1 compute=1 height=1 max_actions=12 max_tokens=16384 eval_seeds=225:250"
  },
  {
-  "name": "lift-full512-0",
+  "name": "can-all-0",
+  "task": "PickPlaceCan",
   "script": "rollout.py",
-  "img": 512,
-  "args": "camera=1 compute=1 height=1 max_tokens=16384 eval_seeds=0:25"
+  "img": 1024,
+  "args": "camera=1 compute=1 height=1 max_actions=12 max_tokens=16384 eval_seeds=0:25"
  },
  {
-  "name": "lift-full512-25",
+  "name": "can-all-25",
+  "task": "PickPlaceCan",
   "script": "rollout.py",
-  "img": 512,
-  "args": "camera=1 compute=1 height=1 max_tokens=16384 eval_seeds=25:50"
+  "img": 1024,
+  "args": "camera=1 compute=1 height=1 max_actions=12 max_tokens=16384 eval_seeds=25:50"
  },
  {
-  "name": "lift-full512-200",
+  "name": "can-all-200",
+  "task": "PickPlaceCan",
   "script": "rollout.py",
-  "img": 512,
-  "args": "camera=1 compute=1 height=1 max_tokens=16384 eval_seeds=200:225"
+  "img": 1024,
+  "args": "camera=1 compute=1 height=1 max_actions=12 max_tokens=16384 eval_seeds=200:225"
  },
  {
-  "name": "lift-full512-225",
+  "name": "can-all-225",
+  "task": "PickPlaceCan",
   "script": "rollout.py",
-  "img": 512,
-  "args": "camera=1 compute=1 height=1 max_tokens=16384 eval_seeds=225:250"
+  "img": 1024,
+  "args": "camera=1 compute=1 height=1 max_actions=12 max_tokens=16384 eval_seeds=225:250"
  },
  {
-  "name": "lift-full256-0",
+  "name": "stack-none-0",
+  "task": "Stack",
   "script": "rollout.py",
-  "img": 256,
-  "args": "camera=1 compute=1 height=1 max_tokens=16384 eval_seeds=0:25"
+  "img": 1024,
+  "args": " max_actions=12 max_tokens=16384 eval_seeds=0:25"
  },
  {
-  "name": "lift-full256-25",
+  "name": "stack-none-25",
+  "task": "Stack",
   "script": "rollout.py",
-  "img": 256,
-  "args": "camera=1 compute=1 height=1 max_tokens=16384 eval_seeds=25:50"
+  "img": 1024,
+  "args": " max_actions=12 max_tokens=16384 eval_seeds=25:50"
  },
  {
-  "name": "lift-full256-200",
+  "name": "stack-none-200",
+  "task": "Stack",
   "script": "rollout.py",
-  "img": 256,
-  "args": "camera=1 compute=1 height=1 max_tokens=16384 eval_seeds=200:225"
+  "img": 1024,
+  "args": " max_actions=12 max_tokens=16384 eval_seeds=200:225"
  },
  {
-  "name": "lift-full256-225",
+  "name": "stack-none-225",
+  "task": "Stack",
   "script": "rollout.py",
-  "img": 256,
-  "args": "camera=1 compute=1 height=1 max_tokens=16384 eval_seeds=225:250"
+  "img": 1024,
+  "args": " max_actions=12 max_tokens=16384 eval_seeds=225:250"
+ },
+ {
+  "name": "can-none-0",
+  "task": "PickPlaceCan",
+  "script": "rollout.py",
+  "img": 1024,
+  "args": " max_actions=12 max_tokens=16384 eval_seeds=0:25"
+ },
+ {
+  "name": "can-none-25",
+  "task": "PickPlaceCan",
+  "script": "rollout.py",
+  "img": 1024,
+  "args": " max_actions=12 max_tokens=16384 eval_seeds=25:50"
+ },
+ {
+  "name": "can-none-200",
+  "task": "PickPlaceCan",
+  "script": "rollout.py",
+  "img": 1024,
+  "args": " max_actions=12 max_tokens=16384 eval_seeds=200:225"
+ },
+ {
+  "name": "can-none-225",
+  "task": "PickPlaceCan",
+  "script": "rollout.py",
+  "img": 1024,
+  "args": " max_actions=12 max_tokens=16384 eval_seeds=225:250"
+ },
+ {
+  "name": "stack-oracle-0",
+  "task": "Stack",
+  "script": "rollout.py",
+  "img": 1024,
+  "args": "oracle=1 max_actions=12 max_tokens=16384 eval_seeds=0:25"
+ },
+ {
+  "name": "stack-oracle-25",
+  "task": "Stack",
+  "script": "rollout.py",
+  "img": 1024,
+  "args": "oracle=1 max_actions=12 max_tokens=16384 eval_seeds=25:50"
+ },
+ {
+  "name": "stack-oracle-200",
+  "task": "Stack",
+  "script": "rollout.py",
+  "img": 1024,
+  "args": "oracle=1 max_actions=12 max_tokens=16384 eval_seeds=200:225"
+ },
+ {
+  "name": "stack-oracle-225",
+  "task": "Stack",
+  "script": "rollout.py",
+  "img": 1024,
+  "args": "oracle=1 max_actions=12 max_tokens=16384 eval_seeds=225:250"
+ },
+ {
+  "name": "can-oracle-0",
+  "task": "PickPlaceCan",
+  "script": "rollout.py",
+  "img": 1024,
+  "args": "oracle=1 max_actions=12 max_tokens=16384 eval_seeds=0:25"
+ },
+ {
+  "name": "can-oracle-25",
+  "task": "PickPlaceCan",
+  "script": "rollout.py",
+  "img": 1024,
+  "args": "oracle=1 max_actions=12 max_tokens=16384 eval_seeds=25:50"
+ },
+ {
+  "name": "can-oracle-200",
+  "task": "PickPlaceCan",
+  "script": "rollout.py",
+  "img": 1024,
+  "args": "oracle=1 max_actions=12 max_tokens=16384 eval_seeds=200:225"
+ },
+ {
+  "name": "can-oracle-225",
+  "task": "PickPlaceCan",
+  "script": "rollout.py",
+  "img": 1024,
+  "args": "oracle=1 max_actions=12 max_tokens=16384 eval_seeds=225:250"
+ },
+ {
+  "name": "stack-height-0",
+  "task": "Stack",
+  "script": "rollout.py",
+  "img": 1024,
+  "args": "height=1 max_actions=12 max_tokens=16384 eval_seeds=0:25"
+ },
+ {
+  "name": "stack-height-25",
+  "task": "Stack",
+  "script": "rollout.py",
+  "img": 1024,
+  "args": "height=1 max_actions=12 max_tokens=16384 eval_seeds=25:50"
+ },
+ {
+  "name": "stack-height-200",
+  "task": "Stack",
+  "script": "rollout.py",
+  "img": 1024,
+  "args": "height=1 max_actions=12 max_tokens=16384 eval_seeds=200:225"
+ },
+ {
+  "name": "stack-height-225",
+  "task": "Stack",
+  "script": "rollout.py",
+  "img": 1024,
+  "args": "height=1 max_actions=12 max_tokens=16384 eval_seeds=225:250"
+ },
+ {
+  "name": "can-height-0",
+  "task": "PickPlaceCan",
+  "script": "rollout.py",
+  "img": 1024,
+  "args": "height=1 max_actions=12 max_tokens=16384 eval_seeds=0:25"
+ },
+ {
+  "name": "can-height-25",
+  "task": "PickPlaceCan",
+  "script": "rollout.py",
+  "img": 1024,
+  "args": "height=1 max_actions=12 max_tokens=16384 eval_seeds=25:50"
+ },
+ {
+  "name": "can-height-200",
+  "task": "PickPlaceCan",
+  "script": "rollout.py",
+  "img": 1024,
+  "args": "height=1 max_actions=12 max_tokens=16384 eval_seeds=200:225"
+ },
+ {
+  "name": "can-height-225",
+  "task": "PickPlaceCan",
+  "script": "rollout.py",
+  "img": 1024,
+  "args": "height=1 max_actions=12 max_tokens=16384 eval_seeds=225:250"
+ },
+ {
+  "name": "stack-camcompute-0",
+  "task": "Stack",
+  "script": "rollout.py",
+  "img": 1024,
+  "args": "camera=1 compute=1 max_actions=12 max_tokens=16384 eval_seeds=0:25"
+ },
+ {
+  "name": "stack-camcompute-25",
+  "task": "Stack",
+  "script": "rollout.py",
+  "img": 1024,
+  "args": "camera=1 compute=1 max_actions=12 max_tokens=16384 eval_seeds=25:50"
+ },
+ {
+  "name": "stack-camcompute-200",
+  "task": "Stack",
+  "script": "rollout.py",
+  "img": 1024,
+  "args": "camera=1 compute=1 max_actions=12 max_tokens=16384 eval_seeds=200:225"
+ },
+ {
+  "name": "stack-camcompute-225",
+  "task": "Stack",
+  "script": "rollout.py",
+  "img": 1024,
+  "args": "camera=1 compute=1 max_actions=12 max_tokens=16384 eval_seeds=225:250"
+ },
+ {
+  "name": "can-camcompute-0",
+  "task": "PickPlaceCan",
+  "script": "rollout.py",
+  "img": 1024,
+  "args": "camera=1 compute=1 max_actions=12 max_tokens=16384 eval_seeds=0:25"
+ },
+ {
+  "name": "can-camcompute-25",
+  "task": "PickPlaceCan",
+  "script": "rollout.py",
+  "img": 1024,
+  "args": "camera=1 compute=1 max_actions=12 max_tokens=16384 eval_seeds=25:50"
+ },
+ {
+  "name": "can-camcompute-200",
+  "task": "PickPlaceCan",
+  "script": "rollout.py",
+  "img": 1024,
+  "args": "camera=1 compute=1 max_actions=12 max_tokens=16384 eval_seeds=200:225"
+ },
+ {
+  "name": "can-camcompute-225",
+  "task": "PickPlaceCan",
+  "script": "rollout.py",
+  "img": 1024,
+  "args": "camera=1 compute=1 max_actions=12 max_tokens=16384 eval_seeds=225:250"
  }
 ]

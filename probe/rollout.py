@@ -22,7 +22,7 @@ C = {
     "effort": 0.5, "temperature": 1.0, "max_tokens": 8192, "max_actions": 8, "parallel": 16,
     "eval_seeds": "0:50", "sft_seeds": "1000:1100", "sft_steps": 0, "sft_batch": 32, "sft_lr": 2e-4,
     "rl_seeds": "2000:2100", "rl_steps": 0, "group": 8, "groups": 4, "lr": 4e-5, "rank": 32,
-    "load": "", "eval_every": 0, "push": "", "demo_parallel": 1, "noise_frac": 0.0, "noise_cm": 4.0, "noise_turns": 1, "watch": 4, "watch_fails": 4, "camera": 0, "compute": 0, "oracle": 0, "oracle_xy": 0, "height": 0,
+    "load": "", "eval_every": 0, "push": "", "demo_parallel": 1, "noise_frac": 0.0, "noise_cm": 4.0, "noise_turns": 1, "watch": 4, "watch_fails": 4, "camera": 0, "compute": 0, "oracle": 0, "height": 0,
 }
 C.update({k: type(C[k])(v) for k, v in (a.split("=", 1) for a in sys.argv[2:])})
 OUT = Path(sys.argv[1])
@@ -50,7 +50,7 @@ def seeds(s):
 def obs_msg(o, k):
     s = o["state"]
     text = f"Action {k}. Tool point: x={s['x']} y={s['y']} z={s['z']} cm" + (f", yaw={s['yaw']} deg" if YAW else "") + \
-        f". Gripper {s['gripper']}, width {s['width']} cm." + (" Center of the red cube: x={} y={} z={} cm.".format(*o["cube"]) if C["oracle"] else " Center of the red cube: x={} y={} cm.".format(*o["cube"][:2]) if C["oracle_xy"] else "")
+        f". Gripper {s['gripper']}, width {s['width']} cm." + ("".join(" The {} is at x={} y={} z={} cm.".format(k if k.endswith("floor") else "center of the " + k, *p) for k, p in o["objects"].items()) if C["oracle"] else "")
     return {"role": "user", "content": [{"type": "image", "image": o["images"][0]}, {"type": "image", "image": o["images"][1]},
                                         {"type": "text", "text": text}]}
 
@@ -77,13 +77,17 @@ def episode(sampler, seed, expert=False):
             TL.env = Lift()
         env = TL.env
         o = env.reset(seed)
+        o["camera"] = env.camera()
     system = SYSTEM % (INSTRUCTIONS[TASK], C["max_actions"])
-    if C["camera"]:
-        system = system.replace("\nReply with", "\nThe front camera is at x=50.0 y=0.0 z=55.0 cm, looks along the direction (-0.71, 0.00, -0.71) and has a 45 degree field of view.\nReply with")
+    facts = [o["camera"]] if C["camera"] else []
     if C["height"]:
-        system = system.replace("\nReply with", "\nThe cube's center is 2 cm above the table while it rests there; to grasp it, the tool point must be at that height when the gripper closes.\nReply with")
+        where = [(k, p[2]) for k, p in o["objects"].items()]
+        facts.append(" ".join(f"The {k} is at z={z} cm." if k.endswith("floor") else f"The center of the {k} is at z={z} cm while it rests there." for k, z in where) +
+                     f" To grasp the {where[0][0]}, the tool point must be at the height of its center when the gripper closes.")
     if C["compute"]:
-        system = system.replace("\nReply with", "\nBefore each move, compute the x and y of the cube's center from where it appears in the front image" + (" and the camera pose above" if C["camera"] else "") + ".\nReply with")
+        facts.append("Before each move, compute the x and y of the place you are moving to from where it appears in the front image" + (" and the camera pose above." if C["camera"] else "."))
+    if facts:
+        system = system.replace("\nReply with", "\n" + "\n".join(facts) + "\nReply with")
     if YAW:
         system = system.replace('"gripper": "open" or "close"}', '"dyaw": degrees, "gripper": "open" or "close"}').replace(
             "The arm moves by (dx, dy, dz)", "The arm moves by (dx, dy, dz) and turns the gripper by dyaw about the vertical axis")
@@ -133,7 +137,7 @@ def episode(sampler, seed, expert=False):
         st["gen_tokens"] += len(toks)
         st["prompt_tokens"] += prompt.length
         turns.append((prompt, toks) + ((lps,) if lps else ()))
-        log.append({"k": k + 1, "state": o["state"], "cube": [round(float(v) * 100, 1) for v in env.obs["cube_pos"] - [0, 0, env.table_z()]], "tokens": len(toks), "thinking": thinking[-1500:], "text": text[-500:], "action": a})
+        log.append({"k": k + 1, "state": o["state"], "objects": o["objects"], "tokens": len(toks), "thinking": thinking[-1500:], "text": text[-500:], "action": a})
         if WB and not expert:
             log[-1]["img"] = o["images"][0].resize((160, 160))
         if a is None:
