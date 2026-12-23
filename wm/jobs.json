@@ -1,11 +1,5 @@
 [
-  {"name": "baseprobe", "args": "steps=0 eval_seeds=400:402"},
-  {"name": "action-s0-retry", "args": "target=none seed=0 demo_seeds=1000:1100"},
-  {"name": "next-s2-retry", "args": "target=next seed=2 demo_seeds=1200:1300"},
-  {"name": "long-action-s0", "args": "target=none steps=180 wm_steps=120 eval_every=60 seed=0 demo_seeds=1000:1100"},
-  {"name": "long-next-s0", "args": "target=next steps=180 wm_steps=120 eval_every=60 seed=0 demo_seeds=1000:1100"},
-  {"name": "long-now-s0", "args": "target=now steps=180 wm_steps=120 eval_every=60 seed=0 demo_seeds=1000:1100"},
-  {"name": "long-action-s1", "args": "target=none steps=180 wm_steps=120 eval_every=60 seed=1 demo_seeds=1100:1200"},
-  {"name": "long-next-s1", "args": "target=next steps=180 wm_steps=120 eval_every=60 seed=1 demo_seeds=1100:1200"},
-  {"name": "long-now-s1", "args": "target=now steps=180 wm_steps=120 eval_every=60 seed=1 demo_seeds=1100:1200"}
+  {"name": "long-next-s0-retry", "args": "target=next steps=180 wm_steps=120 eval_every=60 seed=0 demo_seeds=1000:1100"},
+  {"name": "long-next-s1-retry", "args": "target=next steps=180 wm_steps=120 eval_every=60 seed=1 demo_seeds=1100:1200"},
+  {"name": "long-next-s2", "args": "target=next steps=180 wm_steps=120 eval_every=60 seed=2 demo_seeds=1200:1300"}
 ]
