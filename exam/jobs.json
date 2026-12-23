@@ -1,8 +1,7 @@
 [
-  {"name": "facts-base", "img": 1024, "args": "facts=1 max_tokens=16384 conds=base"},
-  {"name": "facts-area", "img": 1024, "args": "facts=1 max_tokens=16384 conds=area"},
-  {"name": "facts-object", "img": 1024, "args": "facts=1 max_tokens=16384 conds=object"},
-  {"name": "facts-green", "img": 1024, "args": "facts=1 max_tokens=16384 conds=green"},
-  {"name": "facts-named", "img": 1024, "args": "facts=1 max_tokens=16384 conds=named"},
-  {"name": "demos100-s2", "args": "model=tinker://3c78afef-f7e4-5824-8594-469147bbd08a:train:0/sampler_weights/final"}
+  {"name": "demos1000-512px", "img": 512, "args": "model=tinker://cb76a00d-6e93-5044-a937-97c9840c7b11:train:0/sampler_weights/sft_s"},
+  {"name": "facts-approach-object", "img": 1024, "args": "facts=1 approach=1 max_tokens=16384 conds=object"},
+  {"name": "facts512-base-green", "img": 512, "args": "facts=1 max_tokens=16384 conds=base,green"},
+  {"name": "facts512-area-named", "img": 512, "args": "facts=1 max_tokens=16384 conds=area,named"},
+  {"name": "facts512-object", "img": 512, "args": "facts=1 max_tokens=16384 conds=object"}
 ]

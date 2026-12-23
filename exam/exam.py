@@ -45,7 +45,7 @@ def episode(sampler, cond, seed):
     system = lift.SYSTEM % (f"pick up the {NAMES[env.target]} and lift it", MAX_ACTIONS)
     if A.get("facts"):
         with LOCK:
-            system = system.replace("\nReply with", "\n" + env.facts() + "\nReply with")
+            system = system.replace("\nReply with", "\n" + env.facts(int(A.get("approach", 0))) + "\nReply with")
     msgs, turns, log = [{"role": "system", "content": system}, lift.obs_msg(o, 1)], [], []
     st = {"cond": cond, "seed": seed, "target": env.target, "start": start, "success": False, "went_to": None, "lifted_other": False, "parse_fail": 0, "gen_tokens": 0}
     for k in range(MAX_ACTIONS):
