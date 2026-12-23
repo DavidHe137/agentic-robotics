@@ -91,6 +91,18 @@ class Exam(lift_env.Lift):
     def pos(self, n):
         return self.env.sim.data.body_xpos[self.env.sim.model.body_name2id(self.env.objs[n].root_body)].copy()
 
+    def facts(self):
+        """The camera, height and compute sentences of probe/rollout.py (exp/probe), word for word."""
+        sim, tz = self.env.sim, self.table_z()
+        cam = sim.model.camera_name2id("agentview")
+        p = (sim.data.cam_xpos[cam] - np.array([0, 0, tz])) * 100
+        look = -sim.data.cam_xmat[cam].reshape(3, 3)[:, 2] + 0.0
+        order = [self.target] + [n for n in self.present if n != self.target]
+        return (f"The front camera is at x={p[0]:.1f} y={p[1]:.1f} z={p[2]:.1f} cm, looks along the direction ({look[0]:.2f}, {look[1]:.2f}, {look[2]:.2f}) and has a {sim.model.cam_fovy[cam]:.0f} degree field of view.\n"
+                + " ".join(f"The center of the {NAMES[n]} is at z={round(float(self.rest[n] - tz) * 100, 1)} cm while it rests there." for n in order)
+                + f" To grasp the {NAMES[self.target]}, the tool point must be at the height of its center when the gripper closes.\n"
+                + "Before each move, compute the x and y of the place you are moving to from where it appears in the front image and the camera pose above.")
+
     def lifted(self, n):
         tz = self.env.table_offset[2]
         return bool(self.pos(n)[2] > (tz + 0.04 if n in ("red", "green") else self.rest[n] + 0.02))

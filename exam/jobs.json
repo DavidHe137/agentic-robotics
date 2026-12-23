@@ -1,3 +1,8 @@
 [
-  {"name": "demos100-s1", "args": "model=tinker://73476114-419c-5b84-b7af-94a0f41e01d6:train:0/sampler_weights/final"}
+  {"name": "facts-base", "img": 1024, "args": "facts=1 max_tokens=16384 conds=base"},
+  {"name": "facts-area", "img": 1024, "args": "facts=1 max_tokens=16384 conds=area"},
+  {"name": "facts-object", "img": 1024, "args": "facts=1 max_tokens=16384 conds=object"},
+  {"name": "facts-green", "img": 1024, "args": "facts=1 max_tokens=16384 conds=green"},
+  {"name": "facts-named", "img": 1024, "args": "facts=1 max_tokens=16384 conds=named"},
+  {"name": "demos100-s2", "args": "model=tinker://3c78afef-f7e4-5824-8594-469147bbd08a:train:0/sampler_weights/final"}
 ]

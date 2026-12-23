@@ -28,7 +28,7 @@ LOCK, FLOCK, TL = threading.Lock(), threading.Lock(), threading.local()
 def sample(sampler, prompt):
     for attempt in range(8):
         try:
-            return list(sampler.sample(prompt, 1, tinker.SamplingParams(max_tokens=8192, temperature=1.0, stop=lift.RENDERER.get_stop_sequences())).result(timeout=900).sequences[0].tokens)
+            return list(sampler.sample(prompt, 1, tinker.SamplingParams(max_tokens=int(A.get("max_tokens", 8192)), temperature=1.0, stop=lift.RENDERER.get_stop_sequences())).result(timeout=900).sequences[0].tokens)
         except Exception as exc:
             print("sample error", repr(exc)[:200], flush=True)
             time.sleep(2 ** attempt)
@@ -43,6 +43,9 @@ def episode(sampler, cond, seed):
         o = env.reset(cond, seed)
         start = {n: [round(float(v) * 100, 1) for v in env.pos(n)[:2]] for n in env.present}
     system = lift.SYSTEM % (f"pick up the {NAMES[env.target]} and lift it", MAX_ACTIONS)
+    if A.get("facts"):
+        with LOCK:
+            system = system.replace("\nReply with", "\n" + env.facts() + "\nReply with")
     msgs, turns, log = [{"role": "system", "content": system}, lift.obs_msg(o, 1)], [], []
     st = {"cond": cond, "seed": seed, "target": env.target, "start": start, "success": False, "went_to": None, "lifted_other": False, "parse_fail": 0, "gen_tokens": 0}
     for k in range(MAX_ACTIONS):
