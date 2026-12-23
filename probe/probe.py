@@ -66,11 +66,11 @@ def round1(seed, scenes, size):
     c = m["cube"]
     out.append(item("move_above_told", [front, wrist], VIEWS + st + f" The center of the red cube is at x={c[0]} y={c[1]} z={c[2]} cm. " + ask, goal, **m))
 
-    while True:
+    for k in range(100000):
         target = free_pose(s, rng)
         d = np.round((target - tool) * 100, 1)
-        flip = np.array([-d[0], -d[1], d[2]])
-        if 6 < np.linalg.norm(d[:2]) < 20 and np.all(np.abs((tool + flip / 100)[:2]) < 0.22) and in_frame(s, target) and in_frame(s, tool + flip / 100):
+        flip = np.array([-d[0] if k < 5000 else d[0], -d[1], d[2]])
+        if (k < 5000 or abs(d[1]) > 3) and 6 < np.linalg.norm(d[:2]) < 20 and np.all(np.abs((tool + flip / 100)[:2]) < 0.22) and in_frame(s, target) and in_frame(s, tool + flip / 100):
             break
     s.go(tool + d / 100, "open")
     after, moved = s.image(FRONT, size), np.round((s.tool - tool) * 100, 1).tolist()
