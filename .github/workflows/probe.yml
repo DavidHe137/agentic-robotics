@@ -1,0 +1,51 @@
+name: probe
+
+on:
+  push:
+    branches: [exp/probe]
+    paths: [probe/jobs.json]
+
+permissions:
+  contents: write
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      jobs: ${{ steps.p.outputs.jobs }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: p
+        run: echo "jobs=$(jq -c . probe/jobs.json)" >> "$GITHUB_OUTPUT"
+  run:
+    needs: plan
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        job: ${{ fromJSON(needs.plan.outputs.jobs) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      TINKER_API_KEY: ${{ secrets.TINKER_API_KEY }}
+      MUJOCO_GL: egl
+      PYOPENGL_PLATFORM: egl
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: sudo apt-get install -y -qq libegl1 libgl1 > /dev/null
+      - run: pip install -q robosuite "mujoco==3.3.7" h5py tinker tinker-cookbook tml-renderers pillow && pip install -q -U "numpy>=2"
+      - run: cd probe && timeout 80m python -u probe.py ../out/${{ github.run_id }}-${{ matrix.job.name }} ${{ matrix.job.args }}
+      - if: always()
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for i in 1 2 3 4 5 6 7 8; do
+            rm -rf log; git worktree prune
+            if git fetch -q origin exp/probe-log; then git worktree add -f --detach log FETCH_HEAD; else git worktree add --orphan -b tmp$i log; fi
+            mkdir -p log/runs && cp -r out/* log/runs/
+            git -C log add runs && git -C log commit -qm "${{ matrix.job.name }}" && git -C log push -q origin HEAD:refs/heads/exp/probe-log && exit 0
+            sleep $((RANDOM % 15 + 3))
+          done; exit 1
