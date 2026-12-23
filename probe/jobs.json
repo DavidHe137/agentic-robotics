@@ -1,34 +1,83 @@
 [
  {
-  "name": "r1b-1024-0",
-  "args": "seeds=10000:10025 size=1024 round=round1"
+  "name": "lift-1024-cam-0",
+  "script": "rollout.py",
+  "img": 1024,
+  "args": "camera=1 max_tokens=16384 eval_seeds=0:25"
  },
  {
-  "name": "r1b-1024-50",
-  "args": "seeds=10050:10075 size=1024 round=round1"
+  "name": "lift-1024-cam-25",
+  "script": "rollout.py",
+  "img": 1024,
+  "args": "camera=1 max_tokens=16384 eval_seeds=25:50"
  },
  {
-  "name": "r1b-256-0",
-  "args": "seeds=10000:10025 size=256 round=round1"
+  "name": "lift-1024-none-0",
+  "script": "rollout.py",
+  "img": 1024,
+  "args": "camera=0 max_tokens=16384 eval_seeds=0:25"
  },
  {
-  "name": "r1b-256-50",
-  "args": "seeds=10050:10075 size=256 round=round1"
+  "name": "lift-1024-none-25",
+  "script": "rollout.py",
+  "img": 1024,
+  "args": "camera=0 max_tokens=16384 eval_seeds=25:50"
  },
  {
-  "name": "r1b-280-0",
-  "args": "seeds=10000:10025 size=280 round=round1"
+  "name": "lift-280-cam-0",
+  "script": "rollout.py",
+  "img": 280,
+  "args": "camera=1 max_tokens=16384 eval_seeds=0:25"
  },
  {
-  "name": "r1b-280-50",
-  "args": "seeds=10050:10075 size=280 round=round1"
+  "name": "lift-280-cam-25",
+  "script": "rollout.py",
+  "img": 280,
+  "args": "camera=1 max_tokens=16384 eval_seeds=25:50"
  },
  {
-  "name": "r1b-low-0",
-  "args": "seeds=10000:10025 size=1024 effort=0.1 round=round1"
+  "name": "lift-256-none-0",
+  "script": "rollout.py",
+  "img": 256,
+  "args": "camera=0 max_tokens=16384 eval_seeds=0:25"
  },
  {
-  "name": "r1b-low-50",
-  "args": "seeds=10050:10075 size=1024 effort=0.1 round=round1"
+  "name": "lift-256-none-25",
+  "script": "rollout.py",
+  "img": 256,
+  "args": "camera=0 max_tokens=16384 eval_seeds=25:50"
+ },
+ {
+  "name": "r3-1024-0",
+  "args": "seeds=10000:10025 size=1024 round=round3"
+ },
+ {
+  "name": "r3-1024-25",
+  "args": "seeds=10025:10050 size=1024 round=round3"
+ },
+ {
+  "name": "r3-1024-50",
+  "args": "seeds=10050:10075 size=1024 round=round3"
+ },
+ {
+  "name": "r3-1024-75",
+  "args": "seeds=10075:10100 size=1024 round=round3"
+ },
+ {
+  "name": "r3-280",
+  "args": "seeds=10000:10050 size=280 round=round3 only=where_camera"
+ },
+ {
+  "name": "r3-512",
+  "args": "seeds=10000:10050 size=512 round=round3 only=where_camera"
+ },
+ {
+  "name": "r3-low",
+  "args": "seeds=10000:10050 size=1024 effort=0.1 round=round3 only=where_camera"
+ },
+ {
+  "name": "attrcam-sft",
+  "script": "attribute.py",
+  "args": "seeds=20000:20050 load=tinker://d221eab8-8bc9-5fe4-8174-e77b73bebbbb:train:0/sampler_weights/sft_s samples=8"
  }
 ]

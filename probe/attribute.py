@@ -54,6 +54,12 @@ def arms(s, k):
     yield "no state", im, f"Action {k}."
     yield "cube x+5 in images", moved_cube(s, [h, 0, 0]), text(st, k)
     yield "cube y+5 in images", moved_cube(s, [0, h, 0]), text(st, k)
+    cam = s.lift.env.sim.model.camera_name2id(FRONT)
+    s.lift.env.sim.model.cam_pos[cam][1] += h / 100
+    s.lift.env.sim.forward()
+    yield "camera y+5", views(s), text(st, k)
+    s.lift.env.sim.model.cam_pos[cam][1] -= h / 100
+    s.lift.env.sim.forward()
     yield "front blank", [gray, im[1]], text(st, k)
     yield "wrist blank", [im[0], gray], text(st, k)
     yield "both blank", [gray, gray], text(st, k)

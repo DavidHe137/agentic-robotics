@@ -21,13 +21,14 @@ jobs:
     needs: plan
     strategy:
       fail-fast: false
-      max-parallel: 8
+      max-parallel: 16
       matrix:
         job: ${{ fromJSON(needs.plan.outputs.jobs) }}
     runs-on: ubuntu-latest
     timeout-minutes: 90
     env:
       TINKER_API_KEY: ${{ secrets.TINKER_API_KEY }}
+      LIFT_IMG: ${{ matrix.job.img || 256 }}
       MUJOCO_GL: egl
       PYOPENGL_PLATFORM: egl
     steps:

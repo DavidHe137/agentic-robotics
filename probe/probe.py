@@ -7,10 +7,11 @@ import time
 from pathlib import Path
 
 import numpy as np
+import robosuite.utils.transform_utils as T
 
 from scenes import FRONT, WRIST, Scene
 
-C = {"seeds": "10000:10025", "size": 1024, "effort": 0.5, "temperature": 1.0, "max_tokens": 8192, "parallel": 100,
+C = {"seeds": "10000:10025", "size": 1024, "effort": 0.5, "temperature": 1.0, "max_tokens": 16384, "parallel": 100,
      "samples": 1, "only": "", "model": "thinkingmachines/Inkling-2-Mini:peft:65536:free", "round": "round1"}
 SYSTEM = """You see a Franka robot arm with a parallel gripper at a table.
 The front camera faces the robot. The tool point is the point midway between the two fingertips, and z is the height above the table.
@@ -32,6 +33,27 @@ def free_pose(s, rng, lo=0.06, hi=0.28):
 
 def in_frame(s, p):
     return all(60 < v < 940 for v in s.pixel(p))
+
+
+def camera_text(s, shift=(0, 0, 0), tilt=0.0):
+    sim = s.lift.env.sim
+    cam = sim.model.camera_name2id(FRONT)
+    look = -sim.data.cam_xmat[cam].reshape(3, 3)[:, 2]
+    a = np.arctan2(look[2], np.hypot(look[0], look[1])) + np.radians(tilt)
+    look = np.array([*(look[:2] / np.hypot(*look[:2]) * np.cos(a)), np.sin(a)])
+    p = s.cm(sim.data.cam_xpos[cam] + np.array(shift) / 100)
+    return f" The front camera is at x={p[0]} y={p[1]} z={p[2]} cm, looks along the direction ({look[0]:.2f}, {look[1]:.2f}, {look[2]:.2f}) and has a {sim.model.cam_fovy[cam]:.0f} degree field of view."
+
+
+def aim_camera(s, pos, target):
+    sim = s.lift.env.sim
+    cam = sim.model.camera_name2id(FRONT)
+    z = (pos - target) / np.linalg.norm(pos - target)
+    x = np.cross([0, 0, 1], z)
+    x /= np.linalg.norm(x)
+    sim.model.cam_pos[cam] = pos
+    sim.model.cam_quat[cam] = T.convert_quat(T.mat2quat(np.stack([x, np.cross(z, x), z], axis=1)), to="wxyz")
+    sim.forward()
 
 
 def fmt(d):
@@ -155,11 +177,7 @@ def round2(seed, scenes, size):
     calib = " Calibration, for points on the table surface (z=0): " + ", ".join(
         "x={} y={} cm is at u={:.0f} v={:.0f}".format(x, y, *s.pixel(np.array([x / 100, y / 100, tz]))) for x, y in marks) + \
         ". u runs from 0 (left edge) to 1000 (right edge) and v from 0 (top edge) to 1000 (bottom edge) of the front image."
-    sim = s.lift.env.sim
-    cam = sim.model.camera_name2id(FRONT)
-    look = -sim.data.cam_xmat[cam].reshape(3, 3)[:, 2]
-    cp = s.cm(sim.data.cam_xpos[cam])
-    camera = f" The front camera is at x={cp[0]} y={cp[1]} z={cp[2]} cm, looks along the direction ({look[0]:.2f}, {look[1]:.2f}, {look[2]:.2f}) and has a {sim.model.cam_fovy[cam]:.0f} degree field of view."
+    camera = camera_text(s)
     front, wrist, st = s.image(FRONT, size), s.image(WRIST, size), s.state()
     out.append(item("where_calib", [front, wrist], VIEWS + st + calib + q, rel, **m))
     out.append(item("where_camera", [front, wrist], VIEWS + st + camera + q, rel, **m))
@@ -245,8 +263,42 @@ def judge(seed, scenes, size):
     return out
 
 
-BUILD = {"round1": round1, "round2": round2, "judge": judge}
-TASKS = {"round1": ["Lift", "Stack"], "round2": ["Lift"], "judge": ["Lift"]}
+def round3(seed, scenes, size):
+    rng = np.random.default_rng([seed, 1])
+    s = scenes["Lift"]
+    s.reset(seed)
+    sim = s.lift.env.sim
+    cam = sim.model.camera_name2id(FRONT)
+    home = sim.model.cam_pos[cam].copy(), sim.model.cam_quat[cam].copy()
+    while True:
+        s.go(free_pose(s, rng), "open")
+        if s.mask().sum() >= 60 and in_frame(s, s.tool):
+            break
+    tool, cube = s.tool, s.pos()
+    m = {"tool": s.cm(tool), "cube": s.cm(cube)}
+    rel = np.round((cube - tool) * 100, 1).tolist()
+    q = ' Where is the center of the red cube relative to the tool point? Answer {"dx": cm, "dy": cm, "dz": cm}.'
+    views, st = [s.image(FRONT, size), s.image(WRIST, size)], s.state()
+    out = [item("where_camera", views, VIEWS + st + camera_text(s) + q, rel, **m),
+           item("where_camera_wrong", views, VIEWS + st + camera_text(s, tilt=20) + q, rel, **m),
+           item("where_camera_nostate", views, VIEWS + camera_text(s).strip() + q, rel, **m),
+           item("where_camera_front", views[:1], "Front camera image. " + st + camera_text(s) + q, rel, **m)]
+    center = np.array([0, 0, s.lift.table_z()])
+    for _ in range(200):
+        aim_camera(s, center + [rng.uniform(0.45, 0.7), rng.uniform(-0.25, 0.25), rng.uniform(0.45, 0.8)], center + [*rng.uniform(-0.08, 0.08, 2), 0.05])
+        if s.mask().sum() >= 60 and in_frame(s, tool):
+            break
+    moved = [s.image(FRONT, size), views[1]]
+    note = " The images are from a camera that may be turned, so image directions need not line up with x and y."
+    out.append(item("where_moved_blind", moved, VIEWS + st + note + q, rel, cam=camera_text(s), **m))
+    out.append(item("where_moved_camera", moved, VIEWS + st + note + camera_text(s) + q, rel, cam=camera_text(s), **m))
+    sim.model.cam_pos[cam], sim.model.cam_quat[cam] = home
+    sim.forward()
+    return out
+
+
+BUILD = {"round3": round3, "round1": round1, "round2": round2, "judge": judge}
+TASKS = {"round3": ["Lift"], "round1": ["Lift", "Stack"], "round2": ["Lift"], "judge": ["Lift"]}
 
 
 def parse(text):

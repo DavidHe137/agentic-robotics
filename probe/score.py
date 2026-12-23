@@ -69,7 +69,18 @@ def choice(rows, key="answer"):
     by = defaultdict(list)
     for r, h in zip(rows, hit):
         by[r["meta"].get("phase") or r["truth"]].append(h)
-    return f"correct {ci(hit)}, by truth " + ", ".join(f"{k} {sum(v)}/{len(v)}" for k, v in sorted(by.items()))
+    extra = ""
+    if rows[0]["probe"].startswith("judge"):
+        said, true = np.array([get(r) == "no" for r in rows]), np.array([r["truth"] == "no" for r in rows])
+        extra = f", failure precision {(said & true).sum()}/{said.sum()}, failure recall {(said & true).sum()}/{true.sum()}, recall by cause " + ", ".join(
+            f"{c} {sum(a for a, r in zip(said, rows) if r['meta']['cause'] == c)}/{sum(r['meta']['cause'] == c for r in rows)}" for c in ("missed", "dropped", "not_lifted"))
+    if "opts" in rows[0]["meta"]:
+        table = defaultdict(int)
+        for r in rows:
+            i = "abcde".find(get(r) or "?")
+            table[r["meta"]["phase"], r["meta"]["opts"][i] if 0 <= i < len(r["meta"]["opts"]) else "none"] += 1
+        extra += "\n    truth->said " + ", ".join(f"{a}->{b} {n}" for (a, b), n in sorted(table.items()))
+    return f"correct {ci(hit)}{extra}, by truth " + ", ".join(f"{k} {sum(v)}/{len(v)}" for k, v in sorted(by.items()))
 
 
 def side(rows):
