@@ -1,0 +1,3 @@
+[{"name":"smoke","args":"target=next steps=2 wm_steps=1 eval_every=1 demo_seeds=1000:1034 wm_seeds=5000:5024 eval_seeds=400:404 probe_seeds=9000:9002"},
+{"name":"smoke-mix","args":"target=next_robot schedule=mix steps=2 eval_every=1 demo_seeds=1000:1034 wm_seeds=5000:5024 eval_seeds=400:404 probe_seeds=9000:9002"},
+{"name":"base","args":"steps=0"}]
