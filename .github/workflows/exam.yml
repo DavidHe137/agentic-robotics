@@ -1,0 +1,47 @@
+name: exam
+
+on:
+  push:
+    branches: [exp/exam]
+    paths: [exam/jobs.json]
+
+permissions:
+  contents: write
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      jobs: ${{ steps.p.outputs.jobs }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: p
+        run: echo "jobs=$(jq -c . exam/jobs.json)" >> "$GITHUB_OUTPUT"
+  run:
+    needs: plan
+    strategy:
+      fail-fast: false
+      max-parallel: 7
+      matrix:
+        job: ${{ fromJSON(needs.plan.outputs.jobs) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    env:
+      TINKER_API_KEY: ${{ secrets.TINKER_API_KEY }}
+      MUJOCO_GL: egl
+      PYOPENGL_PLATFORM: egl
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq libegl1 libgl1 > /dev/null
+      - run: pip install -q robosuite "mujoco==3.3.7" tinker tinker-cookbook tml-renderers pillow && pip install -q -U "numpy>=2"
+      - run: sudo fallocate -l 8G /swap2 && sudo chmod 600 /swap2 && sudo mkswap /swap2 && sudo swapon /swap2
+      - run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin exp/exam-log && git worktree add log origin/exp/exam-log
+      - run: set -o pipefail; cd exam && timeout 280m python -u exam.py "$GITHUB_WORKSPACE/log/runs/${{ github.run_id }}-${{ matrix.job.name }}" push=exp/exam-log ${{ matrix.job.args }} 2>&1 | grep -vE 'robosuite (WARNING|INFO)'
+      - if: always()
+        run: free -m; sudo dmesg | grep -iE 'killed|oom' | tail -5 || true

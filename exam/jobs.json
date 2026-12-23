@@ -1,0 +1,4 @@
+[
+  {"name": "smoke-dart1000", "args": "model=tinker://d221eab8-8bc9-5fe4-8174-e77b73bebbbb:train:0/sampler_weights/sft_s eval_seeds=200:206"},
+  {"name": "smoke-base", "args": "eval_seeds=200:203 conds=base,named"}
+]
