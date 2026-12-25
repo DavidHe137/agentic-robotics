@@ -47,10 +47,13 @@ Find the loose %s brick. Reply with one JSON object on the last line: {"x": cm, 
 POINT = """The picture shows a table with loose 2x4 toy bricks lying flat, a gray studded base plate and a small tower.
 Point to the center of the loose %s brick. Reply with one JSON object on the last line: {"u": u, "v": v}
 "u" runs from 0 (left edge) to 1000 (right edge) and "v" from 0 (top edge) to 1000 (bottom edge)."""
-POINT_ALL = """The picture shows a table with %d loose 2x4 toy bricks lying flat, a gray studded base plate and a small tower.
+POINT_COLOR = """The picture shows a table with loose 2x4 toy bricks lying flat, a gray studded base plate and a small tower.
+There are %d loose %s bricks. Point to the center of each of them. Do not include the tower. Reply with one JSON object per brick, one per line on the last lines: {"u": u, "v": v}
+"u" runs from 0 (left edge) to 1000 (right edge) and "v" from 0 (top edge) to 1000 (bottom edge)."""
+YAW = """The picture shows a table with loose 2x4 toy bricks lying flat, a gray studded base plate and a small tower.
 """ + AXES + """
-Point to the center of every loose brick. Do not include the tower. Reply with one JSON object per loose brick, one per line on the last lines: {"color": color, "u": u, "v": v, "yaw": degrees}
-"u" runs from 0 (left edge) to 1000 (right edge) and "v" from 0 (top edge) to 1000 (bottom edge). "yaw" is the direction of the brick's long side, from -90 to 90: 0 when it is along x, 90 when it is along y, and positive counterclockwise seen from above."""
+Look at the loose %s brick whose center is at u=%.0f, v=%.0f in the picture, where u runs from 0 (left edge) to 1000 (right edge) and v from 0 (top edge) to 1000 (bottom edge). Reply with one JSON object on the last line: {"yaw": degrees}
+"yaw" is the direction of its long side, from -90 to 90: 0 when it is along x, 90 when it is along y, and positive counterclockwise seen from above."""
 FIXED = "Axes: x and y lie in the table surface and +z points up. z is the height above the table. "
 TARGET = """The picture shows a table with loose 2x4 toy bricks, and a gray studded base plate with a %s brick attached to it.
 """ + AXES + "\n" + BRICK + """ The center of the attached brick is at z=1.6.
@@ -291,26 +294,36 @@ def observation(env, o, k):
 def pointed(sampler, env, o):
     with SIM:
         true = [env.pose(i) for i in range(N_LOOSE)]
+        colors, facts = list(env.colors), camera(env)
         sim = env.env.sim
         c = sim.model.camera_name2id("agentview")
         eye, R, f = (sim.data.cam_xpos[c] - [0, 0, env.env.table_offset[2]]) * 100, sim.data.cam_xmat[c].reshape(3, 3).copy(), 500 / np.tan(np.radians(sim.model.cam_fovy[c]) / 2)
-        prompt = RENDERER.build_generation_prompt([{"role": "system", "content": POINT_ALL % (N_LOOSE, camera(env))}, message(o["images"][:1], "Answer the question.")], effort=0.5 * C["think"])
-    tokens = 0
-    for attempt in range(3):
-        toks, text, _ = sample(sampler, prompt)
-        tokens += len(toks)
-        out = []
-        try:
-            for g in objects(text)[-N_LOOSE:]:
-                ray = R @ [float(g["u"]) - 500, 500 - float(g["v"]), -f]
-                hit = eye + ray * (true[0][0][2] * 100 - eye[2]) / ray[2]
-                near = min(range(N_LOOSE), key=lambda i: np.hypot(*(true[i][0][:2] * 100 - hit[:2])))
-                out.append({"color": g["color"], "x": float(hit[0]), "y": float(hit[1]), "yaw": float(g["yaw"]), "near": near, "near_color": env.colors[near],
-                            "err": float(np.hypot(*(true[near][0][:2] * 100 - hit[:2]))), "dyaw": float(wrap(float(g["yaw"]) - true[near][1], 180)), "true_yaw": float(true[near][1])})
-        except (KeyError, TypeError, ValueError):
-            continue
-        if len(out) == N_LOOSE:
-            break
+    out, tokens = [], 0
+
+    def answers(system, n, keys):
+        nonlocal tokens
+        got = []
+        for attempt in range(3):
+            prompt = RENDERER.build_generation_prompt([{"role": "system", "content": system}, message(o["images"][:1], "Answer the question.")], effort=0.5 * C["think"])
+            toks, text, _ = sample(sampler, prompt)
+            tokens += len(toks)
+            try:
+                got = [{k: float(g[k]) for k in keys} for g in objects(text)]
+            except (KeyError, TypeError, ValueError):
+                continue
+            if len(got) == n:
+                break
+        return got[:n]
+
+    for color in sorted(set(colors)):
+        n = colors.count(color)
+        for g in answers(POINT % color if n == 1 else POINT_COLOR % (n, color), n, ("u", "v")):
+            ray = R @ [g["u"] - 500, 500 - g["v"], -f]
+            hit = eye + ray * (true[0][0][2] * 100 - eye[2]) / ray[2]
+            near = min(range(N_LOOSE), key=lambda i: np.hypot(*(true[i][0][:2] * 100 - hit[:2])))
+            for y in answers(YAW % (facts, color, g["u"], g["v"]), 1, ("yaw",)):
+                out.append({"color": color, "x": float(hit[0]), "y": float(hit[1]), "yaw": y["yaw"], "near": near, "near_color": colors[near],
+                            "err": float(np.hypot(*(true[near][0][:2] * 100 - hit[:2]))), "dyaw": float(wrap(y["yaw"] - true[near][1], 180)), "true_yaw": float(true[near][1])})
     return out, tokens
 
 

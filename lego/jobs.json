@@ -1,5 +1,4 @@
 [
-  {"name": "build-true-once", "img": 1024, "args": "mode=build plan=1 poses=2 seeds=0:50"},
-  {"name": "build-pointed", "img": 1024, "args": "mode=build plan=1 poses=3 seeds=0:50"},
-  {"name": "build-pointed-true-yaw", "img": 1024, "args": "mode=build plan=1 poses=4 seeds=0:50"}
+  {"name": "build-pointed-v2", "img": 1024, "args": "mode=build plan=1 poses=3 seeds=0:50"},
+  {"name": "build-pointed-true-yaw-v2", "img": 1024, "args": "mode=build plan=1 poses=4 seeds=0:50"}
 ]
