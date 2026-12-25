@@ -1,0 +1,1 @@
+[{"name": "smoke-select", "args": "mode=select limit=8"}, {"name": "smoke-pose", "args": "mode=pose limit=8"}, {"name": "smoke-fixed", "args": "mode=pose_fixed limit=8"}]
