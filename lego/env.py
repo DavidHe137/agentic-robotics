@@ -185,20 +185,29 @@ class Lego:
     def images(self):
         return [Image.fromarray(np.ascontiguousarray(self.env.sim.render(camera_name=c, width=IMG, height=IMG)[::-1])) for c in ("agentview", "robot0_eye_in_hand")]
 
-    def closeup(self, at=(*REF, 1.5 * H), square=False):
-        sim = self.env.sim
+    def look(self, at, eye=None, fov=20):
+        sim, up = self.env.sim, [0, 0, self.env.table_offset[2]]
         c = sim.model.camera_name2id("agentview")
         sim.model.cam_fovy[c], sim.model.cam_quat[c], sim.model.cam_pos[c] = self.cam
-        if square:
-            sim.model.cam_pos[c] = np.array(at) + [0.45, 0, self.env.table_offset[2] + 0.45]
-        sim.forward()
-        z = sim.data.cam_xpos[c] - at - [0, 0, self.env.table_offset[2]]
+        if eye is not None:
+            sim.model.cam_pos[c] = np.array(eye) + up
+        z = sim.model.cam_pos[c] - at - up
         z /= np.linalg.norm(z)
         x = np.cross([0, 0, 1], z) / np.linalg.norm(np.cross([0, 0, 1], z))
-        sim.model.cam_fovy[c] = 20
+        sim.model.cam_fovy[c] = fov
         sim.model.cam_quat[c] = np.roll(T.mat2quat(np.stack([x, np.cross(z, x), z], 1)), 1)
         sim.forward()
         return self.images()[0]
+
+    def closeup(self, at=(*REF, 1.5 * H), square=False):
+        return self.look(at, np.array(at) + [0.45, 0, 0.45] if square else None)
+
+    def pixel(self, p):
+        sim = self.env.sim
+        c = sim.model.camera_name2id("agentview")
+        d = (p + [0, 0, self.env.table_offset[2]] - sim.data.cam_xpos[c]) @ sim.data.cam_xmat[c].reshape(3, 3)
+        f = 500 / np.tan(np.radians(sim.model.cam_fovy[c]) / 2)
+        return 500 - f * d[0] / d[2], 500 + f * d[1] / d[2]
 
     def placed(self):
         return [self.pinned[i] for i in sorted(self.pinned, key=lambda i: self.pinned[i]["layer"])]

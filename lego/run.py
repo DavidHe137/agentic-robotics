@@ -15,7 +15,7 @@ from tinker_cookbook.rl.data_processing import _flat_ob_to_model_input, _flatten
 from env import COLORS, H, N_LOOSE, P, PLATE, PLATE_H, PLATE_N, REF, Lego, canon, cells, center, wrap
 
 MODEL = "thinkingmachines/Inkling-2-Mini:peft:65536:free"
-C = {"mode": "build", "seeds": "0:48", "plan": 0, "poses": 0, "close": 0, "think": 1, "square": 0, "max_actions": 30, "max_tokens": 16384, "parallel": 12, "push": "", "frames": 4, "minutes": 270}
+C = {"mode": "build", "seeds": "0:48", "plan": 0, "poses": 0, "close": 0, "think": 1, "square": 0, "view": "front", "max_actions": 30, "max_tokens": 16384, "parallel": 12, "push": "", "frames": 4, "minutes": 270}
 C.update({k: type(C[k])(v) for k, v in (a.split("=", 1) for a in sys.argv[2:])})
 OUT = Path(sys.argv[1])
 END, CONTEXT = 200006, 65536
@@ -43,6 +43,10 @@ LOCATE = """The picture shows a table with loose 2x4 toy bricks lying flat, a gr
 """ + AXES + "\n" + BRICK + """ The center of a loose brick is at z=0.9.
 Find the loose %s brick. Reply with one JSON object on the last line: {"x": cm, "y": cm, "yaw": degrees}
 "x" and "y" are the position of its center. "yaw" is the direction of its long side, from -90 to 90: 0 when it is along x, 90 when it is along y, and positive counterclockwise seen from above."""
+POINT = """The picture shows a table with loose 2x4 toy bricks lying flat, a gray studded base plate and a small tower.
+Point to the center of the loose %s brick. Reply with one JSON object on the last line: {"u": u, "v": v}
+"u" runs from 0 (left edge) to 1000 (right edge) and "v" from 0 (top edge) to 1000 (bottom edge)."""
+FIXED = "Axes: x and y lie in the table surface and +z points up. z is the height above the table. "
 TARGET = """The picture shows a table with loose 2x4 toy bricks, and a gray studded base plate with a %s brick attached to it.
 """ + AXES + "\n" + BRICK + """ The center of the attached brick is at z=1.6.
 Another 2x4 brick will go on top of the attached %s brick, with its long side along %s, and with its lowest-x, lowest-y corner shifted by %d studs in x and %d studs in y from that corner of the attached brick.
@@ -163,19 +167,60 @@ def step(sampler, seed):
         "near": int(max(abs(int(g[k]) - truth[k]) for k in "xy") <= 1), "exact": int(all(g[k] == truth[k] for k in truth)), "layer": n + 1})
 
 
+def views(env, images, system, seed):
+    if C["view"] == "front":
+        return images, system
+    facts = camera(env)
+    if C["view"] == "nofacts":
+        return images, re.sub(r" The center of (a loose|the attached) brick is at z=\S+", "", system.replace(facts, ""))
+    rng = np.random.default_rng([seed, 3])
+    az, el = np.radians(rng.choice([-1, 1]) * rng.uniform(25, 60)), np.radians(rng.uniform(35, 60))
+    moved = env.look((0.03, 0.03, 0), 0.8 * np.array([np.cos(el) * np.cos(az), np.cos(el) * np.sin(az), np.sin(el)]), 50)
+    new = camera(env)
+    if C["view"] == "two":
+        return images + [moved], system.replace(facts, "The first picture is from the front camera and the second is from a side camera. The image directions above are for the first. " + facts + new.replace("The front", " The side"))
+    return [moved], re.sub(r"Axes: .*? table\. ", FIXED, system).replace(facts, new.replace("front camera", "camera"))
+
+
+def loose(env):
+    return next((i for i in range(N_LOOSE) if env.colors.count(env.colors[i]) == 1), None)
+
+
+def point(sampler, seed):
+    with SIM:
+        env, o = reset(seed)
+        i = loose(env)
+        if i is None:
+            return None
+        p = env.pose(i)[0]
+        images, system = views(env, o["images"][:1], POINT % env.colors[i], seed)
+        u, v = env.pixel(p)
+        sim = env.env.sim
+        c = sim.model.camera_name2id("agentview")
+        eye, R, f = (sim.data.cam_xpos[c] - [0, 0, env.env.table_offset[2]]) * 100, sim.data.cam_xmat[c].reshape(3, 3).copy(), 500 / np.tan(np.radians(sim.model.cam_fovy[c]) / 2)
+
+    def score(g):
+        ray = R @ [float(g["u"]) - 500, 500 - float(g["v"]), -f]
+        hit = eye + ray * (p[2] * 100 - eye[2]) / ray[2]
+        dx, dy = float(hit[0] - p[0] * 100), float(hit[1] - p[1] * 100)
+        return {"du": float(g["u"]) - u, "dv": float(g["v"]) - v, "dx": dx, "dy": dy, "err": float(np.hypot(dx, dy)), "within_1cm": int(np.hypot(dx, dy) < 1), "within_snap": int(max(abs(dx), abs(dy)) < 0.5)}
+    return ask(sampler, seed, system, images, {"u": u, "v": v}, score)
+
+
 def locate(sampler, seed):
     with SIM:
         env, o = reset(seed)
-        i = next((i for i in range(N_LOOSE) if env.colors.count(env.colors[i]) == 1), None)
+        i = loose(env)
         if i is None:
             return None
         p, yaw, _ = env.pose(i)
-        truth, system = {"x": p[0] * 100, "y": p[1] * 100, "yaw": yaw}, LOCATE % (camera(env), env.colors[i])
+        truth = {"x": p[0] * 100, "y": p[1] * 100, "yaw": yaw}
+        images, system = views(env, o["images"][:1], LOCATE % (camera(env), env.colors[i]), seed)
 
     def score(g):
         dx, dy, dyaw = float(g["x"]) - truth["x"], float(g["y"]) - truth["y"], wrap(float(g["yaw"]) - truth["yaw"], 180)
-        return {"dx": dx, "dy": dy, "err": float(np.hypot(dx, dy)), "dyaw": float(dyaw), "within_1cm": int(np.hypot(dx, dy) < 1), "yaw_within_10": int(abs(dyaw) < 10)}
-    return ask(sampler, seed, system, o["images"][:1], truth, score)
+        return {"dx": dx, "dy": dy, "err": float(np.hypot(dx, dy)), "dyaw": float(dyaw), "within_1cm": int(np.hypot(dx, dy) < 1), "within_snap": int(max(abs(dx), abs(dy)) < 0.5), "yaw_within_10": int(abs(dyaw) < 10)}
+    return ask(sampler, seed, system, images, truth, score)
 
 
 def target(sampler, seed):
@@ -189,6 +234,7 @@ def target(sampler, seed):
         c = (corner + center(top)) * 100
         truth = {"x": float(c[0]), "y": float(c[1])}
         system, images = TARGET % (low["color"], camera(env), low["color"], top["along"], top["x"], top["y"]), env.images()[:1]
+        images, system = views(env, images, system, seed)
 
     def score(g):
         dx, dy = float(g["x"]) - truth["x"], float(g["y"]) - truth["y"]
@@ -303,7 +349,7 @@ def push():
 
 
 def one(sampler, seed):
-    r = {"read": read, "step": step, "locate": locate, "target": target, "check": check, "build": build, "expert": expert}[C["mode"]](sampler, seed)
+    r = {"read": read, "step": step, "point": point, "locate": locate, "target": target, "check": check, "build": build, "expert": expert}[C["mode"]](sampler, seed)
     if r is None:
         return
     with FILE:
@@ -325,10 +371,10 @@ if __name__ == "__main__":
     keys = ("colors", "along", "offsets", "exact", "success", "correct", "attached", "grasps", "actions", "parse_fail", "gen_tokens")
     summary = {**C, "img": os.environ.get("LEGO_IMG"), "n": len(rows), "mean": {k: round(float(np.mean([r[k] for r in rows])), 3) for k in keys if k in rows[0]}}
     good = [r for r in rows if "bad" not in r]
-    if C["mode"] in ("step", "locate", "target", "check"):
+    if C["mode"] in ("step", "point", "locate", "target", "check"):
         summary["answered"] = len(good)
         summary["mean"] = {k: round(float(np.mean([r.get(k, 0) for r in rows])), 3) for k in ("color", "along", "offset", "near", "exact", "within_1cm", "within_snap", "yaw_within_10", "right", "named", "gen_tokens") if k in good[0]}
-        summary["median_abs"] = {k: round(float(np.median([abs(r[k]) for r in good])), 2) for k in ("dx", "dy", "err", "dyaw") if k in good[0]}
+        summary["median_abs"] = {k: round(float(np.median([abs(r[k]) for r in good])), 2) for k in ("du", "dv", "dx", "dy", "err", "dyaw") if k in good[0]}
         summary["median_signed"] = {k: round(float(np.median([r[k] for r in good])), 2) for k in ("dx", "dy", "dyaw") if k in good[0]}
         if C["mode"] == "check":
             summary["said_correct"] = {k: [sum(r["said_correct"] for r in good if r["kind"] == k), sum(r["kind"] == k for r in good)] for k in PROBLEMS}

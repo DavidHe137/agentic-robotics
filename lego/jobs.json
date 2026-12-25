@@ -1,8 +1,10 @@
 [
-  {"name": "see-read-straight", "img": 1024, "args": "mode=read square=1 think=1 close=1 seeds=0:100 parallel=16"},
-  {"name": "see-read-straight-nothink", "img": 1024, "args": "mode=read square=1 think=0 close=1 seeds=0:100 parallel=16"},
-  {"name": "see-step-straight", "img": 1024, "args": "mode=step square=1 think=1 seeds=0:100 parallel=16"},
-  {"name": "see-step-straight-nothink", "img": 1024, "args": "mode=step square=1 think=0 seeds=0:100 parallel=16"},
-  {"name": "see-check-straight", "img": 1024, "args": "mode=check square=1 think=1 seeds=0:200 parallel=16"},
-  {"name": "see-check-straight-nothink", "img": 1024, "args": "mode=check square=1 think=0 seeds=0:200 parallel=16"}
+  {"name": "3d-point-front", "img": 1024, "args": "mode=point view=front seeds=0:150 parallel=16"},
+  {"name": "3d-point-moved", "img": 1024, "args": "mode=point view=moved seeds=0:150 parallel=16"},
+  {"name": "3d-locate-nofacts", "img": 1024, "args": "mode=locate view=nofacts seeds=0:150 parallel=16"},
+  {"name": "3d-locate-two", "img": 1024, "args": "mode=locate view=two seeds=0:150 parallel=16"},
+  {"name": "3d-locate-moved", "img": 1024, "args": "mode=locate view=moved seeds=0:150 parallel=16"},
+  {"name": "3d-target-nofacts", "img": 1024, "args": "mode=target view=nofacts seeds=0:100 parallel=16"},
+  {"name": "3d-target-two", "img": 1024, "args": "mode=target view=two seeds=0:100 parallel=16"},
+  {"name": "3d-target-moved", "img": 1024, "args": "mode=target view=moved seeds=0:100 parallel=16"}
 ]
