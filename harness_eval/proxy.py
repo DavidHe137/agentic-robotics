@@ -10,10 +10,10 @@ from fastapi import FastAPI, Request, Response
 
 URL = "https://tinker.thinkingmachines.dev/services/tinker-prod/oai/api/v1/chat/completions"
 MODEL = "thinkingmachines/Inkling-2-Mini:peft:65536:free"
-MAX_NEW = 16384
+MAX_NEW = 48000
 log = open(sys.argv[2], "a", buffering=1)
 app = FastAPI()
-client = httpx.AsyncClient(timeout=600, limits=httpx.Limits(max_connections=64))
+client = httpx.AsyncClient(timeout=1200, limits=httpx.Limits(max_connections=64))
 
 
 @app.post("/{tag}/v1/chat/completions")
