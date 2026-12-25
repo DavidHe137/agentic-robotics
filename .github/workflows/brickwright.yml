@@ -1,0 +1,70 @@
+name: brickwright-inkling
+on:
+  push:
+    branches: [exp/brickwright]
+    paths: [brickwright-inkling/jobs.json]
+permissions:
+  contents: write
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      jobs: ${{ steps.p.outputs.jobs }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: p
+        run: echo "jobs=$(jq -c . brickwright-inkling/jobs.json)" >> "$GITHUB_OUTPUT"
+  run:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        job: ${{ fromJSON(needs.plan.outputs.jobs) }}
+    env:
+      OUT: /home/runner/out
+      LDRAW_LIBRARY_PATH: /home/runner/ld/ldraw
+      BW: /home/runner/bw
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq mesa-vulkan-drivers libvulkan1 libegl1 libgl1 > /dev/null
+      - id: ld
+        uses: actions/cache@v4
+        with:
+          path: /home/runner/ld.zip
+          key: ldraw-complete-2026-12
+      - if: steps.ld.outputs.cache-hit != 'true'
+        run: curl -sSfL --retry 3 -o /home/runner/ld.zip https://library.ldraw.org/library/updates/complete.zip
+      - run: mkdir -p /home/runner/ld && unzip -q /home/runner/ld.zip -d /home/runner/ld && chmod -R a-w /home/runner/ld/ldraw
+      - run: |
+          curl -LsSf https://astral.sh/uv/install.sh | sh
+          git init -q $BW && cd $BW && git fetch -q --depth 1 https://github.com/AvaLovelace1/brickwright cea7e4cf66948ebf37ff231a5c91a07270353d6a && git checkout -q FETCH_HEAD
+          $HOME/.local/bin/uv sync -q && $HOME/.local/bin/uv pip install -q fastapi uvicorn httpx
+      - env:
+          TINKER_API_KEY: ${{ secrets.TINKER_API_KEY }}
+        run: |
+          mkdir -p $OUT
+          nohup $BW/.venv/bin/python brickwright-inkling/proxy.py 8080 $OUT/usage.jsonl > $OUT/proxy.log 2>&1 &
+          sleep 5
+      - run: brickwright-inkling/run.sh ${{ matrix.job.effort }} ${{ matrix.job.arms }} ${{ matrix.job.names }}
+      - if: always()
+        env:
+          TINKER_API_KEY: ${{ secrets.TINKER_API_KEY }}
+          GH_PUSH: ${{ github.token }}
+        run: |
+          rm -f $OUT/alone/*/ldraw
+          grep -rlF -e "$TINKER_API_KEY" -e "$GH_PUSH" $OUT | xargs -r rm -v
+          find $OUT -type f \( -name '*.glb' -o -name '*.dat' \) -delete
+          find $OUT -type f -size +8M -delete
+          du -sh $OUT
+          git remote set-url origin "https://x-access-token:$GH_PUSH@github.com/${{ github.repository }}"
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          D=runs/${{ github.run_id }}-${{ matrix.job.name }}
+          git fetch -q origin exp/brickwright-log && git worktree add -q log origin/exp/brickwright-log
+          mkdir -p log/$D && cp -r $OUT/. log/$D/ && cd log && git add -f . && git commit -qm "$D"
+          for _ in 1 2 3 4 5 6 7 8; do git push -q origin HEAD:exp/brickwright-log && break; git pull -q --rebase origin exp/brickwright-log; sleep $((RANDOM % 10)); done
