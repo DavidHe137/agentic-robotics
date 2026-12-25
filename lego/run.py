@@ -15,7 +15,7 @@ from tinker_cookbook.rl.data_processing import _flat_ob_to_model_input, _flatten
 from env import COLORS, H, N_LOOSE, P, PLATE, PLATE_H, PLATE_N, REF, Lego, canon, cells, center, wrap
 
 MODEL = "thinkingmachines/Inkling-2-Mini:peft:65536:free"
-C = {"mode": "build", "seeds": "0:48", "plan": 0, "poses": 0, "close": 0, "max_actions": 30, "max_tokens": 16384, "parallel": 12, "push": "", "frames": 4, "minutes": 270}
+C = {"mode": "build", "seeds": "0:48", "plan": 0, "poses": 0, "close": 0, "think": 1, "max_actions": 30, "max_tokens": 16384, "parallel": 12, "push": "", "frames": 4, "minutes": 270}
 C.update({k: type(C[k])(v) for k, v in (a.split("=", 1) for a in sys.argv[2:])})
 OUT = Path(sys.argv[1])
 END, CONTEXT = 200006, 65536
@@ -91,6 +91,9 @@ def action(text):
 
 
 def sample(sampler, prompt):
+    direct = [] if C["think"] else [200001, 200008, 200010, 200001, 200004] + TOK.encode('{"', add_special_tokens=False)
+    if direct:
+        prompt = _flat_ob_to_model_input(_flatten_chunks(prompt.chunks) + direct)
     for attempt in range(8):
         try:
             toks = list(sampler.sample(prompt, 1, tinker.SamplingParams(max_tokens=min(C["max_tokens"], CONTEXT - prompt.length - 1), temperature=1.0,
@@ -99,7 +102,7 @@ def sample(sampler, prompt):
         except Exception as exc:
             print("sample error", repr(exc)[:200], flush=True)
             time.sleep(2 ** attempt)
-    c = RENDERER.parse_response(toks)[0]["content"]
+    c = RENDERER.parse_response(direct + toks)[0]["content"]
     if isinstance(c, str):
         return toks, c, ""
     return toks, "".join(x.get("text", "") for x in c if x.get("type") == "text"), "".join(x.get("thinking", "") for x in c if x.get("type") == "thinking")
@@ -121,7 +124,7 @@ def read(sampler, seed):
         if C["close"]:
             o["images"] = [env.closeup()]
         system, truth = READ % camera(env), env.build
-    prompt = RENDERER.build_generation_prompt([{"role": "system", "content": system}, message(o["images"][:1], "Describe the example tower.")], effort=0.5)
+    prompt = RENDERER.build_generation_prompt([{"role": "system", "content": system}, message(o["images"][:1], "Describe the example tower.")], effort=0.5 * C["think"])
     toks, text, thinking = sample(sampler, prompt)
     st = {"seed": seed, "truth": truth, "gen_tokens": len(toks), "prompt_tokens": prompt.length, "colors": 0, "along": 0, "offsets": 0, "exact": 0, "text": text[-400:], "thinking": thinking[-1500:]}
     try:
@@ -134,7 +137,7 @@ def read(sampler, seed):
 
 
 def ask(sampler, seed, system, images, truth, score):
-    prompt = RENDERER.build_generation_prompt([{"role": "system", "content": system}, message(images, "Answer the question.")], effort=0.5)
+    prompt = RENDERER.build_generation_prompt([{"role": "system", "content": system}, message(images, "Answer the question.")], effort=0.5 * C["think"])
     toks, text, thinking = sample(sampler, prompt)
     st = {"seed": seed, "truth": truth, "gen_tokens": len(toks), "text": text[-300:], "thinking": thinking[-1500:]}
     try:
@@ -248,7 +251,7 @@ def build(sampler, seed):
     for k in range(C["max_actions"]):
         if seed < int(C["seeds"].split(":")[0]) + C["frames"]:
             o["images"][0].resize((384, 384)).save(OUT / f"seed{seed}_{k:02d}.jpg")
-        prompt = RENDERER.build_generation_prompt(msgs, effort=0.5)
+        prompt = RENDERER.build_generation_prompt(msgs, effort=0.5 * C["think"])
         if turns and turns[-1][1][-1] == END:
             new = _flatten_chunks(prompt.chunks)
             ends = [i for i, x in enumerate(new) if x == END]
