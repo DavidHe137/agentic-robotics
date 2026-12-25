@@ -1,1 +1,1 @@
-[{"name": "smoke-select", "args": "mode=select limit=8"}, {"name": "smoke-pose", "args": "mode=pose limit=8"}, {"name": "smoke-fixed", "args": "mode=pose_fixed limit=8"}]
+[{"name": "select", "args": "mode=select parallel=64"}, {"name": "pose", "args": "mode=pose parallel=64 max_tokens=32768"}, {"name": "pose-fixed", "args": "mode=pose_fixed parallel=64 max_tokens=32768"}]
