@@ -1,1 +1,50 @@
-[{"name":"smoke","effort":"high","arms":"bw,alone","names":"car minifig"}]
+[
+{
+"name": "full0",
+"effort": "high",
+"arms": "bw,alone",
+"names": "seattle_needle flowers dragon"
+},
+{
+"name": "full1",
+"effort": "high",
+"arms": "bw,alone",
+"names": "crab scene station"
+},
+{
+"name": "full2",
+"effort": "high",
+"arms": "bw,alone",
+"names": "spaceship coffee_machine garden"
+},
+{
+"name": "full3",
+"effort": "high",
+"arms": "bw,alone",
+"names": "atv car piano"
+},
+{
+"name": "full4",
+"effort": "high",
+"arms": "bw,alone",
+"names": "copter boat robot"
+},
+{
+"name": "full5",
+"effort": "high",
+"arms": "bw,alone",
+"names": "bug train minifig"
+},
+{
+"name": "full6",
+"effort": "high",
+"arms": "bw,alone",
+"names": "fox snake bunker"
+},
+{
+"name": "full7",
+"effort": "high",
+"arms": "bw,alone",
+"names": "ninja squirrel"
+}
+]

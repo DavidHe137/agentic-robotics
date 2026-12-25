@@ -43,7 +43,7 @@ jobs:
       - run: |
           curl -LsSf https://astral.sh/uv/install.sh | sh
           git init -q $BW && cd $BW && git fetch -q --depth 1 https://github.com/AvaLovelace1/brickwright cea7e4cf66948ebf37ff231a5c91a07270353d6a && git checkout -q FETCH_HEAD
-          $HOME/.local/bin/uv sync -q && $HOME/.local/bin/uv pip install -q fastapi uvicorn httpx
+          $HOME/.local/bin/uv sync -q && $HOME/.local/bin/uv pip install -q fastapi uvicorn httpx mcp
       - env:
           TINKER_API_KEY: ${{ secrets.TINKER_API_KEY }}
         run: |

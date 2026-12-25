@@ -7,6 +7,7 @@ from bricklayer.io.writer import to_ldraw
 from brickwright import TestContext
 from brickwright.config import Config
 from brickwright.tools.build_execution import create_build
+from brickwright import _build_template
 
 name, arm, out = sys.argv[1], sys.argv[2], Path(sys.argv[3])
 
@@ -43,7 +44,8 @@ def main():
         row["details"] = {c.name: (c.detail or "")[:1500] for c in checks if not c.passed}
         row["parts"] = build.brick_count
         row["unique"] = len({str(getattr(e, "part_id", e)) for e in build.list_elements()})
-        row["valid"] = build.brick_count > 0 and checks[0].passed and checks[1].passed and not row.get("import_warnings")
+        row["untouched"] = arm == "bw" and (root / "build.py").read_text() == Path(_build_template.__file__).read_text()
+        row["valid"] = build.brick_count > 0 and not row["untouched"] and checks[0].passed and checks[1].passed and not row.get("import_warnings")
         (out / "final" / f"{arm}-{name}.ldr").write_text(to_ldraw(build))
     except Exception:
         row["error"] = traceback.format_exc()[-1500:]
