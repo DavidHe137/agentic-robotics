@@ -50,6 +50,9 @@ Point to the center of the loose %s brick. Reply with one JSON object on the las
 POINT_COLOR = """The picture shows a table with loose 2x4 toy bricks lying flat, a gray studded base plate and a small tower.
 There are %d loose %s bricks. Point to the center of each of them. Do not include the tower. Reply with one JSON object per brick, one per line on the last lines: {"u": u, "v": v}
 "u" runs from 0 (left edge) to 1000 (right edge) and "v" from 0 (top edge) to 1000 (bottom edge)."""
+LOCATE_COLOR = """The picture shows a table with loose 2x4 toy bricks lying flat, a gray studded base plate and a small tower.
+""" + AXES + "\n" + BRICK + """ The center of a loose brick is at z=0.9.
+There are %d loose %s bricks. Find the center of each of them. Do not include the tower. Reply with one JSON object per brick, one per line on the last lines: {"x": cm, "y": cm}"""
 YAW = """The picture shows a table with loose 2x4 toy bricks lying flat, a gray studded base plate and a small tower.
 """ + AXES + """
 Look at the loose %s brick whose center is at u=%.0f, v=%.0f in the picture, where u runs from 0 (left edge) to 1000 (right edge) and v from 0 (top edge) to 1000 (bottom edge). Reply with one JSON object on the last line: {"yaw": degrees}
@@ -317,9 +320,15 @@ def pointed(sampler, env, o):
 
     for color in sorted(set(colors)):
         n = colors.count(color)
-        for g in answers(POINT % color if n == 1 else POINT_COLOR % (n, color), n, ("u", "v")):
-            ray = R @ [g["u"] - 500, 500 - g["v"], -f]
-            hit = eye + ray * (true[0][0][2] * 100 - eye[2]) / ray[2]
+        cm = C["poses"] == 5
+        for g in answers(LOCATE_COLOR % (facts, n, color), n, ("x", "y")) if cm else answers(POINT % color if n == 1 else POINT_COLOR % (n, color), n, ("u", "v")):
+            if cm:
+                hit = np.array([g["x"], g["y"], true[0][0][2] * 100])
+                q = (hit - eye) @ R
+                g = {"u": 500 - f * q[0] / q[2], "v": 500 + f * q[1] / q[2]}
+            else:
+                ray = R @ [g["u"] - 500, 500 - g["v"], -f]
+                hit = eye + ray * (true[0][0][2] * 100 - eye[2]) / ray[2]
             near = min(range(N_LOOSE), key=lambda i: np.hypot(*(true[i][0][:2] * 100 - hit[:2])))
             for y in answers(YAW % (facts, color, g["u"], g["v"]), 1, ("yaw",)):
                 out.append({"color": color, "x": float(hit[0]), "y": float(hit[1]), "yaw": y["yaw"], "near": near, "near_color": colors[near],
