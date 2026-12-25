@@ -105,7 +105,7 @@ def main():
     out, episodes = Path(sys.argv[1]), int(sys.argv[2])
     out.mkdir(parents=True)
     results = []
-    with multiprocessing.Pool(WORKERS) as pool, open(out / "results.jsonl", "w") as file:
+    with multiprocessing.Pool(min(WORKERS, episodes)) as pool, open(out / "results.jsonl", "w") as file:
         for result in pool.imap_unordered(functools.partial(episode, out=out), range(episodes)):
             results.append(result)
             print(json.dumps(result), file=file, flush=True)
