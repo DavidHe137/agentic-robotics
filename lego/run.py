@@ -47,6 +47,10 @@ Find the loose %s brick. Reply with one JSON object on the last line: {"x": cm, 
 POINT = """The picture shows a table with loose 2x4 toy bricks lying flat, a gray studded base plate and a small tower.
 Point to the center of the loose %s brick. Reply with one JSON object on the last line: {"u": u, "v": v}
 "u" runs from 0 (left edge) to 1000 (right edge) and "v" from 0 (top edge) to 1000 (bottom edge)."""
+POINT_ALL = """The picture shows a table with %d loose 2x4 toy bricks lying flat, a gray studded base plate and a small tower.
+""" + AXES + """
+Point to the center of every loose brick. Do not include the tower. Reply with one JSON object per loose brick, one per line on the last lines: {"color": color, "u": u, "v": v, "yaw": degrees}
+"u" runs from 0 (left edge) to 1000 (right edge) and "v" from 0 (top edge) to 1000 (bottom edge). "yaw" is the direction of the brick's long side, from -90 to 90: 0 when it is along x, 90 when it is along y, and positive counterclockwise seen from above."""
 FIXED = "Axes: x and y lie in the table surface and +z points up. z is the height above the table. "
 TARGET = """The picture shows a table with loose 2x4 toy bricks, and a gray studded base plate with a %s brick attached to it.
 """ + AXES + "\n" + BRICK + """ The center of the attached brick is at z=1.6.
@@ -277,23 +281,57 @@ def check(sampler, seed):
 def observation(env, o, k):
     s = o["state"]
     text = f"Action {k}. Tool point: x={s['x']} y={s['y']} z={s['z']} cm, yaw={s['yaw']}. Gripper {s['gripper']}, width {s['width']} cm."
-    if C["poses"]:
+    if C["poses"] == 1:
         for i in range(N_LOOSE):
             p, yaw, _ = env.pose(i)
             text += "\n%s brick%s: center x=%.1f y=%.1f z=%.1f, long side at yaw %.0f." % (env.colors[i], " (attached)" if i in env.pinned else "", *(p * 100), yaw)
     return message(o["images"], text)
 
 
+def pointed(sampler, env, o):
+    with SIM:
+        true = [env.pose(i) for i in range(N_LOOSE)]
+        sim = env.env.sim
+        c = sim.model.camera_name2id("agentview")
+        eye, R, f = (sim.data.cam_xpos[c] - [0, 0, env.env.table_offset[2]]) * 100, sim.data.cam_xmat[c].reshape(3, 3).copy(), 500 / np.tan(np.radians(sim.model.cam_fovy[c]) / 2)
+        prompt = RENDERER.build_generation_prompt([{"role": "system", "content": POINT_ALL % (N_LOOSE, camera(env))}, message(o["images"][:1], "Answer the question.")], effort=0.5 * C["think"])
+    tokens = 0
+    for attempt in range(3):
+        toks, text, _ = sample(sampler, prompt)
+        tokens += len(toks)
+        out = []
+        try:
+            for g in objects(text)[-N_LOOSE:]:
+                ray = R @ [float(g["u"]) - 500, 500 - float(g["v"]), -f]
+                hit = eye + ray * (true[0][0][2] * 100 - eye[2]) / ray[2]
+                near = min(range(N_LOOSE), key=lambda i: np.hypot(*(true[i][0][:2] * 100 - hit[:2])))
+                out.append({"color": g["color"], "x": float(hit[0]), "y": float(hit[1]), "yaw": float(g["yaw"]), "near": near, "near_color": env.colors[near],
+                            "err": float(np.hypot(*(true[near][0][:2] * 100 - hit[:2]))), "dyaw": float(wrap(float(g["yaw"]) - true[near][1], 180)), "true_yaw": float(true[near][1])})
+        except (KeyError, TypeError, ValueError):
+            continue
+        if len(out) == N_LOOSE:
+            break
+    return out, tokens
+
+
 def build(sampler, seed):
     with SIM:
         env, o = reset(seed)
+        found, tokens = [], 0
+        if C["poses"] == 2:
+            found = [{"color": env.colors[i], "x": env.pose(i)[0][0] * 100, "y": env.pose(i)[0][1] * 100, "yaw": env.pose(i)[1]} for i in range(N_LOOSE)]
+    if C["poses"] > 2:
+        found, tokens = pointed(sampler, env, o)
+    with SIM:
         plan = ""
         if C["plan"]:
             plan = "Place these bricks, from bottom to top:\n" + "".join(
                 "%d. %s, center x=%.1f y=%.1f z=%.1f, long side along %s.\n" % (k + 1, b["color"], *(env.goal(k)[0] * 100), b["along"]) for k, b in enumerate(env.build))
         system = BUILD % (camera(env), *((np.array([PLATE[0] - S, PLATE[0] + S, PLATE[1] - S, PLATE[1] + S, PLATE_H])) * 100), plan, C["max_actions"])
-        msgs = [{"role": "system", "content": system}, observation(env, o, 1)]
-    st = {"seed": seed, "truth": env.build, "correct": 0, "attached": 0, "success": False, "end": "actions", "grasps": 0, "parse_fail": 0, "gen_tokens": 0}
+        first = observation(env, o, 1)
+        first["content"][-1]["text"] += "".join("\n%s brick: center x=%.1f y=%.1f z=1.0, long side at yaw %.0f." % (b["color"], b["x"], b["y"], b["true_yaw"] if C["poses"] == 4 else b["yaw"]) for b in found)
+        msgs = [{"role": "system", "content": system}, first]
+    st = {"seed": seed, "truth": env.build, "correct": 0, "attached": 0, "success": False, "end": "actions", "grasps": 0, "parse_fail": 0, "gen_tokens": tokens, "found": found, "point_tokens": tokens}
     turns, log, t0 = [], [], time.time()
     for k in range(C["max_actions"]):
         if seed < int(C["seeds"].split(":")[0]) + C["frames"]:

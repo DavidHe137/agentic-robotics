@@ -1,8 +1,5 @@
 [
-  {"name": "height-step-straight-hint", "img": 1024, "args": "mode=step square=1 hint=1 seeds=0:100 parallel=16"},
-  {"name": "height-step-topdown", "img": 1024, "args": "mode=step square=2 seeds=0:100 parallel=16"},
-  {"name": "height-step-topdown-nothink", "img": 1024, "args": "mode=step square=2 think=0 seeds=0:100 parallel=16"},
-  {"name": "height-read-straight-hint", "img": 1024, "args": "mode=read close=1 square=1 hint=1 seeds=0:100 parallel=16"},
-  {"name": "height-read-topdown", "img": 1024, "args": "mode=read close=1 square=2 seeds=0:100 parallel=16"},
-  {"name": "height-check-topdown", "img": 1024, "args": "mode=check square=2 seeds=0:200 parallel=16"}
+  {"name": "build-true-once", "img": 1024, "args": "mode=build plan=1 poses=2 seeds=0:50"},
+  {"name": "build-pointed", "img": 1024, "args": "mode=build plan=1 poses=3 seeds=0:50"},
+  {"name": "build-pointed-true-yaw", "img": 1024, "args": "mode=build plan=1 poses=4 seeds=0:50"}
 ]
