@@ -1,6 +1,4 @@
 [
- {"name":"smoke-ura-rgb","kind":"ura","mode":"rgb","effort":"high","limit":1500,"episodes":"libero_goal:8:0 libero_object:5:0"},
- {"name":"smoke-ura-depth","kind":"ura","mode":"depth","effort":"high","limit":1500,"episodes":"libero_goal:8:0 libero_object:5:0"},
- {"name":"smoke-xap-online","kind":"xap","mode":"online","effort":"high","tasks":"libero_goal:8 libero_object:5"},
- {"name":"smoke-xap-evolve","kind":"xap","mode":"evolve","effort":"high","tasks":"libero_goal:8"}
+ {"name":"smoke2-ura-rgb","kind":"ura","mode":"rgb","effort":"high","limit":1500,"episodes":"libero_goal:8:0 libero_object:5:0"},
+ {"name":"smoke2-ura-depth","kind":"ura","mode":"depth","effort":"high","limit":1500,"episodes":"libero_goal:8:0 libero_object:5:0"}
 ]
