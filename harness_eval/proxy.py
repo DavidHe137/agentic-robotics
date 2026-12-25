@@ -1,7 +1,7 @@
 """Pass OpenAI chat-completions requests to Inkling 2 Mini on Tinker.
 
 The harnesses are used unmodified; this only fixes the model name, fits max_tokens into the free tier's 64K
-context, retries throttling, and logs every request's token counts to usage.jsonl.
+context, retries throttling, resamples tool calls whose JSON does not parse (Tinker returns those as plain text), and logs every request's token counts to usage.jsonl.
 """
 import asyncio, json, os, sys, time
 
@@ -33,6 +33,10 @@ async def chat(tag: str, request: Request):
             r = Response(json.dumps({"error": {"message": repr(exc)}}), 502)
             r.text = r.body.decode()
         if r.status_code == 200:
+            text = r.json()["choices"][0]["message"].get("content") or ""
+            if "<|content_invoke_tool" in text and attempt < 4:
+                print(tag, "resampling a malformed tool call:", text[-300:], flush=True)
+                continue
             break
         print(tag, attempt, r.status_code, r.text[:400], flush=True)
         if r.status_code == 400 and limit > 1024:

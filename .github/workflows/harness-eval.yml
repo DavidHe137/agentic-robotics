@@ -68,7 +68,8 @@ jobs:
           git remote set-url origin "https://x-access-token:$GH_PUSH@github.com/${{ github.repository }}"
           git config --global user.name "github-actions[bot]"
           git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          rm -rf $OUT/*/libero-config $OUT/libero
+          rm -rf $OUT/*/libero-config $OUT/libero $OUT/env-*
+          find $OUT -type d -name .codex -prune -exec rm -rf {} +
           find $OUT -type f \( -name '*.gz' -o -name '*.png' -o -name '*.npz' -o -name '*.npy' -o -name '*.webp' \) -delete
           find $OUT -type f -size +8M -delete
           du -sh $OUT
