@@ -21,7 +21,7 @@ PLATE, PLATE_N, PLATE_H = np.array([0.0, -0.18]), 12, 0.006
 REF = np.array([0.19, 0.13])
 COLORS = {"red": (0.8, 0.05, 0.05, 1), "blue": (0.05, 0.2, 0.8, 1), "green": (0.05, 0.5, 0.15, 1), "yellow": (0.95, 0.75, 0.05, 1)}
 N_LOOSE = 5
-MAX_STEPS = 100
+MAX_STEPS = 150
 wrap = lambda d, per: (d + per / 2) % per - per / 2
 
 
@@ -126,7 +126,13 @@ class Lego:
                 m.body_pos[i] = [*(REF + center(b) - self.mid(self.build)), z + H * (k + 0.5)]
                 m.body_quat[i] = [np.cos(a), 0, 0, np.sin(a)]
                 self._paint(r, b["color"])
+        c = e.sim.model.camera_name2id("agentview")
+        if not hasattr(self, "cam"):
+            self.cam = e.sim.model.cam_fovy[c], e.sim.model.cam_quat[c].copy()
+        e.sim.model.cam_fovy[c], e.sim.model.cam_quat[c] = self.cam
         e._reset_internal = placed
+        e.rng = np.random.default_rng(seed)
+        np.random.seed(seed)
         self.obs = e.reset()
         e._reset_internal = orig
         self.grip, self.quat = -1.0, self.obs["robot0_eef_quat"].copy()
@@ -169,6 +175,16 @@ class Lego:
 
     def images(self):
         return [Image.fromarray(np.ascontiguousarray(self.env.sim.render(camera_name=c, width=IMG, height=IMG)[::-1])) for c in ("agentview", "robot0_eye_in_hand")]
+
+    def closeup(self):
+        sim = self.env.sim
+        c = sim.model.camera_name2id("agentview")
+        z = sim.data.cam_xpos[c] - [*REF, self.env.table_offset[2] + 1.5 * H]
+        z /= np.linalg.norm(z)
+        x = np.cross([0, 0, 1], z) / np.linalg.norm(np.cross([0, 0, 1], z))
+        sim.data.cam_xmat[c] = np.stack([x, np.cross(z, x), z], 1).ravel()
+        sim.model.cam_fovy[c] = 20
+        sim.model.cam_quat[c] = np.roll(T.mat2quat(np.stack([x, np.cross(z, x), z], 1)), 1)
 
     def placed(self):
         return [self.pinned[i] for i in sorted(self.pinned, key=lambda i: self.pinned[i]["layer"])]
@@ -213,13 +229,16 @@ class Lego:
     def step(self, a):
         z = self.env.table_offset[2]
         target = np.clip(self.obs["robot0_eef_pos"] + np.array([a["dx"], a["dy"], a["dz"]]) / 100, [-0.35, -0.4, z + 0.005], [0.35, 0.4, z + 0.45])
-        self.turn = wrap(self.turn + a["dyaw"], 180)
-        self.quat = T.quat_multiply(T.axisangle2quat(np.array([0, 0, np.radians(self.turn - self.turn0)])), self.home)
+        way, turn = self.obs["robot0_eef_pos"].copy(), wrap(self.turn + a["dyaw"], 180)
+        rot = 0
         for k in range(MAX_STEPS):
+            way += (target - way) * min(1, 0.02 / max(np.linalg.norm(target - way), 1e-9))
+            self.turn += np.clip(turn - self.turn, -5, 5) if rot < 0.4 else 0
+            self.quat = T.quat_multiply(T.axisangle2quat(np.array([0, 0, np.radians(self.turn - self.turn0)])), self.home)
             rot = np.linalg.norm(T.quat2axisangle(T.quat_multiply(self.quat, T.quat_inverse(self.obs["robot0_eef_quat"]))))
-            if np.linalg.norm(target - self.obs["robot0_eef_pos"]) < 0.0015 and rot < 0.02 and k > 3:
+            if np.linalg.norm(target - self.obs["robot0_eef_pos"]) < 0.0015 and self.turn == turn and rot < 0.02 and k > 3:
                 break
-            self._tick(target)
+            self._tick(way)
         g = {"open": -1.0, "close": 1.0}.get(a["gripper"], self.grip)
         if g != self.grip:
             if g < 0:

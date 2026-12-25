@@ -15,7 +15,7 @@ from tinker_cookbook.rl.data_processing import _flat_ob_to_model_input, _flatten
 from env import COLORS, H, N_LOOSE, P, PLATE, PLATE_H, PLATE_N, Lego, canon
 
 MODEL = "thinkingmachines/Inkling-2-Mini:peft:65536:free"
-C = {"mode": "build", "seeds": "0:48", "plan": 0, "poses": 0, "max_actions": 24, "max_tokens": 8192, "parallel": 12, "push": "", "frames": 4, "minutes": 270}
+C = {"mode": "build", "seeds": "0:48", "plan": 0, "poses": 0, "close": 0, "max_actions": 24, "max_tokens": 8192, "parallel": 12, "push": "", "frames": 4, "minutes": 270}
 C.update({k: type(C[k])(v) for k, v in (a.split("=", 1) for a in sys.argv[2:])})
 OUT = Path(sys.argv[1])
 END, CONTEXT = 200006, 65536
@@ -98,6 +98,10 @@ def reset(seed):
 def read(sampler, seed):
     with SIM:
         env, o = reset(seed)
+        if C["close"]:
+            env.closeup()
+            env.env.sim.forward()
+            o = env.observe()
         system, truth = READ % camera(env), env.build
     prompt = RENDERER.build_generation_prompt([{"role": "system", "content": system}, message(o["images"][:1], "Describe the example tower.")], effort=0.5)
     toks, text, thinking = sample(sampler, prompt)
@@ -170,13 +174,23 @@ def build(sampler, seed):
     return {**st, "log": log}
 
 
+def expert(sampler, seed):
+    with SIM:
+        env, o = reset(seed)
+        for k in range(C["max_actions"]):
+            o = env.step(env.expert())
+            if o["success"]:
+                break
+        return {"seed": seed, "correct": o["correct"], "attached": o["attached"], "success": o["success"], "actions": k + 1}
+
+
 def push():
     if C["push"]:
         os.system(f"cd {OUT.parent.parent} && git add {OUT.parent.name}/{OUT.name} && git commit -qm progress; git pull -q --rebase origin {C['push']} && git push -q origin HEAD:{C['push']}")
 
 
 def one(sampler, seed):
-    r = {"read": read, "build": build}[C["mode"]](sampler, seed)
+    r = {"read": read, "build": build, "expert": expert}[C["mode"]](sampler, seed)
     with FILE:
         with open(OUT / "episodes.jsonl", "a") as f:
             f.write(json.dumps(r) + "\n")
