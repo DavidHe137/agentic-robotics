@@ -229,7 +229,8 @@ class Lego:
     def step(self, a):
         z = self.env.table_offset[2]
         target = np.clip(self.obs["robot0_eef_pos"] + np.array([a["dx"], a["dy"], a["dz"]]) / 100, [-0.35, -0.4, z + 0.005], [0.35, 0.4, z + 0.45])
-        way, turn = self.obs["robot0_eef_pos"].copy(), wrap(self.turn + a["dyaw"], 180)
+        way, turn = self.obs["robot0_eef_pos"].copy(), self.turn + a["dyaw"]
+        turn = turn if abs(turn) <= 100 else wrap(turn, 180)
         rot = 0
         for k in range(MAX_STEPS):
             way += (target - way) * min(1, 0.02 / max(np.linalg.norm(target - way), 1e-9))

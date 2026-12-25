@@ -1,8 +1,6 @@
 [
-  {"name": "expert", "img": 64, "args": "mode=expert seeds=0:100"},
-  {"name": "read-front", "img": 1024, "args": "mode=read seeds=0:100 max_tokens=16384"},
-  {"name": "read-closeup", "img": 1024, "args": "mode=read close=1 seeds=0:100 max_tokens=16384"},
-  {"name": "build-told-plan-and-bricks", "img": 1024, "args": "plan=1 poses=1 seeds=0:50"},
-  {"name": "build-told-plan", "img": 1024, "args": "plan=1 seeds=0:50"},
-  {"name": "build-from-pixels", "img": 1024, "args": "seeds=0:50"}
+  {"name": "expert-v2", "img": 64, "args": "mode=expert seeds=0:100"},
+  {"name": "build-told-plan-and-bricks-v2", "img": 1024, "args": "plan=1 poses=1 seeds=0:50"},
+  {"name": "build-told-plan-v2", "img": 1024, "args": "plan=1 seeds=0:50"},
+  {"name": "build-from-pixels-v2", "img": 1024, "args": "seeds=0:50"}
 ]

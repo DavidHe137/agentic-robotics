@@ -15,7 +15,7 @@ from tinker_cookbook.rl.data_processing import _flat_ob_to_model_input, _flatten
 from env import COLORS, H, N_LOOSE, P, PLATE, PLATE_H, PLATE_N, Lego, canon
 
 MODEL = "thinkingmachines/Inkling-2-Mini:peft:65536:free"
-C = {"mode": "build", "seeds": "0:48", "plan": 0, "poses": 0, "close": 0, "max_actions": 24, "max_tokens": 8192, "parallel": 12, "push": "", "frames": 4, "minutes": 270}
+C = {"mode": "build", "seeds": "0:48", "plan": 0, "poses": 0, "close": 0, "max_actions": 30, "max_tokens": 16384, "parallel": 12, "push": "", "frames": 4, "minutes": 270}
 C.update({k: type(C[k])(v) for k, v in (a.split("=", 1) for a in sys.argv[2:])})
 OUT = Path(sys.argv[1])
 END, CONTEXT = 200006, 65536
@@ -161,7 +161,8 @@ def build(sampler, seed):
             st["grasps"] += bool(a and a["gripper"] == "close" and log[-1]["state"]["gripper"] == "open" and 2.0 < o["state"]["width"] < 4)
             msg = observation(env, o, k + 2)
         if a is None:
-            msg["content"][-1]["text"] = "Your last reply had no valid JSON action, so the arm did not move. " + msg["content"][-1]["text"]
+            turns.pop()
+            continue
         if o["success"]:
             st["end"] = "done"
             break
