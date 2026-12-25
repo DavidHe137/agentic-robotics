@@ -1,0 +1,5 @@
+[
+  {"name": "smoke-read", "img": 1024, "args": "mode=read seeds=9000:9012"},
+  {"name": "smoke-told", "img": 512, "args": "plan=1 poses=1 seeds=9000:9006"},
+  {"name": "smoke-full", "img": 1024, "args": "seeds=9000:9006"}
+]
