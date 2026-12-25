@@ -12,7 +12,7 @@ import tinker
 from tinker_cookbook import renderers, tokenizer_utils
 from tinker_cookbook.rl.data_processing import _flat_ob_to_model_input, _flatten_chunks
 
-from env import COLORS, H, N_LOOSE, P, PLATE, PLATE_H, PLATE_N, Lego, canon
+from env import COLORS, H, N_LOOSE, P, PLATE, PLATE_H, PLATE_N, REF, Lego, canon, cells, center, wrap
 
 MODEL = "thinkingmachines/Inkling-2-Mini:peft:65536:free"
 C = {"mode": "build", "seeds": "0:48", "plan": 0, "poses": 0, "close": 0, "max_actions": 30, "max_tokens": 16384, "parallel": 12, "push": "", "frames": 4, "minutes": 270}
@@ -33,6 +33,26 @@ READ = SCENE + """
 Look at the example tower. Describe its three bricks from bottom to top, one JSON object per line on the last three lines:
 {"color": color, "along": "x" or "y", "x": studs, "y": studs}
 "along" is the axis that the brick's long side follows. "x" and "y" are how many studs the brick's lowest-x, lowest-y corner is shifted from that corner of the bottom brick, so the bottom brick has x 0 and y 0."""
+BRICK = "One stud is 1.6 cm. A brick is 6.4 cm long (4 studs), 3.2 cm wide (2 studs) and 1.9 cm high."
+AXES = "Axes: +x points toward the front camera (down in the image), +y points to the right in the image, +z points up, and z is the height above the table. %s"
+STEP = """You see two pictures of a toy brick build, before and after one 2x4 brick was added on top.
+""" + AXES + "\n" + BRICK + """
+Say which brick was added. Reply with one JSON object on the last line: {"color": color, "along": "x" or "y", "x": studs, "y": studs}
+"along" is the axis that the new brick's long side follows. "x" and "y" are how many studs the new brick's lowest-x, lowest-y corner is shifted from that corner of the brick directly below it."""
+LOCATE = """The picture shows a table with loose 2x4 toy bricks lying flat, a gray studded base plate and a small tower.
+""" + AXES + "\n" + BRICK + """ The center of a loose brick is at z=0.9.
+Find the loose %s brick. Reply with one JSON object on the last line: {"x": cm, "y": cm, "yaw": degrees}
+"x" and "y" are the position of its center. "yaw" is the direction of its long side, from -90 to 90: 0 when it is along x, 90 when it is along y, and positive counterclockwise seen from above."""
+TARGET = """The picture shows a table with loose 2x4 toy bricks, and a gray studded base plate with a %s brick attached to it.
+""" + AXES + "\n" + BRICK + """ The center of the attached brick is at z=1.6.
+Another 2x4 brick will go on top of the attached %s brick, with its long side along %s, and with its lowest-x, lowest-y corner shifted by %d studs in x and %d studs in y from that corner of the attached brick.
+Where will the center of the new brick be? Reply with one JSON object on the last line: {"x": cm, "y": cm}"""
+CHECK = """The first picture shows an example tower of three 2x4 toy bricks. The second picture shows a copy of it that a robot built on a gray studded base plate. The robot has just placed the top brick, and the two bricks below it are correct.
+""" + BRICK + """
+Decide whether the top brick of the copy is right: the same color, the same direction, on the same studs as in the example, and pressed fully onto the studs below it. Compare how the bricks overlap, not where the towers stand.
+Reply with one JSON object on the last line: {"correct": true or false, "problem": problem}
+"problem" is one of "none", "color", "direction", "position" or "not pressed on"."""
+PROBLEMS = {"none": "none", "color": "color", "turned": "direction", "one stud off": "position", "half a stud off": "not pressed on"}
 BUILD = """You control a Franka robot arm with a parallel gripper. Task: build a copy of the example tower on the gray base plate, with the same colors, order, directions and stud offsets. The copy may stand anywhere on the plate. Do not touch the example tower.
 """ + SCENE + """
 The plate covers x from %.1f to %.1f and y from %.1f to %.1f, and its top is at z=%.1f. Loose bricks lie flat, with their center at z=1.0. On the plate, brick centers are at z=1.6, 3.5 and 5.4 for layers 1, 2 and 3.
@@ -99,9 +119,7 @@ def read(sampler, seed):
     with SIM:
         env, o = reset(seed)
         if C["close"]:
-            env.closeup()
-            env.env.sim.forward()
-            o = env.observe()
+            o["images"] = [env.closeup()]
         system, truth = READ % camera(env), env.build
     prompt = RENDERER.build_generation_prompt([{"role": "system", "content": system}, message(o["images"][:1], "Describe the example tower.")], effort=0.5)
     toks, text, thinking = sample(sampler, prompt)
@@ -113,6 +131,97 @@ def read(sampler, seed):
     except (KeyError, TypeError, ValueError):
         st["bad"] = 1
     return st
+
+
+def ask(sampler, seed, system, images, truth, score):
+    prompt = RENDERER.build_generation_prompt([{"role": "system", "content": system}, message(images, "Answer the question.")], effort=0.5)
+    toks, text, thinking = sample(sampler, prompt)
+    st = {"seed": seed, "truth": truth, "gen_tokens": len(toks), "text": text[-300:], "thinking": thinking[-1500:]}
+    try:
+        got = objects(text)[-1]
+        return {**st, "got": got, **score(got)}
+    except (IndexError, KeyError, TypeError, ValueError):
+        return {**st, "bad": 1}
+
+
+def step(sampler, seed):
+    with SIM:
+        env, _ = reset(seed)
+        n, corner = 1 + seed % 2, REF - env.mid(env.build)
+        images = []
+        for k in (n, n + 1):
+            env.show(env.build[:k], corner, 0)
+            images.append(env.closeup())
+        new, old = env.build[n], env.build[n - 1]
+        truth = {"color": new["color"], "along": new["along"], "x": new["x"] - old["x"], "y": new["y"] - old["y"]}
+        system = STEP % camera(env)
+    return ask(sampler, seed, system, images, truth, lambda g: {
+        "color": int(g["color"] == truth["color"]), "along": int(g["along"] == truth["along"]), "offset": int((int(g["x"]), int(g["y"])) == (truth["x"], truth["y"])),
+        "near": int(max(abs(int(g[k]) - truth[k]) for k in "xy") <= 1), "exact": int(all(g[k] == truth[k] for k in truth)), "layer": n + 1})
+
+
+def locate(sampler, seed):
+    with SIM:
+        env, o = reset(seed)
+        i = next((i for i in range(N_LOOSE) if env.colors.count(env.colors[i]) == 1), None)
+        if i is None:
+            return None
+        p, yaw, _ = env.pose(i)
+        truth, system = {"x": p[0] * 100, "y": p[1] * 100, "yaw": yaw}, LOCATE % (camera(env), env.colors[i])
+
+    def score(g):
+        dx, dy, dyaw = float(g["x"]) - truth["x"], float(g["y"]) - truth["y"], wrap(float(g["yaw"]) - truth["yaw"], 180)
+        return {"dx": dx, "dy": dy, "err": float(np.hypot(dx, dy)), "dyaw": float(dyaw), "within_1cm": int(np.hypot(dx, dy) < 1), "yaw_within_10": int(abs(dyaw) < 10)}
+    return ask(sampler, seed, system, o["images"][:1], truth, score)
+
+
+def target(sampler, seed):
+    with SIM:
+        env, _ = reset(seed)
+        low, top = env.build[:2]
+        rng = np.random.default_rng([seed, 1])
+        corner = PLATE - S + rng.integers(3, PLATE_N - 5, 2) * P
+        env.show([low], corner, PLATE_H)
+        env.env.sim.forward()
+        c = (corner + center(top)) * 100
+        truth = {"x": float(c[0]), "y": float(c[1])}
+        system, images = TARGET % (low["color"], camera(env), low["color"], top["along"], top["x"], top["y"]), env.images()[:1]
+
+    def score(g):
+        dx, dy = float(g["x"]) - truth["x"], float(g["y"]) - truth["y"]
+        return {"dx": dx, "dy": dy, "err": float(np.hypot(dx, dy)), "within_snap": int(max(abs(dx), abs(dy)) < 0.5), "within_1cm": int(np.hypot(dx, dy) < 1)}
+    return ask(sampler, seed, system, images, truth, score)
+
+
+def check(sampler, seed):
+    with SIM:
+        env, _ = reset(seed)
+        rng = np.random.default_rng([seed, 2])
+        kind = "none" if seed % 2 else list(PROBLEMS)[1 + seed // 2 % 4]
+        first = env.closeup()
+        below, top = env.build[1], dict(env.build[2])
+        if kind == "color":
+            top["color"] = str(rng.choice([c for c in COLORS if c != top["color"]]))
+        if kind == "half a stud off":
+            top["slip"], top["lift"] = [float(v) for v in rng.permutation([rng.choice([-0.5, 0.5]), 0])], 0.2
+        if kind == "one stud off":
+            opts = [{**top, "x": top["x"] + i, "y": top["y"] + j} for i, j in ((1, 0), (-1, 0), (0, 1), (0, -1))]
+            opts = [b for b in opts if cells(b) & cells(below)]
+            top = opts[rng.integers(len(opts))]
+        if kind == "turned":
+            along = "x" if top["along"] == "y" else "y"
+            opts = [{**top, "along": along, "x": top["x"] + i, "y": top["y"] + j} for i in range(-1, 2) for j in range(-1, 2)]
+            opts = [b for b in opts if cells(b) & cells(below)]
+            top = opts[rng.integers(len(opts))]
+        copy = env.build[:2] + [top]
+        corner = PLATE - S + np.round(PLATE_N / 2 - env.mid(copy) / P) * P
+        env.show(copy, corner, PLATE_H)
+        second = env.closeup((*PLATE, PLATE_H + 1.5 * H))
+    if seed < 8 and OUT.exists():
+        for name, im in (("example", first), ("copy", second)):
+            im.resize((512, 512)).save(OUT / f"seed{seed}_{name}.jpg")
+    return ask(sampler, seed, CHECK, [first, second], {"kind": kind, "top": top}, lambda g: {
+        "kind": kind, "said_correct": int(g["correct"] is True), "right": int((g["correct"] is True) == (kind == "none")), "named": int(g["problem"] == PROBLEMS[kind])})
 
 
 def observation(env, o, k):
@@ -191,7 +300,9 @@ def push():
 
 
 def one(sampler, seed):
-    r = {"read": read, "build": build, "expert": expert}[C["mode"]](sampler, seed)
+    r = {"read": read, "step": step, "locate": locate, "target": target, "check": check, "build": build, "expert": expert}[C["mode"]](sampler, seed)
+    if r is None:
+        return
     with FILE:
         with open(OUT / "episodes.jsonl", "a") as f:
             f.write(json.dumps(r) + "\n")
@@ -207,8 +318,17 @@ if __name__ == "__main__":
     a, b = map(int, C["seeds"].split(":"))
     with cf.ThreadPoolExecutor(C["parallel"]) as pool:
         rows = list(pool.map(lambda s: one(sampler, s), range(a, b)))
+    rows = [r for r in rows if r]
     keys = ("colors", "along", "offsets", "exact", "success", "correct", "attached", "grasps", "actions", "parse_fail", "gen_tokens")
     summary = {**C, "img": os.environ.get("LEGO_IMG"), "n": len(rows), "mean": {k: round(float(np.mean([r[k] for r in rows])), 3) for k in keys if k in rows[0]}}
+    good = [r for r in rows if "bad" not in r]
+    if C["mode"] in ("step", "locate", "target", "check"):
+        summary["answered"] = len(good)
+        summary["mean"] = {k: round(float(np.mean([r.get(k, 0) for r in rows])), 3) for k in ("color", "along", "offset", "near", "exact", "within_1cm", "within_snap", "yaw_within_10", "right", "named", "gen_tokens") if k in good[0]}
+        summary["median_abs"] = {k: round(float(np.median([abs(r[k]) for r in good])), 2) for k in ("dx", "dy", "err", "dyaw") if k in good[0]}
+        summary["median_signed"] = {k: round(float(np.median([r[k] for r in good])), 2) for k in ("dx", "dy", "dyaw") if k in good[0]}
+        if C["mode"] == "check":
+            summary["said_correct"] = {k: [sum(r["said_correct"] for r in good if r["kind"] == k), sum(r["kind"] == k for r in good)] for k in PROBLEMS}
     if C["mode"] == "build":
         summary["correct_hist"] = [sum(r["correct"] == k for r in rows) for k in range(4)]
         summary["ends"] = {e: sum(r["end"] == e for r in rows) for e in {r["end"] for r in rows}}

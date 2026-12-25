@@ -1,6 +1,6 @@
 [
-  {"name": "expert-v2", "img": 64, "args": "mode=expert seeds=0:100"},
-  {"name": "build-told-plan-and-bricks-v2", "img": 1024, "args": "plan=1 poses=1 seeds=0:50"},
-  {"name": "build-told-plan-v2", "img": 1024, "args": "plan=1 seeds=0:50"},
-  {"name": "build-from-pixels-v2", "img": 1024, "args": "seeds=0:50"}
+  {"name": "see-step", "img": 1024, "args": "mode=step seeds=0:100 parallel=16"},
+  {"name": "see-locate", "img": 1024, "args": "mode=locate seeds=0:150 parallel=16"},
+  {"name": "see-target", "img": 1024, "args": "mode=target seeds=0:100 parallel=16"},
+  {"name": "see-check", "img": 1024, "args": "mode=check seeds=0:200 parallel=16"}
 ]

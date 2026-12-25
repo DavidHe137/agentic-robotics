@@ -121,11 +121,7 @@ class Lego:
                 d.set_joint_qpos(b.joints[0], np.array([*spots[i], z + H / 2 + 0.001, np.cos(a), 0, 0, np.sin(a)]))
                 d._data.eq_active[m._model.equality(b.name + "_weld").id] = 0
                 self._paint(b, self.colors[i])
-            for k, (b, r) in enumerate(zip(self.build, e.refs)):
-                i, a = m.body_name2id(r.root_body), np.pi / 4 * (b["along"] == "y")
-                m.body_pos[i] = [*(REF + center(b) - self.mid(self.build)), z + H * (k + 0.5)]
-                m.body_quat[i] = [np.cos(a), 0, 0, np.sin(a)]
-                self._paint(r, b["color"])
+            self.show(self.build, REF - self.mid(self.build), 0)
         c = e.sim.model.camera_name2id("agentview")
         if not hasattr(self, "cam"):
             self.cam = e.sim.model.cam_fovy[c], e.sim.model.cam_quat[c].copy()
@@ -141,6 +137,19 @@ class Lego:
         for _ in range(10):
             self._tick(self.obs["robot0_eef_pos"])
         return self.observe()
+
+    def show(self, build, corner, base):
+        m, z = self.env.sim.model, self.env.table_offset[2]
+        for k, r in enumerate(self.env.refs):
+            i = m.body_name2id(r.root_body)
+            if k >= len(build):
+                m.body_pos[i] = [30, k, 0.2]
+                continue
+            b = build[k]
+            a = np.pi / 4 * (b["along"] == "y")
+            m.body_pos[i] = [*(corner + center(b) + np.array(b.get("slip", (0, 0))) * P), z + base + H * (k + 0.5) + b.get("lift", 0) * H]
+            m.body_quat[i] = [np.cos(a), 0, 0, np.sin(a)]
+            self._paint(r, b["color"])
 
     def _paint(self, obj, color):
         m = self.env.sim.model._model
@@ -176,15 +185,18 @@ class Lego:
     def images(self):
         return [Image.fromarray(np.ascontiguousarray(self.env.sim.render(camera_name=c, width=IMG, height=IMG)[::-1])) for c in ("agentview", "robot0_eye_in_hand")]
 
-    def closeup(self):
+    def closeup(self, at=(*REF, 1.5 * H)):
         sim = self.env.sim
         c = sim.model.camera_name2id("agentview")
-        z = sim.data.cam_xpos[c] - [*REF, self.env.table_offset[2] + 1.5 * H]
+        sim.model.cam_fovy[c], sim.model.cam_quat[c] = self.cam
+        sim.forward()
+        z = sim.data.cam_xpos[c] - at - [0, 0, self.env.table_offset[2]]
         z /= np.linalg.norm(z)
         x = np.cross([0, 0, 1], z) / np.linalg.norm(np.cross([0, 0, 1], z))
-        sim.data.cam_xmat[c] = np.stack([x, np.cross(z, x), z], 1).ravel()
         sim.model.cam_fovy[c] = 20
         sim.model.cam_quat[c] = np.roll(T.mat2quat(np.stack([x, np.cross(z, x), z], 1)), 1)
+        sim.forward()
+        return self.images()[0]
 
     def placed(self):
         return [self.pinned[i] for i in sorted(self.pinned, key=lambda i: self.pinned[i]["layer"])]
