@@ -37,6 +37,7 @@ jobs:
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq libegl1 libgl1 libosmesa6 > /dev/null
       - run: curl -LsSf https://astral.sh/uv/install.sh | sh && echo "$HOME/.local/bin" >> "$GITHUB_PATH"
       - run: harness_eval/setup.sh
+      - run: sudo mkdir -p /etc/codex && printf 'model_context_window = 65536\nmodel_auto_compact_token_limit = 45000\n' | sudo tee /etc/codex/config.toml
       - env:
           TINKER_API_KEY: ${{ secrets.TINKER_API_KEY }}
         run: |

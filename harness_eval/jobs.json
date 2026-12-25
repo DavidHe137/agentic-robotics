@@ -1,4 +1,18 @@
 [
- {"name":"smoke4-ura-rgb","kind":"ura","mode":"rgb","effort":"high","limit":1500,"episodes":"libero_goal:8:0 libero_object:5:0"},
- {"name":"smoke4-ura-depth","kind":"ura","mode":"depth","effort":"high","limit":1500,"episodes":"libero_goal:8:0 libero_object:5:0"}
+ {"name": "full1-ura-rgb-spatial-i0", "kind": "ura", "mode": "rgb", "effort": "high", "limit": 3600, "episodes": "libero_spatial:5:0 libero_spatial:6:0 libero_spatial:7:0 libero_spatial:8:0 libero_spatial:9:0"},
+ {"name": "full1-ura-rgb-spatial-i1", "kind": "ura", "mode": "rgb", "effort": "high", "limit": 3600, "episodes": "libero_spatial:5:1 libero_spatial:6:1 libero_spatial:7:1 libero_spatial:8:1 libero_spatial:9:1"},
+ {"name": "full1-ura-rgb-object-i0", "kind": "ura", "mode": "rgb", "effort": "high", "limit": 3600, "episodes": "libero_object:5:0 libero_object:6:0 libero_object:7:0 libero_object:8:0 libero_object:9:0"},
+ {"name": "full1-ura-rgb-object-i1", "kind": "ura", "mode": "rgb", "effort": "high", "limit": 3600, "episodes": "libero_object:5:1 libero_object:6:1 libero_object:7:1 libero_object:8:1 libero_object:9:1"},
+ {"name": "full1-ura-rgb-goal-i0", "kind": "ura", "mode": "rgb", "effort": "high", "limit": 3600, "episodes": "libero_goal:5:0 libero_goal:6:0 libero_goal:7:0 libero_goal:8:0 libero_goal:9:0"},
+ {"name": "full1-ura-rgb-goal-i1", "kind": "ura", "mode": "rgb", "effort": "high", "limit": 3600, "episodes": "libero_goal:5:1 libero_goal:6:1 libero_goal:7:1 libero_goal:8:1 libero_goal:9:1"},
+ {"name": "full1-ura-rgb-10-i0", "kind": "ura", "mode": "rgb", "effort": "high", "limit": 3600, "episodes": "libero_10:5:0 libero_10:6:0 libero_10:7:0 libero_10:8:0 libero_10:9:0"},
+ {"name": "full1-ura-rgb-10-i1", "kind": "ura", "mode": "rgb", "effort": "high", "limit": 3600, "episodes": "libero_10:5:1 libero_10:6:1 libero_10:7:1 libero_10:8:1 libero_10:9:1"},
+ {"name": "full1-ura-depth-spatial-i0", "kind": "ura", "mode": "depth", "effort": "high", "limit": 3600, "episodes": "libero_spatial:5:0 libero_spatial:6:0 libero_spatial:7:0 libero_spatial:8:0 libero_spatial:9:0"},
+ {"name": "full1-ura-depth-spatial-i1", "kind": "ura", "mode": "depth", "effort": "high", "limit": 3600, "episodes": "libero_spatial:5:1 libero_spatial:6:1 libero_spatial:7:1 libero_spatial:8:1 libero_spatial:9:1"},
+ {"name": "full1-ura-depth-object-i0", "kind": "ura", "mode": "depth", "effort": "high", "limit": 3600, "episodes": "libero_object:5:0 libero_object:6:0 libero_object:7:0 libero_object:8:0 libero_object:9:0"},
+ {"name": "full1-ura-depth-object-i1", "kind": "ura", "mode": "depth", "effort": "high", "limit": 3600, "episodes": "libero_object:5:1 libero_object:6:1 libero_object:7:1 libero_object:8:1 libero_object:9:1"},
+ {"name": "full1-ura-depth-goal-i0", "kind": "ura", "mode": "depth", "effort": "high", "limit": 3600, "episodes": "libero_goal:5:0 libero_goal:6:0 libero_goal:7:0 libero_goal:8:0 libero_goal:9:0"},
+ {"name": "full1-ura-depth-goal-i1", "kind": "ura", "mode": "depth", "effort": "high", "limit": 3600, "episodes": "libero_goal:5:1 libero_goal:6:1 libero_goal:7:1 libero_goal:8:1 libero_goal:9:1"},
+ {"name": "full1-ura-depth-10-i0", "kind": "ura", "mode": "depth", "effort": "high", "limit": 3600, "episodes": "libero_10:5:0 libero_10:6:0 libero_10:7:0 libero_10:8:0 libero_10:9:0"},
+ {"name": "full1-ura-depth-10-i1", "kind": "ura", "mode": "depth", "effort": "high", "limit": 3600, "episodes": "libero_10:5:1 libero_10:6:1 libero_10:7:1 libero_10:8:1 libero_10:9:1"}
 ]
