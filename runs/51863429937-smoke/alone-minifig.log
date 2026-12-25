@@ -1,0 +1,35 @@
+Traceback (most recent call last):
+  File "/home/runner/work/agentic-robotics/agentic-robotics/brickwright-inkling/alone.py", line 52, in <module>
+    r = ask()
+  File "/home/runner/work/agentic-robotics/agentic-robotics/brickwright-inkling/alone.py", line 40, in ask
+    return litellm.completion(model="openai/inkling", api_key="proxy", api_base=f"http://127.0.0.1:8080/alone-{name}/v1", messages=messages,
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                              tools=TOOLS, reasoning_effort=effort, allowed_openai_params=["reasoning_effort"], timeout=1800)
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/bw/.venv/lib/python3.14/site-packages/litellm/chat_completions/dispatch.py", line 91, in completion
+    return _DISPATCH.run(
+           ~~~~~~~~~~~~~^
+        args,
+        ^^^^^
+    ...<3 lines>...
+        native=native_call_hook,
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/runner/bw/.venv/lib/python3.14/site-packages/litellm/rust_bridge/dispatch.py", line 81, in run
+    return python(*args, **kwargs)
+  File "/home/runner/bw/.venv/lib/python3.14/site-packages/litellm/utils.py", line 1983, in wrapper
+    raise e
+  File "/home/runner/bw/.venv/lib/python3.14/site-packages/litellm/utils.py", line 1834, in wrapper
+    result = original_function(*args, **kwargs)
+  File "/home/runner/bw/.venv/lib/python3.14/site-packages/litellm/main.py", line 5297, in completion
+    from litellm.responses.mcp.chat_completions_handler import acompletion_with_mcp
+  File "/home/runner/bw/.venv/lib/python3.14/site-packages/litellm/responses/mcp/chat_completions_handler.py", line 10, in <module>
+    from litellm.responses.mcp.litellm_proxy_mcp_handler import (
+        LiteLLM_Proxy_MCP_Handler,
+    )
+  File "/home/runner/bw/.venv/lib/python3.14/site-packages/litellm/responses/mcp/litellm_proxy_mcp_handler.py", line 13, in <module>
+    from litellm.proxy._experimental.mcp_server.catalog import catalog_operation, global_manager
+  File "/home/runner/bw/.venv/lib/python3.14/site-packages/litellm/proxy/_experimental/mcp_server/catalog.py", line 20, in <module>
+    from mcp.types import CacheableResult
+ModuleNotFoundError: No module named 'mcp'

@@ -1,0 +1,56 @@
+23:21:37 - LiteLLM:WARNING: utils.py:3567 - register_model: model=openai/inkling has custom pricing but not in built-in cost map and no prefix/region variant matched; cache_creation_input_token_cost and cache_read_input_token_cost will default to 0 for this model (input/output cost tracking is unaffected). To track cache cost, add them to model_info
+╭─ 🧱 BrickWright ─────────────────────────────────────────────────────────────╮
+│                                                                              │
+│  This is a red, open-top LEGO sports car featuring black racing stripes,     │
+│  yellow accents on the front and rear, and translucent orange headlights.    │
+│                                                                              │
+│  model openai/inkling · effort high · max 50 validations · max 200 turns ·   │
+│  max cost $5.00                                                              │
+│                                                                              │
+╰───────────────────────────────────── 20261225-232137-this-is-a-red-2fbaad03 ─╯
+turn 1 ─────────────────────────────────────────────────────────────────────────
+Traceback (most recent call last):
+  File "/home/runner/work/agentic-robotics/agentic-robotics/brickwright-inkling/build.py", line 62, in <module>
+    main()
+    ~~~~^^
+  File "/home/runner/work/agentic-robotics/agentic-robotics/brickwright-inkling/build.py", line 56, in main
+    run_agent(record, config)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/home/runner/bw/packages/brickwright/src/brickwright/driver/loop.py", line 113, in run_agent
+    _run_builder_pass(run)
+    ~~~~~~~~~~~~~~~~~^^^^^
+  File "/home/runner/bw/packages/brickwright/src/brickwright/driver/loop.py", line 163, in _run_builder_pass
+    response = run.complete(
+        messages=run.transcript.messages,
+    ...<5 lines>...
+        ],
+    )
+  File "/home/runner/work/agentic-robotics/agentic-robotics/brickwright-inkling/build.py", line 45, in complete
+    r = litellm.completion(messages=state["t"].messages, **kw)
+  File "/home/runner/bw/.venv/lib/python3.14/site-packages/litellm/chat_completions/dispatch.py", line 91, in completion
+    return _DISPATCH.run(
+           ~~~~~~~~~~~~~^
+        args,
+        ^^^^^
+    ...<3 lines>...
+        native=native_call_hook,
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/runner/bw/.venv/lib/python3.14/site-packages/litellm/rust_bridge/dispatch.py", line 81, in run
+    return python(*args, **kwargs)
+  File "/home/runner/bw/.venv/lib/python3.14/site-packages/litellm/utils.py", line 1983, in wrapper
+    raise e
+  File "/home/runner/bw/.venv/lib/python3.14/site-packages/litellm/utils.py", line 1834, in wrapper
+    result = original_function(*args, **kwargs)
+  File "/home/runner/bw/.venv/lib/python3.14/site-packages/litellm/main.py", line 5297, in completion
+    from litellm.responses.mcp.chat_completions_handler import acompletion_with_mcp
+  File "/home/runner/bw/.venv/lib/python3.14/site-packages/litellm/responses/mcp/chat_completions_handler.py", line 10, in <module>
+    from litellm.responses.mcp.litellm_proxy_mcp_handler import (
+        LiteLLM_Proxy_MCP_Handler,
+    )
+  File "/home/runner/bw/.venv/lib/python3.14/site-packages/litellm/responses/mcp/litellm_proxy_mcp_handler.py", line 13, in <module>
+    from litellm.proxy._experimental.mcp_server.catalog import catalog_operation, global_manager
+  File "/home/runner/bw/.venv/lib/python3.14/site-packages/litellm/proxy/_experimental/mcp_server/catalog.py", line 20, in <module>
+    from mcp.types import CacheableResult
+ModuleNotFoundError: No module named 'mcp'
