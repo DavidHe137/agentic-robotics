@@ -1,0 +1,77 @@
+name: harness-eval
+on:
+  push:
+    branches: [exp/harness-eval]
+    paths: [harness_eval/jobs.json]
+permissions:
+  contents: write
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      jobs: ${{ steps.p.outputs.jobs }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: p
+        run: echo "jobs=$(jq -c . harness_eval/jobs.json)" >> "$GITHUB_OUTPUT"
+  run:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      max-parallel: 16
+      matrix:
+        job: ${{ fromJSON(needs.plan.outputs.jobs) }}
+    env:
+      REPOS: /home/runner/repos
+      ENVS: /home/runner/envs
+      MUJOCO_GL: egl
+      PYOPENGL_PLATFORM: egl
+      TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD: "1"
+      OUT: /home/runner/out
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq libegl1 libgl1 libosmesa6 > /dev/null
+      - run: curl -LsSf https://astral.sh/uv/install.sh | sh && echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+      - run: harness_eval/setup.sh
+      - env:
+          TINKER_API_KEY: ${{ secrets.TINKER_API_KEY }}
+        run: |
+          mkdir -p $OUT
+          nohup $ENVS/agent/bin/python harness_eval/proxy.py 8080 $OUT/usage.jsonl > $OUT/proxy.log 2>&1 &
+          sleep 5
+      - if: matrix.job.kind == 'ura'
+        run: |
+          mkdir -p /tmp/scratch && cd /tmp/scratch
+          i=0
+          for e in ${{ matrix.job.episodes }}; do
+            IFS=: read -r suite task init <<< "$e"; i=$((i + 1))
+            echo "$suite $task $init ${{ matrix.job.mode }} ${{ matrix.job.effort }} ${{ matrix.job.limit }} $OUT $((18800 + i))"
+          done | timeout 330m xargs -P 3 -L 1 $GITHUB_WORKSPACE/harness_eval/ura.sh
+      - if: matrix.job.kind == 'xap'
+        run: |
+          nohup $ENVS/xsim/bin/xharness serve-perception --port 8765 > $OUT/perception.log 2>&1 &
+          for _ in $(seq 60); do grep -q "server ready" $OUT/perception.log && break; sleep 5; done
+          for t in ${{ matrix.job.tasks }}; do
+            timeout 330m harness_eval/xap.sh ${t%%:*} ${t##*:} ${{ matrix.job.mode }} ${{ matrix.job.effort }} $OUT
+          done
+      - if: always()
+        env:
+          TINKER_API_KEY: ${{ secrets.TINKER_API_KEY }}
+          GH_PUSH: ${{ github.token }}
+        run: |
+          grep -rlF -e "$TINKER_API_KEY" -e "$GH_PUSH" $OUT | xargs -r rm -v
+          git remote set-url origin "https://x-access-token:$GH_PUSH@github.com/${{ github.repository }}"
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          rm -rf $OUT/*/libero-config $OUT/libero
+          find $OUT -type f \( -name '*.gz' -o -name '*.png' -o -name '*.npz' -o -name '*.npy' -o -name '*.webp' \) -delete
+          find $OUT -type f -size +8M -delete
+          du -sh $OUT
+          D=runs/${{ github.run_id }}-${{ matrix.job.name }}
+          git fetch -q origin exp/harness-eval-log && git worktree add -q log origin/exp/harness-eval-log
+          mkdir -p log/$D && cp -r $OUT/. log/$D/ && cd log && git add . && git commit -qm "$D"
+          for _ in 1 2 3 4 5 6 7 8; do git push -q origin HEAD:exp/harness-eval-log && break; git pull -q --rebase origin exp/harness-eval-log; sleep $((RANDOM % 10)); done
