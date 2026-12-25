@@ -200,7 +200,7 @@ class Lego:
         return self.images()[0]
 
     def closeup(self, at=(*REF, 1.5 * H), square=False):
-        return self.look(at, np.array(at) + [0.45, 0, 0.45] if square else None)
+        return self.look(at, None if not square else np.array(at) + ([0.45, 0, 0.45] if square == 1 else [0.02, 0, 0.636]))
 
     def pixel(self, p):
         sim = self.env.sim

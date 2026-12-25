@@ -15,7 +15,7 @@ from tinker_cookbook.rl.data_processing import _flat_ob_to_model_input, _flatten
 from env import COLORS, H, N_LOOSE, P, PLATE, PLATE_H, PLATE_N, REF, Lego, canon, cells, center, wrap
 
 MODEL = "thinkingmachines/Inkling-2-Mini:peft:65536:free"
-C = {"mode": "build", "seeds": "0:48", "plan": 0, "poses": 0, "close": 0, "think": 1, "square": 0, "view": "front", "max_actions": 30, "max_tokens": 16384, "parallel": 12, "push": "", "frames": 4, "minutes": 270}
+C = {"mode": "build", "seeds": "0:48", "plan": 0, "poses": 0, "close": 0, "think": 1, "square": 0, "view": "front", "hint": 0, "max_actions": 30, "max_tokens": 16384, "parallel": 12, "push": "", "frames": 4, "minutes": 270}
 C.update({k: type(C[k])(v) for k, v in (a.split("=", 1) for a in sys.argv[2:])})
 OUT = Path(sys.argv[1])
 END, CONTEXT = 200006, 65536
@@ -33,6 +33,7 @@ READ = SCENE + """
 Look at the example tower. Describe its three bricks from bottom to top, one JSON object per line on the last three lines:
 {"color": color, "along": "x" or "y", "x": studs, "y": studs}
 "along" is the axis that the brick's long side follows. "x" and "y" are how many studs the brick's lowest-x, lowest-y corner is shifted from that corner of the bottom brick, so the bottom brick has x 0 and y 0."""
+HINT = "\nThe camera looks down at 45 degrees, so height looks like distance: a brick one layer higher appears about 1.2 studs farther from the camera (higher in the image) than it really is. Correct for this when you work out x.\n"
 BRICK = "One stud is 1.6 cm. A brick is 6.4 cm long (4 studs), 3.2 cm wide (2 studs) and 1.9 cm high."
 AXES = "Axes: +x points toward the front camera (down in the image), +y points to the right in the image, +z points up, and z is the height above the table. %s"
 STEP = """You see two pictures of a toy brick build, before and after one 2x4 brick was added on top.
@@ -127,7 +128,7 @@ def read(sampler, seed):
         env, o = reset(seed)
         if C["close"]:
             o["images"] = [env.closeup(square=C["square"])]
-        system, truth = READ % camera(env), env.build
+        system, truth = READ.replace("\nLook at", (HINT if C["hint"] else "\n") + "Look at") % camera(env), env.build
     prompt = RENDERER.build_generation_prompt([{"role": "system", "content": system}, message(o["images"][:1], "Describe the example tower.")], effort=0.5 * C["think"])
     toks, text, thinking = sample(sampler, prompt)
     st = {"seed": seed, "truth": truth, "gen_tokens": len(toks), "prompt_tokens": prompt.length, "colors": 0, "along": 0, "offsets": 0, "exact": 0, "text": text[-400:], "thinking": thinking[-1500:]}
@@ -161,7 +162,7 @@ def step(sampler, seed):
             images.append(env.closeup(square=C["square"]))
         new, old = env.build[n], env.build[n - 1]
         truth = {"color": new["color"], "along": new["along"], "x": new["x"] - old["x"], "y": new["y"] - old["y"]}
-        system = STEP % camera(env)
+        system = STEP.replace("\nSay which", (HINT if C["hint"] else "\n") + "Say which") % camera(env)
     return ask(sampler, seed, system, images, truth, lambda g: {
         "color": int(g["color"] == truth["color"]), "along": int(g["along"] == truth["along"]), "offset": int((int(g["x"]), int(g["y"])) == (truth["x"], truth["y"])),
         "near": int(max(abs(int(g[k]) - truth[k]) for k in "xy") <= 1), "exact": int(all(g[k] == truth[k] for k in truth)), "layer": n + 1})
