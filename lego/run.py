@@ -259,7 +259,7 @@ def check(sampler, seed):
             top = opts[rng.integers(len(opts))]
         if kind == "turned":
             along = "x" if top["along"] == "y" else "y"
-            opts = [{**top, "along": along, "x": top["x"] + i, "y": top["y"] + j} for i in range(-1, 2) for j in range(-1, 2)]
+            opts = [{**top, "along": along, "x": top["x"] + i, "y": top["y"] + j} for i in range(-2, 4) for j in range(-2, 4)]
             opts = [b for b in opts if cells(b) & cells(below)]
             top = opts[rng.integers(len(opts))]
         copy = env.build[:2] + [top]
@@ -369,7 +369,7 @@ if __name__ == "__main__":
         rows = list(pool.map(lambda s: one(sampler, s), range(a, b)))
     rows = [r for r in rows if r]
     keys = ("colors", "along", "offsets", "exact", "success", "correct", "attached", "grasps", "actions", "parse_fail", "gen_tokens")
-    summary = {**C, "img": os.environ.get("LEGO_IMG"), "n": len(rows), "mean": {k: round(float(np.mean([r[k] for r in rows])), 3) for k in keys if k in rows[0]}}
+    summary = {**C, "img": os.environ.get("LEGO_IMG"), "n": len(rows), "mean": {k: round(float(np.mean([r.get(k, 0) for r in rows])), 3) for k in keys if any(k in r for r in rows)}}
     good = [r for r in rows if "bad" not in r]
     if C["mode"] in ("step", "point", "locate", "target", "check"):
         summary["answered"] = len(good)
