@@ -4,5 +4,6 @@ import sys
 from x_harness.benchmarks.libero import contract
 from x_harness.cli import main
 
-contract.CONTROLS["panda"] = tuple(c for c in contract.CONTROLS["panda"] if c != "policy")
+for controls in (contract.CONTROLS, contract.CONTRACT.controls):
+    controls["panda"] = tuple(c for c in controls["panda"] if c != "policy")
 sys.exit(main(sys.argv[1:]))
