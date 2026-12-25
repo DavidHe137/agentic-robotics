@@ -1,0 +1,8 @@
+{"tag": "bw-minifig", "status": 200, "s": 1.6, "attempts": 1, "prompt": 22461, "cached": 22400, "gen": 280, "finish": "tool_calls"}
+{"tag": "bw-minifig", "status": 200, "s": 0.7, "attempts": 1, "prompt": 23384, "cached": 22400, "gen": 150, "finish": "tool_calls"}
+{"tag": "bw-minifig", "status": 200, "s": 1.4, "attempts": 1, "prompt": 23628, "cached": 23296, "gen": 280, "finish": "tool_calls"}
+{"tag": "bw-minifig", "status": 200, "s": 3.1, "attempts": 1, "prompt": 23960, "cached": 23552, "gen": 620, "finish": "tool_calls"}
+{"tag": "bw-minifig", "status": 200, "s": 3.1, "attempts": 1, "prompt": 24675, "cached": 23936, "gen": 923, "finish": "tool_calls"}
+{"tag": "bw-minifig", "status": 200, "s": 0.4, "attempts": 1, "prompt": 25610, "cached": 24576, "gen": 20, "finish": "tool_calls"}
+{"tag": "bw-minifig", "status": 200, "s": 0.6, "attempts": 1, "prompt": 25991, "cached": 25600, "gen": 34, "finish": "tool_calls"}
+{"tag": "bw-minifig", "status": 200, "s": 2.8, "attempts": 1, "prompt": 26778, "cached": 25984, "gen": 283, "finish": "tool_calls"}

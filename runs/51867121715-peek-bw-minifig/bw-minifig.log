@@ -1,0 +1,65 @@
+23:55:14 - LiteLLM:WARNING: utils.py:3567 - register_model: model=openai/inkling has custom pricing but not in built-in cost map and no prefix/region variant matched; cache_creation_input_token_cost and cache_read_input_token_cost will default to 0 for this model (input/output cost tracking is unaffected). To track cache cost, add them to model_info
+╭─ 🧱 BrickWright ─────────────────────────────────────────────────────────────╮
+│                                                                              │
+│  This is a 3D model of a classic LEGO minifigure, featuring a yellow head    │
+│  and hands, a red baseball cap, a plain white torso, and blue legs, shown    │
+│  from multiple angles against a white background.                            │
+│                                                                              │
+│  model openai/inkling · effort high · max 50 validations · max 200 turns ·   │
+│  max cost $5.00                                                              │
+│                                                                              │
+╰────────────────────────────────────── 20261225-235514-this-is-a-3d-53532182 ─╯
+turn 1 ─────────────────────────────────────────────────────────────────────────
+→ explore  import bricklayer as bl
+  ✓ 3 lines of output
+turn 2 ─────────────────────────────────────────────────────────────────────────
+→ explore  import bricklayer as bl
+  ✓ 3 lines of output
+turn 3 ─────────────────────────────────────────────────────────────────────────
+→ explore  import bricklayer as bl
+  ✓ 3 lines of output
+turn 4 ─────────────────────────────────────────────────────────────────────────
+→ explore  import bricklayer as bl
+  ✓ 10 lines of output
+turn 5 ─────────────────────────────────────────────────────────────────────────
+→ write  43 lines
+  ✓ build.py written
+turn 6 ─────────────────────────────────────────────────────────────────────────
+→ validate
+  3.20034×2.144×4.4694 · 10 parts
+  ✓ no_floating
+  ✓ no_collisions
+  ✓ connected
+  ✓ red baseball cap present
+  ✓ yellow head present
+  ✓ two yellow hands present
+  ✓ plain white torso present
+  ✓ blue legs present
+  ✓ single connected minifigure (>= 8 parts)
+turn 7 ─────────────────────────────────────────────────────────────────────────
+→ render
+  ✓ rendered the build to a multi-view contact sheet; the image follows.
+turn 8 ─────────────────────────────────────────────────────────────────────────
+→ finalize
+  3.20034×2.144×4.4694 · 10 parts
+  ✓ no_floating
+  ✓ no_collisions
+  ✓ connected
+  ✓ red baseball cap present
+  ✓ yellow head present
+  ✓ two yellow hands present
+  ✓ plain white torso present
+  ✓ blue legs present
+  ✓ single connected minifigure (>= 8 parts)
+╭─ summary ────────────────────────────────────────────────────────────────────╮
+│                                                                              │
+│      outcome   ✓ finished — build valid                                      │
+│  stop reason   finalized                                                     │
+│  validations   1                                                             │
+│        turns   8                                                             │
+│       tokens   199,077 (196,487 in / 2,590 out)                              │
+│         cost   $0.0000                                                       │
+│      elapsed   35.8s (llm 14.8 · tools 20.9 · other 0.2)                     │
+│   output dir   /home/runner/out/records/minifig/20261225-235514-this-is-a-…  │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯

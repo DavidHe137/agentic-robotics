@@ -1,0 +1,60 @@
+{
+  "ok": true,
+  "source_sha256": "6a24417848c679e353d8a5590ac427121165a3f0f06a6e127291ccc8ddd52a46",
+  "build_error": null,
+  "error_type": null,
+  "checks": [
+    {
+      "name": "no_floating",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "no_collisions",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "connected",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "red baseball cap present",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "yellow head present",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "two yellow hands present",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "plain white torso present",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "blue legs present",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "single connected minifigure (>= 8 parts)",
+      "passed": true,
+      "detail": null
+    }
+  ],
+  "dimensions": {
+    "width": 3.2003416705730494,
+    "depth": 2.144,
+    "height": 4.469401041666666
+  },
+  "brick_count": 10,
+  "stdout": ""
+}
