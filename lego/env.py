@@ -124,8 +124,8 @@ class Lego:
             self.show(self.build, REF - self.mid(self.build), 0)
         c = e.sim.model.camera_name2id("agentview")
         if not hasattr(self, "cam"):
-            self.cam = e.sim.model.cam_fovy[c], e.sim.model.cam_quat[c].copy()
-        e.sim.model.cam_fovy[c], e.sim.model.cam_quat[c] = self.cam
+            self.cam = e.sim.model.cam_fovy[c], e.sim.model.cam_quat[c].copy(), e.sim.model.cam_pos[c].copy()
+        e.sim.model.cam_fovy[c], e.sim.model.cam_quat[c], e.sim.model.cam_pos[c] = self.cam
         e._reset_internal = placed
         e.rng = np.random.default_rng(seed)
         np.random.seed(seed)
@@ -185,10 +185,12 @@ class Lego:
     def images(self):
         return [Image.fromarray(np.ascontiguousarray(self.env.sim.render(camera_name=c, width=IMG, height=IMG)[::-1])) for c in ("agentview", "robot0_eye_in_hand")]
 
-    def closeup(self, at=(*REF, 1.5 * H)):
+    def closeup(self, at=(*REF, 1.5 * H), square=False):
         sim = self.env.sim
         c = sim.model.camera_name2id("agentview")
-        sim.model.cam_fovy[c], sim.model.cam_quat[c] = self.cam
+        sim.model.cam_fovy[c], sim.model.cam_quat[c], sim.model.cam_pos[c] = self.cam
+        if square:
+            sim.model.cam_pos[c] = np.array(at) + [0.45, 0, self.env.table_offset[2] + 0.45]
         sim.forward()
         z = sim.data.cam_xpos[c] - at - [0, 0, self.env.table_offset[2]]
         z /= np.linalg.norm(z)

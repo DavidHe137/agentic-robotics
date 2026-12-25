@@ -15,7 +15,7 @@ from tinker_cookbook.rl.data_processing import _flat_ob_to_model_input, _flatten
 from env import COLORS, H, N_LOOSE, P, PLATE, PLATE_H, PLATE_N, REF, Lego, canon, cells, center, wrap
 
 MODEL = "thinkingmachines/Inkling-2-Mini:peft:65536:free"
-C = {"mode": "build", "seeds": "0:48", "plan": 0, "poses": 0, "close": 0, "think": 1, "max_actions": 30, "max_tokens": 16384, "parallel": 12, "push": "", "frames": 4, "minutes": 270}
+C = {"mode": "build", "seeds": "0:48", "plan": 0, "poses": 0, "close": 0, "think": 1, "square": 0, "max_actions": 30, "max_tokens": 16384, "parallel": 12, "push": "", "frames": 4, "minutes": 270}
 C.update({k: type(C[k])(v) for k, v in (a.split("=", 1) for a in sys.argv[2:])})
 OUT = Path(sys.argv[1])
 END, CONTEXT = 200006, 65536
@@ -122,7 +122,7 @@ def read(sampler, seed):
     with SIM:
         env, o = reset(seed)
         if C["close"]:
-            o["images"] = [env.closeup()]
+            o["images"] = [env.closeup(square=C["square"])]
         system, truth = READ % camera(env), env.build
     prompt = RENDERER.build_generation_prompt([{"role": "system", "content": system}, message(o["images"][:1], "Describe the example tower.")], effort=0.5 * C["think"])
     toks, text, thinking = sample(sampler, prompt)
@@ -154,7 +154,7 @@ def step(sampler, seed):
         images = []
         for k in (n, n + 1):
             env.show(env.build[:k], corner, 0)
-            images.append(env.closeup())
+            images.append(env.closeup(square=C["square"]))
         new, old = env.build[n], env.build[n - 1]
         truth = {"color": new["color"], "along": new["along"], "x": new["x"] - old["x"], "y": new["y"] - old["y"]}
         system = STEP % camera(env)
@@ -201,7 +201,7 @@ def check(sampler, seed):
         env, _ = reset(seed)
         rng = np.random.default_rng([seed, 2])
         kind = "none" if seed % 2 else list(PROBLEMS)[1 + seed // 2 % 4]
-        first = env.closeup()
+        first = env.closeup(square=C["square"])
         below, top = env.build[1], dict(env.build[2])
         if kind == "color":
             top["color"] = str(rng.choice([c for c in COLORS if c != top["color"]]))
@@ -219,7 +219,7 @@ def check(sampler, seed):
         copy = env.build[:2] + [top]
         corner = PLATE - S + np.round(PLATE_N / 2 - env.mid(copy) / P) * P
         env.show(copy, corner, PLATE_H)
-        second = env.closeup((*PLATE, PLATE_H + 1.5 * H))
+        second = env.closeup((*PLATE, PLATE_H + 1.5 * H), C["square"])
     if seed < 8 and OUT.exists():
         for name, im in (("example", first), ("copy", second)):
             im.resize((512, 512)).save(OUT / f"seed{seed}_{name}.jpg")

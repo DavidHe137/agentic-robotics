@@ -1,8 +1,8 @@
 [
-  {"name": "see-read-front-nothink", "img": 1024, "args": "mode=read think=0 seeds=0:100 parallel=16"},
-  {"name": "see-read-closeup-nothink", "img": 1024, "args": "mode=read close=1 think=0 seeds=0:100 parallel=16"},
-  {"name": "see-step-nothink", "img": 1024, "args": "mode=step think=0 seeds=0:100 parallel=16"},
-  {"name": "see-locate-nothink", "img": 1024, "args": "mode=locate think=0 seeds=0:150 parallel=16"},
-  {"name": "see-target-nothink", "img": 1024, "args": "mode=target think=0 seeds=0:100 parallel=16"},
-  {"name": "see-check-nothink", "img": 1024, "args": "mode=check think=0 seeds=0:200 parallel=16"}
+  {"name": "see-read-straight", "img": 1024, "args": "mode=read square=1 think=1 close=1 seeds=0:100 parallel=16"},
+  {"name": "see-read-straight-nothink", "img": 1024, "args": "mode=read square=1 think=0 close=1 seeds=0:100 parallel=16"},
+  {"name": "see-step-straight", "img": 1024, "args": "mode=step square=1 think=1 seeds=0:100 parallel=16"},
+  {"name": "see-step-straight-nothink", "img": 1024, "args": "mode=step square=1 think=0 seeds=0:100 parallel=16"},
+  {"name": "see-check-straight", "img": 1024, "args": "mode=check square=1 think=1 seeds=0:200 parallel=16"},
+  {"name": "see-check-straight-nothink", "img": 1024, "args": "mode=check square=1 think=0 seeds=0:200 parallel=16"}
 ]
