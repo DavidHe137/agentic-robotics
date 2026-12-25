@@ -13,6 +13,6 @@ if [ "$tier" = online ]; then
   $x $test --seeds 0,1 --tier full_online $vlm --out "$out/$task.online.json" --replay "$out/$task.online.html" 2>&1 | tee "$out/$task.online.log"
 else
   $x evolve --benchmark libero --task $task --policy none $vlm --rounds 8 --cache "$out/$task.cache.jsonl" \
-    --out "$out/programs/$task.py" 2>&1 | tee "$out/$task.evolve.log"
-  $x $test --seeds 0-19 --program "$out/programs/$task.py" --out "$out/$task.test.json" 2>&1 | tee "$out/$task.test.log"
+    --out "$out/programs-$task/$task.py" 2>&1 | tee "$out/$task.evolve.log"
+  $x $test --seeds 0-19 --program "$out/programs-$task/$task.py" --out "$out/$task.test.json" 2>&1 | tee "$out/$task.test.log"
 fi
