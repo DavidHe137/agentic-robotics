@@ -1,0 +1,112 @@
+{
+  "id": "20261226-005746-this-lego-model-depicts-2e3bd870",
+  "created": "2026-12-26T00:57:46Z",
+  "status": "valid",
+  "validated_source_sha256": "2e5ca2c1504095c826ad7ea3b82eb117b150f9e214675876bfc4bd715cdb6a69",
+  "exported_source_sha256": "2e5ca2c1504095c826ad7ea3b82eb117b150f9e214675876bfc4bd715cdb6a69",
+  "finalized": true,
+  "stop_reason": "finalized",
+  "over_budget": false,
+  "prompt": "This LEGO model depicts a dilapidated, single-room shelter or bunker with crumbling brown and tan walls, containing a simple bed, a rifle, a sack, and a small cache of money.",
+  "prompt_image": null,
+  "generation": {
+    "model": "openai/inkling",
+    "effort": "high",
+    "external": false,
+    "config": {
+      "model": "openai/inkling",
+      "effort": "high",
+      "max_validations": 50,
+      "max_turns": 200,
+      "max_cost": 5.0,
+      "build_timeout": 30.0,
+      "render_timeout": 60.0,
+      "request_timeout": 1800.0,
+      "subagents_enabled": false,
+      "is_subagent": false,
+      "subagent_tiers": {
+        "openai": {
+          "smart": "openai/gpt-6-astra",
+          "balanced": "openai/gpt-6-sol",
+          "fast": "openai/gpt-6-luna"
+        },
+        "anthropic": {
+          "smart": "anthropic/claude-opus-4-8",
+          "balanced": "anthropic/claude-sonnet-5",
+          "fast": "anthropic/claude-haiku-4-5"
+        },
+        "google": {
+          "smart": "gemini/gemini-pro-latest",
+          "balanced": "gemini/gemini-flash-latest",
+          "fast": "gemini/gemini-flash-lite-latest"
+        }
+      },
+      "max_parallel_subagents": 4,
+      "subagent_max_turns": 100,
+      "subagent_max_cost": 1.0,
+      "max_critique_rounds": 0,
+      "critique_mode": "continue",
+      "critique_model": null,
+      "critique_effort": null,
+      "max_viewpoint_iterations": 6,
+      "viewpoint_model": null,
+      "viewpoint_effort": null
+    }
+  },
+  "turns": 84,
+  "validations": 4,
+  "validation_failures": {
+    "build_errors": {
+      "ValueError": 1
+    },
+    "failing_checks": {
+      "no_collisions": 2,
+      "connected": 1,
+      "wall bricks": 2,
+      "rubble slope present": 1,
+      "room footprint": 1
+    }
+  },
+  "critique_rounds": 0,
+  "tool_calls": {
+    "explore": 67,
+    "write_build": 2,
+    "read_build": 3,
+    "edit_build": 1,
+    "validate": 4,
+    "multi_edit_build": 3,
+    "render": 4,
+    "finalize": 1
+  },
+  "timing": {
+    "total": 1427.866,
+    "llm": 1244.418,
+    "tools": {
+      "explore": 151.309,
+      "write_build": 0.003,
+      "read_build": 0.0,
+      "edit_build": 0.001,
+      "validate": 9.007,
+      "multi_edit_build": 0.004,
+      "render": 18.601,
+      "finalize": 4.086
+    },
+    "other": 0.437
+  },
+  "usage": {
+    "prompt_tokens": 3079878,
+    "completion_tokens": 191565,
+    "total_tokens": 3271443,
+    "cost_usd": 0.0,
+    "known_cost_usd": 0.0,
+    "prompt_tokens_details": {
+      "cached_tokens": 2890112
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": null,
+      "accepted_prediction_tokens": null,
+      "rejected_prediction_tokens": null
+    }
+  },
+  "forked_from": null
+}

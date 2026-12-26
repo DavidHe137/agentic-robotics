@@ -1,0 +1,65 @@
+{
+  "ok": false,
+  "source_sha256": "cf28b667478b91bc308ab2c296c5b9d3b77bb336178277917e25ed7da0e48a28",
+  "build_error": null,
+  "error_type": null,
+  "checks": [
+    {
+      "name": "no_floating",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "no_collisions",
+      "passed": false,
+      "detail": "9 collisions: Brick  1 x  1 @ Position(0.5, 9.5, 0.333)  overlaps  Brick  1 x  1 @ Position(0.5, 9.5, 0.333); Brick  1 x  1 @ Position(0.5, 9.5, 1.333)  overlaps  Brick  1 x  1 @ Position(0.5, 9.5, 1.333); Brick  1 x  1 @ Position(11.5, 9.5, 0.333)  overlaps  Brick  1 x  1 @ Position(11.5, 9.5, 0.333); Brick  1 x  1 @ Position(11.5, 9.5, 1.333)  overlaps  Brick  1 x  1 @ Position(11.5, 9.5, 1.333); Brick  1 x  1 @ Position(0.5, 0.5, 0.333)  overlaps  Brick  1 x  1 @ Position(0.5, 0.5, 0.333); Brick  1 x  1 @ Position(0.5, 0.5, 1.333)  overlaps  Brick  1 x  1 @ Position(0.5, 0.5, 1.333); Brick  1 x  1 @ Position(11.5, 0.5, 0.333)  overlaps  Brick  1 x  1 @ Position(11.5, 0.5, 0.333); Brick  1 x  1 @ Position(11.5, 0.5, 1.333)  overlaps  Brick  1 x  1 @ Position(11.5, 0.5, 1.333); Brick  1 x  1 @ Position(11.5, 0.5, 2.333)  overlaps  Brick  1 x  1 @ Position(11.5, 0.5, 2.333)"
+    },
+    {
+      "name": "connected",
+      "passed": false,
+      "detail": "Expected 1 connected component(s), found 2"
+    },
+    {
+      "name": "rifle assembled",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "sack present",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "money tiles on cache",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "technic stand present",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "bed mattress",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "wall bricks",
+      "passed": false,
+      "detail": "collapsed wall count"
+    },
+    {
+      "name": "rubble slope present",
+      "passed": false,
+      "detail": null
+    }
+  ],
+  "dimensions": {
+    "width": 12.0,
+    "depth": 10.0,
+    "height": 4.5
+  },
+  "brick_count": 121,
+  "stdout": ""
+}

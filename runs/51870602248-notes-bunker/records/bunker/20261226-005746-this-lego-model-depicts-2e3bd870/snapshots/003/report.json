@@ -1,0 +1,10 @@
+{
+  "ok": false,
+  "source_sha256": "464c4a153351756e77b1c8650d98e4217a8d765278de6d15ef500c95a84d2511",
+  "build_error": "Traceback (most recent call last):\n  File \"/home/runner/bw/packages/brickwright/src/brickwright/tools/validation.py\", line 151, in build_and_validate\n    build = create()\n  File \"/home/runner/out/records/bunker/20261226-005746-this-lego-model-depicts-2e3bd870/build.py\", line 80, in create_build\n    build.add(bl.Element(\"92590\", SACK_C), bl.Position(5.5, 3, 0.333))\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/bw/packages/bricklayer/src/bricklayer/modeling/build.py\", line 177, in add\n    return self._add_grid(\n           ~~~~~~~~~~~~~~^\n        content,\n        ^^^^^^^^\n    ...<6 lines>...\n        index=index,\n        ^^^^^^^^^^^^\n    )\n    ^\n  File \"/home/runner/bw/packages/bricklayer/src/bricklayer/modeling/build.py\", line 636, in _add_grid\n    grid_placement(\n    ~~~~~~~~~~~~~~^\n        content,\n        ^^^^^^^^\n    ...<5 lines>...\n        stacked=stacked,\n        ^^^^^^^^^^^^^^^^\n    ),\n    ^\n  File \"/home/runner/bw/packages/bricklayer/src/bricklayer/modeling/placement.py\", line 162, in grid_placement\n    offset = require_grid_position(offset)\n  File \"/home/runner/bw/packages/bricklayer/src/bricklayer/geometry/spatial.py\", line 140, in require_grid_position\n    raise ValueError(f\"placement must be on the integer grid, got {position}\")\nValueError: placement must be on the integer grid, got Position(5.5, 3, 0.333)\n",
+  "error_type": "ValueError",
+  "checks": [],
+  "dimensions": null,
+  "brick_count": null,
+  "stdout": ""
+}

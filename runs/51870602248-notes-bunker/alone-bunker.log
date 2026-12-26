@@ -1,0 +1,135 @@
+bunker 1 434 {"command": "ls -la; ls ldraw | head"}
+bunker 2 683 {"command": "ls ldraw/parts | head -30; echo ---; ls ldraw/parts | wc -l; echo ---; ls ldraw/models | head"}
+bunker 3 1324 {"command": "cd ldraw && grep -ril \"rifle\\|uzi\\|machinegun\\|pistol\\|shotgun\\|kat\\b\" parts | head -20"}
+bunker 4 1697 {"command": "cd ldraw && grep -i \"rifle\\|uzi\\|machinegun\\|pistol\\|shotgun\\|schur\" parts/13608.dat parts/13952.dat
+bunker 5 2465 {"command": "cd ldraw && cat parts/30141.dat"}
+bunker 6 6959 {"command": "cd ldraw && grep -ril \"sack\\|bag\\|money\\|cash\\|dollar\" parts models | head -30"}
+bunker 7 7333 {"command": "cd ldraw && for f in parts/004490d.dat parts/10169.dat parts/11245.dat parts/165335a.dat parts/19193.dat pa
+bunker 8 8071 {"command": "cd ldraw && grep -ril \"money\\|dollar\\|banknote\\|currency\" parts | head -30"}
+bunker 9 8510 {"command": "cd ldraw && for f in parts/10169p01.dat parts/164555g.dat parts/3010p0i.dat parts/3039p13.dat parts/3069bpw
+bunker 10 9367 {"command": "cd ldraw && head -60 parts/10169.dat && echo \"==== p01\" && head -60 parts/10169p01.dat"}
+bunker 11 13907 {"command": "cd ldraw && cat LDConfig.ldr | head -50; echo ===; grep -i \"color\" LDCfgalt.ldr | head"}
+bunker 12 14926 {"command": "cd ldraw && grep \"!COLOUR\" LDConfig.ldr | awk '{print $3, $4, $5, $6, $7, $8, $9}' | head -80"}
+bunker 13 16714 {"command": "cd ldraw && grep -ril \"Baseplate 16\\|Baseplate 24\\|Baseplate 32\" parts | head"}
+bunker 14 16914 {"command": "cd ldraw && for f in parts/0901.dat parts/0902.dat parts/0903.dat parts/0904.dat parts/10.dat; do echo \"==
+bunker 15 17311 {"command": "cd ldraw && for f in parts/10a.dat parts/10b.dat parts/10p01.dat parts/184.dat; do echo \"=== $f\"; head -2
+bunker 16 17591 {"command": "cd ldraw && grep -i \"Baseplate\" parts/*.dat | grep -v p0 | head -40"}
+bunker 17 19094 {"command": "cd ldraw && grep -ril \"rifle\\|machine gun\\|musket\\|shotgun\\|AK-\\|M1\\|M16\\|darwi\\|thop\" models | h
+bunker 18 19327 {"command": "cd ldraw && grep -i \"rifle\" parts/*.dat | grep -v \"p0\" | head -30"}
+bunker 19 21138 {"command": "cd ldraw && head -40 parts/10b.dat; grep -i \"16 x 24\\|Baseplate 16\" parts/3334.dat | head"}
+bunker 20 22437 {"command": "cd ldraw && cat parts/3334.dat | head -60"}
+bunker 21 24084 {"command": "cd ldraw && head -30 parts/3001.dat 2>/dev/null || ls parts | grep -E \"^300[0-9]\" | head -20"}
+bunker 22 24705 {"command": "cd ldraw && cat parts/s/stug-8x8.dat 2>/dev/null | head -30; ls parts/s | grep -i \"stug\" | head"}
+bunker 23 24777 {"command": "cd ldraw && find . -name \"stug-8x8.dat\" | head; find . -name \"*8x8*\" | head"}
+bunker 24 24863 {"command": "cd ldraw && cat p/stug-8x8.dat"}
+bunker 25 25377 {"command": "cd ldraw && cat p/stug-4x4.dat; echo ===; cat p/stug-4x4.dat | head -3"}
+bunker 26 25989 {"command": "cd ldraw && cat p/stug-2x2.dat"}
+bunker 27 27639 {"command": "cd ldraw && head -20 parts/3857.dat; echo =====; cat parts/309.dat | head -20"}
+bunker 28 28926 {"command": "cd ldraw && head -30 parts/3022.dat"}
+bunker 29 30042 {"command": "cd ldraw && grep -rl \"3334\" models | head -5"}
+bunker 30 30111 {"command": "cd ldraw && grep -n \"3334\" models/Note1501CA.txt | head -20"}
+bunker 31 30267 {"command": "cd ldraw && grep -rn \"10b.dat\\|3857.dat\\|3334.dat\\|3497.dat\" models *.ldr 2>/dev/null | head; ls *.ldr
+bunker 32 31966 {"command": "cd ldraw && cat parts/s/3001s01.dat | head -20"}
+bunker 33 32346 {"command": "cd ldraw && grep -h \"^1 \" parts/3010.dat | head -20"}
+bunker 34 32495 {"command": "cd ldraw && grep -rl \"0 1 0 -1\\|0 -1 0 1\\|1 0 0 -1\\|-1 0 0 1\" parts | head; echo ---; grep -h \"1 16\"
+bunker 35 32670 {"command": "cd ldraw && cat parts/003432f.dat | sed -n '20,40p'"}
+bunker 36 32767 {"command": "cd ldraw && cat parts/003497f.dat | sed -n '20,50p'"}
+bunker 37 32978 {"command": "cd ldraw && grep -l \"s\\\\\\\\\" parts/*.dat | head; echo ---; grep -h \"1 16\" parts/3014.dat | head"}
+bunker 38 33155 {"command": "cd ldraw && grep -i \"^0 Slope 45  2 x 2\" parts/*.dat | head"}
+bunker 39 33210 {"command": "cd ldraw && grep -i \"slope 45\" parts/*.dat | head"}
+bunker 40 33331 {"command": "cd ldraw && grep -i \"Slope\" parts/*.dat | grep -v \" Chamfer\" | head -20"}
+bunker 41 34076 {"command": "cd ldraw && grep -i \"Slope Brick 45\" parts/*.dat | head -20"}
+bunker 42 34858 {"command": "cd ldraw && grep -i \"Slope Brick 45  1 x 2\\|Slope Brick 45  2 x 2 \\|Slope Brick 45  2 x 4\" parts/*.dat 
+bunker 43 34943 {"command": "cd ldraw && grep -i \"Slope Brick 45\" parts/*.dat | grep -v \"Double\\|Inverted\\|Cutout\\|Triple\\|With\\
+bunker 44 35693 {"command": "cd ldraw && cat parts/3037.dat"}
+bunker 45 36396 {"command": "cd ldraw && grep -i \"^0 Brick  *1 x 4\\|^0 Brick 1 x 4\" parts/*.dat | grep -v p | head"}
+bunker 46 36482 {"command": "cd ldraw && grep -i \"^0 Brick\" parts/*.dat | awk '{print $2,$3,$4,$5}' | sort | uniq -c | sort -rn | head
+bunker 47 37106 {"command": "cd ldraw && grep -i \"^0 Brick 1 x 4$\\|^0 Brick  1 x 4$\" parts/*.dat; grep -i \"^0 Brick 2 x 2$\\|^0 Bric
+bunker 48 37193 {"command": "cd ldraw && grep -i \"^0 Brick 1 x 4\" parts/*.dat | head; echo ---; grep -i \"^0 Brick 2 x 2\" parts/*.dat
+bunker 49 37506 {"command": "cd ldraw && grep -i \"Brick 1 x 4\" parts/*.dat | awk '{print $NF}' | sort | uniq -c | sort -rn | head -10;
+bunker 50 37683 {"command": "cd ldraw && grep -i \"brick 1 x 4\" parts/*.dat | head -20"}
+bunker 51 38187 {"command": "cd ldraw && grep -i \"^0 Brick\" parts/3001.dat parts/3021.dat parts/3002.dat parts/3003.dat parts/3004.dat
+bunker 52 38542 {"command": "cd ldraw && grep -i \"^0 Plate\" parts/*.dat | head -30"}
+bunker 53 39493 {"command": "cd ldraw && grep -iE \"^0 Plate  (2 x 2|2 x 4|1 x 1|1 x 2|2 x 6|4 x 4|1 x 6|2 x 1|4 x 2)\" parts/*.dat | he
+bunker 54 39754 {"command": "cd ldraw && grep -iE \"^0 Plate 2 x 2$|^0 Plate 2 x 4$|^0 Plate 1 x 1$|^0 Plate 1 x 2$|^0 Plate 2 x 1$|^0 P
+bunker 55 39882 {"command": "cd ldraw && grep -i \"^0 Plate\" parts/*.dat | grep -vE \"(with|Round|Cut|Corner|Texture|Hole|Tube|No|Polys
+bunker 56 40714 {"command": "cd ldraw && grep -i \"^0 Tile\" parts/*.dat | grep -vE \"(with|Sticker|Pattern|Symmetric|Double|Panel|Curve
+bunker 57 42276 {"command": "cd ldraw && ls models/*.ldr models/*.mpd 2>/dev/null | head; find . -name \"*.mpd\" | head"}
+bunker 58 42337 {"command": "cd ldraw && cat models/car.ldr | head -50"}
+bunker 59 44571 {"command": "cd ldraw && sed -n '15,40p' models/car.ldr"}
+bunker 60 45281 {"command": "cd ldraw && python3 -c \"\nline = '1 4 0 -8 -60 0 0 1 0 1 0 -1 0 0 3020.dat'\ntoks = line.split()\nprint(le
+bunker 61 45529 {"command": "cd ldraw && sed -n '1,12p' models/car.ldr && python3 -c \"\nline = '1 0 0 0 -90 1 0 0 0 1 0 0 0 1 4315.dat'
+bunker 62 46542 {"command": "cd ldraw && head -25 parts/3010.dat && python3 -c \"\nfor l in open('parts/3010.dat'):\n    if l.strip().st
+bunker 63 49763 {"command": "cd ldraw && cat p/stud.dat | head -40"}
+bunker 64 3297 {"command": "cd /home/runner 2>/dev/null; pwd; ls -la; ls ldraw 2>/dev/null | head"}
+bunker 65 4103 {"command": "cd /home/runner && find . -maxdepth 3 -name 'ldraw*' -o -maxdepth 3 -name 'model.ldr' 2>/dev/null | head; e
+bunker 66 4253 {"command": "cd /home/runner/ld/ldraw && ls && cat LDConfig.ldr 2>/dev/null | grep -E '^(CODE|!\\s*COLOR)' | head -50"}
+bunker 67 4400 {"command": "cd /home/runner/ld/ldraw && head -100 LDConfig.ldr && grep -n 'CODE     16' LDConfig.ldr | head"}
+bunker 68 6637 {"command": "cd /home/runner/ld/ldraw && grep -n 'CODE *16' LDConfig.ldr | head -20"}
+bunker 69 7016 {"command": "cd /home/runner/ld/ldraw && ls parts/30141.dat parts/10169p01.dat parts/10169.dat parts/3010p0i.dat parts/3
+bunker 70 7190 {"command": "cd /home/runner/ld/ldraw && cat parts/30141.dat"}
+bunker 71 12187 {"command": "cd /home/runner/ld/ldraw && cat parts/3334.dat && echo ===== && cat parts/stug-8x8.dat 2>/dev/null; cat p/s
+bunker 72 13993 {"command": "cd /home/runner/ld/ldraw && cat p/stug-4x4.dat && echo ===== && cat p/stug-2x2.dat && echo ===== && cat p/s
+bunker 73 15443 {"command": "cd /home/runner/ld/ldraw && cat parts/3003.dat && echo ===== && cat p/4-4cyli.dat && echo ===== && cat p/4-
+bunker 74 20345 {"command": "cd /home/runner/ld/ldraw && grep -h '^3 ' parts/10169p01.dat | head -5; echo ====; grep -rh '^3 ' parts/ p/
+bunker 75 22173 {"command": "cd /home/runner/ld/ldraw && ls parts/s/ 2>/dev/null | head; echo ===; find . -name '3003s01*' | head; echo 
+bunker 76 24895 {"command": "cd /home/runner 2>/dev/null; mkdir -p work_model && cat > work_model/bbox.py << 'EOF'\nimport os, sys, re, 
+bunker 77 27436 {"command": "cd /home/runner/ld/ldraw && cat p/rect1.dat; echo =====; cat parts/s/3003s01.dat"}
+bunker 78 28181 {"command": "cd /home/runner/ld/ldraw && cat parts/s/3003s02.dat; echo =====; cat parts/s/3001s01.dat 2>/dev/null | head
+bunker 79 30875 {"command": "cd /home/runner/ld/ldraw && cat p/stud4.dat; echo ====; head -30 p/box5.dat; echo ====; head -30 p/box3u2p.
+bunker 80 35908 {"command": "cd /home/runner 2>/dev/null; python3 work_model/bbox.py 4-4edge.dat 4-4cyli.dat 4-4disc.dat stud4.dat box5.
+bunker 81 37134 {"command": "cd /home/runner && python3 -c \"\nfrom work_model.bbox import bbox\nprint(bbox('/home/runner/ld/ldraw/p/4-4
+bunker 82 38819 {"command": "cd /home/runner && P=/home/runner/ld/ldraw/p; python3 work_model/bbox.py $P/4-4cyli.dat $P/4-4edge.dat $P/4
+bunker 83 47813 {"command": "cd /home/runner && python3 work_model/bbox.py /home/runner/ld/ldraw/p/1-4cylo.dat /home/runner/ld/ldraw/p/4
+bunker 84 49308 {"command": "cd /home/runner && python3 -c \"\nfrom work_model.bbox import bbox\nprint(bbox('/home/runner/ld/ldraw/p/stu
+bunker 85 3041 {"command": "cat /home/runner/ld/ldraw/models/pyramid.ldr 2>/dev/null | head -50"}
+bunker 86 4859 {"command": "cd /home/runner/ld/ldraw && head -30 parts/3003.dat && echo ===== && cat parts/stud.dat 2>/dev/null | head 
+bunker 87 6002 {"command": "cd /home/runner/ld/ldraw && cat parts/s/stud.dat | grep -v '^0' | head -20 && echo ===== && cat parts/s/300
+bunker 88 6257 {"command": "cd /home/runner/ld/ldraw && cat parts/s/3003s02.dat | grep -v '^0' && echo ===== && find . -name 'stud.dat'
+bunker 89 6647 {"command": "cd /home/runner/ld/ldraw && grep -v '^0' parts/s/stug-2x2.dat | head -30 && echo ==== && grep -v '^0' p/stu
+bunker 90 7059 {"command": "cd /home/runner/ld/ldraw && find . -name 'stug-2x2.dat' | head && find . -name '3003s02.dat' | head"}
+bunker 91 7177 {"command": "cd /home/runner/ld/ldraw && grep -v '^0' p/stug-2x2.dat | head -40 && echo ===== && grep -v '^0' p/s/4-4cyl
+bunker 92 7407 {"command": "cd /home/runner/ld/ldraw && grep -v '^0' p/stud.dat | head -40 && echo ===== && find . -name '4-4cyli.dat' 
+bunker 93 7674 {"command": "cd /home/runner/ld/ldraw && grep -v '^0' p/4-4cyli.dat p/4-4edge.dat p/4-4disc.dat | head -60"}
+bunker 94 11683 {"command": "cd /home/runner/ld/ldraw && cat -A p/stud.dat | grep -v '^\\$' | head -20 && echo ===== && grep -v '^0' p/4
+bunker 95 16763 {"command": "cd /home/runner/ld/ldraw && grep -v '^0' parts/3334.dat"}
+bunker 96 24274 {"command": "cd /home/runner/ld/ldraw && grep -v '^0' models/car.ldr | head -60"}
+bunker 97 26254 {"command": "cd /home/runner/ld/ldraw && grep -c baseplate models/car.ldr; grep -v '^0' models/car.ldr | grep -i -E '333
+bunker 98 27333 {"command": "cd /home/runner && which blender povray l3drender xvfb-run convert 2>/dev/null; ls work_model/ ; cat work_m
+bunker 99 28485 {"command": "cd /home/runner && for x in blender povray l3drender l3dview xvfb-run ninja make python3 pip3; do which $x;
+bunker 100 30917 {"command": "cd /home/runner/ld/ldraw && grep -rl '3334' --include='*.ldr' . | head; echo ===; grep -rl '3334\\|33338\\|
+bunker 101 44834 {"command": "cd /home/runner/ld/ldraw && grep -v '^0' parts/10169.dat | head -40 && echo ========= && grep -v '^0' parts
+bunker 102 48286 {"command": "cd /home/runner && python3 work_model/bbox.py /home/runner/ld/ldraw/parts/10169.dat /home/runner/ld/ldraw/p
+bunker 103 7870 {"command": "cd /home/runner && ls -la && ls ld/ldraw 2>/dev/null | head && ls work_model 2>/dev/null"}
+bunker 104 8709 {"command": "cd /home/runner && ls ld/ldraw | head -30 && ls ld/ldraw/parts | wc -l && cat work_model/bbox.py"}
+bunker 105 10765 {"command": "cd /home/runner && for f in 3334.dat 3003.dat 3010.dat 3004.dat 3020.dat 3034.dat 3022.dat 3023b.dat 3024.d
+bunker 106 11050 {"command": "cd /home/runner && cat ld/ldraw/parts/10169.dat ld/ldraw/parts/3010p0i.dat ld/ldraw/parts/3069bpw2.dat | he
+bunker 107 12941 {"command": "cd /home/runner && python3 /home/runner/work_model/bbox.py /home/runner/ld/ldraw/parts/10169.dat /home/runn
+bunker 108 13593 {"command": "cd /home/runner && python3 /home/runner/work_model/bbox.py /home/runner/ld/ldraw/parts/3334.dat /home/runne
+bunker 109 14586 {"command": "cd /home/runner && grep -E \"^1 \" ld/ldraw/models/car.ldr | head -5 && echo ---- && grep -E \"^1 \" ld/ldr
+bunker 110 15054 {"command": "cd /home/runner && grep -E \"^1 \" ld/ldraw/models/car.ldr | grep -v \"1 0 0 0 0 1 0 0 0 1 0 0 0 1\" | head
+bunker 111 19905 {"command": "cd /home/runner && head -50 ld/ldraw/parts/3020.dat && grep -c . ld/ldraw/parts/3020.dat"}
+bunker 112 20938 {"command": "cd /home/runner && cat ld/ldraw/p/stud.dat ld/ldraw/p/stud4.dat | head -40"}
+bunker 113 22212 {"command": "cd /home/runner && cat ld/ldraw/models/pyramid.ldr && grep -E \"^1 \" ld/ldraw/models/car.ldr | head -30"}
+bunker 114 39792 {"command": "cd /home/runner && head -80 ld/ldraw/parts/3010p0i.dat && grep -E \"^1 |^[34] \" ld/ldraw/parts/3010p0i.dat
+bunker 115 40565 {"command": "cd /home/runner && head -60 ld/ldraw/parts/3069bpw2.dat"}
+bunker 116 49083 {"command": "mkdir -p /home/runner/work_model && cat > /home/runner/work_model/gen_model.py << 'EOF'\n#!/usr/bin/env pyt
+bunker 117 4401 {"command": "ls -la /home/runner/ /home/runner/work_model/ 2>&1 | head -50; echo ---; cat /home/runner/model.ldr 2>&1 | 
+bunker 118 6939 {"command": "cat /home/runner/work_model/gen_model.py; echo =====; cat /home/runner/work_model/bbox.py"}
+bunker 119 10590 {"command": "cd /home/runner && grep -c '^1 ' model.ldr; echo ---; grep '^[^0]' model.ldr | awk '{print NF}' | sort | un
+bunker 120 10712 {"command": "cd /home/runner && python3 /home/runner/work_model/bbox.py /home/runner/model.ldr 2>&1"}
+bunker 121 20575 {"command": "cat > /home/runner/work_model/check_overlap.py << 'EOF'\n#!/usr/bin/env python3\nimport math, os, sys, re\n
+bunker 122 32561 {"command": "cd /home/runner/ld/ldraw && cat parts/30141.dat && echo ===== && head -30 parts/10169.dat && echo ===== && 
+bunker 123 38778 {"command": "cd /home/runner && python3 - << 'EOF'\nimport re\nsrc = open('work_model/gen_model.py').read()\nold = \"\"\
+bunker 124 44709 {"command": "cd /home/runner && python3 /home/runner/work_model/bbox.py model.ldr && echo --- && which l3drender blender
+bunker 125 45077 {"command": "cd /home/runner && python3 /home/runner/work_model/bbox.py /home/runner/model.ldr"}
+bunker 126 48408 {"command": "cat > /home/runner/work_model/check_connect.py << 'EOF'\n#!/usr/bin/env python3\n\"\"\"Connectivity check: 
+bunker 127 3204 {"command": "ls -la /home/runner/ && ls -la /home/runner/work_model/ 2>/dev/null"}
+bunker 128 4187 {"command": "cat /home/runner/model.ldr"}
+bunker 129 5857 {"command": "cd /home/runner && python3 /home/runner/work_model/bbox.py /home/runner/model.ldr && echo ===== && python3 
+bunker 130 6619 {"command": "cd /home/runner && python3 /home/runner/work_model/check_connect.py 2>&1 | tail -15"}
+bunker 131 7225 {"command": "cd /home/runner && echo \"type-1 count:\" && grep -c '^1 ' model.ldr && echo \"tokens per type-1 line (shou
+bunker 132 7531 {"command": "cd /home/runner/ld/ldraw && for f in 10169.dat 3004.dat 3010.dat 3010p0i.dat 30141.dat 3020.dat 3023b.dat 3
+bunker 133 7921 {"command": "which l3drender povray raytrace blender 2>/dev/null; ls /home/runner/out /home/runner/work 2>/dev/null"}
+bunker 134 8737 {"command": "cd /home/runner/ld/ldraw && ls parts/ | grep -iE 'money|cash|dollar|gold|coin|bill' ; echo ---; head -20 pa
+bunker 135 9764 {"command": "cd /home/runner/ld/ldraw && head -30 parts/s/4346p06s01.dat && echo ------- && head -30 parts/s/3010s01.dat

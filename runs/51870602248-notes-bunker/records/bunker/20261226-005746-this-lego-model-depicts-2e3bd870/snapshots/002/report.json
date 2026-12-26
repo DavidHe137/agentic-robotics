@@ -1,0 +1,85 @@
+{
+  "ok": false,
+  "source_sha256": "41cfa59a40321474604a466e0979b756f26222f105c4aad2238027fdc87b094a",
+  "build_error": null,
+  "error_type": null,
+  "checks": [
+    {
+      "name": "no_floating",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "no_collisions",
+      "passed": false,
+      "detail": "2 collisions: Brick  1 x  1 @ Position(1.5, 5.5, 0.333)  overlaps  Tile  2 x  2 with Groove @ Position(2, 5, 1); Brick  1 x  1 @ Position(2.5, 5.5, 0.333)  overlaps  Tile  2 x  2 with Groove @ Position(2, 5, 1)"
+    },
+    {
+      "name": "connected",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rifle assembled",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "sack present",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "money tiles on cache",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "technic stand present",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "bed frame present",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "bed mattress present",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "pillow and blanket",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "wall bricks",
+      "passed": false,
+      "detail": "71 1x1 bricks (72 wall + 2 rubble)"
+    },
+    {
+      "name": "rubble slope present",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "single floor slab",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "room footprint",
+      "passed": false,
+      "detail": "(Position(0, 0, 0), Position(12, 7.368, 4.5))"
+    }
+  ],
+  "dimensions": {
+    "width": 12.0,
+    "depth": 7.368,
+    "height": 4.5
+  },
+  "brick_count": 83,
+  "stdout": ""
+}

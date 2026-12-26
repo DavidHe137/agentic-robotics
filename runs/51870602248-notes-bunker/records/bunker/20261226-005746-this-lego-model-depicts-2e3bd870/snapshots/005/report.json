@@ -1,0 +1,85 @@
+{
+  "ok": true,
+  "source_sha256": "2e5ca2c1504095c826ad7ea3b82eb117b150f9e214675876bfc4bd715cdb6a69",
+  "build_error": null,
+  "error_type": null,
+  "checks": [
+    {
+      "name": "no_floating",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "no_collisions",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "connected",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rifle assembled",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "sack present",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "money tiles on cache",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "technic stand present",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "bed frame present",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "bed mattress present",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "pillow and blanket",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "wall bricks",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rubble slope present",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "single floor slab",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "room footprint",
+      "passed": true,
+      "detail": null
+    }
+  ],
+  "dimensions": {
+    "width": 12.0,
+    "depth": 7.368,
+    "height": 4.5
+  },
+  "brick_count": 83,
+  "stdout": ""
+}
