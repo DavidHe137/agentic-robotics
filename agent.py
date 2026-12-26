@@ -1,15 +1,14 @@
+import argparse
 import base64
 import functools
 import io
 import itertools
 import json
 import multiprocessing
-import sys
 import threading
 import time
 from pathlib import Path
 
-import numpy as np
 import tinker
 from rich.progress import BarColumn, Progress, TextColumn, TimeElapsedColumn
 from rich.table import Column
@@ -17,7 +16,8 @@ from tml_renderers import renderers
 from tml_renderers.chat import MessageList, Text, Thinking
 from tml_renderers.tinker import token_spans_to_tinker_model_input
 
-from env import GRIPPER, Lift
+from env import Lift, describe, parse_action
+from replay import replay
 
 MODEL = "thinkingmachines/Inkling-2-Mini:peft:65536:free"
 EFFORT = 0.5
@@ -45,19 +45,6 @@ def user_message(images, text):
         content.append({"type": "image_url", "image_url": {"url": "data:image/jpeg;base64," + base64.b64encode(jpeg.getvalue()).decode()}})
     content.append({"type": "text", "text": text})
     return MessageList.from_openai_chat_dicts([{"role": "user", "content": content}]).messages
-
-
-def describe(env, turn):
-    x, y, z = 100 * env.tool()
-    gripper = {"open": "open", "close": "closed"}[env.gripper]
-    return f"Action {turn}. Tool point: x={x:.1f} y={y:.1f} z={z:.1f} cm. Gripper {gripper}, width {100 * env.gripper_width():.1f} cm."
-
-
-def parse_action(text):
-    action = json.loads(text.strip().rpartition("\n")[2])
-    if action["gripper"] not in GRIPPER:
-        raise ValueError(action["gripper"])
-    return np.array([action["dx"], action["dy"], action["dz"]], dtype=float) / 100, action["gripper"]
 
 
 def transcript(record):
@@ -142,7 +129,13 @@ def show(status, progress):
 
 
 def main():
-    prompt, out, episodes = sys.argv[1], Path(sys.argv[2]), int(sys.argv[3])
+    parser = argparse.ArgumentParser()
+    parser.add_argument("prompt")
+    parser.add_argument("out", type=Path)
+    parser.add_argument("episodes", type=int)
+    parser.add_argument("--replay", action="store_true")
+    args = parser.parse_args()
+    prompt, out, episodes = args.prompt, args.out, args.episodes
     system = Path(__file__).with_name("prompts").joinpath(f"{prompt}.txt").read_text().strip()
     out.mkdir(parents=True)
     results = []
@@ -165,6 +158,9 @@ def main():
         status.put(None)
         display.join()
     print(f"{lifted}/{episodes} lifted, {sum(r['tokens'] for r in results) / episodes:.0f} tokens per episode")
+    if args.replay:
+        for seed in range(episodes):
+            replay(out / f"{seed:03d}")
 
 
 if __name__ == "__main__":

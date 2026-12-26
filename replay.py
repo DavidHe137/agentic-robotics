@@ -7,8 +7,7 @@ from pathlib import Path
 
 from PIL import Image
 
-from agent import describe, parse_action
-from env import Lift
+from env import Lift, describe, parse_action
 
 FRAME_SIZE = 480
 JPEG_QUALITY = 85
@@ -30,8 +29,7 @@ class FilmedLift(Lift):
         self.film.append("data:image/jpeg;base64," + base64.b64encode(jpeg.getvalue()).decode())
 
 
-def main():
-    folder = Path(sys.argv[1])
+def replay(folder):
     record = json.loads((folder / "episode.json").read_text())
     env = FilmedLift(record["seed"])
     for number, turn in enumerate(record["turns"], 1):
@@ -53,4 +51,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    replay(Path(sys.argv[1]))

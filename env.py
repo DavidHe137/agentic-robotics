@@ -1,3 +1,4 @@
+import json
 import logging
 
 import numpy as np
@@ -60,3 +61,16 @@ class Lift:
 
     def close(self):
         self.sim.close()
+
+
+def describe(env, turn):
+    x, y, z = 100 * env.tool()
+    gripper = {"open": "open", "close": "closed"}[env.gripper]
+    return f"Action {turn}. Tool point: x={x:.1f} y={y:.1f} z={z:.1f} cm. Gripper {gripper}, width {100 * env.gripper_width():.1f} cm."
+
+
+def parse_action(text):
+    action = json.loads(text.strip().rpartition("\n")[2])
+    if action["gripper"] not in GRIPPER:
+        raise ValueError(action["gripper"])
+    return np.array([action["dx"], action["dy"], action["dz"]], dtype=float) / 100, action["gripper"]
