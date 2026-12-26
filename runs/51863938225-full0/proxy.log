@@ -1,0 +1,17 @@
+bw-dragon 0 429 {"error":{"message":"Too many in-flight sampling requests, please try again later.","type":"rate_limit_error","param":null,"code":null}}
+bw-seattle_needle 0 429 {"error":{"message":"Too many in-flight sampling requests, please try again later.","type":"rate_limit_error","param":null,"code":null}}
+bw-dragon 0 429 {"error":{"message":"Too many in-flight sampling requests, please try again later.","type":"rate_limit_error","param":null,"code":null}}
+bw-seattle_needle 0 429 {"error":{"message":"Too many in-flight sampling requests, please try again later.","type":"rate_limit_error","param":null,"code":null}}
+bw-seattle_needle 1 429 {"error":{"message":"Too many in-flight sampling requests, please try again later.","type":"rate_limit_error","param":null,"code":null}}
+bw-seattle_needle 0 429 {"error":{"message":"Too many in-flight sampling requests, please try again later.","type":"rate_limit_error","param":null,"code":null}}
+bw-seattle_needle 1 429 {"error":{"message":"Too many in-flight sampling requests, please try again later.","type":"rate_limit_error","param":null,"code":null}}
+bw-seattle_needle 0 429 {"error":{"message":"Too many in-flight sampling requests, please try again later.","type":"rate_limit_error","param":null,"code":null}}
+bw-dragon 0 429 {"error":{"message":"Too many in-flight sampling requests, please try again later.","type":"rate_limit_error","param":null,"code":null}}
+bw-dragon 1 429 {"error":{"message":"Too many in-flight sampling requests, please try again later.","type":"rate_limit_error","param":null,"code":null}}
+bw-seattle_needle 0 429 {"error":{"message":"Too many in-flight sampling requests, please try again later.","type":"rate_limit_error","param":null,"code":null}}
+bw-seattle_needle 1 429 {"error":{"message":"Too many in-flight sampling requests, please try again later.","type":"rate_limit_error","param":null,"code":null}}
+bw-dragon 2 429 {"error":{"message":"Too many in-flight sampling requests, please try again later.","type":"rate_limit_error","param":null,"code":null}}
+bw-seattle_needle 2 429 {"error":{"message":"Too many in-flight sampling requests, please try again later.","type":"rate_limit_error","param":null,"code":null}}
+bw-dragon 3 429 {"error":{"message":"Too many in-flight sampling requests, please try again later.","type":"rate_limit_error","param":null,"code":null}}
+bw-dragon 0 429 {"error":{"message":"Too many in-flight sampling requests, please try again later.","type":"rate_limit_error","param":null,"code":null}}
+bw-dragon 1 429 {"error":{"message":"Too many in-flight sampling requests, please try again later.","type":"rate_limit_error","param":null,"code":null}}

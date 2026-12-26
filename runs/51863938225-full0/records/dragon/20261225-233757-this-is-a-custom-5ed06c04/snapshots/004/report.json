@@ -1,0 +1,55 @@
+{
+  "ok": true,
+  "source_sha256": "320a75a362b303831cbdf6df1d1894cd0ed67819d6805121af06f8bd23576467",
+  "build_error": null,
+  "error_type": null,
+  "checks": [
+    {
+      "name": "no_floating",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "no_collisions",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "connected",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rear translucent flame present",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "amber 1x1 eyes on head",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "orange body present",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "tall stylized creature",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "tail runs past the body rear",
+      "passed": true,
+      "detail": null
+    }
+  ],
+  "dimensions": {
+    "width": 8.0,
+    "depth": 9.7435,
+    "height": 13.375
+  },
+  "brick_count": 45,
+  "stdout": ""
+}

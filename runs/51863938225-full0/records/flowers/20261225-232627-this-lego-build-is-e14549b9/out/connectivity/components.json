@@ -1,0 +1,62 @@
+{
+  "component_count": 8,
+  "alpha": 0.47058823529411764,
+  "components": [
+    {
+      "index": 0,
+      "color": "#3493EB",
+      "part_indices": [
+        0
+      ]
+    },
+    {
+      "index": 1,
+      "color": "#C8EB34",
+      "part_indices": [
+        1
+      ]
+    },
+    {
+      "index": 2,
+      "color": "#D834EB",
+      "part_indices": [
+        2
+      ]
+    },
+    {
+      "index": 3,
+      "color": "#34EBA2",
+      "part_indices": [
+        3
+      ]
+    },
+    {
+      "index": 4,
+      "color": "#EB6D34",
+      "part_indices": [
+        4
+      ]
+    },
+    {
+      "index": 5,
+      "color": "#3734EB",
+      "part_indices": [
+        5
+      ]
+    },
+    {
+      "index": 6,
+      "color": "#65EB34",
+      "part_indices": [
+        6
+      ]
+    },
+    {
+      "index": 7,
+      "color": "#EB349B",
+      "part_indices": [
+        7
+      ]
+    }
+  ]
+}

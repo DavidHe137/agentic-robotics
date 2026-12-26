@@ -1,0 +1,106 @@
+{
+  "id": "20261225-232627-seattle-s-space-needle-3c42be30",
+  "created": "2026-12-25T23:26:27Z",
+  "status": "invalid",
+  "validated_source_sha256": "d8f907a5125eb50f71fbbd3f58fd685ca9d6ad1a24d4469736024fa720c2e4db",
+  "exported_source_sha256": null,
+  "finalized": false,
+  "stop_reason": "max_turns",
+  "over_budget": false,
+  "prompt": "Seattle’s Space Needle, with tapered legs, a saucer observation deck, and its slender spire.",
+  "prompt_image": null,
+  "generation": {
+    "model": "openai/inkling",
+    "effort": "high",
+    "external": false,
+    "config": {
+      "model": "openai/inkling",
+      "effort": "high",
+      "max_validations": 50,
+      "max_turns": 200,
+      "max_cost": 5.0,
+      "build_timeout": 30.0,
+      "render_timeout": 60.0,
+      "request_timeout": 1800.0,
+      "subagents_enabled": false,
+      "is_subagent": false,
+      "subagent_tiers": {
+        "openai": {
+          "smart": "openai/gpt-6-astra",
+          "balanced": "openai/gpt-6-sol",
+          "fast": "openai/gpt-6-luna"
+        },
+        "anthropic": {
+          "smart": "anthropic/claude-opus-4-8",
+          "balanced": "anthropic/claude-sonnet-5",
+          "fast": "anthropic/claude-haiku-4-5"
+        },
+        "google": {
+          "smart": "gemini/gemini-pro-latest",
+          "balanced": "gemini/gemini-flash-latest",
+          "fast": "gemini/gemini-flash-lite-latest"
+        }
+      },
+      "max_parallel_subagents": 4,
+      "subagent_max_turns": 100,
+      "subagent_max_cost": 1.0,
+      "max_critique_rounds": 0,
+      "critique_mode": "continue",
+      "critique_model": null,
+      "critique_effort": null,
+      "max_viewpoint_iterations": 6,
+      "viewpoint_model": null,
+      "viewpoint_effort": null
+    }
+  },
+  "turns": 200,
+  "validations": 2,
+  "validation_failures": {
+    "build_errors": {
+      "ValueError": 1
+    },
+    "failing_checks": {
+      "no_floating": 1,
+      "no_collisions": 1,
+      "connected": 1,
+      "over 80 parts": 1,
+      "tall and slender": 1
+    }
+  },
+  "critique_rounds": 0,
+  "tool_calls": {
+    "explore": 197,
+    "write_build": 1,
+    "validate": 2,
+    "edit_build": 1,
+    "render": 1
+  },
+  "timing": {
+    "total": 3111.219,
+    "llm": 2668.461,
+    "tools": {
+      "explore": 433.383,
+      "write_build": 0.063,
+      "validate": 4.261,
+      "edit_build": 0.002,
+      "render": 4.28
+    },
+    "other": 0.769
+  },
+  "usage": {
+    "prompt_tokens": 6799490,
+    "completion_tokens": 422829,
+    "total_tokens": 7222319,
+    "cost_usd": 0.0,
+    "known_cost_usd": 0.0,
+    "prompt_tokens_details": {
+      "cached_tokens": 6333824
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": null,
+      "accepted_prediction_tokens": null,
+      "rejected_prediction_tokens": null
+    }
+  },
+  "forked_from": null
+}

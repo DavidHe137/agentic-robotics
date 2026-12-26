@@ -1,0 +1,25 @@
+{
+  "ok": false,
+  "source_sha256": "aa05ceeb095b62b5c6ead860ae97b87ad65587a1877c8c50dbddbe6c05ddb6d5",
+  "build_error": null,
+  "error_type": null,
+  "checks": [
+    {
+      "name": "no_floating",
+      "passed": false,
+      "detail": "7 floating: stemA @ Position(0.5, 0.5, 0); stemB @ Position(4.5, 0.5, 0); stemC @ Position(8.5, 0.5, 0); stemD @ Position(12.5, 0.5, 0); fl2 @ Position(4.5, 4.5, 0); leaf @ Position(8.5, 4.5, 0); grass @ Position(12.5, 4.5, 0)"
+    },
+    {
+      "name": "no_collisions",
+      "passed": true,
+      "detail": null
+    }
+  ],
+  "dimensions": {
+    "width": 14.2805,
+    "depth": 7.591000000000001,
+    "height": 2.7495833333333333
+  },
+  "brick_count": 8,
+  "stdout": ""
+}

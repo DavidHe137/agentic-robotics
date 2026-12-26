@@ -1,0 +1,200 @@
+seattle_needle 1 423 {"command": "ls; ls ldraw | head; ls ldraw/parts 2>/dev/null | head"}
+seattle_needle 2 753 {"command": "ls ldraw/parts | wc -l; ls ldraw/parts | grep -iE 'cone|taper' | head -50"}
+seattle_needle 3 847 {"command": "ls ldraw; ls ldraw/parts | head -20"}
+seattle_needle 4 1126 {"command": "ls ldraw/parts | grep -E '^3[0-4]' | wc -l; ls ldraw/parts | grep -iE 'cyl|round|dish|disc' | head -30"}
+seattle_needle 5 1213 {"command": "ls ldraw/parts | grep -iE 'cyl' | head -40; echo ---; ls ldraw/models | head"}
+seattle_needle 6 1615 {"command": "head -50 ldraw/parts/3001.dat; echo ====; head -30 ldraw/parts/3034.dat 2>/dev/null"}
+seattle_needle 7 2681 {"command": "cd ldraw/parts && grep -ilE 'cone' *.dat | head -30"}
+seattle_needle 8 2908 {"command": "cd ldraw/parts && grep -iE '^0 (Cone|Cylinder|Dish|Disk|Plate.*round|Round)' *.dat | head -60"}
+seattle_needle 9 4766 {"command": "cd ldraw/parts && grep -iE '^0 .*(antenna|spire|taper|saucer|rocket|tower|space)' *.dat | head -40"}
+seattle_needle 10 5841 {"command": "cd ldraw/parts && grep -iE '^0 .*(truncat|wedge|slope|taper|roof)' *.dat | head -60"}
+seattle_needle 11 8151 {"command": "cd ldraw/parts && cat 104.dat | head -60; echo =====; cat 105.dat | head -60"}
+seattle_needle 12 9320 {"command": "cd ldraw/parts && grep -iE '^0 .*(Plate 1[0-9] x 1[0-9]|Plate 2 x 2 Round|Cylinder 1[0-9] x )' *.dat | grep
+seattle_needle 13 9980 {"command": "cd ldraw/parts && grep -iE '^0 .*(Round with|Disc|Dish)' *.dat | grep -vE 'p0[0-9]|Sticker' | head -50"}
+seattle_needle 14 11806 {"command": "cd ldraw/parts && grep -iE '^0 .*Cone' *.dat | grep -vE 'p0[0-9]|Sticker|Jagged|Half' | head -60"}
+seattle_needle 15 13796 {"command": "cd ldraw/parts && grep -iE '^0 .*(trapezoid|Truncated|Truncate|Trunc)' *.dat | grep -vE 'sticker|Sticker' |
+seattle_needle 16 15306 {"command": "cd ldraw/parts && head -30 4859.dat; echo =====; head -30 48183.dat; echo =====; head -30 272.dat"}
+seattle_needle 17 17522 {"command": "python3 -c \"import numpy; print('numpy ok')\"; python3 -c \"import matplotlib; print('mpl ok')\"; python3 
+seattle_needle 18 17772 {"command": "pip install numpy matplotlib 2>&1 | tail -2"}
+seattle_needle 19 18269 {"command": "pip install ldraw 2>&1 | tail -2; pip install pyldraw 2>&1 | tail -2; pip install stl 2>&1 | tail -1"}
+seattle_needle 20 18388 {"command": "python3 -c \"import ldraw; print(ldraw.__file__)\"; pip show ldraw | head -20"}
+seattle_needle 21 20488 {"command": "cd ldraw/parts && cat s/4-4cyli.dat 2>/dev/null | head -30; ls s | grep -iE 'cyli|disc|cone|box|edge|sph' |
+seattle_needle 22 20643 {"command": "cd ldraw && ls p | head; find . -name '*4-4cyli*' | head; find . -iname '*s01*' | head -5"}
+seattle_needle 23 20951 {"command": "cd ldraw && cat p/4-4cyli.dat; echo ====; cat p/4-4disc.dat; echo ====; cat p/4-4con1.dat; echo ====; cat p
+seattle_needle 24 27844 {"command": "cd ldraw && grep -hE '^3 ' parts/*.dat p/*.dat p/*/*.dat parts/s/*.dat 2>/dev/null | head -10; echo ====; g
+seattle_needle 25 29754 {"command": "cd ldraw && ls; grep -riE 'type ?[0-9]' Readme.txt 2>/dev/null | head; echo ====; grep -riE 'line type' -o 
+seattle_needle 26 30287 {"command": "cd ldraw && python3 -c \"\nlines = open('parts/3001.dat').read().splitlines()\nfor l in lines:\n    if l an
+seattle_needle 27 30930 {"command": "cd ldraw && python3 -c \"\nfor l in open('parts/3001.dat'):\n    t = l.split()\n    if t and t[0]=='1':\n  
+seattle_needle 28 31795 {"command": "cd ldraw && head -40 LDConfig.ldr; echo =====; ls models | head; echo ====; grep -hE '^1 ' models/*.ldr 2>/
+seattle_needle 29 33362 {"command": "cd ldraw && python3 -c \"\nlines = open('LDCfgalt.ldr').read().splitlines()\nimport collections\nfor l in l
+seattle_needle 30 33424 {"command": "cd ldraw && head -30 LDCfgalt.ldr; echo ======; head -30 LDConfig_TLG.ldr"}
+seattle_needle 31 34461 {"command": "cd ldraw && grep -hE '^1 ' models/Note*.txt 2>/dev/null | head; grep -rhoE '^1 [^ ]+ [^ ]+ [^ ]+ [^ ]+ [^ ]
+seattle_needle 32 35189 {"command": "pip download ldraw-spec 2>&1 | tail -1; curl -s https://ldraw.org/assets/files/LDrawSpec.pdf -o /tmp/spec.p
+seattle_needle 33 35312 {"command": "cat /tmp/spec.pdf; curl -sL https://github.com/ldraw/ldraw/raw/master/README.md -o /tmp/readme.md 2>&1 | he
+seattle_needle 34 37238 {"command": "for u in \\\n  \"https://ldraw.org/assets/files/LDrawStandard.pdf\" \\\n  \"https://ldraw.org/assets/files/
+seattle_needle 35 37948 {"command": "cd ldraw && python3 -c \"\nimport re\nfor l in open('parts/3001.dat'):\n    t=l.split()\n    if t and t[0]=
+seattle_needle 36 40948 {"command": "python3 -c \"import ldraw; print(ldraw.__file__)\"; find /home/runner/out/alone/seattle_needle/.local/lib/p
+seattle_needle 37 41453 {"command": "grep -n \"matrix\" /home/runner/out/alone/seattle_needle/.local/lib/python3.14/site-packages/ldraw/*.py | h
+seattle_needle 38 43331 {"command": "grep -n -A 30 \"def __str__\" /home/runner/out/alone/seattle_needle/.local/lib/python3.14/site-packages/ldr
+seattle_needle 39 43400 {"command": "cat /home/runner/out/alone/seattle_needle/.local/lib/python3.14/site-packages/ldraw/pieces.py"}
+seattle_needle 40 45354 {"command": "cd ldraw && grep -hE '^1 .*-90' parts/*.dat parts/s/*.dat p/*.dat parts/p/*.dat 2>/dev/null | head -5; echo
+seattle_needle 41 46556 {"command": "cd ldraw && grep -h \"4-4cyli.dat\" parts/*.dat | head -10"}
+seattle_needle 42 48580 {"command": "head -100 /home/runner/out/alone/seattle_needle/.local/lib/python3.14/site-packages/ldraw/geometry.py"}
+seattle_needle 43 435 {"command": "ls -la && ls ldraw | head"}
+seattle_needle 44 775 {"command": "ls ldraw; echo ---; cat messages.jsonl | head -50"}
+seattle_needle 45 4790 {"command": "python3 - <<'EOF'\nimport json\nmsgs = [json.loads(l) for l in open('messages.jsonl')]\nprint(len(msgs))\nf
+seattle_needle 46 6443 {"command": "ls -la .cache .local 2>/dev/null; find / -name \"model.ldr\" -not -path \"*/ldraw/*\" 2>/dev/null | head"}
+seattle_needle 47 7275 {"command": "ls ldraw/parts | grep -E '^[0-9]' | grep -iE 'cyl|disc|cone|round' | head -40"}
+seattle_needle 48 7344 {"command": "cd ldraw && grep -l -iE 'cone|cylinder|disc|round' parts/*.dat 2>/dev/null | head -30"}
+seattle_needle 49 7696 {"command": "cd ldraw && ls parts | wc -l && ls parts | awk -F. '{print $1}' | cut -c1-1 | sort | uniq -c"}
+seattle_needle 50 7869 {"command": "cd ldraw && grep -rl -iE 'cone' parts/*.dat parts/*/*.dat 2>/dev/null | head -20"}
+seattle_needle 51 8080 {"command": "cd ldraw && head -20 parts/112.dat parts/12894.dat parts/20.dat parts/2338.dat parts/2536.dat"}
+seattle_needle 52 10673 {"command": "cd ldraw && grep -rliE 'round' parts/*.dat 2>/dev/null | head; echo ---; ls parts | grep -E '^[0-9]+\\.dat$
+seattle_needle 53 10814 {"command": "cd ldraw && grep -rli 'round' parts/ 2>/dev/null | head -40"}
+seattle_needle 54 11284 {"command": "cd ldraw && for f in 003238a.dat 004452b.dat 004283a.dat 003441a.dat; do echo \"=== $f\"; head -12 parts/$f
+seattle_needle 55 12094 {"command": "cd ldraw && ls parts | grep -E '-' | head -30; echo ---; apt-cache policy ldraw 2>/dev/null | head -3; whic
+seattle_needle 56 12425 {"command": "cd ldraw && grep -rhiE '^0 ' parts/*.dat 2>/dev/null | grep -iE 'round|disc|cylinder' | sort | uniq -c | so
+seattle_needle 57 13565 {"command": "cd ldraw && python3 - <<'EOF'\nimport os, re\ntitles = {}\nfor f in os.listdir('parts'):\n    if not f.ends
+seattle_needle 58 17214 {"command": "cd ldraw && for f in 51373.dat 30065.dat 30320.dat 45176.dat 47543.dat 20430.dat 6218.dat; do echo \"======
+seattle_needle 59 19043 {"command": "cd ldraw && for f in 50990a.dat 3960.dat 30117.dat 6233.dat; do echo \"=========== $f\"; cat parts/$f; done
+seattle_needle 60 24404 {"command": "find / -iname \"*.py\" -path \"*ldraw*\" 2>/dev/null | head; pip list 2>/dev/null | grep -i -E 'ldraw|ldraw
+seattle_needle 61 24833 {"command": "ls /home/runner/bw; /home/runner/bw/.venv/bin/python --version; /home/runner/bw/.venv/bin/pip list 2>/dev/n
+seattle_needle 62 24943 {"command": "cat /home/runner/bw/README.md /home/runner/bw/AGENTS.md 2>/dev/null | head -100; ls /home/runner/bw/package
+seattle_needle 63 27012 {"command": "ls /home/runner/bw/packages/bricklayer; cat /home/runner/bw/packages/bricklayer/README.md 2>/dev/null | hea
+seattle_needle 64 27513 {"command": "/home/runner/bw/.venv/bin/python -m bricklayer 2>&1 | head -100"}
+seattle_needle 65 29108 {"command": "find /home/runner/bw/packages/bricklayer/src -type f | head -50; cat /home/runner/bw/packages/bricklayer/py
+seattle_needle 66 31215 {"command": "sed -n '1,120p' /home/runner/bw/packages/bricklayer/src/bricklayer/__init__.py"}
+seattle_needle 67 31777 {"command": "sed -n '1,150p' /home/runner/bw/packages/bricklayer/src/bricklayer/construction/__init__.py; ls /home/runne
+seattle_needle 68 32144 {"command": "cat /home/runner/bw/packages/bricklayer/src/bricklayer/io/writer.py | head -150"}
+seattle_needle 69 33993 {"command": "sed -n '1,120p' /home/runner/bw/packages/bricklayer/src/bricklayer/parts/search.py"}
+seattle_needle 70 35736 {"command": "cd /home/runner/bw && .venv/bin/python - <<'EOF'\nimport bricklayer as bl\nfor terms in (\"dish 10 x 10\", 
+seattle_needle 71 37292 {"command": "cd /home/runner/bw && .venv/bin/python - <<'EOF'\nimport bricklayer as bl\nfor pid in (\"51373\",\"50990a\"
+seattle_needle 72 37458 {"command": "cd /home/runner/bw && .venv/bin/python - <<'EOF'\nimport bricklayer as bl\nprint([n for n in dir(bl) if 'pa
+seattle_needle 73 37581 {"command": "cd /home/runner/bw && .venv/bin/python - <<'EOF'\nimport bricklayer as bl\nfrom bricklayer.parts import cat
+seattle_needle 74 37841 {"command": "cd /home/runner/bw && .venv/bin/python - <<'EOF'\nimport bricklayer as bl\nfrom bricklayer.parts.catalog im
+seattle_needle 75 38196 {"command": "cd /home/runner/bw && .venv/bin/python - <<'EOF'\nimport bricklayer as bl\nfrom bricklayer.parts.catalog im
+seattle_needle 76 38739 {"command": "cd /home/runner/bw && .venv/bin/python - <<'EOF'\nimport bricklayer as bl\nimport inspect\nfrom bricklayer.
+seattle_needle 77 39085 {"command": "cd /home/runner/bw && .venv/bin/python - <<'EOF'\nimport bricklayer as bl\nimport inspect\nprint(inspect.ge
+seattle_needle 78 41159 {"command": "cd ldraw && cat parts/30116.dat && echo ======== && head -60 parts/30116s01.dat"}
+seattle_needle 79 44508 {"command": "cd ldraw && cat parts/50990a.dat && echo ======= && ls parts/s | grep -iE '50990|3960|63[0-9][0-9]' | head"
+seattle_needle 80 50342 {"command": "cd /home/runner/bw && .venv/bin/python - <<'EOF'\nimport bricklayer as bl\nfrom bricklayer.parts.element im
+seattle_needle 81 442 {"command": "ls -la; ls ldraw 2>/dev/null | head"}
+seattle_needle 82 807 {"command": "ls ldraw/; ls ldraw/parts 2>/dev/null | head -5; ls ldraw/parts 2>/dev/null | wc -l"}
+seattle_needle 83 1007 {"command": "ls ldraw/p | head; ls ldraw/p | wc -l; ls ldraw/models | head"}
+seattle_needle 84 1425 {"command": "ls ldraw/parts | grep -iE 'cone' | head -40"}
+seattle_needle 85 1489 {"command": "cat ldraw/Readme.txt 2>/dev/null | head -30; ls ldraw/parts | head -20"}
+seattle_needle 86 2163 {"command": "ls ldraw/p | wc -l; ls ldraw/p | head -30; ls ldraw/p | tail -10"}
+seattle_needle 87 2553 {"command": "ls ldraw/parts | grep -E '^[0-9]{6}' | wc -l; ls ldraw/parts | grep -vE '^[0-9]{6}' | head -20"}
+seattle_needle 88 2742 {"command": "ls ldraw/parts | grep -vE '^[0-9]' | head -50; echo ---; ls ldraw/parts | grep -vE '^[0-9]' | wc -l"}
+seattle_needle 89 3253 {"command": "grep -il 'cylinder' ldraw/parts/*.dat 2>/dev/null | head; echo ---; grep -il 'cone' ldraw/parts/*.dat 2>/de
+seattle_needle 90 3580 {"command": "find .cache .local -maxdepth 4 | head -50"}
+seattle_needle 91 4341 {"command": "head -20 ldraw/parts/003238a.dat; echo =====; head -30 ldraw/parts/112.dat"}
+seattle_needle 92 5429 {"command": "grep -il 'cone' ldraw/parts/*.dat | head -30"}
+seattle_needle 93 5825 {"command": "for f in 20 1746 2338 2536 2545 272 28598 2879 30002 2563; do echo \"== $f\"; head -1 ldraw/parts/$f.dat; d
+seattle_needle 94 6204 {"command": "grep -il 'leg' ldraw/parts/*.dat | head -20; echo ===; grep -il 'funnel' ldraw/parts/*.dat | head -20"}
+seattle_needle 95 6698 {"command": "for f in 4570 4571 73355 191485a 192685a; do echo \"== $f\"; head -1 ldraw/parts/$f.dat; done"}
+seattle_needle 96 6950 {"command": "grep -il 'needle' ldraw/models/* 2>/dev/null | head; ls ldraw/models | head -20; ls ldraw/models | wc -l"}
+seattle_needle 97 7273 {"command": "grep -h '^0 Cone' ldraw/parts/*.dat | sort | head -60"}
+seattle_needle 98 8130 {"command": "grep -h '^0 .*\\(pylon\\|tower\\|needle\\|saucer\\|hub\\)' ldraw/parts/*.dat | sort | head -30"}
+seattle_needle 99 8841 {"command": "grep -h '^0 ' ldraw/parts/*.dat | grep -iE '\\bcone\\b' | sort > /tmp/cones.txt; wc -l /tmp/cones.txt; grep
+seattle_needle 100 8942 {"command": "grep -E '^0 Cone +2x2|^0 Cone  2 x  2|^0 Cone 2' /tmp/cones.txt; echo ===; grep -E 'Cylinder' /tmp/cones.tx
+seattle_needle 101 9431 {"command": "grep -E '^0 Cone' /tmp/cones.txt | grep -E 'x  (6|6\\.|7|8)' | head -30"}
+seattle_needle 102 9681 {"command": "grep -iE 'truncat' /tmp/cones.txt | head -20; echo ===; grep -iE 'cylinder' /tmp/cones.txt | head -20"}
+seattle_needle 103 9874 {"command": "grep -h '^0 ' ldraw/parts/*.dat | grep -iE 'cylinder|disc' | sort | head -40"}
+seattle_needle 104 11035 {"command": "grep -h '^0 ' ldraw/parts/*.dat | grep -v '^0 !' | grep -iE 'cylinder|disc|plate' | sort | head -60"}
+seattle_needle 105 11863 {"command": "grep -h '^0 ' ldraw/parts/*.dat | grep -v '^0 !' | grep -iE '^0 (Cylinder|Disc|Plate|Round)' | sort | head 
+seattle_needle 106 13545 {"command": "grep -h '^0 ' ldraw/parts/*.dat | grep -v '^0 !' | grep -iE 'disc|plate.*round|round.*(plate|disc)' | sort 
+seattle_needle 107 14416 {"command": "grep -h '^0 =Plate\\|^0 Plate' ldraw/parts/*.dat | sort | head -60"}
+seattle_needle 108 15604 {"command": "grep -l '^0 =Plate  8 x  8' ldraw/parts/*.dat; grep -h '^0 ' ldraw/parts/*.dat | grep -v '^0 !' | grep -iE 
+seattle_needle 109 15872 {"command": "head -30 ldraw/parts/42534.dat"}
+seattle_needle 110 16107 {"command": "head -60 ldraw/parts/41539.dat 2>/dev/null || grep -l '^0 =Plate  8 x  8' ldraw/parts/*.dat"}
+seattle_needle 111 17876 {"command": "grep -h '^0 ' ldraw/parts/*.dat | grep -v '^0 !' | grep -iE 'Round' | grep -iE '(plate|disc)' | sort | head
+seattle_needle 112 18720 {"command": "grep -h '^0 ' ldraw/parts/*.dat | grep -v '^0 !' | grep -iE 'saucer|ring' | sort | head -40"}
+seattle_needle 113 19414 {"command": "grep -h '^0 ' ldraw/parts/*.dat | grep -v '^0 !' | grep -iE '^0 (Ring|Plate.*Round|Disk|Disc)' | sort | hea
+seattle_needle 114 20606 {"command": "grep -h '^0 ' ldraw/parts/*.dat | grep -v '^0 !' | grep -E 'Plate +[0-9]+ x +[0-9]+ Round|Plate  1\\.5 x  1
+seattle_needle 115 21750 {"command": "grep -l '^0 Plate  8 x  8 Round with  2 x  2 Centre Studs$' ldraw/parts/*.dat; grep -l '^0 Plate  8 x  8 Ro
+seattle_needle 116 21851 {"command": "grep -h '^0 ' ldraw/parts/*.dat | grep -v '^0 !' | grep -E '8 x  8 Round|6 x  6 Round' | sort"}
+seattle_needle 117 22285 {"command": "for d in \"Plate  8 x  8 Round with  2 x  2 Centre Studs\" \"Plate  8 x  8 Round with Hole and Snapstud\" \
+seattle_needle 118 22531 {"command": "head -30 ldraw/parts/6177.dat; echo =====; head -30 ldraw/parts/74611.dat"}
+seattle_needle 119 24115 {"command": "grep -h '^0 ' ldraw/parts/*.dat | grep -v '^0 !' | grep -iE '^0 Cylinder +[0-9]' | sort | grep -vE 'R2|Robo
+seattle_needle 120 24799 {"command": "grep -h '^0 ' ldraw/parts/*.dat | grep -v '^0 !' | grep -E '^0 Plate +1[0-9] x|^0 Plate +1[0-9]x' | sort | 
+seattle_needle 121 25109 {"command": "grep -l '^0 Plate 16 x 16 x 0.667$' ldraw/parts/*.dat; grep -l '^0 Plate 16 x 16 with Underside Ribs' ldraw
+seattle_needle 122 25239 {"command": "grep -l '^0 Baseplate 16 x 16$' ldraw/parts/*.dat; head -40 ldraw/parts/91405.dat"}
+seattle_needle 123 26331 {"command": "grep -h '^0 ' ldraw/parts/*.dat | grep -v '^0 !' | grep -E '^0 Plate +16 x +16 |^0 =Plate +16 x +16 ' | sor
+seattle_needle 124 26526 {"command": "grep -l '^0 Plate 16 x 16 x  0.667$' ldraw/parts/*.dat; head -40 ldraw/parts/$(grep -l '^0 Plate 16 x 16 x 
+seattle_needle 125 26603 {"command": "grep -l 'Plate 16 x 16 x  0.667' ldraw/parts/*.dat; echo ---; grep '^0 ' ldraw/parts/91405.dat"}
+seattle_needle 126 26825 {"command": "head -30 ldraw/parts/15623.dat; echo ======; grep -h '^0 Plate 16 x 16' ldraw/parts/69958.dat"}
+seattle_needle 127 27586 {"command": "grep -h '^0 ' ldraw/parts/*.dat | grep -v '^0 !' | grep -iE 'arch|leg|base|support|stand|pedestal|stump|tow
+seattle_needle 128 28154 {"command": "grep -h '^0 ' ldraw/parts/*.dat | grep -v '^0 !' | grep -iE '^0 .*\\b(pillar|spire|tower|funnel|neck|stem|c
+seattle_needle 129 28535 {"command": "for f in $(grep -l '^0 Cone  1 x  1$' ldraw/parts/*.dat); do echo \"== $f\"; head -5 $f; done"}
+seattle_needle 130 28639 {"command": "grep -h '^0 ' ldraw/parts/*.dat | grep -v '^0 !' | grep -iE 'cone' | grep -vE 'Jagged|Pattern|Sticker|Hollo
+seattle_needle 131 29918 {"command": "head -50 ldraw/parts/272.dat"}
+seattle_needle 132 32339 {"command": "for f in $(grep -l '^0 Cone  2 x  2 Truncated$' ldraw/parts/*.dat); do echo == $f; head -15 $f; done"}
+seattle_needle 133 32425 {"command": "grep -h '^0 Cone  2 x  2 Truncated' ldraw/parts/*.dat; grep -l '^0 Cone 2 x  2 Truncated$' ldraw/parts/*.da
+seattle_needle 134 32536 {"command": "grep -l 'Cone  2 x  2 Truncated$' ldraw/parts/*.dat"}
+seattle_needle 135 32626 {"command": "grep -l 'Truncated' ldraw/parts/*.dat | head; echo ---; grep -h '^0 ' $(grep -l '2 x  2 Truncated' ldraw/pa
+seattle_needle 136 33593 {"command": "head -20 ldraw/parts/98100.dat; grep -h '^0 ' ldraw/parts/*.dat | grep -v '^0 !' | grep -E 'Cone +[0-9] x +
+seattle_needle 137 34237 {"command": "which ldraw; which l3p; which ldr; python3 -c \"import ldraw\" 2>&1 | head -2; pip list 2>/dev/null | grep 
+seattle_needle 138 34322 {"command": "which ldraw; which l3p; pip show ldraw 2>/dev/null | head -20; ldraw --help 2>&1 | head -20"}
+seattle_needle 139 34679 {"command": "python3 -c \"import ldraw; print(dir(ldraw))\" 2>&1 | head -5; pip list 2>/dev/null | wc -l; pip list 2>/de
+seattle_needle 140 35410 {"command": "pip list 2>/dev/null | grep -iE 'mesh|render|draw|pygame|opengl|vtk|trimesh|numpy|scipy|matplotlib|PIL|imag
+seattle_needle 141 35660 {"command": "python3 -c \"\nimport ldraw\nimport pkgutil\nprint(pkgutil.walk_packages(ldraw.__path__))\n\" 2>&1 | head -
+seattle_needle 142 35752 {"command": "python3 -c \"\nimport ldraw, os\nprint(os.listdir(os.path.dirname(ldraw.__file__)))\n\""}
+seattle_needle 143 35944 {"command": "python3 -c \"\nimport ldraw.pieces as p, ldraw.parts as pt, ldraw.geometry as g, inspect\nprint([n for n in
+seattle_needle 144 36190 {"command": "pip install sets 2>&1 | tail -2"}
+seattle_needle 145 36481 {"command": "python3 -c \"\nimport ldraw.pieces as p, ldraw.parts as pt, ldraw.geometry as g, ldraw.figure as fig, inspe
+seattle_needle 146 40393 {"command": "head -30 ldraw/parts/stud.dat; echo =====; head -20 ldraw/parts/48/1-4disc.dat"}
+seattle_needle 147 40528 {"command": "find ldraw -name 'stud.dat' -o -name '1-4disc.dat' | head; ls ldraw/parts | grep -E '^[0-9]+$' | head"}
+seattle_needle 148 40590 {"command": "find ldraw -name '*stud*' | head; find ldraw -name '1-4disc*' | head"}
+seattle_needle 149 40781 {"command": "grep -rhoE '\"[^\"]*\\.dat\"| [^ ]+\\.dat' ldraw/parts/6177.dat | head -20; find ldraw -name '*.dat' | grep
+seattle_needle 150 40934 {"command": "ls ldraw/parts/s | head; ls ldraw/parts/p 2>/dev/null | head; find ldraw -iname '*.dat' -path '*s*' | head"
+seattle_needle 151 41147 {"command": "find ldraw -name 'stud.dat'; find ldraw -name '4-4disc*'; find ldraw -name '4-4con*' | head -5"}
+seattle_needle 152 41316 {"command": "ls ldraw/p | grep -iE 'disc|stud' | head -30"}
+seattle_needle 153 41764 {"command": "ls ldraw/parts | grep -E '^[0-9]{2}$' | head; ls ldraw/parts/48 2>/dev/null | head; ls ldraw/parts/s | wc -
+seattle_needle 154 41868 {"command": "ls ldraw/parts/9414 2>/dev/null; echo ---; grep -rhoE '[^ ]+\\.dat' ldraw/parts/*.dat | grep -vE '^0|^\\.' 
+seattle_needle 155 42541 {"command": "for f in stud.dat rect2p.dat 4-4edge.dat rect3.dat 1-4chrd.dat rect.dat 1-4ndis.dat 4-4ndis.dat 4-4cyli.dat
+seattle_needle 156 42907 {"command": "ls ldraw/p | head -60; echo ===; ls ldraw/p | wc -l"}
+seattle_needle 157 43594 {"command": "find ldraw -iname '*1-4disc*' -o -iname '*1-16stud*' -o -iname '*4-4disc*' | head; echo ===; find ldraw -in
+seattle_needle 158 43776 {"command": "find -L ldraw -name 'stud.dat' -o -name '1-4disc.dat' -o -name '4-4disc.dat' | head; echo ===; find -L ldra
+seattle_needle 159 44650 {"command": "head -30 ldraw/p/48/1-4disc.dat; echo =====; head -30 ldraw/p/1-4disc.dat"}
+seattle_needle 160 45872 {"command": "ls ldraw/p/rect2p.dat ldraw/p/rect.dat ldraw/p/rect3.dat ldraw/p/rect1.dat ldraw/p/stud4.dat ldraw/p/4-4edg
+seattle_needle 161 46736 {"command": "grep -rhoE '[^ ]+\\\\[^ ]+\\.dat' ldraw/parts/*.dat ldraw/parts/s/*.dat 2>/dev/null | sed -E 's/\\\\.*//' |
+seattle_needle 162 46860 {"command": "grep -rhoE '[^ ]+\\\\[^ ]+\\.dat' ldraw/parts/*.dat ldraw/parts/s/*.dat 2>/dev/null | grep -v '^s\\\\' | so
+seattle_needle 163 47300 {"command": "grep -rhnE '\\.\\.\\\\[^ ]+\\.dat' ldraw/parts/*.dat ldraw/parts/s/*.dat | head; ls ldraw/p/8 | head -5"}
+seattle_needle 164 47607 {"command": "grep -hoE '^[0-9]+ ' ldraw/parts/*.dat ldraw/parts/s/*.dat ldraw/p/stud.dat ldraw/p/rect.dat ldraw/p/4-4dis
+seattle_needle 165 47780 {"command": "grep -h '^5 ' ldraw/parts/6177.dat ldraw/p/stud.dat ldraw/p/rect.dat ldraw/p/48/1-4disc.dat ldraw/p/stud4.d
+seattle_needle 166 47957 {"command": "grep -h '^2 ' ldraw/parts/*.dat ldraw/parts/s/*.dat | head -3; echo ===; grep -h '^5 ' ldraw/parts/s/*.dat 
+seattle_needle 167 49258 {"command": "grep -riE 'type 5|type 2|type 3|type 4' ldraw/*.txt ldraw/models/*.txt 2>/dev/null | head; echo ===; sed -n
+seattle_needle 168 435 {"command": "ls -la && ls ldraw | head"}
+seattle_needle 169 793 {"command": "ls -la; cat model.ldr 2>/dev/null | head -50"}
+seattle_needle 170 1037 {"command": "tail -c 3000 messages.jsonl"}
+seattle_needle 171 2519 {"command": "find ldraw -maxdepth 2 -type d | head -30; echo ---; ls ldraw/parts | head -40"}
+seattle_needle 172 2834 {"command": "find ldraw/parts -iname '*cone*' | head -40; echo ---; find ldraw/parts -iname '*rod*' | head -40"}
+seattle_needle 173 2897 {"command": "ls ldraw; echo ---; ls ldraw/parts | wc -l; ls ldraw/parts | tail -5"}
+seattle_needle 174 3080 {"command": "find ldraw -iname '*cone*' | head -30; echo ---; find ldraw -iname '*splined*' | head -10"}
+seattle_needle 175 3263 {"command": "ls ldraw/parts | grep -E '^(part2|part3|part4|part5|part6|part7|part8|part9)' | head -60"}
+seattle_needle 176 3348 {"command": "ls ldraw/parts | grep -E '[0-9]{4}' | head -20; echo ---; ls ldraw/parts | awk '{print length($1)}' | sort 
+seattle_needle 177 3675 {"command": "cd ldraw/parts && for f in 2450.dat 2451.dat 2451c.dat 2455.dat 2464.dat 2465.dat 1339.dat 1339a.dat; do [ 
+seattle_needle 178 6035 {"command": "cd ldraw/parts && grep -il 'cone\\|truncat\\|taper' *.dat | head -30"}
+seattle_needle 179 6280 {"command": "cd ldraw/parts && for f in 20.dat 112.dat 11610.dat 13547.dat; do echo \"== $f\"; grep -m1 '^0 ' $f; done"}
+seattle_needle 180 6422 {"command": "cd ldraw/parts && grep -il 'cone' *.dat | xargs grep -m1 '^0 ' | sort | head -60"}
+seattle_needle 181 8098 {"command": "cd ldraw/parts && grep -il 'rod\\|stick\\|pole\\|spire\\|chimney' *.dat | xargs grep -m1 '^0 ' | sort | hea
+seattle_needle 182 9808 {"command": "cd ldraw/parts && grep -m1 -i '^0 *\\(rod\\|thin rod\\|stick\\|spindle\\|spire\\|axle\\|shaft\\|pole\\|tele
+seattle_needle 183 12050 {"command": "cd ldraw/parts && grep -m1 -i '^0 *dome' *.dat | sort | head -30; echo ===; grep -m1 -i '^0 *round' *.dat |
+seattle_needle 184 12290 {"command": "cd ldraw/parts && grep -m1 -i '^0 *\\(round\\|plate\\|cone\\|sphere\\|disc\\|tray\\|dish\\)' *.dat | grep -
+seattle_needle 185 14175 {"command": "cd ldraw/parts && grep -m1 -i 'round' *.dat | grep -vi 'sticker' | grep -i -E 'plate|tile|disc|dish|tray|ro
+seattle_needle 186 16302 {"command": "cd ldraw/parts && grep -m1 '^0 ' *.dat | grep -E 'Plate  [0-9]+ x' | grep -iv sticker | grep -i -E 'round|r
+seattle_needle 187 17416 {"command": "cd ldraw/parts && grep -m1 '^0 ' *.dat | grep -iE 'ring|8 x 8|6 x 6|8 x 8' | grep -vi sticker | sort | head
+seattle_needle 188 18675 {"command": "cd ldraw/parts && cat 18859.dat | head -80"}
+seattle_needle 189 22180 {"command": "cd ldraw/parts && grep -m1 '^0 ' *.dat | grep -iE '\\brod\\b|\\bstick\\b|\\bpole\\b|\\bspire\\b|antenna|spi
+seattle_needle 190 23291 {"command": "cd ldraw/parts && cat 2569.dat; echo ======; cat 3144.dat; echo ======; cat 104.dat"}
+seattle_needle 191 25400 {"command": "cd ldraw/parts && grep -m1 '^0 ' *.dat | grep -iE 'trapez|frustum|taper|pyramid|slope' | grep -viE 'sticker
+seattle_needle 192 27614 {"command": "cd ldraw/parts && grep -m1 '^0 ' *.dat | grep -iE 'pyramid|frustum|taper|conical|truncat|coned' | grep -viE
+seattle_needle 193 28926 {"command": "cd ldraw/parts && grep -m1 '^0 ' *.dat | grep -iE 'column|pillar|cylinder' | grep -viE 'sticker|minifig|tyr
+seattle_needle 194 31273 {"command": "cd ldraw/parts && grep -m1 '^0 ' *.dat | grep -iE 'trapezoid' | grep -viE 'minifig|sticker' | head -40"}
+seattle_needle 195 32536 {"command": "find ldraw/models -iname '*needle*' -o -iname '*space_needle*' -o -iname '*space-needle*' | head; echo ---;
+seattle_needle 196 32931 {"command": "cd ldraw/parts && grep -m1 '^0 ' *.dat | grep -iE 'baseplate' | grep -viE 'sticker|minifig|flag|tire|truck|
+seattle_needle 197 35316 {"command": "cd ldraw/parts && grep -m1 '^0 ' *.dat | grep -iE 'pyramidal|pyra' | grep -viE 'sticker' | head -40; echo =
+seattle_needle 198 37221 {"command": "cd ldraw/parts && grep -m1 '^0 ' *.dat | grep -iE 'plate.*round' | grep -viE 'sticker|minifig' | sort | hea
+seattle_needle 199 38643 {"command": "cd ldraw/parts && grep -m1 '^0 ' *.dat | grep -iE 'dish' | grep -viE 'sticker|minifig|palm|tree' | head -30
+seattle_needle 200 39907 {"command": "cd ldraw/parts && sed -n '1,40p' 18675.dat && echo ===== && cat 15587.dat | head -40"}

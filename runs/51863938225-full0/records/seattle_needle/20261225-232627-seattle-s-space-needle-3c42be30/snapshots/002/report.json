@@ -1,0 +1,40 @@
+{
+  "ok": false,
+  "source_sha256": "d8f907a5125eb50f71fbbd3f58fd685ca9d6ad1a24d4469736024fa720c2e4db",
+  "build_error": null,
+  "error_type": null,
+  "checks": [
+    {
+      "name": "no_floating",
+      "passed": false,
+      "detail": "23 floating: Brick  2 x  4 @ Position(5, -2, 21.333); Brick  2 x  4 @ Position(5, -2, 22.333); Brick  2 x  3 @ Position(4.5, -2, 23.333); Brick  2 x  3 @ Position(4.5, -2, 24.333); Brick  2 x  4 @ Position(-3, 4, 25.333); Brick  2 x  4 @ Position(-3, 4, 26.333); Brick  2 x  3 @ Position(-3.5, 4, 27.333); Brick  2 x  3 @ Position(-3.5, 4, 28.333); Brick  2 x  4 @ Position(5, 4, 29.333); Brick  2 x  4 @ Position(5, 4, 30.333); Brick  2 x  3 @ Position(4.5, 4, 31.333); Brick  2 x  3 @ Position(4.5, 4, 32.333); deck @ Position(1, 1, 22); Brick  1 x  1 @ Position(0.5, 0.5, 22.333); Brick  1 x  1 @ Position(0.5, 0.5, 23.333); Brick  1 x  1 @ Position(0.5, 0.5, 24.333); Brick  1 x  1 @ Position(0.5, 0.5, 25.333); Brick  1 x  1 @ Position(0.5, 0.5, 26.333); Brick  1 x  1 @ Position(0.5, 0.5, 27.333); Brick  1 x  1 @ Position(0.5, 0.5, 28.333)"
+    },
+    {
+      "name": "no_collisions",
+      "passed": false,
+      "detail": "2 collisions: Brick  2 x  2 @ Position(-3, -2, 20.333)  overlaps  deck @ Position(1, 1, 22); Brick  2 x  4 @ Position(5, -2, 21.333)  overlaps  deck @ Position(1, 1, 22)"
+    },
+    {
+      "name": "connected",
+      "passed": false,
+      "detail": "Expected 1 connected component(s), found 5"
+    },
+    {
+      "name": "over 80 parts",
+      "passed": false,
+      "detail": "45 parts"
+    },
+    {
+      "name": "tall and slender",
+      "passed": false,
+      "detail": "h=33.5, w=16.0"
+    }
+  ],
+  "dimensions": {
+    "width": 16.0,
+    "depth": 16.0,
+    "height": 33.50000000000001
+  },
+  "brick_count": 45,
+  "stdout": ""
+}

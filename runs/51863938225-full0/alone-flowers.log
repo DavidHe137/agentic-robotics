@@ -1,0 +1,200 @@
+flowers 1 420 {"command": "ls && ls ldraw | head -50"}
+flowers 2 569 {"command": "ls ldraw/parts | grep -i -E \"flower|plant|leaf|stem|twig\" | head -50"}
+flowers 3 638 {"command": "grep -i -E \"flower|leaf|stem|plant\" ldraw/parts/flowers.dat | head -60"}
+flowers 4 729 {"command": "cat ldraw/parts/flowers.dat | head -100"}
+flowers 5 963 {"command": "ls ldraw/parts | grep -i -E \"leaf|plant|stem|flower|grass|bush|tree|plant\" "}
+flowers 6 1019 {"command": "grep -ril \"leaf\" ldraw/parts | head -20"}
+flowers 7 1393 {"command": "for f in 10884 11408p03 14769p10 15068p0h 16981k01 16981k02 19203p01 2340p01 2417 2518 25269p08 2682a 3001p
+flowers 8 1837 {"command": "grep -i \"leaf\" ldraw/parts/10884.dat | head; echo ===; grep -i \"leaf\" ldraw/parts/2417.dat | head; echo
+flowers 9 2057 {"command": "grep -i -l \"flower\" ldraw/parts/*.dat | head -40"}
+flowers 10 2612 {"command": "grep -i \"flower\" ldraw/parts/*.dat | grep -v \"^Binary\" | wc -l; grep -i \"flower\" ldraw/parts/*.dat | 
+flowers 11 5669 {"command": "grep -i -E \"Plant|Flower|Leaf|Bush|Cactus|Fern|Palm|Pot\" ldraw/parts/*.dat | grep -v -E \"Sticker|Pattern
+flowers 12 8105 {"command": "grep -i -E \"^0 (Plant|Duplo Plant|Flower|Leaf|Stem|Bush|Cactus|Fern|Palm|Pot)\" ldraw/parts/*.dat | head -
+flowers 13 11445 {"command": "cat ldraw/parts/3741a.dat"}
+flowers 14 17348 {"command": "cat ldraw/parts/3742.dat; echo \"=====99249=====\"; cat ldraw/parts/99249.dat | head -40"}
+flowers 15 21119 {"command": "cat ldraw/parts/99249c01.dat; echo \"=====18853=====\"; cat ldraw/parts/18853.dat"}
+flowers 16 26579 {"command": "head -60 ldraw/parts/37695.dat; echo \"========1747========\"; head -60 ldraw/parts/1747.dat"}
+flowers 17 30942 {"command": "tail -40 ldraw/parts/37695.dat; echo \"========28870========\"; head -30 ldraw/parts/28870.dat; echo ======
+flowers 18 34725 {"command": "grep -E \"HELP|KEYWORDS|CATEGORY\" -r ldraw/parts/95831.dat ldraw/parts/95829.dat ldraw/parts/95832.dat ldr
+flowers 19 35387 {"command": "cat ldraw/parts/95831.dat | head -60; echo \"=====18853 tail=====\"; tail -20 ldraw/parts/18853.dat"}
+flowers 20 38343 {"command": "grep -E \"^0 (Name|CATEGORY|!KEYWORDS)\" ldraw/parts/4-4cylo.dat ldraw/parts/4-4cyli.dat ldraw/parts/4-4edg
+flowers 21 38452 {"command": "ls ldraw/parts | grep -E \"^4-4\" | head -30; echo ===; ls ldraw/parts | grep -E \"^1-4|^2-4\" | head -30"}
+flowers 22 38511 {"command": "ls ldraw/parts | head -20; echo ===; ls ldraw/parts | wc -l"}
+flowers 23 38693 {"command": "ls ldraw/parts | grep -iE \"cylo|edge\" | head -30"}
+flowers 24 38816 {"command": "ls ldraw; ls ldraw/p | head; ls ldraw/models 2>/dev/null | head"}
+flowers 25 39126 {"command": "ls ldraw/p | wc -l; ls ldraw/p | grep -iE \"cylo|edge|ring\" | head -30"}
+flowers 26 39471 {"command": "ls ldraw/p | grep -E \"^4-4|^2-4|^1-4|^3-16\" | head -50"}
+flowers 27 40061 {"command": "find ldraw -name \"4-4edge.dat\"; find ldraw -name \"4-4cylo.dat\"; find ldraw -name \"s\\18853s01.dat\" -o
+flowers 28 40141 {"command": "find ldraw -name \"*edge*\" | head; find ldraw -name \"*cylo*\" | head; find ldraw -name \"18853s01.dat\""}
+flowers 29 40276 {"command": "find ldraw -name \"*.dat\" | wc -l; find ldraw -name \"edges*\" -o -name \"*4-4*\" | head -20"}
+flowers 30 40410 {"command": "ls -la ldraw | head; ls -la ldraw/p | head -5; ls -la ldraw/parts | head -5"}
+flowers 31 40780 {"command": "ls -la ldraw/p/1-4cylo.dat; find ldraw/parts -name \"4-4cylo.dat\" 2>&1 | head; ls ldraw/p | grep -E \"^4-4
+flowers 32 41221 {"command": "ls ldraw/p | grep -E \"^4-4\" | wc -l; ls ldraw/p/4-4cylo.dat ldraw/p/4-4edge.dat 2>&1"}
+flowers 33 42389 {"command": "cat ldraw/parts/3741ac01.dat; echo \"========= 3741ac05 =========\"; cat ldraw/parts/3741ac05.dat"}
+flowers 34 46029 {"command": "head -30 ldraw/parts/30176.dat; echo \"====2682a====\"; cat ldraw/parts/2682a.dat | head -40; echo \"====24
+flowers 35 48904 {"command": "grep -rl \"2682a.dat\" ldraw --include=*.dat | head; echo ====; grep -rl \"30176.dat\" ldraw --include=*.da
+flowers 36 456 {"command": "ls -la && ls ldraw | head -50"}
+flowers 37 770 {"command": "head -c 3000 messages.jsonl"}
+flowers 38 2336 {"command": "python3 -c \"\nimport json\nwith open('messages.jsonl') as f:\n    for line in f:\n        msg = json.loads
+flowers 39 5267 {"command": "ls -la; ls ldraw/p 2>/dev/null | head; ls ldraw/models 2>/dev/null | head"}
+flowers 40 5958 {"command": "python3 -c \"\nimport json\nwith open('messages.jsonl') as f:\n    lines = f.readlines()\nprint('total line
+flowers 41 10025 {"command": "for id in 003497a 10202d0e 10884 11408p03 1411 14769d04 15068p0h 15279 15429p09 15469 15515 1566 16981 1698
+flowers 42 10559 {"command": "grep -ri -E \"leaf|flower|stem|plant|grass|fern|branch|twig|bud|petal\" ldraw/parts | head -40"}
+flowers 43 12246 {"command": "grep -ri -E \"Plant|Flower|Leaf|Stem|Vine|Petal|Bud|Fern|Bamboo|Holly|Grass\" ldraw/parts | grep -v -i -E \
+flowers 44 14541 {"command": "grep -r -E \"^0 +(Plant|Flower|Leaf|Stem|Vine|Petal|Bud|Fern|Bamboo|Holly|Grass|Tree|Branch|Shrub|Foliage|M
+flowers 45 17396 {"command": "for id in 3741a 3741ac01 3742 3742c01 95831 95832 18853 6017; do echo \"============ $id ============\"; ca
+flowers 46 22856 {"command": "for id in 3741c01 3741c02 3741ac03 3741ac04 3741ac05 3741ac06 3742 3742c01; do echo \"============ $id ====
+flowers 47 28018 {"command": "for id in 95831 95832 95829 18853 32606 4367 15469 6017 4728 4727; do echo \"============ $id ============\
+flowers 48 28944 {"command": "for id in 10884 2417 2423 2682a 1747 37695 15279 28870 6064b 6065 6255 7264 30176 30339 3565 10884 1411 156
+flowers 49 30644 {"command": "grep -r -E \"Pot|Tub\" ldraw/parts | grep -v -E \"Author|KEYWORDS|Sticker\" | head -30"}
+flowers 50 31612 {"command": "cat ldraw/parts/7077.dat"}
+flowers 51 33728 {"command": "head -30 ldraw/p/4-4cylo.dat; echo ====; head -40 ldraw/parts/6065.dat; echo ====; head -40 ldraw/parts/606
+flowers 52 39865 {"command": "cat > /tmp/bounds.py << 'EOF'\nimport re, sys, math\n\nLDRAW = 'ldraw'\ncache = {}\n\ndef parse_file(path):
+flowers 53 42942 {"command": "find ldraw -name \"6017s01.dat\" -o -name \"95831s01.dat\" -o -name \"6064bs01.dat\" | head; ls ldraw/parts
+flowers 54 43081 {"command": "find ldraw -iname \"*6017*\" | head; find ldraw -iname \"*95831*\" | head; find ldraw -name \"*edge*\" | he
+flowers 55 43228 {"command": "find ldraw/parts -type f | head -5; echo ===; find /home/runner/ld/ldraw -type f | wc -l; echo ===; ls ldra
+flowers 56 43938 {"command": "ls ldraw/parts | grep -E \"6017|95831|95832|18853|4367|32606|4728|6017s|s01\" | head -30; ls ldraw/parts/s 
+flowers 57 44303 {"command": "ls ldraw/parts | grep -E \"^6017|^95831|^95832|^18853|^4367|^32606|^4728\" ; echo ===; ls ldraw/parts | gre
+flowers 58 44628 {"command": "find ldraw -iname \"6017s01.dat\" -o -iname \"s*\" -type d | head; ls ldraw; find ldraw -type d | head -20"
+flowers 59 44844 {"command": "cat ldraw/parts/95831.dat"}
+flowers 60 51199 {"command": "cat > /tmp/check.py << 'EOF'\nimport os, re, sys\n\nPARTS = 'ldraw/parts'\nPRIMS = 'ldraw/p'\ndef exists(fn
+flowers 61 446 {"command": "ls -la && ls ldraw | head"}
+flowers 62 712 {"command": "tail -c 3000 messages.jsonl; echo ====; ls ldraw/parts 2>/dev/null | head; ls ldraw"}
+flowers 63 2182 {"command": "python3 - <<'EOF'\nimport json\nwith open('messages.jsonl') as f:\n    lines = f.readlines()\nprint(\"total
+flowers 64 5740 {"command": "ls -la; echo ===; ls ldraw/parts | wc -l; ls ldraw/parts | grep -i flower"}
+flowers 65 6184 {"command": "python3 - <<'EOF'\nimport json\nwith open('messages.jsonl') as f:\n    lines = f.readlines()\nwith open('/t
+flowers 66 6265 {"command": "sed -n '/===== \\[6\\]/,/===== \\[10\\]/p' /tmp/full_msgs.txt"}
+flowers 67 6547 {"command": "sed -n '/===== \\[12\\]/,/===== \\[18\\]/p' /tmp/full_msgs.txt"}
+flowers 68 7356 {"command": "sed -n '/===== \\[19\\]/,/===== \\[24\\]/p' /tmp/full_msgs.txt"}
+flowers 69 10674 {"command": "sed -n '/===== \\[24\\]/,/===== \\[34\\]/p' /tmp/full_msgs.txt"}
+flowers 70 14961 {"command": "sed -n '/===== \\[36\\]/,/===== \\[46\\]/p' /tmp/full_msgs.txt"}
+flowers 71 18283 {"command": "sed -n '/===== \\[46\\]/,/===== \\[58\\]/p' /tmp/full_msgs.txt"}
+flowers 72 19431 {"command": "sed -n '/===== \\[99\\]/,/===== \\[116\\]/p' /tmp/full_msgs.txt"}
+flowers 73 23043 {"command": "sed -n '/===== \\[117\\]/,/===== \\[128\\]/p' /tmp/full_msgs.txt"}
+flowers 74 27835 {"command": "cat ldraw/parts/3741a.dat"}
+flowers 75 33620 {"command": "cat ldraw/parts/3742.dat; echo \"=========== c01 ===========\"; cat ldraw/parts/3742c01.dat"}
+flowers 76 40629 {"command": "head -30 ldraw/parts/stud.dat; echo ====; grep -m5 \"^1 \" ldraw/parts/4-4cyli.dat"}
+flowers 77 40760 {"command": "find ldraw -iname \"stud.dat\" | head; find ldraw -iname \"4-4cyli.dat\" | head; ls ldraw/parts | grep -i \
+flowers 78 40996 {"command": "find ldraw -name \"stud*\" | head -20; echo ===; find ldraw -name \"*.dat\" | wc -l; echo ===; grep -c \"^1
+flowers 79 41220 {"command": "find -L ldraw -name \"stud.dat\"; echo ===; find -L ldraw -name \"4-4cyli.dat\""}
+flowers 80 41436 {"command": "ls ldraw/p | head; echo ===; ls ldraw/parts | head -20; echo ===; ls ldraw/models | head"}
+flowers 81 42513 {"command": "ls ldraw/parts | grep -E \"^s\\\\\\\\\" | head; echo ===; ls ldraw/parts/s 2>/dev/null | head; echo ===; fi
+flowers 82 42994 {"command": "ls ldraw/parts/s | wc -l; ls ldraw/parts/s | grep -iE \"95831|95832|18853|32606|6017|6064b|6065|6255|7264|2
+flowers 83 43826 {"command": "ls ldraw/models | head -30; echo ===; find -L ldraw/models -name \"*.ldr\" | head -5"}
+flowers 84 44155 {"command": "cat ldraw/models/pyramid.ldr; echo =====; head -40 ldraw/models/car.ldr"}
+flowers 85 49066 {"command": "cat > /tmp/ldraw_lib.py <<'EOF'\nimport re, os\n\nBASE = \"ldraw/parts\"\n\ndef normalize_path(p, base_dir)
+flowers 86 448 {"command": "ls -la; ls ldraw | head -50"}
+flowers 87 872 {"command": "python3 -c \"\nimport json\nwith open('messages.jsonl') as f:\n    for line in f:\n        try:\n          
+flowers 88 4523 {"command": "python3 -c \"\nimport json\nmsgs=[]\nwith open('messages.jsonl') as f:\n    for line in f:\n        msgs.ap
+flowers 89 7800 {"command": "python3 -c \"\nimport json\nmsgs=[]\nwith open('messages.jsonl') as f:\n    for line in f:\n        msgs.ap
+flowers 90 11228 {"command": "ls -la /tmp/full_msgs.txt 2>/dev/null; ls /tmp/*.txt 2>/dev/null; ls /tmp/ | head"}
+flowers 91 11445 {"command": "grep -n \"Plant\\|Flower\\|Flowers\" /tmp/full_msgs.txt | head -60"}
+flowers 92 13924 {"command": "grep -n -i \"multi-angle\\|multi angle\\|angle\" /tmp/full_msgs.txt | head -30"}
+flowers 93 14943 {"command": "sed -n '2240,2400p' /tmp/full_msgs.txt"}
+flowers 94 17565 {"command": "cd /home/runner 2>/dev/null; find / -name \"4-4cylo.dat\" 2>/dev/null | head; echo ===; ls ldraw/p | grep -
+flowers 95 17718 {"command": "pwd; ls; ls ldraw/p | grep -E \"^(4-4|1-4|2-4)\" | head -40"}
+flowers 96 18649 {"command": "python3 << 'EOF'\nimport os, re\nparts_dir='ldraw/parts'\npat = re.compile(r'(leaf|flower|stem|plant|grass|
+flowers 97 23815 {"command": "for f in 10884 15279 15515 1566 18853 19119 24855 24855c01 24855c02 3741c01 3742 30657 15469 95831 30078 14
+flowers 98 25812 {"command": "cd /home/runner/out/alone/flowers && for f in 18853 19119 19119c01 19119c02 24855 24855c01 24855c02 10884 1
+flowers 99 31312 {"command": "cd /home/runner/out/alone/flowers && for f in 18853 19119 24855 10884 15279 15515 1566 3742 30657 2682a 229
+flowers 100 37343 {"command": "cd /home/runner/out/alone/flowers && cat ldraw/parts/3741c01.dat; echo \"================ 1566 ============
+flowers 101 39709 {"command": "cd /home/runner/out/alone/flowers && echo \"==== 4728 ====\" && cat ldraw/parts/4728.dat && echo \"==== 374
+flowers 102 42785 {"command": "cd /home/runner/out/alone/flowers && echo \"==== 10884 ====\" && cat ldraw/parts/10884.dat && echo \"==== 1
+flowers 103 47149 {"command": "cd /home/runner/out/alone/flowers && for f in stud4a stud2 stud3 clip5 stud2a stud4 4-4cyli 2-4edge 2-4cyli
+flowers 104 48061 {"command": "cd /home/runner/out/alone/flowers && ls ldraw/parts/s | head -20; ls ldraw/parts/s | wc -l; ls ldraw/parts/
+flowers 105 453 {"command": "ls -la; ls ldraw 2>/dev/null | head"}
+flowers 106 717 {"command": "ls ldraw; find ldraw -maxdepth 2 -type d | head -50"}
+flowers 107 866 {"command": "ls ldraw/parts | grep -i -E 'leaf|stem|flower|plant|grass|green|petal|branch|shrub|bush' | head -100"}
+flowers 108 916 {"command": "cat ldraw/parts/flowers.dat"}
+flowers 109 1127 {"command": "cat ldraw/parts/3741c01.dat"}
+flowers 110 1604 {"command": "cd ldraw/parts && grep -l -i -E 'leaf|stem|flower|plant|grass|petal|branch|shrub|bush|tree' *.dat 2>/dev/nu
+flowers 111 2107 {"command": "cd ldraw/parts && grep -l -i -E 'leaf|stem|flower|plant|grass|petal|branch|shrub|bush' *.dat 2>/dev/null | 
+flowers 112 2789 {"command": "cd ldraw/parts && for f in $(grep -l -i 'flower' *.dat); do name=$(grep -m1 '^0 Name' $f); echo \"$f: $name
+flowers 113 4154 {"command": "cd ldraw/parts && grep -i 'flower' *.dat | grep -v 'Name:' | head -40"}
+flowers 114 5547 {"command": "cd ldraw/parts && grep -i 'Plant' *.dat | grep -v 'Name:' | grep -v KEYWORDS | grep -v Sticker | head -60"}
+flowers 115 6822 {"command": "cd ldraw/parts && grep -i 'Plant' *.dat | grep -v 'Name:' | grep -v KEYWORDS | grep -v Sticker | tail -80"}
+flowers 116 9013 {"command": "cd ldraw/parts && cat 3741ac01.dat && echo ====== && cat 3742.dat && echo ====== && cat 18853.dat"}
+flowers 117 14498 {"command": "cd ldraw/parts && cat 3741a.dat | tail -20 && echo ===== && cat 2417.dat | tail -30"}
+flowers 118 16470 {"command": "which ldrscan l3gs povray blender 2>/dev/null; ls /usr/bin | grep -i -E 'ldr|ldraw|pov' | head"}
+flowers 119 16644 {"command": "cd ldraw/parts && head -30 3741a.dat && echo ====3742====== && head -5 3742.dat && echo ====1747==== && hea
+flowers 120 18815 {"command": "find ldraw -iname '*color*' | head; echo ===; find ldraw -iname '*.dat' -path '*sticker*' | head -5"}
+flowers 121 19284 {"command": "cd ldraw/parts && head -40 18853.dat && echo ====== && head -60 1747.dat"}
+flowers 122 25562 {"command": "cd ldraw/parts && python3 - <<'EOF'\nimport re\nfor f in ['3741ac01.dat','3741a.dat','3742.dat']:\n    prin
+flowers 123 31544 {"command": "cd ldraw/parts && python3 - <<'EOF'\nimport re\nfor f in ['3741ac01.dat']:\n    print('=====',f)\n    for l
+flowers 124 33568 {"command": "cd ldraw/parts && head -20 stud.dat; echo ====; head -30 4-4cyli.dat"}
+flowers 125 33675 {"command": "cd ldraw/parts && ls | head -20; find / -name 'stud.dat' 2>/dev/null | head"}
+flowers 126 33929 {"command": "cd ldraw/parts && grep -l 'stud' *.dat | head; ls ..; ls ../p | head"}
+flowers 127 34376 {"command": "cd ldraw/parts && ls | wc -l && ls | grep -E '^(1-16|4-4|stud|2-4)' | head -20 && ls p 2>/dev/null; ls /hom
+flowers 128 34466 {"command": "cd ldraw && ls p | wc -l; ls parts | wc -l; ls parts/1-16ring3.dat parts/4-4cyli.dat parts/stud.dat 2>&1 | 
+flowers 129 34730 {"command": "cd ldraw && ls p; echo ====; ls parts | head -30; echo ====; find parts -name '*.dat' | head -5; file parts
+flowers 130 40114 {"command": "cd ldraw/parts && for f in 3741a.dat 3742.dat 2417.dat 2423.dat 2682a.dat 15279.dat 18853.dat 1747.dat 3769
+flowers 131 43696 {"command": "cd ldraw && grep -i -E 'format|type ?1|type ?2|scalex|scl' Readme.txt LDCfgalt.ldr LDConfig.ldr 2>/dev/null
+flowers 132 45987 {"command": "cd ldraw/parts && grep -m5 -E '^[0-9]+ ' 4-4cyli.dat 2>/dev/null; find / -name '4-4cyli.dat' 2>/dev/null | 
+flowers 133 46164 {"command": "cd ldraw/p && head -30 4-4cyli.dat; echo ====3-16ring3.dat; head -40 3-16ring3.dat 2>/dev/null; find /home/
+flowers 134 47902 {"command": "cd ldraw && head -100 LDConfig.ldr"}
+flowers 135 50433 {"command": "cd ldraw && grep -E 'Green|White|Yellow|Brown' LDConfig.ldr | head -30"}
+flowers 136 446 {"command": "ls -la && ls ldraw | head"}
+flowers 137 698 {"command": "ls -la ldraw/ && cat messages.jsonl | head -50"}
+flowers 138 4335 {"command": "python3 -c \"\nimport json\nwith open('messages.jsonl') as f:\n    msgs = [json.loads(l) for l in f]\nprint
+flowers 139 4608 {"command": "python3 -c \"\nimport json\nwith open('messages.jsonl') as f:\n    msgs = [json.loads(l) for l in f]\nfor i
+flowers 140 8321 {"command": "python3 -c \"\nimport json\nwith open('messages.jsonl') as f:\n    msgs = [json.loads(l) for l in f]\nfor i
+flowers 141 11499 {"command": "ls -la; ls ldraw/models | head; cat ldraw/models/* 2>/dev/null | head -5"}
+flowers 142 12105 {"command": "cd ldraw/parts && for f in 3741a 3741c 3741c01 3742 95831 99249c01 37695 15515 1566 15279; do echo \"===== 
+flowers 143 16758 {"command": "cd ldraw && ls parts/s 2>/dev/null | head; ls parts | grep -c dat; find . -name \"95831s01.dat\" | head; fi
+flowers 144 17191 {"command": "cd ldraw/parts && cat 95831.dat && echo \"==================== 99249c01\" && cat 99249c01.dat"}
+flowers 145 22347 {"command": "cd ldraw && ls p | head -5; echo ===; cat parts/37695.dat | head -80"}
+flowers 146 24905 {"command": "cd ldraw/parts && cat 99249.dat 2>/dev/null | head -60; echo \"======= 3742 full\"; cat 3742.dat; echo \"==
+flowers 147 31943 {"command": "cd ldraw/parts && cat 4-4cylc.dat && echo ===== && cat 99249c02.dat && echo ===== && cat 99249c03.dat"}
+flowers 148 32047 {"command": "cd ldraw/parts && ls | grep -iE \"4-4cylc|4-4cyli|4-4cylo|4-4ring|4-4edge|4-4disc\" | head -20"}
+flowers 149 32115 {"command": "cd ldraw/parts && ls | grep -E \"^4-4\" | head -40; echo ====; ls | wc -l"}
+flowers 150 32246 {"command": "cd ldraw && ls p | head -20 && ls p | wc -l && ls p | grep -E \"4-4\" | head -20"}
+flowers 151 32681 {"command": "cd ldraw && cat p/4-4cylc.dat p/4-4cyli.dat p/4-4disc.dat p/4-4ring1.dat 2>/dev/null | head -80; ls p | gre
+flowers 152 35096 {"command": "cd ldraw/parts && grep -l \"0 // Plant\" *.dat | head -40; echo =====; grep -lE \"0 // (Plant|Leaf)\" *.dat
+flowers 153 35188 {"command": "cd ldraw/parts && grep -lE \"Plant|Flower\" *.dat | wc -l && grep -lE \"Plant|Flower\" *.dat | head -60"}
+flowers 154 35741 {"command": "cd ldraw/parts && for f in 16981 16981k01 16981k02 16981k03 16981k04 2423 2435 2536 2536a 2417 2518 2518c01
+flowers 155 36374 {"command": "cd ldraw/parts && for f in 16981 16981k01 16981k02 16981k03 16981k04 2423 2435 2536 2536a 2417 2518 2518c01
+flowers 156 36850 {"command": "cd ldraw/parts && for f in 16981 16981k01 16981k02 16981k03 16981k04 2435 2417 2518c01 2682a 1411 1747 1885
+flowers 157 40477 {"command": "cd ldraw/parts && for f in 1747.dat 19119c01.dat 19119c02.dat 18853.dat 1566.dat 2518c01.dat 2536c01.dat; d
+flowers 158 45451 {"command": "cd ldraw/parts && cat 19119c01.dat 19119c02.dat 18853.dat 15469.dat 1566.dat 15279.dat | head -180"}
+flowers 159 50593 {"command": "cd ldraw/parts && cat 19119.dat && echo \"======= 99249c03 test\" && cat 99249c03.dat && echo \"======= 169
+flowers 160 445 {"command": "ls -la && ls ldraw | head"}
+flowers 161 691 {"command": "tail -c 20000 messages.jsonl"}
+flowers 162 4884 {"command": "cd ldraw/parts && grep -il \"flower\" *.dat | head -50"}
+flowers 163 5318 {"command": "cd ldraw/parts && grep -i \"white\" *.dat | grep -i -E \"flower|leaf|stem\" | head -30; echo ====; grep -il
+flowers 164 6959 {"command": "cd ldraw/parts && for f in 3741.dat 3741a.dat 3741ac01.dat 3741ac02.dat 3741ac03.dat 3741ac04.dat 3741ac05.
+flowers 165 7835 {"command": "cd ldraw/parts && cat 3741a.dat 9548.dat 2>/dev/null; echo =====; cat 19119.dat; echo =====; cat 3742.dat 2
+flowers 166 13305 {"command": "cd ldraw/parts && for f in 15469.dat 1566.dat 24855.dat 24855c01.dat 24855c02.dat 2623.dat 2900.dat 2901.da
+flowers 167 14331 {"command": "cd ldraw/parts && grep -i -E \"leaf|leaves\" *.dat | grep -v duplicate | head -40"}
+flowers 168 15715 {"command": "cd ldraw/parts && cat 1747.dat && echo ============ && cat 37695.dat | head -60"}
+flowers 169 21110 {"command": "cd ldraw/parts && cat 19119.dat && echo ============ && head -40 24855c01.dat && echo ========== && head -6
+flowers 170 27054 {"command": "cd ldraw/parts && cat 3001.dat | head -20; echo ====; grep -n \"colorbar\\|color\" /home/runner/ld/ldraw/LD
+flowers 171 27616 {"command": "find /home/runner/ld -name \"LDConfig.ldr\" | head; find /home/runner/ld -name \"*.ldr\" | head -20"}
+flowers 172 27796 {"command": "cat /home/runner/ld/ldraw/LDConfig.ldr | head -30; echo ====; grep -rn \"16 \" /home/runner/ld/ldraw/parts/
+flowers 173 28398 {"command": "cd /home/runner/ld/ldraw && grep -n -E \"^\\s*[0-9]+\\.\" LDConfig.ldr | head -20; grep -n -E \"16\\.\" LDC
+flowers 174 28465 {"command": "cd /home/runner/ld/ldraw && grep -n -iE \"color|colour\" LDConfig.ldr | head -20"}
+flowers 175 29023 {"command": "cd /home/runner/ld/ldraw && sed -n '31,80p' LDConfig.ldr && grep -E \"CODE +16 |CODE +83 |CODE +10 \" LDCon
+flowers 176 33892 {"command": "cd ldraw/parts && cat t01o4000.dat 2>/dev/null | head -20; echo ====; ls | grep -iE \"axle|bar\" | head -30
+flowers 177 35599 {"command": "cd ldraw/parts && tail -40 24855.dat && echo ===== && grep -n \"t01o4000\\|4000\\|axle\" -r . 2>/dev/null |
+flowers 178 37692 {"command": "cd ldraw/parts && ls | grep t01o; find /home/runner/ld -name \"t01o4000.dat\" | head; echo ====; grep -rn \
+flowers 179 37928 {"command": "cat /home/runner/ld/ldraw/p/t01o4000.dat; echo ====; ls /home/runner/ld/ldraw"}
+flowers 180 46521 {"command": "cd ldraw/parts && cat 4-4cylc.dat 2>/dev/null | head -40; echo =====; cat t01o4000.dat | head -2; echo; hea
+flowers 181 46641 {"command": "cd /home/runner/ld/ldraw/parts && cat 4-4cylc.dat | head -30 && echo ===== && sed -n '1,25p' 19119.dat"}
+flowers 182 47494 {"command": "cd /home/runner/ld/ldraw && ls p | head; echo ===; find . -name \"4-4cylc.dat\" -o -name \"4-4edge.dat\" | 
+flowers 183 47853 {"command": "cd /home/runner/ld/ldraw && ls | head -30; echo ===; ls parts | head; echo ===; ls parts | wc -l; ls parts 
+flowers 184 49121 {"command": "which ldview vrender python3; python3 -c \"import numpy\" 2>&1 | head -1; pip list 2>/dev/null | grep -i -E
+flowers 185 451 {"command": "ls -la; ls ldraw | head"}
+flowers 186 744 {"command": "cat messages.jsonl | head -c 3000; echo ---; ls ldraw/parts | head -50"}
+flowers 187 2463 {"command": "python3 - <<'EOF'\nimport json\nfor line in open('messages.jsonl'):\n    d = json.loads(line)\n    role = d
+flowers 188 5879 {"command": "cd /home/runner/ld/ldraw/parts && grep -i \"flower\" *.dat | grep \"^0 Name\\|Name:\" | head -60"}
+flowers 189 5971 {"command": "cd /home/runner/ld/ldraw/parts && grep -i \"flower\" *.dat | grep -v \"HISTORY\\|BFC\\|http\" | head -80"}
+flowers 190 8652 {"command": "cd /home/runner/ld/ldraw/parts && for f in 30657 18853 24855 24855c01 24855c02 19119 19119c01 24866 3741a 3
+flowers 191 14502 {"command": "cd /home/runner/ld/ldraw/parts && for f in 4728 30657 2518 2417 10884 2340p01 3001p12 30127 30176 30239 303
+flowers 192 16634 {"command": "cd /home/runner/ld/ldraw/parts && grep -v \"^0 !HISTORY\\|^0 BFC\\|^0 !LICENSE\\|^0 !LDRAW\" 3741a.dat && e
+flowers 193 22368 {"command": "cd /home/runner/ld/ldraw/parts && grep -il \"pot\\|grass\\|bush\\|plant\\|leaf\\|flower\\|stem\\|twig\\|vin
+flowers 194 23656 {"command": "cd /home/runner/ld/ldraw/parts && grep -i \"Name: Plant\\|Name: Flower\\|Name: Leaf\\|Name: Stem\\|Name: Vi
+flowers 195 23837 {"command": "cd /home/runner/ld/ldraw/parts && grep -iE \"Plant|Flower|Leaf|Stem|Vine|Grass|Bush|Palm|Bamboo|Fern|Moss|T
+flowers 196 25680 {"command": "cd /home/runner/ld/ldraw/parts && grep -iE \"^0 Plant (Flower|Stem|Leaves|Leaf|Bush|1 x|Flat|Sea|Root|Vine|
+flowers 197 26868 {"command": "cd /home/runner/ld/ldraw/parts && grep -iE \"^0 Plant (Flower|Stem|Leaves|Leaf|Bush|1 x|Flat|Sea|Root|Vine|
+flowers 198 27607 {"command": "cd /home/runner/ld/ldraw/parts && for f in 15279 16981 1747 18853 19119c01 1997 2417 2423 2518 2518c01 2536
+flowers 199 29973 {"command": "cd /home/runner/ld/ldraw/parts && grep -v \"^0 !\" 4728.dat | head -60 && echo ===== && grep -v \"^0 !\" 98
+flowers 200 30651 {"command": "cd /home/runner/ld/ldraw/parts && ls s | head; echo ===; head -30 s/4728s02.dat; echo ===; head -20 stud2a.

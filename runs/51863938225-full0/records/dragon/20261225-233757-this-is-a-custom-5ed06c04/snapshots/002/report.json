@@ -1,0 +1,55 @@
+{
+  "ok": false,
+  "source_sha256": "efab038cbe05fa81b0331c39717b4587aa4b04f8aaebb51c0d6dac5ec5dc565c",
+  "build_error": null,
+  "error_type": null,
+  "checks": [
+    {
+      "name": "no_floating",
+      "passed": false,
+      "detail": "15 floating: Brick  2 x  4 @ Position(4, 2, 4); Brick  2 x  4 @ Position(4, 2, 5); Brick  1 x  1 @ Position(2.5, 1.5, 6); Brick  1 x  1 @ Position(5.5, 1.5, 6); Cone  1 x  1 @ Position(2.5, 2.5, 6); Cone  1 x  1 @ Position(5.5, 2.5, 6); Cone  1 x  1 @ Position(0.5, 1.5, 4); Cone  1 x  1 @ Position(0.5, 3.5, 4); Cone  1 x  1 @ Position(7.5, 1.5, 4); Cone  1 x  1 @ Position(7.5, 3.5, 4); Brick  2 x  2 @ Position(4, 5, 4); Brick  2 x  2 @ Position(4, 6, 5); Brick  2 x  2 @ Position(4, 7, 6); Cone  1 x  1 @ Position(3.5, 7.5, 7); Flame  4L @ Position(3.5, 7.5, 8)"
+    },
+    {
+      "name": "no_collisions",
+      "passed": false,
+      "detail": "6 collisions: Brick  2 x  2 @ Position(1, 1, 0)  overlaps  Brick  2 x  8 @ Position(4, 1, 0); Brick  2 x  2 @ Position(7, 1, 0)  overlaps  Brick  2 x  8 @ Position(4, 1, 0); Brick  2 x  2 @ Position(1, 6, 0)  overlaps  Brick  2 x  8 @ Position(4, 5, 0); Brick  2 x  2 @ Position(1, 6, 0)  overlaps  Brick  1 x  8 @ Position(4, 6.5, 0); Brick  2 x  2 @ Position(7, 6, 0)  overlaps  Brick  2 x  8 @ Position(4, 5, 0); Brick  2 x  2 @ Position(7, 6, 0)  overlaps  Brick  1 x  8 @ Position(4, 6.5, 0)"
+    },
+    {
+      "name": "connected",
+      "passed": false,
+      "detail": "Expected 1 connected component(s), found 7"
+    },
+    {
+      "name": "rear translucent flame present",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "amber 1x1 eyes on head",
+      "passed": false,
+      "detail": "amber 1x1=0"
+    },
+    {
+      "name": "orange body present",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "tall stylized creature",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "tail runs past the body rear",
+      "passed": true,
+      "detail": null
+    }
+  ],
+  "dimensions": {
+    "width": 8.0,
+    "depth": 8.0,
+    "height": 11.749999999999998
+  },
+  "brick_count": 39,
+  "stdout": ""
+}

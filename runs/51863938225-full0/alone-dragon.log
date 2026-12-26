@@ -1,0 +1,200 @@
+dragon 1 437 {"command": "ls && ls ldraw | head"}
+dragon 2 580 {"command": "ls ldraw | wc -l; ls ldraw/parts | head -50"}
+dragon 3 944 {"command": "ls ldraw/parts | wc -l; ls ldraw/; find ldraw -maxdepth 1 -type d"}
+dragon 4 1104 {"command": "ls ldraw/models ldraw/p | head; ls ldraw/models | wc -l"}
+dragon 5 1238 {"command": "ls ldraw/p | head; ls ldraw/p | wc -l"}
+dragon 6 1436 {"command": "ls ldraw/parts | grep -i flame | head; echo ---; ls ldraw/p | grep -i flame | head"}
+dragon 7 1630 {"command": "ls ldraw/parts | grep -i cone | head -40"}
+dragon 8 1697 {"command": "ls ldraw/parts | grep -i -E \"spike|flame|fire|cone|teardrop|drop\" | head -40"}
+dragon 9 1783 {"command": "head -20 ldraw/parts/003238a.dat; echo ====; ls ldraw/parts | head -5; ls ldraw/parts | grep -E \"^[0-9]\" 
+dragon 10 2348 {"command": "ls ldraw/parts | grep -E \"^355[0-9]\" | head; echo ---; ls ldraw/parts | grep -E \"^300[0-9]\" | head -30"
+dragon 11 2681 {"command": "grep -il \"cone\" ldraw/parts/*.dat 2>/dev/null | head; echo ===; grep -i \"cone\" ldraw/parts/35530.dat | 
+dragon 12 2852 {"command": "grep -i \"cone\" ldraw/parts/112.dat | head; echo ===; head -30 ldraw/parts/112.dat"}
+dragon 13 3601 {"command": "grep -ri \"flame\" ldraw --include=*.dat -l | head -20"}
+dragon 14 3939 {"command": "for f in 18394 18394p01 18394p02 18395 18396 20380p02 18605p0o; do echo \"=== $f\"; head -12 ldraw/parts/$f
+dragon 15 5127 {"command": "cat ldraw/parts/18394.dat"}
+dragon 16 5660 {"command": "grep -ri \"^0 Flame\\|Flame\" ldraw --include=*.dat | grep -v p[0-9] | head -20"}
+dragon 17 6368 {"command": "head -30 ldraw/parts/35032a.dat; echo =====; head -30 ldraw/parts/32558.dat; echo =====; head -30 ldraw/par
+dragon 18 9240 {"command": "find ldraw -name \"*.ldr\" | head; echo ===; cat ldraw/LDCfgalt.ldr | head -60"}
+dragon 19 10750 {"command": "grep -E \"OLED|Amber|Trans\" ldraw/LDCfgalt.ldr | head -40"}
+dragon 20 12566 {"command": "grep -i amber ldraw/LDCfgalt.ldr"}
+dragon 21 12653 {"command": "grep -i -E \"honey|amber|trans_yellow\" ldraw/LDCfgalt.ldr; echo ===; grep -E \"0 !COLOUR\" ldraw/LDCfgalt.
+dragon 22 13072 {"command": "grep -E \"COLOUR\" ldraw/LDCfgalt.ldr | grep -i -E \"orange|gold|brown\" | head -30"}
+dragon 23 14427 {"command": "ls ldraw/parts/s | head -3; ls ldraw/parts/s | wc -l; ls ldraw/parts/s | grep 18394"}
+dragon 24 14574 {"command": "for f in 18394s01 18394s02 18394s03 18394s04 18394s05; do echo \"=== $f\"; cat ldraw/parts/s/$f.dat; done"}
+dragon 25 19611 {"command": "grep -i -E \"spike|cone|spire|pyramid\" ldraw/parts/*.dat | grep -v -E \"sub|sticker|logo\" | head -20"}
+dragon 26 20318 {"command": "grep -l \"CATEGORY Cone\\|Cone\" ldraw/parts/*.dat | head -20; echo ===; grep -E \"^0 =?Cone\" ldraw/parts/
+dragon 27 21710 {"command": "grep -rE \"^0 =?Cone  1 x\" ldraw/parts/*.dat | head -20"}
+dragon 28 21944 {"command": "for f in 4589 15551 3942c 272 28598; do echo \"=== $f\"; head -16 ldraw/parts/$f.dat; done"}
+dragon 29 23651 {"command": "for f in 3004 3005 3001 3002 3003 3006 3007 3008 3009 3014 3015 3016; do echo \"=== $f: $(head -1 ldraw/par
+dragon 30 24037 {"command": "for f in 3001 3003 3005 3004 3014 3009 3000 3001b 3001aa 3041 3024 3025 3029 3052 3053; do echo \"=== $f: $
+dragon 31 24565 {"command": "grep -E \"^0 Slope Brick 45\" ldraw/parts/*.dat | head -20; echo ===; grep -E \"^0 Plate\" ldraw/parts/*.da
+dragon 32 26421 {"command": "grep -E \"^0 Slope Brick 45  1 x  2  \" ldraw/parts/*.dat; grep -E \"^0 Slope Brick 45  2 x  2  \" ldraw/pa
+dragon 33 26506 {"command": "grep -E \"^0 Slope Brick 45\" ldraw/parts/*.dat | grep -vE \"Inverted|Double|Triple|Half|Convex|Jagged|with
+dragon 34 26962 {"command": "grep -E \"^0 Slope Brick 45\" ldraw/parts/*.dat | grep -E \"1 x 2|1x2|1 x2\" | head; echo ===; head -14 ldr
+dragon 35 27622 {"command": "grep -i \"eye\" ldraw/parts/*.dat | grep -v sticker | head -20"}
+dragon 36 28469 {"command": "grep -E \"^0 Plate  1 x  1\" ldraw/parts/*.dat | head -20; echo ===; grep -E \"^0 Brick  ?1 x  ?1 round|\u5
+dragon 37 29207 {"command": "grep -E \"^0 .*Round .*1 x 1|^0 Plate 1 x 1 Round\" ldraw/parts/*.dat | head; echo ===; grep -E \"^0 Cylind
+dragon 38 30196 {"command": "grep -E \"^0 (Cylinder|Plate|Cone)\" ldraw/parts/*.dat | grep -E \"1 x |1x\" | grep -E \"0\\.5|0.667|1 x 1 
+dragon 39 30452 {"command": "grep -E \"^0 Plate\" ldraw/parts/*.dat | grep -E \"Round\" | grep -v -E \"Hole|Bar|Stud|Handle|Star|Trumpet
+dragon 40 31516 {"command": "grep -E \"^0 Cylinder  1 x\" ldraw/parts/*.dat | head -30"}
+dragon 41 31678 {"command": "grep -E \"^0 Cylinder\" ldraw/parts/*.dat | grep -vE \"Half|Square|Round|1 x 1 x 4|2 x 2|6 x|Quarter|Domed|
+dragon 42 33494 {"command": "grep -E \"^0 .*(Dome|Rounded Sphere|Hemisphere|Half Round).*1 x 1|^0 Sphere 1\" ldraw/parts/*.dat | head -2
+dragon 43 33675 {"command": "grep -E \"^0 (Sphere|Dome|Half Sphere)\" ldraw/parts/*.dat | head -30; echo ===; grep -E \"^0 Cylinder [23]
+dragon 44 34115 {"command": "which ldraw-render; python3 -c \"import ldraw\" 2>&1 | head -1; python3 -c \"import bpy\" 2>&1 | head -1; p
+dragon 45 34188 {"command": "head -40 ldraw/parts/6908.dat; echo ===; head -40 ldraw/parts/6188.dat"}
+dragon 46 34960 {"command": "pip list 2>/dev/null | wc -l; pip list 2>/dev/null | head -40"}
+dragon 47 35483 {"command": "pip list 2>/dev/null | grep -i -E \"render|view|gl|canvas|pygame|mat|image\""}
+dragon 48 35814 {"command": "cat ldraw/parts/3005.dat | tail -30"}
+dragon 49 36232 {"command": "cat ldraw/parts/s/3005s01.dat 2>/dev/null | head -50; echo ===; head -20 ldraw/parts/s/3004s01.dat 2>/dev/n
+dragon 50 39009 {"command": "head -20 ldraw/parts/s/box4t.dat 2>/dev/null; echo ===; find ldraw/parts -name \"box4t.dat\" | head; echo =
+dragon 51 39079 {"command": "find ldraw -name \"box4t.dat\" | head; find ldraw -name \"stud.dat\" | head"}
+dragon 52 39159 {"command": "grep -i \"box4t\" ldraw/parts/3005.dat; head -30 ldraw/parts/3005.dat; ls ldraw/parts/s | grep box | head"}
+dragon 53 39681 {"command": "ls ldraw/parts/s | wc -l; find ldraw -name \"*.dat\" -path \"*s*\" | head -20; echo ===; ls ldraw/parts/s |
+dragon 54 40209 {"command": "find ldraw -name \"stud*\" ; find ldraw -name \"box*\" | head; find ldraw -name \"4-4cylc*\" | head"}
+dragon 55 40458 {"command": "grep -rn \"stud.dat\" ldraw/parts/3005.dat | head; echo ===; grep -rl \"4-4cylc\" ldraw/parts | head -3; ec
+dragon 56 40603 {"command": "grep -rn \"stud\" ldraw/parts/00196.dat | head; find ldraw -iname \"stud*\" -o -iname \"*prim*\" | head; fi
+dragon 57 40714 {"command": "grep -rn \"4-4cylc\" ldraw/parts/003428d.dat; find ldraw -name \"4-*cylc*\" | head; find ldraw -name \"*cyl
+dragon 58 40824 {"command": "find ldraw -name \"4-4cylc*\" | head; find ldraw -name \"*.dat\" | wc -l"}
+dragon 59 40935 {"command": "find ldraw -name \"*.dat\" | wc -l; find ldraw -name \"*.dat\" | head -5"}
+dragon 60 41036 {"command": "ls -la ldraw/parts | head; mount | grep ldraw; pwd; ls"}
+dragon 61 41454 {"command": "find ./ldraw -name \"*.dat\" | wc -l; echo ---; ls ldraw/parts/s | wc -l; ls ldraw/parts | wc -l"}
+dragon 62 41524 {"command": "which find ls; find --version 2>&1 | head -2; echo ---; ls ldraw | head"}
+dragon 63 41773 {"command": "find ldraw/parts -maxdepth 1 -name \"*.dat\" 2>&1 | wc -l; find ldraw/parts -maxdepth 1 -type f 2>&1 | wc -
+dragon 64 42057 {"command": "ls ldraw/parts/stud.dat 2>&1; ls ldraw/parts/4-4cylc.dat 2>&1; ls ldraw/parts | grep -E \"^4-\" | head"}
+dragon 65 42202 {"command": "grep -rn \"stud.dat\\|4-4cylc\" ldraw/parts/*.dat 2>/dev/null | wc -l; grep -rn \"stud\" ldraw/parts/s/*.da
+dragon 66 44569 {"command": "cat ldraw/parts/s/3005s01.dat"}
+dragon 67 47262 {"command": "ls ldraw/models | head -50"}
+dragon 68 49440 {"command": "find / -name \"*.ldr\" -not -path \"*/ldraw/*\" 2>/dev/null | head; find / -name \"*.dat\" -not -path \"*/l
+dragon 69 458 {"command": "ls -la && ls ldraw | head"}
+dragon 70 707 {"command": "wc -l messages.jsonl && tail -c 4000 messages.jsonl"}
+dragon 71 2285 {"command": "ls -la; find . -name \"*.ldr\" -not -path \"./ldraw/*\" 2>/dev/null; find . -name \"*.py\" -not -path \"./l
+dragon 72 2616 {"command": "python3 - <<'EOF'\nimport json\nfor line in open('messages.jsonl'):\n    m = json.loads(line)\n    c = m.ge
+dragon 73 6563 {"command": "grep -i -E \"amber|orange\" ldraw/LDCfgalt.ldr | head -40"}
+dragon 74 7415 {"command": "grep -i -E \"amber\" ldraw/LDCfgalt.ldr"}
+dragon 75 7534 {"command": "grep -i -E \"TRANS_\" ldraw/LDCfgalt.ldr | grep -i -E \"yellow|orange\" | head -30"}
+dragon 76 8185 {"command": "grep -i -E \"gold|yellow\" ldraw/LDCfgalt.ldr | head -30"}
+dragon 77 9577 {"command": "grep -ri \"flame\" ldraw --include=*.dat -l | head -20; echo ===; grep -ri \"flame\" ldraw --include=*.dat 
+dragon 78 10808 {"command": "cat ldraw/parts/18394.dat; echo =====; cat ldraw/parts/18395.dat"}
+dragon 79 15584 {"command": "cat ldraw/parts/s/18394s01.dat; echo ====; cat ldraw/parts/s/18394s02.dat; echo ===; cat ldraw/parts/s/1839
+dragon 80 20545 {"command": "grep -rE \"^0 Flame\" ldraw/parts/*.dat | head -20"}
+dragon 81 20886 {"command": "cat ldraw/parts/69858.dat; echo =====; cat ldraw/parts/80519.dat"}
+dragon 82 26898 {"command": "head -50 ldraw/parts/4-4cylo.dat 2>/dev/null; echo =====; head -30 ldraw/parts/4-4cylc.dat 2>/dev/null; ech
+dragon 83 26995 {"command": "find ldraw -name \"4-4*\" | head; echo ===; find ldraw -name \"4-4cylc.dat\""}
+dragon 84 27206 {"command": "ls ldraw/parts | wc -l; ls ldraw/parts/s | wc -l; ls ldraw/parts | head -20"}
+dragon 85 27397 {"command": "ls ldraw/parts | grep -E \"^3005\" ; echo ===; cat ldraw/parts/3005.dat"}
+dragon 86 28935 {"command": "ls ldraw/parts/s/3005s01.dat; head -30 ldraw/parts/s/3005s01.dat; echo ===; ls ldraw/parts/s | head -30"}
+dragon 87 29747 {"command": "ls ldraw/parts/stud.dat ldraw/parts/box4t.dat ldraw/parts/box5.dat 2>&1; find ldraw -name \"stud.dat\" 2>/d
+dragon 88 30140 {"command": "find /home/runner/ld -maxdepth 3 -type d 2>/dev/null | head -30; echo ===; find /home/runner/ld -name \"stu
+dragon 89 30395 {"command": "ls ldraw/p | head -30; echo ===; ls ldraw/p | wc -l; ls ldraw/p/8 | head -20; ls ldraw/p/8 | wc -l"}
+dragon 90 31021 {"command": "ls ldraw/p | grep -E \"stud|box|4-4\" ; echo ===; cat ldraw/p/stud.dat"}
+dragon 91 34954 {"command": "which ldraw-render ldrawvis blender openscad 2>&1; pip list 2>/dev/null | grep -i -E \"ldraw|trimesh|numpy|
+dragon 92 35389 {"command": "for f in 3001 3002 3003 3004 3005 3006 3007 3008 3009 3014 3015 3016 3210 36664 3001a 3034 3035; do [ -f ld
+dragon 93 35720 {"command": "for f in 3000 3002 3014 3015 3016 3017 3018 3019 3024 3025 3026 3029 3001a 3055 3056 3057 32202 3230 3231 3
+dragon 94 36062 {"command": "grep -E \"^0 Plate\" ldraw/parts/*.dat | grep -vE \"Inverted|Double|Triple|Slope|with|Castle|Dome|Wedge|Win
+dragon 95 37239 {"command": "grep -E \"^0 Slope Brick 45  1 x  1 \" ldraw/parts/*.dat; grep -E \"^0 Slope Brick 45  1 x  2 \" ldraw/part
+dragon 96 38024 {"command": "for f in 3031 3035 3039 3040 3041 3042 3043 3044 3045 3046 3047; do [ -f ldraw/parts/$f.dat ] && echo \"===
+dragon 97 38582 {"command": "for f in 3032 3033 3034 3037 3038 3040b 3048a 3049b 15545 32938; do [ -f ldraw/parts/$f.dat ] && echo \"===
+dragon 98 38904 {"command": "grep -E \"^0 (Cone|Spike|Pyramid|Peak|Ridge|Curved Cone|Round Cone|Spire|Pointed)\" ldraw/parts/*.dat | hea
+dragon 99 40185 {"command": "grep -riE \"^0 (Eye|Minifig Eye|Eyes)\" ldraw/parts/*.dat | grep -v -E \"Pattern|Pattern.*Skin|with\" | hea
+dragon 100 40239 {"command": "grep -ril \"eye\" ldraw/parts/*.dat | head -20"}
+dragon 101 40598 {"command": "grep -E \"^0 Round (Stud|Button|Window|Slope)|^0 Round \" ldraw/parts/*.dat | grep -v Pattern | head -30"}
+dragon 102 40688 {"command": "grep -E \"^0 .*Round\" ldraw/parts/*.dat | grep -v Pattern | grep -v -iE \"tire|wheel|axle|bush|connector|d
+dragon 103 41816 {"command": "grep -E \"^0 [A-Za-z ]+Round Stud|^0 Round.*Stud\" ldraw/parts/*.dat | head -20"}
+dragon 104 41878 {"command": "grep -E \"^0 Cylinder \" ldraw/parts/*.dat | grep -v Pattern | head -40"}
+dragon 105 43447 {"command": "grep -E \"^0 [A-Za-z0-9 ]+1 x  1\" ldraw/parts/*.dat | grep -v Pattern | grep -E \"Round|Stud|Cone|Plate|Ti
+dragon 106 45125 {"command": "grep -E \"^0 (Window|Spot|Light|Lens|Bulb)\" ldraw/parts/*.dat | grep -v Pattern | head -30; echo ====; hea
+dragon 107 50153 {"command": "sed -n '17,19p' ldraw/parts/3005.dat | cat -A | head"}
+dragon 108 457 {"command": "ls -la && ls ldraw | head"}
+dragon 109 683 {"command": "tail -c 3000 messages.jsonl"}
+dragon 110 1914 {"command": "ls -la; echo ---; head -c 2000 messages.jsonl"}
+dragon 111 2980 {"command": "python3 - <<'EOF'\nimport json\nmsgs = [json.loads(l) for l in open('messages.jsonl')]\nprint(len(msgs))\nf
+dragon 112 6861 {"command": "grep -E \"^0 (Brick|Plate|Tile|Slope|Wedge|Cylinder|Cone|Dome|Sphere|Inverted Cone|Cone Inverted|Round Tyre
+dragon 113 7312 {"command": "cat ldraw/parts/3005.dat | head -60; echo =====; grep -E \"^0 \" ldraw/parts/3002.dat | head -3"}
+dragon 114 7975 {"command": "grep -E \"^0 \" ldraw/parts/3004.dat | head -2; echo ===; grep -E \"^0 \" ldraw/parts/3001.dat | head -2; e
+dragon 115 8381 {"command": "for p in 3014 3020 3023 3024 3026 3028 3029 3031 3034 3035 3037 3042 3045 3018 3019 3017 3006 3007 3008 301
+dragon 116 8793 {"command": "for p in 3014 3015 3016 3017 3018 3019 3020 3021 3022 3023 3025 3027 3028; do echo \"== $p\"; grep -E \"^0 
+dragon 117 9240 {"command": "grep -lE \"^0 Slope Brick 45\" ldraw/parts/*.dat | head -20; echo ===; grep -E \"^0 Slope Brick 45\" ldraw/
+dragon 118 10328 {"command": "grep -E \"^0 Slope\" ldraw/parts/*.dat | grep -vE \"with|Inverted|Double|Triple|Cutout|Inner|Without|Convex
+dragon 119 11014 {"command": "grep -E \"^0 Cone|^0 Cylinder|^0 Inverted Cone\" ldraw/parts/*.dat | grep -v Pattern | head -60"}
+dragon 120 13241 {"command": "grep -E \"^0 (Stud|Holder|Ball|Hinge|Hinge Bar|Axle|Pin|Plate 1 x 1|Round 1 x 1|Brick 1 x 1 Round)\" ldraw/
+dragon 121 14207 {"command": "grep -E \"^0 (Stud|Hole|Ring|Round 1 x 1|Brick 1 x 1 Round|Cylinder 1 x 1|Cone 1 x 1|Dome 1 x 1|Tile 1 x 1)
+dragon 122 14451 {"command": "grep -E \"^0 Stud\" ldraw/parts/*.dat | grep -vE \"Pattern|Sticker\" | head -20; echo ===; grep -E \"^0 Rou
+dragon 123 14523 {"command": "grep -riE \"stud\" ldraw/parts/*.dat | grep -vE \"Pattern|Sticker|assign\" | head -30"}
+dragon 124 15837 {"command": "grep -iE \"orange|amber|fire|red|yellow|trans\" ldraw/colour.dat | head -40"}
+dragon 125 15914 {"command": "find ldraw -iname \"*colour*\" -o -iname \"*color*\" | head"}
+dragon 126 15965 {"command": "ls ldraw; cat ldraw/LDConfig.ldr | head -50"}
+dragon 127 17041 {"command": "grep -iE \"Orange|Amber|Yellow|Flame|Red\" ldraw/LDConfig.ldr | grep COLOUR"}
+dragon 128 19520 {"command": "grep -iE \"Amber\" ldraw/LDConfig.ldr | head -20"}
+dragon 129 19647 {"command": "grep -E \"ALPHA\" ldraw/LDConfig.ldr | grep -vE \"Rubber|Modulex|Glitter|Pearl\" | head -60"}
+dragon 130 21991 {"command": "grep -E \"COLOUR\" ldraw/LDConfig.ldr | grep -iE \"gold|honey|tan|amber|brown|dark\" | head -30"}
+dragon 131 23831 {"command": "grep -vE \"^0|^!\" ldraw/parts/3001.dat | head -30"}
+dragon 132 24037 {"command": "cat ldraw/parts/s\\3001s01.dat 2>/dev/null | head; echo ====; ls ldraw/parts | grep -E \"^s\\\\\\\\3(001|00
+dragon 133 24123 {"command": "find ldraw -name \"3001s01.dat\" -o -name \"3005s01.dat\" | head; echo ===; find ldraw -name \"stud.dat\" |
+dragon 134 24319 {"command": "ls ldraw/parts/s 2>/dev/null | head; echo ===; head -30 ldraw/parts/3005.dat; echo ===; cat ldraw/parts/s/3
+dragon 135 25563 {"command": "cat ldraw/parts/s/3001s01.dat | grep -vE \"^0|^!\" | head -40; echo ======; cat ldraw/parts/s/3005s01.dat |
+dragon 136 26530 {"command": "ls ldraw/parts/s | grep -E \"300[12]s|3022s|3039s|4589\" ; echo ===; grep -vE \"^0|^!\" ldraw/parts/s/3022s
+dragon 137 26708 {"command": "grep -vE \"^0|^!\" ldraw/parts/3022.dat | head; echo =====; grep -vE \"^0|^!\" ldraw/parts/3039.dat | head;
+dragon 138 30180 {"command": "grep -vE \"^0|^!\" ldraw/parts/s/stud.dat; echo ====; grep -vE \"^0|^!\" ldraw/parts/s/stud4.dat 2>/dev/nul
+dragon 139 30285 {"command": "find ldraw -name \"stud.dat\" | head; find ldraw -name \"4-4cyli.dat\" | head; find ldraw -name \"box5.dat\
+dragon 140 30351 {"command": "find ldraw -name \"stud*\" | head -20; find ldraw -name \"box5.dat\" | head"}
+dragon 141 30466 {"command": "find ldraw -iname \"*stud*\" | head -20; echo ===; find ldraw -iname \"*box*\" | head"}
+dragon 142 30604 {"command": "ls ldraw/p | head -30; echo ===; find ldraw/p -type f | wc -l; find ldraw/parts -type f | wc -l"}
+dragon 143 30990 {"command": "cat ldraw/parts/s/3001s01.dat"}
+dragon 144 32037 {"command": "ls ldraw/parts | grep -E \"^stud\" | head; ls ldraw/parts | grep -E \"^box\" | head; find ldraw -name \"*.d
+dragon 145 32136 {"command": "find ldraw -name \"*.dat\" | wc -l; find ldraw -name \"*.dat\" | grep -v \"^ldraw/parts\" | head -20; echo 
+dragon 146 32298 {"command": "find -L ldraw -name \"stud4.dat\" 2>/dev/null | head; echo ===; find -L ldraw -name \"stud.dat\" 2>/dev/nul
+dragon 147 32846 {"command": "grep -vE \"^0|^!\" ldraw/parts/s/3005s01.dat; echo ===; find -L ldraw -name \"*.ldr\" | head"}
+dragon 148 33186 {"command": "cat ldraw/models/pyramid.ldr | grep -vE \"^0|^!\" | head; echo ===; grep -vE \"^0\" ldraw/LDCfgalt.ldr | he
+dragon 149 34434 {"command": "which ldraw ldview freecad blender 2>/dev/null; pip list 2>/dev/null | grep -i ldraw; ls /home/runner/ld 2>
+dragon 150 34508 {"command": "cat ldraw/LDCfgalt.ldr | head -30; echo ===; python3 -c \"import numpy\" 2>&1 | head -1"}
+dragon 151 35546 {"command": "cat -A ldraw/p/stud4.dat 2>/dev/null | head -30; echo =====; ls ldraw/p | grep -E \"box5|stud\" | head"}
+dragon 152 43422 {"command": "cat ldraw/p/4-4edge.dat | grep -vE \"^0|^!\" | head -20; echo ====; cat ldraw/p/stud.dat | grep -vE \"^0|^!
+dragon 153 47772 {"command": "cat ldraw/p/box4t.dat | grep -vE \"^0|^!\"; echo ====; cat ldraw/p/box5.dat | grep -vE \"^0|^!\""}
+dragon 154 50704 {"command": "cat ldraw/p/4-4cyli.dat | grep -vE \"^0|^!\""}
+dragon 155 464 {"command": "ls -la && ls ldraw | head"}
+dragon 156 721 {"command": "cat messages.jsonl | head -50"}
+dragon 157 4875 {"command": "python3 -c \"\nimport json\nwith open('messages.jsonl') as f:\n    lines = f.readlines()\nprint('total line
+dragon 158 5834 {"command": "python3 -c \"\nimport json\nwith open('messages.jsonl') as f:\n    lines = f.readlines()\n# print reasoning
+dragon 159 6731 {"command": "find ldraw -name \"*.dat\" -path \"*mat*\" | head; ls ldraw/p | head -20"}
+dragon 160 6957 {"command": "ls ldraw/parts | wc -l; ls ldraw/parts | grep -i -E \"flame|fire\" | head -40"}
+dragon 161 7079 {"command": "ls ldraw/parts | grep -i -E \"flame|fire|spark\" ; echo ---; ls ldraw/parts | grep -i -E \"swoosh|crown\" |
+dragon 162 7144 {"command": "grep -ri \"flame\" ldraw/parts --include=\"*.dat\" -l | head -20"}
+dragon 163 7591 {"command": "for f in 18394.dat 18395.dat 18396.dat 15068pb0.dat 11203p02.dat 20380p02.dat 15429p03.dat; do echo \"=== $
+dragon 164 7936 {"command": "for f in 18394.dat 18395.dat 18396.dat 15068pb0.dat 11203p02.dat 20380p02.dat 15429p03.dat; do echo \"=== $
+dragon 165 8791 {"command": "sed -n '1,40p' ldraw/parts/18394.dat"}
+dragon 166 9246 {"command": "ls ldraw/parts | grep -i \"18394\"; echo ---; head -30 ldraw/parts/18394s01.dat"}
+dragon 167 9444 {"command": "find ldraw -name \"18394*\"; echo ---; grep -r \"18394\" ldraw --include=\"*.ldr\" -l | head"}
+dragon 168 9663 {"command": "sed -n '1,60p' ldraw/parts/18395.dat; echo \"======= 18396 ======\"; sed -n '1,60p' ldraw/parts/18396.dat"}
+dragon 169 12830 {"command": "ls ldraw/parts/s 2>/dev/null | head; find ldraw -name \"18394s01.dat\" 2>/dev/null; grep -rn \"s\\\\\\\\183
+dragon 170 13078 {"command": "ls ldraw/parts/s | grep -i 1839; ls ldraw/parts/s | wc -l"}
+dragon 171 13555 {"command": "grep -E \"^(16|24|37|40|42|64|65|66|67|70|71|72|74|80)\\b\" ldraw/LDConfig.ldr | head -40"}
+dragon 172 13623 {"command": "cat ldraw/LDConfig.ldr; echo =====; cat ldraw/LDCfgalt.ldr 2>/dev/null | head -30"}
+dragon 173 16495 {"command": "grep -E \"COLOUR (Orange|Dark_Orange|Trans_Orange|Amber|Trans_Amber|Trans_Yellow|Yellow|Trans_Red|Transpare
+dragon 174 17770 {"command": "grep -E \"^0 !COLOUR\" ldraw/LDConfig.ldr | awk '{print $2, $3, $6}' | head -80"}
+dragon 175 18700 {"command": "grep -E \"^0 !COLOUR\" ldraw/LDConfig.ldr | awk '{print $2, $NF==\"\"?$8:$8}' | head -5; echo ---; grep -E 
+dragon 176 19214 {"command": "grep -E \"^0 !COLOUR\" ldraw/LDConfig.ldr | grep -i -E \"amber|gold|transparent|yellow\" "}
+dragon 177 20614 {"command": "grep -ri \"amber\" ldraw/LDConfig.ldr ldraw/LDCfgalt.ldr | head; grep -ri \"amber\" ldraw --include=\"*.ldr
+dragon 178 21180 {"command": "grep -E \"^0 !COLOUR\" ldraw/LDConfig.ldr | grep -E \"ALPHA\" | awk '{print $2, $4, $5, $6, $7, $8, $9, $10
+dragon 179 22588 {"command": "grep -E \"^0 !COLOUR\" ldraw/LDConfig.ldr | grep -E \"ALPHA\" | sed -E 's/^0 !COLOUR ([^ ]+) +CODE +([0-9]+
+dragon 180 23712 {"command": "cat ldraw/parts/3005.dat | head -60; echo ======; head -20 ldraw/parts/3001.dat"}
+dragon 181 24652 {"command": "cat ldraw/parts/s/3005s01.dat"}
+dragon 182 25390 {"command": "cat ldraw/parts/s/3001s01.dat 2>/dev/null | tail -20; echo ====; cat ldraw/parts/s/3005s02.dat 2>/dev/null"
+dragon 183 26857 {"command": "cat ldraw/parts/s/stud.dat; echo ====; cat ldraw/parts/s/box5.dat; echo ====; cat ldraw/parts/s/box4t.dat"}
+dragon 184 27006 {"command": "find ldraw -name \"stud.dat\" -o -name \"box5.dat\" | head; ls ldraw/parts | grep -E \"^(stud|box)\" | head
+dragon 185 27083 {"command": "find / -name \"stud.dat\" 2>/dev/null | head; find / -name \"box5.dat\" 2>/dev/null | head"}
+dragon 186 27531 {"command": "cat /home/runner/ld/ldraw/p/stud.dat; echo ====; cat /home/runner/ld/ldraw/p/box5.dat 2>/dev/null | head -3
+dragon 187 32205 {"command": "cat > ldread.py << 'EOF'\nimport re, os\n\nLDRAW = 'ldraw'\n\nclass Part:\n    def __init__(self, path):\n 
+dragon 188 32922 {"command": "cat /home/runner/ld/ldraw/p/4-4edge.dat | sed -n '10,50p'"}
+dragon 189 34944 {"command": "cat /home/runner/ld/ldraw/p/4-4disc.dat | sed -n '10,60p'"}
+dragon 190 38120 {"command": "cat /home/runner/ld/ldraw/p/box5.dat"}
+dragon 191 39639 {"command": "cat /home/runner/ld/ldraw/p/4-4edge.dat"}
+dragon 192 42763 {"command": "ls /home/runner/ld/ldraw/p/ | head -40; echo ====; ls /home/runner/ld/ldraw/p/ | grep -iE \"disc|circle|rin
+dragon 193 43773 {"command": "cat /home/runner/ld/ldraw/p/4-4idisk.dat 2>/dev/null; echo ===; grep -A2 \"4-4idisk\" /home/runner/ld/ldraw
+dragon 194 45201 {"command": "cat /home/runner/ld/ldraw/p/box4t.dat 2>/dev/null | tail -25; echo ====STUD4; cat /home/runner/ld/ldraw/p/s
+dragon 195 48423 {"command": "find /home/runner/ld/ldraw/models -name \"*.ldr\" | head; echo ===; find /home/runner/ld/ldraw/p -name \"*.
+dragon 196 458 {"command": "ls -la && ls ldraw | head"}
+dragon 197 777 {"command": "cat ldread.py"}
+dragon 198 4155 {"command": "python3 -c \"\nimport json\nwith open('messages.jsonl') as f:\n    lines = f.readlines()\nprint('lines:', l
+dragon 199 7989 {"command": "cat ldraw/models/pyramid.ldr; echo =====; head -50 ldraw/models/car.ldr"}
+dragon 200 9898 {"command": "cat ldraw/parts/3001.dat"}

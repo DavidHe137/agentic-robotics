@@ -1,0 +1,107 @@
+{
+  "id": "20261225-233757-this-is-a-custom-5ed06c04",
+  "created": "2026-12-25T23:37:57Z",
+  "status": "created",
+  "validated_source_sha256": null,
+  "exported_source_sha256": null,
+  "finalized": false,
+  "stop_reason": "max_turns",
+  "over_budget": false,
+  "prompt": "This is a custom-built, orange LEGO model of a stylized, blocky creature resembling a dragon or dinosaur, featuring translucent flame elements at its rear and amber pieces for eyes.",
+  "prompt_image": null,
+  "generation": {
+    "model": "openai/inkling",
+    "effort": "high",
+    "external": false,
+    "config": {
+      "model": "openai/inkling",
+      "effort": "high",
+      "max_validations": 50,
+      "max_turns": 200,
+      "max_cost": 5.0,
+      "build_timeout": 30.0,
+      "render_timeout": 60.0,
+      "request_timeout": 1800.0,
+      "subagents_enabled": false,
+      "is_subagent": false,
+      "subagent_tiers": {
+        "openai": {
+          "smart": "openai/gpt-6-astra",
+          "balanced": "openai/gpt-6-sol",
+          "fast": "openai/gpt-6-luna"
+        },
+        "anthropic": {
+          "smart": "anthropic/claude-opus-4-8",
+          "balanced": "anthropic/claude-sonnet-5",
+          "fast": "anthropic/claude-haiku-4-5"
+        },
+        "google": {
+          "smart": "gemini/gemini-pro-latest",
+          "balanced": "gemini/gemini-flash-latest",
+          "fast": "gemini/gemini-flash-lite-latest"
+        }
+      },
+      "max_parallel_subagents": 4,
+      "subagent_max_turns": 100,
+      "subagent_max_cost": 1.0,
+      "max_critique_rounds": 0,
+      "critique_mode": "continue",
+      "critique_model": null,
+      "critique_effort": null,
+      "max_viewpoint_iterations": 6,
+      "viewpoint_model": null,
+      "viewpoint_effort": null
+    }
+  },
+  "turns": 200,
+  "validations": 4,
+  "validation_failures": {
+    "build_errors": {},
+    "failing_checks": {
+      "no_floating": 1,
+      "no_collisions": 1,
+      "connected": 1,
+      "amber 1x1 eyes on head": 1
+    }
+  },
+  "critique_rounds": 0,
+  "tool_calls": {
+    "explore": 183,
+    "read_build": 3,
+    "write_build": 7,
+    "render": 14,
+    "validate": 4,
+    "multi_edit_build": 1,
+    "edit_build": 1
+  },
+  "timing": {
+    "total": 2472.192,
+    "llm": 2013.143,
+    "tools": {
+      "explore": 397.151,
+      "read_build": 0.0,
+      "write_build": 0.023,
+      "render": 52.525,
+      "validate": 8.639,
+      "multi_edit_build": 0.001,
+      "edit_build": 0.002
+    },
+    "other": 0.708
+  },
+  "usage": {
+    "prompt_tokens": 6851698,
+    "completion_tokens": 299436,
+    "total_tokens": 7151134,
+    "cost_usd": 0.0,
+    "known_cost_usd": 0.0,
+    "prompt_tokens_details": {
+      "cached_tokens": 6567168
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": null,
+      "accepted_prediction_tokens": null,
+      "rejected_prediction_tokens": null
+    }
+  },
+  "forked_from": null
+}
