@@ -1,0 +1,147 @@
+seattle_needle 1 409 {"command": "ls / ; echo ---; ls ."}
+seattle_needle 2 516 {"command": "ls ldraw | head; ls ldraw | wc -l"}
+seattle_needle 3 626 {"command": "ls -R ldraw | head -50"}
+seattle_needle 4 1059 {"command": "ls ldraw/parts | head -30; ls ldraw/p 2>/dev/null | head -30; ls ldraw/parts | wc -l"}
+seattle_needle 5 1649 {"command": "ls ldraw/p | wc -l; ls ldraw/p | head; ls ldraw/parts | wc -l; find ldraw -maxdepth 2 -type d | head -30"}
+seattle_needle 6 1805 {"command": "find ldraw -maxdepth 3 -type d | head -40; echo ---; find ldraw -name \"*.dat\" | wc -l"}
+seattle_needle 7 1891 {"command": "cd ldraw && ls -la; file parts 2>/dev/null; stat parts | head"}
+seattle_needle 8 2627 {"command": "cd ldraw && find . -name \"*.dat\" | head -5; echo ---; find . -type d -maxdepth 2 | head -40"}
+seattle_needle 9 2795 {"command": "cd ldraw && ls parts | awk -F. '{print $1}' | sed 's/[0-9]*$//' | sort | uniq -c | sort -rn | head -30"}
+seattle_needle 10 3240 {"command": "cd ldraw && ls p/8 | head -20; echo ---; ls p"}
+seattle_needle 11 8015 {"command": "cd ldraw && ls parts | grep -i -E \"cone|trap|taper\" | head -50"}
+seattle_needle 12 8075 {"command": "cd ldraw && ls p | grep -i -E \"cone|trap|taper\" | head -60"}
+seattle_needle 13 8138 {"command": "cd ldraw && grep -ril \"space needle\" . | head; grep -ril \"needle\" . | head"}
+seattle_needle 14 8363 {"command": "cd ldraw && head -8 parts/4162p0c.dat; echo ====; head -8 parts/14769p0t.dat; echo ====; head -8 parts/2238
+seattle_needle 15 9015 {"command": "cd ldraw && ls p | wc -l; ls p | grep -i con | head -40"}
+seattle_needle 16 9434 {"command": "cd ldraw && head -4 p/1-16con1.dat p/1-16con3.dat p/1-16con6.dat p/1-16con7.dat p/1-16con13.dat p/1-16con16
+seattle_needle 17 10169 {"command": "cd ldraw && ls parts files 2>/dev/null; ls parts | grep -E \"^(s)?[0-9]\" | head -5; grep -l -i \"cone\" pa
+seattle_needle 18 14724 {"command": "cd ldraw && grep -l -i -E \"taper|trapezoid\" parts/*.dat p/*.dat 2>/dev/null | head -20"}
+seattle_needle 19 14969 {"command": "cd ldraw && for f in parts/18969.dat parts/19206.dat parts/19212.dat parts/15557.dat; do echo \"=== $f\"; h
+seattle_needle 20 15732 {"command": "cd ldraw && grep -i -E \"needle|space\" models/*.txt models/*.dat 2>/dev/null | head; ls models | wc -l"}
+seattle_needle 21 16263 {"command": "cd ldraw && grep -h \"^0 \" parts/*.dat | grep -i \"round plate\" | head -20"}
+seattle_needle 22 16361 {"command": "cd ldraw && grep -l \"ROUND PLATE 1 x 1\" parts/*.dat | head; echo ---; grep -l \"Cylinder 1 x 1\" parts/*.
+seattle_needle 23 16521 {"command": "cd ldraw && grep -h -E \"^0 \" parts/99784.dat parts/2941.dat parts/2942.dat | head; echo ---; grep -l \"Ro
+seattle_needle 24 16852 {"command": "cd ldraw && grep -i -E \"round plate\" parts/*.dat | grep \"^0 \" | head -30; echo ===; grep -i -E \"round 
+seattle_needle 25 16978 {"command": "cd ldraw && grep -i -E \"round\" parts/*.dat | grep -E \"^[0-9a-z./]+:0 [A-Z]\" | grep -vi -E \"ring|tube|c
+seattle_needle 26 18406 {"command": "cd ldraw && for n in 3020 3035 3005 3004 3014 3025 3055 32518 32629 3002 3001 4074 32632; do echo -n \"$n: 
+seattle_needle 27 18658 {"command": "cd ldraw && grep -h -E \"^0 (Cylinder|Disc|Round|Plate)\" parts/*.dat 2>/dev/null | sort | uniq | head -60"
+seattle_needle 28 20350 {"command": "cd ldraw && grep -h -E \"^0 \" parts/*.dat 2>/dev/null | grep -i -E \"dish|saucer|sphere|umbrella|parasol|s
+seattle_needle 29 21786 {"command": "cd ldraw && grep -l -E \"Plate  8 x 8|Plate  8 x 8\" parts/*.dat | head; echo ===; grep -l -E \"Disc\" part
+seattle_needle 30 22060 {"command": "cd ldraw && grep -h -E \"^0 [A-Z]\" parts/*.dat 2>/dev/null | grep -i -E \"\\b(disc|dish|saucer|round plate
+seattle_needle 31 23362 {"command": "cd ldraw && grep -h -E \"^0 \" parts/*.dat 2>/dev/null | grep -E \"Round\" | grep -E \"Brick|Plate|Tile|Cyl
+seattle_needle 32 24869 {"command": "cd ldraw && grep -h -E \"^0 =?Plate  .*Round|^0 =?Cylinder.*x [0-9.]+ \" parts/*.dat 2>/dev/null | sort | u
+seattle_needle 33 26257 {"command": "cd ldraw && grep -h -E \"^0 \" parts/*.dat 2>/dev/null | grep -E \"Plate\" | grep -E \"[6-9] x |8 x 8|10 x 
+seattle_needle 34 27225 {"command": "cd ldraw && grep -h -E \"^0 \" parts/*.dat 2>/dev/null | grep -E \"6 x  ?6 Round|6 x  6 Round\" | sort | un
+seattle_needle 35 27457 {"command": "cd ldraw && for d in $(grep -h -E -l \"\" /dev/null 2>/dev/null); do :; done; grep -l \"Plate  6 x  6 Round
+seattle_needle 36 27589 {"command": "cd ldraw && grep -l -E \"Tile  6 x  6 Round\" parts/*.dat; echo ---; grep -h -E \"^0 \" parts/11213.dat"}
+seattle_needle 37 28089 {"command": "cd ldraw && grep -l \"Cylinder  6 x  3 x 10 Half with Taper\" parts/*.dat; grep -l \"Cylinder  6 x 10 x  4.
+seattle_needle 38 28165 {"command": "cd ldraw && head -20 parts/57792.dat; echo ======; head -20 parts/49949.dat"}
+seattle_needle 39 28904 {"command": "cd ldraw && head -12 parts/7212.dat parts/11213.dat"}
+seattle_needle 40 29336 {"command": "cd ldraw && grep -h -E \"^0 \" parts/*.dat 2>/dev/null | grep -E \"Round\" | sort | uniq | grep -E \"Plate|
+seattle_needle 41 31061 {"command": "cd ldraw && grep -h -E \"^0 \" parts/*.dat 2>/dev/null | grep -E \"Plate  6 x  6 Round|Plate  8 x  8 Round|
+seattle_needle 42 31431 {"command": "cd ldraw && grep -l -E \"Plate  8 x  8 Round with  2 x  2 Centre Studs$\" parts/*.dat; grep -l -E \"Plate  
+seattle_needle 43 31561 {"command": "cd ldraw && grep -l \"Plate  8 x  8 Round with Hole and Snapstud\" parts/*.dat; grep -l \"Plate 10 x 10 Oct
+seattle_needle 44 31644 {"command": "cd ldraw && head -8 parts/74611.dat parts/6063.dat; echo ----; cat parts/74611.dat | tail -20"}
+seattle_needle 45 32797 {"command": "cd ldraw && grep -l -i -E \"cone\" parts/*.dat | head -20"}
+seattle_needle 46 33051 {"command": "cd ldraw && for f in parts/112.dat parts/11610.dat parts/12894.dat parts/14918.dat parts/15551.dat parts/16
+seattle_needle 47 33476 {"command": "cd ldraw && cat parts/14918.dat; echo =========; head -30 parts/15551.dat"}
+seattle_needle 48 33842 {"command": "cd ldraw && head -40 parts/3942c.dat parts/59900.dat"}
+seattle_needle 49 35746 {"command": "cd ldraw && cat parts/11610.dat"}
+seattle_needle 50 36862 {"command": "cd ldraw && grep -h -E \"^0 \" parts/*.dat 2>/dev/null | grep -E \"Cone\" | sort | uniq | head -40"}
+seattle_needle 51 37753 {"command": "cd ldraw && grep -l \"^0 =Cone  1 x  1$\\|^0 Cone  1 x  1$\" parts/*.dat; echo ===; grep -l -E \"^0 Cone  2
+seattle_needle 52 37833 {"command": "cd ldraw && grep -h -E \"^0 \" parts/*.dat 2>/dev/null | grep -E \"^0 =?Cone\" | sort | uniq"}
+seattle_needle 53 38655 {"command": "cd ldraw && grep -l \"^0 =Cone  1 x  1\\$\" parts/*.dat; grep -l \"^0 Cone  2 x  2 Truncated\\b\" parts/*.d
+seattle_needle 54 38758 {"command": "cd ldraw && cat parts/98100.dat; echo ==========; grep -l -E \"^0 Cone  2 x  2 Truncated\" parts/*.dat"}
+seattle_needle 55 39874 {"command": "cd ldraw && echo \"98100:\"; head -2 parts/98100.dat; echo ====; grep -h -E \"^0 =?Cone  1 x  1\\b\" parts/
+seattle_needle 56 40110 {"command": "cd ldraw && grep -h -E \"^0 =Cone  1 x  1$\" parts/*.dat; echo ---; grep -l -E \"^0 =Cone  1 x  1$\" parts/
+seattle_needle 57 40371 {"command": "cd ldraw && grep -l -E \"^0 =?Cone  1 x  1$\" parts/*.dat"}
+seattle_needle 58 40485 {"command": "cd ldraw && for f in $(grep -l -E \"^0\" parts/*.dat | head -0); do :; done; grep -h -E \"^0\" parts/*.dat 
+seattle_needle 59 40687 {"command": "cd ldraw && grep -l -E \"^0 =Cone  1 x  1$\" parts/*.dat p/*.dat; grep -l -E \"^0 Cone  1 x  1$\" parts/*.d
+seattle_needle 60 40873 {"command": "cd ldraw && awk '/^0 =Cone  1 x  1$/{print FILENAME}' parts/*.dat | head; awk '/^0 Cone  1 x  1$/{print FIL
+seattle_needle 61 40977 {"command": "cd ldraw && grep -rh \"Cone  1 x  1\" parts/*.dat | head -5 | cat -A | head -10"}
+seattle_needle 62 41284 {"command": "cd ldraw && for pat in \"=Cone  1 x  1$\" \"Cone  1 x  1$\" \"Cone  1 x  1 with Stop$\" \"Cone  1.5 x  1.5 
+seattle_needle 63 41449 {"command": "cd ldraw && awk '/^0 =Cone  1 x  1/{print FILENAME\": \"$0}' parts/*.dat"}
+seattle_needle 64 41610 {"command": "cd ldraw && for f in parts/55525.dat parts/6188.dat parts/64288.dat; do echo \"===== $f\"; cat $f; done | h
+seattle_needle 65 42275 {"command": "cd ldraw && cat parts/4589.dat"}
+seattle_needle 66 43727 {"command": "cd ldraw && head -30 parts/3005.dat; echo ====; head -20 parts/stud2a.dat"}
+seattle_needle 67 44145 {"command": "cd ldraw && find . -name \"stud2a.dat\" | head; ls parts/s | head -5"}
+seattle_needle 68 44739 {"command": "cd ldraw && cat parts/s/3005s01.dat 2>/dev/null | head -20; find parts -name \"3005s01.dat\" -exec cat {} \
+seattle_needle 69 46857 {"command": "cd ldraw && cat models/pyramid.dat | head -30; echo =====; cat models/car.dat | head -30"}
+seattle_needle 70 47211 {"command": "cd ldraw && head -40 models/Note0902CA.txt; echo =====; head -40 models/Note0801CA_p.txt 2>/dev/null"}
+seattle_needle 71 48092 {"command": "cd ldraw && ls models | grep -v Note | head -30"}
+seattle_needle 72 3675 {"command": "pwd; ls -la; ls ldraw | head"}
+seattle_needle 73 3970 {"command": "cd /home/runner/out/alone/seattle_needle && cat ldraw/parts/4589.dat && echo ===== && cat ldraw/parts/7212.
+seattle_needle 74 9388 {"command": "cd /home/runner/out/alone/seattle_needle/ldraw/parts && grep -l -i \"taper\" *.dat | head -30; echo ====; l
+seattle_needle 75 9689 {"command": "cd /home/runner/out/alone/seattle_needle/ldraw/parts && head -20 3020.dat && echo ===== && head -20 3005.da
+seattle_needle 76 11960 {"command": "cd /home/runner/out/alone/seattle_needle/ldraw/parts && for f in 3002 3003 3008 3006 3022 3034 30344 3020 3
+seattle_needle 77 12267 {"command": "cd /home/runner/out/alone/seattle_needle/ldraw/parts && cat 3942c.dat && echo ======98100 && cat 98100.dat"
+seattle_needle 78 18658 {"command": "cd /home/runner/out/alone/seattle_needle/ldraw/parts && grep -i -E \"^0 (Cone|Cylinder)\" *.dat | head -40"
+seattle_needle 79 22316 {"command": "cd /home/runner/out/alone/seattle_needle/ldraw/parts && grep -E \"^0 (Brick|Plate|Tile|Cone|Cylinder)\" 300
+seattle_needle 80 23359 {"command": "cd /home/runner/out/alone/seattle_needle/ldraw/parts && grep -E \"^0 Brick\" *.dat | sort | awk -F'[0-9]' '
+seattle_needle 81 23972 {"command": "cd /home/runner/out/alone/seattle_needle/ldraw/parts && grep -E \"^0 Brick +1 x 4|^0 Brick +1 x 6\" *.dat; 
+seattle_needle 82 24333 {"command": "cd /home/runner/out/alone/seattle_needle/ldraw/parts && grep -E \"Brick +1 x +4|Brick +2 x +4|Brick +1 x +2
+seattle_needle 83 25098 {"command": "cd /home/runner/out/alone/seattle_needle/ldraw/parts && head -3 3001.dat 3002.dat 3003.dat 3004.dat 3005.da
+seattle_needle 84 25820 {"command": "cd /home/runner/out/alone/seattle_needle/ldraw && sed -n '1,60p' LDConfig.ldr"}
+seattle_needle 85 27074 {"command": "cd /home/runner/out/alone/seattle_needle/ldraw && grep -E \"!COLOUR\" LDConfig.ldr | sed -n '25,60p'"}
+seattle_needle 86 28335 {"command": "cd /home/runner/out/alone/seattle_needle/ldraw && grep -E \"!COLOUR\" LDConfig.ldr | grep -E \"CODE +(1|7|8
+seattle_needle 87 29697 {"command": "cd /home/runner/out/alone/seattle_needle/ldraw/parts && grep -E \"Plate +[0-9]+ x +[0-9]+ Round\" *.dat | g
+seattle_needle 88 30267 {"command": "cd /home/runner/out/alone/seattle_needle/ldraw/parts && grep -iE \"Round\" *.dat | grep -iE \"Plate|Tile\" 
+seattle_needle 89 31013 {"command": "cd /home/runner/out/alone/seattle_needle/ldraw/parts && cat 11213.dat | head -60"}
+seattle_needle 90 33019 {"command": "cd /home/runner/out/alone/seattle_needle/ldraw/parts && grep -iE \"Plate +[0-9]\" *.dat -A0 | grep -i \"rou
+seattle_needle 91 36303 {"command": "cd /home/runner/out/alone/seattle_needle/ldraw/parts && grep -i \"leg\" *.dat | grep -v -iE \"pattern|stick
+seattle_needle 92 37131 {"command": "cd /home/runner/out/alone/seattle_needle/ldraw/parts && cat 7212s01.dat && echo ======== && cat 74611.dat |
+seattle_needle 93 37246 {"command": "cd /home/runner/out/alone/seattle_needle/ldraw/parts && find . -name \"7212s01.dat\" -o -name \"22888s01.da
+seattle_needle 94 37382 {"command": "cd /home/runner/out/alone/seattle_needle/ldraw/parts && cat s/7212s01.dat && echo ===== && head -40 s/22888
+seattle_needle 95 39640 {"command": "cd /home/runner/out/alone/seattle_needle/ldraw/parts && cat s/7212s02.dat | head -40"}
+seattle_needle 96 42810 {"command": "cd /home/runner/out/alone/seattle_needle/ldraw/parts && grep -E \"^0 Cylinder +1 x 1|^0 Cone +1 x 1\" *.dat
+seattle_needle 97 43975 {"command": "cd /home/runner/out/alone/seattle_needle/ldraw/parts && head -4 1744.dat 272.dat 1788.dat 1794.dat 1001.dat
+seattle_needle 98 47086 {"command": "cd /home/runner/out/alone/seattle_needle/ldraw/parts && grep -iE \"rod|antenna|spire|mast\" *.dat | grep -v
+seattle_needle 99 47627 {"command": "cd /home/runner/out/alone/seattle_needle/ldraw/parts && head -40 104.dat"}
+seattle_needle 100 49722 {"command": "cd /home/runner/out/alone/seattle_needle/ldraw/parts && awk 'NR>=18 && NR<=25 {print length, $0}' 104.dat |
+seattle_needle 101 2200 {"command": "cd /home/runner/out/alone/seattle_needle && ls -la && cat MODEL.md 2>/dev/null; cat notes.md 2>/dev/null; l
+seattle_needle 102 2517 {"command": "cd /home/runner/out/alone/seattle_needle && ls -la && find . -name \"*.ldr\" -not -path \"./ldraw/*\" 2>/de
+seattle_needle 103 2796 {"command": "cd /home/runner/out/alone/seattle_needle/ldraw && head -30 parts/3003.dat && echo ===== && head -30 parts/7
+seattle_needle 104 6105 {"command": "cd /home/runner/out/alone/seattle_needle/ldraw && ls parts/48/ 2>/dev/null; ls parts/s/ | head -20; echo --
+seattle_needle 105 8557 {"command": "cd /home/runner/out/alone/seattle_needle/ldraw && find . -name \"4-4edge.dat\" -o -name \"4-4disc.dat\" -o 
+seattle_needle 106 9511 {"command": "cd /home/runner/out/alone/seattle_needle/ldraw && cat parts/s/7212s01.dat | tr -d '\\r' | head -60; echo ==
+seattle_needle 107 11751 {"command": "cd /home/runner/out/alone/seattle_needle/ldraw && grep -i \"!COLO\\b\\|COLOUR\\|COLOR \" LDConfig.ldr | hea
+seattle_needle 108 12649 {"command": "cd /home/runner/out/alone/seattle_needle/ldraw && grep -E \"^0 !COLOUR (Red|Dark_Grey|Light_Grey|Dark_Bluis
+seattle_needle 109 15607 {"command": "cd /home/runner/out/alone/seattle_needle && python3 --version && which ldview ldraw2pedscape 2>/dev/null; l
+seattle_needle 110 17620 {"command": "cd /home/runner/out/alone/seattle_needle/ldraw && cat parts/s/7212s02.dat | tr -d '\\r' | head -80"}
+seattle_needle 111 20692 {"command": "cd /home/runner/out/alone/seattle_needle/ldraw && find . -name \"1-8edge.dat\" -o -name \"1-8cyli.dat\" -o 
+seattle_needle 112 21349 {"command": "which ldview visldraw ldraw ldraw2pedscape l3d 2>/dev/null; python3 -c \"import numpy; print('numpy OK')\" 
+seattle_needle 113 21597 {"command": "cd /home/runner/out/alone/seattle_needle/ldraw && cat parts/s/3003s01.dat | tr -d '\\r' | head -40 && echo 
+seattle_needle 114 23114 {"command": "cd /home/runner/out/alone/seattle_needle/ldraw && head -30 p/box5.dat | tr -d '\\r'; echo ====; head -40 p/
+seattle_needle 115 27550 {"command": "cd /home/runner/out/alone/seattle_needle/ldraw && cat p/box5.dat | tr -d '\\r' | tail -30"}
+seattle_needle 116 28406 {"command": "cd /home/runner/out/alone/seattle_needle/ldraw && grep -n \"1 1 1\" p/box5.dat | head -5 && awk 'NF' p/box5
+seattle_needle 117 30474 {"command": "cd /home/runner/out/alone/seattle_needle && timeout 60 pip3 install ldraw-sim 2>&1 | tail -3; pip3 download
+seattle_needle 118 31542 {"command": "cd /home/runner/out/alone/seattle_needle/ldraw && grep -E \"^(2|3|4|5) \" p/4-4disc.dat | tr -d '\\r' | hea
+seattle_needle 119 38926 {"command": "mkdir -p /home/runner/out/alone/seattle_needle/tools && cat > /home/runner/out/alone/seattle_needle/tools/l
+seattle_needle 120 41293 {"command": "cd /home/runner/out/alone/seattle_needle/tools && python3 - << 'EOF'\nimport re\nsrc = open('lparse.py').re
+seattle_needle 121 46950 {"command": "cd /home/runner/out/alone/seattle_needle/ldraw && ls && grep -ri \"p/\" Readme.txt | head -5; echo ====; ca
+seattle_needle 122 47177 {"command": "cd /home/runner/out/alone/seattle_needle/ldraw && cat models/pyramid.ldr | tr -d '\\r' | head -30 && echo =
+seattle_needle 123 49740 {"command": "cd /home/runner/out/alone/seattle_needle/ldraw && ls -d parts/48 parts/s/48 2>&1; find . -path \"*48*4-4dis
+seattle_needle 124 3358 {"command": "ls -la && cat tools/lparse.py"}
+seattle_needle 125 6655 {"command": "cd ldraw && head -50 parts/7212.dat && echo ====== && head -30 parts/3003.dat && echo ====== && head -40 pa
+seattle_needle 126 8322 {"command": "cd ldraw && ls && ls p | head -30 && ls parts | head -5 && ls parts/s | head -5 && ls p/48 | head -30"}
+seattle_needle 127 9074 {"command": "cd ldraw && ls p/48 | head && echo ---- && grep -h '^1 ' parts/7212s01.dat | head -30 && echo ---- && head 
+seattle_needle 128 9883 {"command": "cd ldraw && find . -name '7212s01.dat' && find . -name '3003s01.dat' && ls p/s 2>/dev/null | head"}
+seattle_needle 129 9976 {"command": "cd ldraw && cat parts/s/7212s01.dat && echo ======== && cat parts/s/3003s01.dat"}
+seattle_needle 130 10999 {"command": "cd ldraw && find . -name 'stug4-1x3.dat' -o -name 'stug4-3x3.dat' -o -name '4-4disc.dat' -o -name '4-4cyli.
+seattle_needle 131 11565 {"command": "cd ldraw && ls parts/s | head && find . -name '7212s02.dat' && find . -name '3003s02.dat'"}
+seattle_needle 132 12283 {"command": "cd ldraw && grep -l '^1 ' p/4-4cyli.dat p/4-4disc.dat p/4-4con1.dat p/8-8sphe.dat p/stug4-1x3.dat p/stug4-3
+seattle_needle 133 14288 {"command": "cd ldraw && grep -l '^1 ' p/1-8stud4.dat p/1-16stud4.dat p/1-8cylo.dat p/1-8tndis.dat p/1-8chrd.dat p/1-16c
+seattle_needle 134 14522 {"command": "cd ldraw && grep -E '^1 ' p/1-8stud4.dat p/1-16stud4.dat p/1-8cylo.dat p/1-16chrd.dat p/1-16cylo.dat p/48/1
+seattle_needle 135 15736 {"command": "ls /home/runner/ld/ldraw/p/empty.dat 2>/dev/null; echo ---; cd ldraw && head -20 parts/3010.dat 2>/dev/null
+seattle_needle 136 18824 {"command": "mkdir -p /home/runner/out/alone/seattle_needle/tools && cat > /home/runner/out/alone/seattle_needle/tools/l
+seattle_needle 137 18927 {"command": "cd /home/runner/out/alone/seattle_needle && for f in 3003.dat 3004.dat 3010.dat 7212.dat 104.dat 6111.dat; 
+seattle_needle 138 19573 {"command": "cd ldraw && cat parts/s/3003s02.dat && python3 -c \"\nimport sys; sys.path.insert(0, '/home/runner/out/alon
+seattle_needle 139 20402 {"command": "cd ldraw && find . -name 'stud4.dat' -o -name 'stug-2x2.dat' -o -name 'box3u2p.dat' -o -name 'box5.dat' | s
+seattle_needle 140 20552 {"command": "cd ldraw && find . -name 'stug-2x2.dat' -not -path './parts/*' | grep -v p/; find . -name 'stug*' | sort | 
+seattle_needle 141 21380 {"command": "cd ldraw && cat p/box5.dat && echo ===== && cat p/stud.dat"}
+seattle_needle 142 23345 {"command": "cd ldraw && cat p/stud4.dat && echo ===== && cat p/box3u2p.dat && echo ==== && cat p/1-16stud4.dat | grep -
+seattle_needle 143 27380 {"command": "cd ldraw && head -60 models/pyramid.ldr && echo ===== && head -30 models/boulle.ldr 2>/dev/null; ls models 
+seattle_needle 144 35433 {"command": "cd ldraw && cat parts/7212.dat && echo ===== && cat parts/s/7212s02.dat | grep -v '^0' | head -50"}
+seattle_needle 145 39519 {"command": "cd /home/runner/out/alone/seattle_needle && python3 << 'EOF'\nimport sys\nsys.path.insert(0, 'tools')\nimpo
+seattle_needle 146 49966 {"command": "cd ldraw && ls parts | grep -v '^~' | sed -n '1,40p' && grep -il 'spat\\|needle\\|tower' parts/*.dat | sort
+seattle_needle 147 15192 {"command": "cat << 'EOF' > NOTES.md\n# Space Needle \u2014 handoff notes (session 1)\n\n## Parser facts (verified)\n- t

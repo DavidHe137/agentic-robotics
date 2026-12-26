@@ -1,0 +1,45 @@
+{
+  "ok": true,
+  "source_sha256": "4141481c9dfb4b42104865db2110fadb0396d813d1bdbea8f2eeb472d5b45a63",
+  "build_error": null,
+  "error_type": null,
+  "checks": [
+    {
+      "name": "no_floating",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "no_collisions",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "connected",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "antenna top above 12 bricks",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "at least 20 parts",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "saucer present",
+      "passed": true,
+      "detail": null
+    }
+  ],
+  "dimensions": {
+    "width": 16.0,
+    "depth": 16.0,
+    "height": 12.666666666666668
+  },
+  "brick_count": 27,
+  "stdout": ""
+}
