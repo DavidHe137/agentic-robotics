@@ -1,0 +1,75 @@
+{
+  "ok": true,
+  "source_sha256": "ad9673cdb30455fc019e433142a8ca63a262401fb737eae49e40e449bdbe9429",
+  "build_error": null,
+  "error_type": null,
+  "checks": [
+    {
+      "name": "no_floating",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "no_collisions",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "connected",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "four black wheels",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "two gray axles",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "single 2x2 smokestack",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "single rounded boiler",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "two black cab posts",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "yellow body panels",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "black accents + wheels",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "locomotive ~4 bricks tall",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "brick budget of a small model",
+      "passed": true,
+      "detail": null
+    }
+  ],
+  "dimensions": {
+    "width": 4.949999999999999,
+    "depth": 4.0,
+    "height": 4.167000000000001
+  },
+  "brick_count": 12,
+  "stdout": ""
+}
