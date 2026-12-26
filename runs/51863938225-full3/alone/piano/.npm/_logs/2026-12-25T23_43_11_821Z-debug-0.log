@@ -1,0 +1,38 @@
+0 verbose cli /usr/local/bin/node /usr/local/bin/npm
+1 info using npm@11.21.3
+2 info using node@v24.24.0
+3 silly config load:file:/usr/local/lib/node_modules/npm/npmrc
+4 silly config load:file:/home/runner/out/alone/piano/.npmrc
+5 silly config load:file:/usr/local/etc/npmrc
+6 verbose title npm view ldraw_renderer version
+7 verbose argv "view" "ldraw_renderer" "version"
+8 verbose logfile logs-max:10 dir:/home/runner/out/alone/piano/.npm/_logs/2026-12-25T23_43_11_821Z-
+9 verbose logfile /home/runner/out/alone/piano/.npm/_logs/2026-12-25T23_43_11_821Z-debug-0.log
+10 silly logfile start cleaning logs, removing 1 files
+11 silly logfile done cleaning log files
+12 http fetch GET 404 https://registry.npmjs.org/ldraw_renderer 120ms (cache skip)
+13 verbose stack HttpErrorGeneral: 404 Not Found - GET https://registry.npmjs.org/ldraw_renderer - Not found
+13 verbose stack     at /usr/local/lib/node_modules/npm/node_modules/npm-registry-fetch/lib/check-response.js:103:15
+13 verbose stack     at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+13 verbose stack     at async RegistryFetcher.packument (/usr/local/lib/node_modules/npm/node_modules/pacote/lib/registry.js:90:19)
+13 verbose stack     at async #getData (/usr/local/lib/node_modules/npm/lib/commands/view.js:133:20)
+13 verbose stack     at async #viewPackage (/usr/local/lib/node_modules/npm/lib/commands/view.js:110:28)
+13 verbose stack     at async View.exec (/usr/local/lib/node_modules/npm/lib/commands/view.js:69:5)
+13 verbose stack     at async Npm.exec (/usr/local/lib/node_modules/npm/lib/npm.js:193:9)
+13 verbose stack     at async module.exports (/usr/local/lib/node_modules/npm/lib/cli/entry.js:67:5)
+14 verbose statusCode 404
+15 verbose pkgid ldraw_renderer@*
+16 error code E404
+17 error 404 Not Found - GET https://registry.npmjs.org/ldraw_renderer - Not found
+18 error 404
+19 error 404  The requested resource 'ldraw_renderer@*' could not be found or you do not have permission to access it.
+20 error 404
+21 error 404 Note that you can also install from a
+22 error 404 tarball, folder, http url, or git url.
+23 verbose cwd /home/runner/out/alone/piano
+24 verbose os Linux 7.0.0-1024-azure
+25 verbose node v24.24.0
+26 verbose npm  v11.21.3
+27 verbose exit 1
+28 verbose code 1
+29 error A complete log of this run can be found in: /home/runner/out/alone/piano/.npm/_logs/2026-12-25T23_43_11_821Z-debug-0.log

@@ -1,0 +1,92 @@
+{
+  "id": "20261225-233516-this-lego-model-is-6a93a038",
+  "created": "2026-12-25T23:35:16Z",
+  "status": "created",
+  "validated_source_sha256": null,
+  "exported_source_sha256": null,
+  "finalized": false,
+  "stop_reason": "max_turns",
+  "over_budget": false,
+  "prompt": "This LEGO model is a compact, white grand piano with tan and black keys, featuring a hinged lid and built from various brick types including technic pieces.",
+  "prompt_image": null,
+  "generation": {
+    "model": "openai/inkling",
+    "effort": "high",
+    "external": false,
+    "config": {
+      "model": "openai/inkling",
+      "effort": "high",
+      "max_validations": 50,
+      "max_turns": 200,
+      "max_cost": 5.0,
+      "build_timeout": 30.0,
+      "render_timeout": 60.0,
+      "request_timeout": 1800.0,
+      "subagents_enabled": false,
+      "is_subagent": false,
+      "subagent_tiers": {
+        "openai": {
+          "smart": "openai/gpt-6-astra",
+          "balanced": "openai/gpt-6-sol",
+          "fast": "openai/gpt-6-luna"
+        },
+        "anthropic": {
+          "smart": "anthropic/claude-opus-4-8",
+          "balanced": "anthropic/claude-sonnet-5",
+          "fast": "anthropic/claude-haiku-4-5"
+        },
+        "google": {
+          "smart": "gemini/gemini-pro-latest",
+          "balanced": "gemini/gemini-flash-latest",
+          "fast": "gemini/gemini-flash-lite-latest"
+        }
+      },
+      "max_parallel_subagents": 4,
+      "subagent_max_turns": 100,
+      "subagent_max_cost": 1.0,
+      "max_critique_rounds": 0,
+      "critique_mode": "continue",
+      "critique_model": null,
+      "critique_effort": null,
+      "max_viewpoint_iterations": 6,
+      "viewpoint_model": null,
+      "viewpoint_effort": null
+    }
+  },
+  "turns": 200,
+  "validations": 0,
+  "validation_failures": {
+    "build_errors": {},
+    "failing_checks": {}
+  },
+  "critique_rounds": 0,
+  "tool_calls": {
+    "explore": 219,
+    "read_build": 1
+  },
+  "timing": {
+    "total": 3225.998,
+    "llm": 2666.909,
+    "tools": {
+      "explore": 558.302,
+      "read_build": 0.0
+    },
+    "other": 0.787
+  },
+  "usage": {
+    "prompt_tokens": 6612539,
+    "completion_tokens": 398006,
+    "total_tokens": 7010545,
+    "cost_usd": 0.0,
+    "known_cost_usd": 0.0,
+    "prompt_tokens_details": {
+      "cached_tokens": 6168192
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": null,
+      "accepted_prediction_tokens": null,
+      "rejected_prediction_tokens": null
+    }
+  },
+  "forked_from": null
+}
