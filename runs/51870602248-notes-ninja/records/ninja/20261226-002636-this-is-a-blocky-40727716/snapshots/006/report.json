@@ -1,0 +1,30 @@
+{
+  "ok": true,
+  "source_sha256": "03f92757f99aa8ad92fe0e6cc268c1eccdd821b67b7d0e6e2da7048dc8648f2a",
+  "build_error": null,
+  "error_type": null,
+  "checks": [
+    {
+      "name": "no_floating",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "no_collisions",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "connected",
+      "passed": true,
+      "detail": null
+    }
+  ],
+  "dimensions": {
+    "width": 3.0997768923556333,
+    "depth": 4.318598342716796,
+    "height": 4.1362319233988325
+  },
+  "brick_count": 10,
+  "stdout": ""
+}

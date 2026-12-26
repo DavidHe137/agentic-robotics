@@ -1,0 +1,10 @@
+{
+  "ok": false,
+  "source_sha256": "8be9759ff7af983efbefbbcbca04530f0acde70f0bc81c1dab12de734e05d88a",
+  "build_error": "Traceback (most recent call last):\n  File \"/home/runner/bw/packages/brickwright/src/brickwright/tools/validation.py\", line 151, in build_and_validate\n    build = create()\n  File \"/home/runner/out/records/ninja/20261226-002636-this-is-a-blocky-40727716/build.py\", line 25, in create_build\n    grip = star.find_connector(\"bar\")\n  File \"/home/runner/bw/packages/bricklayer/src/bricklayer/geometry/base.py\", line 175, in find_connector\n    raise ValueError(\n        f\"{label} is ambiguous on {self!r}: it has {len(matches)} such connectors\"\n    )\nValueError: bar is ambiguous on Element(Minifig Weapon Three Pointed Throwing Star (Shuriken) with Smooth Grips, Chrome Silver): it has 3 such connectors\n",
+  "error_type": "ValueError",
+  "checks": [],
+  "dimensions": null,
+  "brick_count": null,
+  "stdout": ""
+}

@@ -1,0 +1,50 @@
+{
+  "ok": true,
+  "source_sha256": "e01b53b2f0b96f0b3117be8e3b16b07bc518b68fcfee604e7e6d87e7f7b2340f",
+  "build_error": null,
+  "error_type": null,
+  "checks": [
+    {
+      "name": "no_floating",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "no_collisions",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "connected",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "white headband",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "brown torso",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "black limbs",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "shuriken attached",
+      "passed": true,
+      "detail": null
+    }
+  ],
+  "dimensions": {
+    "width": 3.0997768923556333,
+    "depth": 4.318598342716796,
+    "height": 4.1362319233988325
+  },
+  "brick_count": 10,
+  "stdout": ""
+}

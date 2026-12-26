@@ -1,0 +1,30 @@
+{
+  "ok": false,
+  "source_sha256": "cfe7305287d8e63c0f2d074c0a1d0dbbc8ca0041ab18dbd5205904f6418eda74",
+  "build_error": null,
+  "error_type": null,
+  "checks": [
+    {
+      "name": "no_floating",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "no_collisions",
+      "passed": false,
+      "detail": "1 collisions: Minifig Bandana Ninja @ Position(1, 1.062, 2.99)  overlaps  Minifig Head with White Headband and Cheek Lines, Frown / Determined 2-Sided Pattern @ Position(1, 1.062, 2.97)"
+    },
+    {
+      "name": "connected",
+      "passed": true,
+      "detail": null
+    }
+  ],
+  "dimensions": {
+    "width": 3.0997768923556333,
+    "depth": 4.318598342716796,
+    "height": 4.1362319233988325
+  },
+  "brick_count": 11,
+  "stdout": ""
+}

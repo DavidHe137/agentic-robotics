@@ -1,0 +1,200 @@
+ninja 1 447 {"command": "ls -la && ls ldraw | head -50"}
+ninja 2 691 {"command": "ls ldraw/parts | head && ls ldraw/parts | wc -l && ls ldraw/p 2>/dev/null | head"}
+ninja 3 1117 {"command": "cd ldraw/parts && ls | grep -i -E \"head\" | head -60"}
+ninja 4 1184 {"command": "cd ldraw/parts && ls | grep -i -E \"head|skull|face|torso|leg|arm\" | head -80"}
+ninja 5 1289 {"command": "cd ldraw && ls models | head -30 && echo --- && ls p | head -30 && echo --- && ls p | wc -l"}
+ninja 6 1854 {"command": "cd ldraw/parts && ls | grep -E \"^3[0-9]\" | head -50 && echo === && ls | wc -l"}
+ninja 7 2421 {"command": "cd ldraw && ls models | grep -i -E \"minifig|pig|human|fig\" | head -20; echo ===; ls models | grep -i -E \
+ninja 8 2475 {"command": "cd ldraw && ls models | wc -l && ls models | head -40"}
+ninja 9 3042 {"command": "cd ldraw/parts && grep -l -i \"minifig\" *.dat | head; echo ===; grep -l -i \"head\" *.dat | head"}
+ninja 10 3218 {"command": "cd ldraw/parts && cat 004585a.dat; echo =====; cat 10048.dat"}
+ninja 11 8414 {"command": "cd ldraw/parts && grep -l -i -E \"minifig\" *.dat | wc -l && grep -l -i \"minifig head\" *.dat | head -20"}
+ninja 12 8658 {"command": "cd ldraw/parts && for f in 10048.dat 10051.dat; do echo \"== $f\"; head -5 $f; done; echo =====; grep -l -i
+ninja 13 9053 {"command": "cd ldraw/parts && grep -h -i -E \"^0 .*(head|torso|armor|neck)\" *.dat | sort | uniq -c | sort -rn | head -
+ninja 14 10194 {"command": "cd ldraw/parts && grep -h \"!CATEGORY Minifig Head$\" -r . | sort | uniq -c | head; echo ===; grep -h -i -E
+ninja 15 10871 {"command": "cd ldraw/parts && grep -h -E \"^0 Minifig Head with [A-Z]\" *.dat | grep -v -i -E \"female|cuboid|muppet|si
+ninja 16 11679 {"command": "cd ldraw/parts && grep -l -E \"^0 Minifig Head with (Solid Stud|Standard Grin)\" *.dat | head; echo ===; gr
+ninja 17 11796 {"command": "cd ldraw/parts && head -3 3626a.dat && head -60 3626a.dat"}
+ninja 18 12503 {"command": "cd ldraw/parts && grep -l -E \"^0 Minifig Torso with\" *.dat | xargs grep -l \"\" | head -5; echo ===; grep
+ninja 19 14234 {"command": "cd ldraw/parts && cat 1.dat | head -20"}
+ninja 20 14590 {"command": "cd ldraw/parts && head -c 300 4.dat; echo; echo ===; head -c 400 stud16.dat 2>/dev/null; ls | grep -i \"^st
+ninja 21 14937 {"command": "cd ldraw/parts && grep -r \"LDraw Colors\" . 2>/dev/null | head; find / -name \"*.txt\" -path \"*ldraw*\" 2
+ninja 22 15516 {"command": "cd /home/runner/bw && .venv/bin/python -c \"import ldraw2mesh; print(ldraw2mesh.__file__)\" 2>&1 | head; ls
+ninja 23 15761 {"command": "cd /home/runner/bw && .venv/bin/python -c \"import ldraw2mesh; print(dir(ldraw2mesh))\" 2>&1 | head -30"}
+ninja 24 16005 {"command": "cd /home/runner/bw && .venv/bin/python -c \"\nimport ldraw2mesh, inspect\nprint(inspect.signature(ldraw2mes
+ninja 25 16364 {"command": "cd /home/runner/bw && ls .venv/bin && echo === && .venv/bin/python -c \"import brickwright; print(brickwrig
+ninja 26 16670 {"command": "cd /home/runner/bw && .venv/bin/ldraw2mesh --help 2>&1 | head -40"}
+ninja 27 17048 {"command": "cd /home/runner/bw && .venv/bin/brickwright --help 2>&1 | head -40"}
+ninja 28 17382 {"command": "cd /home/runner/bw && .venv/bin/brickwright external --help 2>&1 | head -60"}
+ninja 29 18896 {"command": "cd ldraw && cat LDConfig.ldr && echo ===== && cat LDCfgalt.ldr"}
+ninja 30 22274 {"command": "cd ldraw && grep \"!COLOUR\" LDConfig.ldr | head -60"}
+ninja 31 24444 {"command": "cd ldraw && grep -E \"CODE     16 |CODE     1  |CODE     4 |CODE     15 |CODE     6 |CODE     8 \" LDConfig
+ninja 32 24659 {"command": "cd ldraw && grep -E \"CODE +16|CODE +15|CODE +7|CODE +14|CODE +92|CODE +1\" LDConfig.ldr; echo ===; grep -c
+ninja 33 27509 {"command": "cd ldraw/parts && grep -l -i \"headband\" *.dat | head -20; echo ===; grep -h -i -E \"^0 .*(headband|band)\
+ninja 34 28052 {"command": "cd ldraw/parts && grep -l -E \"^0 Minifig Bandana Ninja\" *.dat; echo ===; for f in $(grep -l -E \"^0 Minif
+ninja 35 28137 {"command": "cd ldraw/parts && cat 15619.dat"}
+ninja 36 33202 {"command": "cd ldraw/parts && head -3 10677.dat 11938.dat 12896.dat; echo ===; grep -l -E \"^0 Minifig Leg Left$\" *.da
+ninja 37 33479 {"command": "cd ldraw/parts && head -3 105191.dat 15.dat 16709.dat && wc -l 105191.dat 15.dat 16709.dat"}
+ninja 38 33721 {"command": "cd ldraw/parts && cat 15.dat"}
+ninja 39 35417 {"command": "cd ldraw/parts && grep -h -E \"^0 Minifig Torso\" *.dat | sort | grep -v -i -E \"pattern|stripe|collar|belt
+ninja 40 36142 {"command": "cd ldraw/parts && grep -l -E \"^0 Minifig Torso$\" *.dat; grep -l -E \"^0 Minifig Torso Brick  2 x  3$\" *.
+ninja 41 36239 {"command": "cd ldraw/parts && grep -h -B0 -A0 -E \"^0 Minifig Torso\" *.dat | head -5; echo ===; grep -l -E \"^0 Minifi
+ninja 42 36436 {"command": "cd ldraw/parts && grep -h -E \"^0 Minifig Torso$|^0 Minifig Torso Brick 2 x 3$|^0 Minifig Torso Skeleton\" 
+ninja 43 36771 {"command": "cd ldraw/parts && grep -l -E \"^0 Minifig Torso Skeleton with Thin Shoulder Pins$\" *.dat; echo ===; grep -
+ninja 44 36986 {"command": "cd ldraw/parts && head -3 105191.dat; echo ===; grep -l -F \"Minifig Torso Skeleton with Thin Shoulder Pins
+ninja 45 37109 {"command": "cd ldraw/parts && head -12 6260.dat && echo ================ && cat 6260.dat | tail -30"}
+ninja 46 39507 {"command": "cd ldraw/parts && grep -h -E \"^0 Minifig Hips\" *.dat | grep -v -i -E \"short|long|spr|sl|bean|rod|stick|s
+ninja 47 40328 {"command": "cd ldraw/parts && grep -h -E \"^0 Minifig Hips\" *.dat | grep -v -i -E \"skirt|ghost|spring|striped|rider|s
+ninja 48 41014 {"command": "cd ldraw/parts && grep -l -F \"Minifig Hips and Legs (Sitting)\" *.dat; grep -l -F \"Minifig Hips and Legs 
+ninja 49 41139 {"command": "cd ldraw/parts && head -40 73200b.dat; echo ====; head -20 73200-f1.dat; echo =====; head -20 73200b-f1.dat
+ninja 50 42448 {"command": "cd ldraw/parts && cat 37191.dat; echo =====; grep -l -F \"Minifig Torso Brick  2 x  3\" *.dat"}
+ninja 51 44643 {"command": "cd ldraw/parts && grep -h -E \"^0 Minifig Hips\" *.dat | sort | head -40"}
+ninja 52 45389 {"command": "cd ldraw/parts && grep -l -E \"^0 Minifig Hips\\b\" *.dat | head; echo ===; head -20 $(grep -l -E \"^0 Mini
+ninja 53 45770 {"command": "cd ldraw/parts && head -30 3815b.dat; echo ====; head -30 3816c.dat; echo ====; head -30 3817c.dat"}
+ninja 54 47363 {"command": "cd ldraw/parts && grep -h -E \"^0 Minifig Torso\" *.dat | grep -v -i -E \"pattern|bat|bird|wing|arm|shoulde
+ninja 55 47683 {"command": "cd ldraw/parts && grep -h -E \"^0 Minifig Torso$\" *.dat; grep -l -E \"^0 Minifig Torso$\" *.dat"}
+ninja 56 47847 {"command": "cd ldraw/parts && grep -i -E \"^0 .*torsos?\" *.dat | awk -F: '{print $1}' | head; echo ===; grep -l -E \"M
+ninja 57 48089 {"command": "cd ldraw/parts && head -3 003497h.dat; head -40 003497h.dat"}
+ninja 58 2564 {"command": "ls -la && cat notes 2>/dev/null; ls ldraw 2>/dev/null | head"}
+ninja 59 2943 {"command": "cd ldraw/parts && grep -l -E \"^0 Minifig Arm (Left|Right)$\" *.dat 2>/dev/null | head; echo ---; grep -E \
+ninja 60 3348 {"command": "cd ldraw/parts && grep -i -E \"^0 Minifig Arm (Left|Right)\" *.dat | head -30"}
+ninja 61 4132 {"command": "cd ldraw/parts && grep -E \"^0 Minifig Arm (Left|Right)$\" *.dat; echo ---; head -40 3818.dat; echo ---; he
+ninja 62 5104 {"command": "cd ldraw/parts && for f in 3818.dat 3819.dat 3816c.dat 3817c.dat 3626a.dat 15619.dat 37191.dat 6260.dat; do
+ninja 63 6116 {"command": "cd ldraw/parts && cat 37191.dat"}
+ninja 64 7807 {"command": "cd ldraw/parts && cat 3815b.dat && echo ================ && cat 3816c.dat"}
+ninja 65 8576 {"command": "cd ldraw/parts && cat 3817c.dat && echo ================ && cat 3818.dat && echo ================= && cat 3
+ninja 66 10076 {"command": "cd ldraw/parts && cat 3626a.dat && echo ================ && cat 15619.dat"}
+ninja 67 15172 {"command": "cd ldraw/parts && cat s\\3815bs01.dat 2>/dev/null | head -30; echo =========; cat s\\3817cs01.dat 2>/dev/nu
+ninja 68 15298 {"command": "cd ldraw/parts && ls s/ | head; echo ---; find . -name \"3815bs01*\" 2>/dev/null; find . -name \"3817cs01*\
+ninja 69 15467 {"command": "cd ldraw/parts && cat s/3815bs01.dat | head -40; echo =========; cat s/3817cs01.dat | head -60"}
+ninja 70 16492 {"command": "cd ldraw/parts && cat s/3626as01.dat; echo =========; cat s/3818s01.dat | head -40"}
+ninja 71 18402 {"command": "/home/runner/bw/.venv/bin/pip list 2>/dev/null | head -50; echo ---; ls /home/runner/bw/.venv/bin/ | grep -
+ninja 72 18527 {"command": "/home/runner/bw/.venv/bin/brickwright --help 2>&1 | head -40"}
+ninja 73 19232 {"command": "which magick convert rsvg-convert blender 2>/dev/null; python3 -c \"import pygltflib\" 2>&1 | head -1; ls /
+ninja 74 19745 {"command": "ls /home/runner/bw/.venv/lib/*/site-packages/ 2>/dev/null | grep -i -E \"trimesh|pygltf|numpy|matplotlib|pi
+ninja 75 20318 {"command": "cd ldraw/parts && cat s/37191s01.dat | head -50"}
+ninja 76 22162 {"command": "cd ldraw/parts && grep -E \"^0 !HELP\" 6260.dat; echo =====; head -30 6260.dat"}
+ninja 77 24226 {"command": "cd ldraw/parts && cat hipstud.dat 2>/dev/null | head -20; echo ======; cat s/3815bs02.dat | head -50"}
+ninja 78 25689 {"command": "cd ldraw/parts && find . -name \"hipstud.dat\" | head; find . -name \"stud.dat\" | head -3"}
+ninja 79 25885 {"command": "cd ldraw && find . -name \"hipstud*\" -o -name \"stud.dat\" -o -name \"stug-1x2*\" | head; echo ---; ls p 2
+ninja 80 26177 {"command": "cd ldraw && cat LDConfig.ldr"}
+ninja 81 29988 {"command": "cd ldraw/p && cat hipstud.dat; echo ===; cat hipstuda.dat | head -30; echo ===; cat stug-1x2.dat"}
+ninja 82 34160 {"command": "cd ldraw/parts && cat s/3817cs02.dat | head -80"}
+ninja 83 38678 {"command": "cd /home/runner/bw/.venv/lib && find . -path \"*brickwright*\" -name \"*.py\" | head -20; echo ---; find . 
+ninja 84 38920 {"command": "cd /home/runner/bw/.venv/lib/python3.14/site-packages/ldraw2mesh && wc -l *.py && head -60 library.py"}
+ninja 85 39762 {"command": "cd /home/runner/bw/.venv/lib/python3.14/site-packages/ldraw2mesh && cat scene.py && cat convert.py"}
+ninja 86 42801 {"command": "cd /home/runner/bw/.venv/lib/python3.14/site-packages/ldraw2mesh && cat gltf.py"}
+ninja 87 44660 {"command": "/home/runner/bw/.venv/bin/brickwright external --help 2>&1 | head -30; echo ====; /home/runner/bw/.venv/bin
+ninja 88 45370 {"command": "/home/runner/bw/.venv/bin/brickwright external init --help 2>&1 | head -40; echo =====; /home/runner/bw/.ve
+ninja 89 46678 {"command": "find /home/runner/bw/.venv/lib/python3.14/site-packages -path \"*brickwright*\" -name \"*.py\" | xargs grep
+ninja 90 46835 {"command": "ls /home/runner/bw/.venv/lib/python3.14/site-packages/ | grep -i -E \"brick|lbrick|ldraw|viewer|render|glb\
+ninja 91 47040 {"command": "ls /home/runner/bw/packages/brickwright/src/ 2>/dev/null; find /home/runner/bw/packages/brickwright -name \
+ninja 92 47869 {"command": "ls /home/runner/bw/.venv/lib/python3.14/site-packages/rendercanvas/; python3 -c \"print()\"; grep -rn \"def
+ninja 93 51203 {"command": "cd /home/runner/bw/.venv/lib/python3.14/site-packages/ldraw2mesh && cat __init__.py; ls; sed -n 1,60p trans
+ninja 94 4063 {"command": "cd . && ls -la && ls ldraw 2>/dev/null | head"}
+ninja 95 4387 {"command": "cd . && /home/runner/bw/.venv/bin/python -c \"import ldraw2mesh; print(ldraw2mesh.__file__)\" && ls ldraw/p
+ninja 96 4834 {"command": "/home/runner/bw/.venv/bin/python - <<'EOF'\nimport ldraw2mesh, inspect, os\nprint(os.listdir(os.path.dirnam
+ninja 97 5016 {"command": "/home/runner/bw/.venv/bin/python - <<'EOF'\nimport ldraw2mesh.scene as sc, inspect\nsrc = inspect.getsource
+ninja 98 5873 {"command": "/home/runner/bw/.venv/bin/python - <<'EOF'\nimport ldraw2mesh.transform as tr, inspect\nprint(inspect.getso
+ninja 99 6249 {"command": "/home/runner/bw/.venv/bin/python - <<'EOF'\nimport ldraw2mesh.library as lb, inspect\nprint(inspect.getsour
+ninja 100 7073 {"command": "/home/runner/bw/.venv/bin/python - <<'EOF'\nimport ldraw2mesh.convert as cv, inspect\nprint(inspect.getsour
+ninja 101 7590 {"command": "cd . && cat ldraw/parts/3021.dat | head -40 && echo ====== && cat ldraw/parts/stug-1x2.dat 2>/dev/null | he
+ninja 102 8574 {"command": "cd . && sed -n '1,60p' ldraw/parts/3005.dat 2>/dev/null; echo ===; ls ldraw/parts | grep -E '^300[0-9]' | h
+ninja 103 10411 {"command": "cd . && cat > /tmp/rot_test.ldr <<'EOF'\n0 Test rotation convention\n1 16 0 0 0 1 0 0 0 0.7071067811865476 
+ninja 104 10690 {"command": "cd . && /home/runner/bw/.venv/bin/python -c \"\nimport ldraw2mesh, inspect\nprint(inspect.getsource(ldraw2m
+ninja 105 11085 {"command": "cd . && for f in rotX rotY rotZ rot_half1; do /home/runner/bw/.venv/bin/python - <<EOF\nimport ldraw2mesh\n
+ninja 106 11793 {"command": "cd . && mkdir -p /tmp/t && cp /tmp/rot*.ldr /tmp/t/ && for f in rotX rotY rotZ rot_half1; do /home/runner/b
+ninja 107 14090 {"command": "cd . && mkdir -p /tmp/t && cat > /tmp/t/rotX.ldr <<'EOF'\n0 test Rx(90)\n1 16 0 0 0 1 0 0 0 0 -1 0 1 0 3005
+ninja 108 15651 {"command": "cd . && cd /tmp/t && mv rotX.ldr rotx.ldr && mv rotY.ldr roty.ldr && mv rotZ.ldr rotz.ldr && cd - && for f 
+ninja 109 16643 {"command": "cd . && /home/runner/bw/.venv/bin/python - <<'EOF'\nimport ldraw2mesh\nfrom ldraw2mesh import load_scene\ns
+ninja 110 18059 {"command": "cd . && /home/runner/bw/.venv/bin/python - <<'EOF'\nimport ldraw2mesh\nfrom ldraw2mesh import load_scene\ni
+ninja 111 18538 {"command": "cd . && /home/runner/bw/.venv/bin/python - <<'EOF'\nimport ldraw2mesh\nfrom ldraw2mesh import load_scene\ni
+ninja 112 19424 {"command": "cd . && for f in rot_none rotx roty rotz; do /home/runner/bw/.venv/bin/python - <<EOF\nimport ldraw2mesh\nf
+ninja 113 21641 {"command": "cd . && /home/runner/bw/.venv/bin/python - <<'EOF'\nimport ldraw2mesh\nfrom ldraw2mesh import load_scene\ni
+ninja 114 22321 {"command": "cd . && /home/runner/bw/.venv/bin/python - <<'EOF'\nimport ldraw2mesh\nfrom ldraw2mesh import load_scene\ni
+ninja 115 23126 {"command": "cd . && cat ldraw/parts/37191.dat"}
+ninja 116 24965 {"command": "cd . && cat ldraw/parts/3815b.dat && echo '=========' && cat ldraw/parts/3816c.dat && echo '=========' && c
+ninja 117 26279 {"command": "cd . && cat ldraw/parts/s/3815bs01.dat && echo ===== && sed -n '1,80p' ldraw/parts/s/3817cs01.dat"}
+ninja 118 27158 {"command": "cd . && cat ldraw/parts/s/3815bs02.dat && echo ====== && cat ldraw/parts/s/3817cs02.dat"}
+ninja 119 33889 {"command": "cd . && cat ldraw/parts/3626a.dat && echo ===== && cat ldraw/parts/hipstud.dat | head -20 && echo ===== && 
+ninja 120 35359 {"command": "cd . && find ./ldraw -name 'hipstud*' -o -name 'stug-1x3.dat' | head && ls ldraw/parts | wc -l && find ldra
+ninja 121 35590 {"command": "cd . && find ldraw -name 'hipstud*' ; find ldraw -name '4-4ndis.dat' ; find ldraw -name 'stug-1x3.dat' ; fi
+ninja 122 35769 {"command": "cd . && find ldraw -iname '*hipstud*' ; find ldraw -iname '4-4edge*' | head ; find ldraw -iname 'stug-1x3*'
+ninja 123 35904 {"command": "cd . && ls ldraw | head -20 ; ls ldraw/p 2>/dev/null | head -30"}
+ninja 124 36422 {"command": "cd . && ls ldraw/parts/hipstud.dat ldraw/parts/4-4edge.dat 2>&1 ; ls ldraw/parts | grep -E '^4-4|^hip|^stug
+ninja 125 36918 {"command": "cd . && ls ldraw/parts/s/37191s01.dat ldraw/parts/s/3815bs01.dat 2>&1 | head && head -20 ldraw/parts/s/3719
+ninja 126 37737 {"command": "cd . && /home/runner/bw/.venv/bin/python - <<'EOF' 2>&1\nimport warnings, sys\nfrom ldraw2mesh import load_
+ninja 127 41990 {"command": "cd . && cat > /tmp/render.py <<'EOF'\nimport sys, math\nimport numpy as np\nfrom PIL import Image, ImageDra
+ninja 128 44101 {"command": "cd . && cat > /tmp/render.py <<'EOF'\nimport sys, math\nimport numpy as np\nfrom PIL import Image, ImageDra
+ninja 129 44169 {"command": "cd . && ls -la /tmp/torso.png && file /tmp/torso.png"}
+ninja 130 45980 {"command": "cd . && cat >> /tmp/render.py <<'EOF'\n\ndef ascii_view(tris, yaw=28, elev=18, cols=110, rows=110):\n    wa
+ninja 131 46340 {"command": "cd . && sed -i 's/^import sys, math$/import sys, math\\nfrom ldraw2mesh import load_scene/' /tmp/render.py 
+ninja 132 47186 {"command": "cd . && python3 - <<'EOF'\nimport re\nsrc = open('/tmp/render.py').read()\nold = \"\"\"    pts = [np.array(
+ninja 133 49930 {"command": "cd . && /home/runner/bw/.venv/bin/python - <<'EOF'\nimport sys; sys.path.insert(0,'/tmp')\nimport render, m
+ninja 134 4578 {"command": "ls -la && cat /tmp/render.py 2>/dev/null | head -100"}
+ninja 135 7094 {"command": "cd ./ldraw/parts && for f in 37191.dat 3818.dat 3819.dat 3816c.dat 3817c.dat 3815b.dat 3626a.dat 15619.dat;
+ninja 136 11602 {"command": "cd ./ldraw/parts && cat s/3815bs01.dat s/3815bs02.dat 2>/dev/null; echo \"======\"; cat 3816c.dat 3817c.dat
+ninja 137 16747 {"command": "cd ./ldraw/parts && tail -30 s/3815bs02.dat; echo \"=== 3817c tail ===\"; tail -60 3817c.dat; echo \"=== s/
+ninja 138 18950 {"command": "cd ./ldraw/parts && cat s/3817cs02.dat"}
+ninja 139 29181 {"command": "cd ./ldraw/parts && cat s/15619s01.dat | head -80; echo \"=== 3626a ===\"; cat 3626a.dat | head -40; echo \
+ninja 140 36606 {"command": "cd ./ldraw/parts && head -100 s/3818s02.dat && echo \"===== 3819s02 =====\" && head -30 s/3819s02.dat 2>/de
+ninja 141 36964 {"command": "cd ./ldraw/parts && grep -n \"\" s/3818s03.dat s/3818s04.dat | head -120"}
+ninja 142 47236 {"command": "cd ./ldraw/parts && grep -l \"1 x 1\" *.dat | head -5; echo \"=== 3001 ===\"; head -5 3001.dat 2>/dev/null;
+ninja 143 47826 {"command": "cd ./ldraw/parts && grep -l \"Brick  2 x  3\\|Brick 2 x 3\\|Brick 2x3\" *.dat | head; echo ===; grep -l \"P
+ninja 144 48000 {"command": "cd ./ldraw/parts && head -20 3002.dat; echo \"=== 3021 ===\"; head -20 3021.dat"}
+ninja 145 49204 {"command": "cd ./ldraw/parts && grep -l \"Plate  2 x  2\" *.dat | head -5; echo ===; grep -l \"no stud\\|without stud\\
+ninja 146 6420 {"command": "ls -la && ls ldraw/parts | head -5 && ls ldraw/parts | wc -l"}
+ninja 147 6666 {"command": "cat /tmp/render.py 2>/dev/null | head -100; echo ---; /home/runner/bw/.venv/bin/ldraw2mesh --help 2>&1 | he
+ninja 148 9268 {"command": "ls ldraw/parts | grep -E '^(37191|3815b|3816c|3817c|3818|3819|3626a|15619|3002|3005|3001|3021)' "}
+ninja 149 13616 {"command": "cat ldraw/parts/37191.dat; echo ======; cat ldraw/parts/3815b.dat"}
+ninja 150 15141 {"command": "cat ldraw/parts/s/3815bs01.dat; echo ====3815bs02; cat ldraw/parts/s/3815bs02.dat 2>/dev/null"}
+ninja 151 16795 {"command": "cat ldraw/parts/3817c.dat; echo ====3816c; cat ldraw/parts/3816c.dat"}
+ninja 152 17767 {"command": "cat ldraw/parts/s/3817cs01.dat; echo ====3817cs03; cat ldraw/parts/s/3817cs03.dat"}
+ninja 153 18749 {"command": "cat ldraw/parts/3818.dat; echo ===3819; cat ldraw/parts/3819.dat"}
+ninja 154 19719 {"command": "cat ldraw/parts/3626a.dat | head -60; echo ===15619; cat ldraw/parts/15619.dat"}
+ninja 155 24421 {"command": "cat ldraw/parts/s/3818s01.dat; echo ====3818s02; cat ldraw/parts/s/3818s02.dat | head -80"}
+ninja 156 31796 {"command": "cat > /tmp/probe.py << 'EOF'\nimport sys\nfrom ldraw2mesh import load_scene\nimport numpy as np\n\nparts = 
+ninja 157 35236 {"command": "cat ldraw/parts/s/3626as01.dat; echo ===knob1; cat ldraw/parts/knob1.dat"}
+ninja 158 37599 {"command": "head -40 ldraw/parts/stud.dat; echo ===; head -30 ldraw/parts/4-4cyli.dat; echo ===4-4ring3; head -40 ldraw
+ninja 159 37889 {"command": "find ldraw/parts -name 'stud*' -o -name '4-4ring3*' -o -name '4-4cyli*' -o -name 'knob1*' 2>/dev/null | hea
+ninja 160 38225 {"command": "find ldraw -name 'stud*.dat' | head; echo ---; find ldraw -name '*4-4edge*' | head; echo ---; find ldraw -n
+ninja 161 38543 {"command": "/home/runner/bw/.venv/bin/python -c \"import ldraw2mesh, inspect; print(inspect.getfile(ldraw2mesh))\"; ls 
+ninja 162 38733 {"command": "grep -rn -i 'stud\\|4-4edge\\|missing\\|fallback\\|resolve' /home/runner/bw/.venv/lib/python3.14/site-packa
+ninja 163 41967 {"command": "grep -v '^//' ldraw/parts/s/15619s01.dat | head -40; echo ===; grep -c . ldraw/parts/s/15619s01.dat"}
+ninja 164 44326 {"command": "grep -rl '3626a.dat' ldraw/parts/s/ 2>/dev/null | head; echo ---; find ldraw -name '*.lpp' -o -name '*.lpd'
+ninja 165 48551 {"command": "find ldraw/parts -name '4-4edge*' -o -name 't04o6250*' -o -name '2-4cyli*' -o -name '4-4disc*' -o -name '4-
+ninja 166 7403 {"command": "ls -la && ls /tmp/render.py 2>/dev/null; echo ---; ls ldraw 2>/dev/null | head"}
+ninja 167 7662 {"command": "sed -n 1,60p /tmp/render.py"}
+ninja 168 14155 {"command": "cd /home/runner/ld/ldraw 2>/dev/null; ls | head -3; echo ---; grep -m5 -i \"!HELP\" parts/37191.dat; echo =
+ninja 169 16037 {"command": "cat /home/runner/ld/ldraw/parts/37191.dat"}
+ninja 170 18848 {"command": "cat /home/runner/ld/ldraw/parts/3626a.dat; echo =====; cat /home/runner/ld/ldraw/parts/3815b.dat"}
+ninja 171 20087 {"command": "cd /home/runner/ld/ldraw/parts; for f in s/3626as01.dat s/3815bs01.dat s/3817cs01.dat s/3818s01.dat s/3819s
+ninja 172 26066 {"command": "cd /home/runner/ld/ldraw/parts; echo \"===== s/3815bs02.dat\"; cat s/3815bs02.dat; echo; echo \"===== s/371
+ninja 173 31559 {"command": "cd /home/runner/ld/ldraw/parts; echo \"===== s/3817cs02.dat\"; cat s/3817cs02.dat; echo; echo \"===== s/381
+ninja 174 37166 {"command": "cd /home/runner/ld/ldraw/parts; cat 15619.dat; echo =====; cat s/15619s01.dat 2>/dev/null | head -80; ls s/
+ninja 175 44604 {"command": "cd /home/runner/ld/ldraw; /home/runner/bw/.venv/bin/python - <<'EOF'\nfrom ldraw2mesh import load_scene\nim
+ninja 176 60301 {"command": "/home/runner/bw/.venv/bin/python - <<'EOF'\nfrom ldraw2mesh import load_scene\nimport numpy as np\nfor nm i
+ninja 177 1177 {"command": "ls -la; cat notes* 2>/dev/null | head -5; ls *.ldr 2>/dev/null"}
+ninja 178 1396 {"command": "ls /home/runner/bw/.venv/bin/ 2>/dev/null | head; which ldraw2mesh; python3 -c \"import ldraw2mesh\" 2>&1 |
+ninja 179 1577 {"command": "ls /home/runner/bw/.venv/bin/; echo ---; ls /tmp/render.py 2>/dev/null; /home/runner/bw/.venv/bin/python -c
+ninja 180 2558 {"command": "ls /home/runner/ld/ldraw/parts | grep -E \"^(3001|3002|3003|3004|3005|3006|3007|3008|3009|3010|3011|3012|30
+ninja 181 2744 {"command": "cd /home/runner/ld/ldraw/parts && head -20 3001.dat 3002.dat 3003.dat 3004.dat 3005.dat 3023.dat 3021.dat 3
+ninja 182 5231 {"command": "cd /home/runner/ld/ldraw/parts && head -30 3014.dat 3013.dat 3022.dat 3021.dat 3022.dat; echo =====; grep -
+ninja 183 7541 {"command": "cd /home/runner/ld/ldraw/parts && ls | wc -l && ls | grep -E \"^3(10|11|12|13|14|15|16|17|18|19)\" | head -
+ninja 184 8025 {"command": "cd /home/runner/ld/ldraw/parts && ls | grep -E \"^30(05|06|07|08|09|10|11|12|13|14|15|16|17|18|19)\" ; echo
+ninja 185 12909 {"command": "cd /home/runner/ld/ldraw/parts && for f in 37191.dat 3626a.dat 3815b.dat 3816.dat 3817c.dat 3818.dat 3819.d
+ninja 186 16033 {"command": "cd /home/runner/ld/ldraw/parts && cat 3815b.dat && echo ====== && ls /home/runner/ld/ldraw/parts/s/ | grep 
+ninja 187 16966 {"command": "cd /home/runner/ld/ldraw/parts && cat s/3815bs01.dat && echo ====3816s01 && cat s/3816s01.dat && echo ====3
+ninja 188 21168 {"command": "mkdir -p /home/runner/model && cat > /home/runner/model/probe.py << 'EOF'\nimport sys\nimport numpy as np\n
+ninja 189 21616 {"command": "pwd && ls -la && ls -la ldraw | head -3"}
+ninja 190 21832 {"command": "cd /home/runner/out/alone/ninja && /home/runner/bw/.venv/bin/python /home/runner/model/probe.py /tmp/t.ldr 
+ninja 191 22346 {"command": "cd /home/runner/ld/ldraw/parts && cat 37191.dat && echo ========== 37191s01 && cat s/37191s01.dat"}
+ninja 192 28411 {"command": "cat > /tmp/multi_probe.py << 'EOF'\nimport sys\nimport numpy as np\nfrom ldraw2mesh import load_scene\n\npa
+ninja 193 28862 {"command": "cd /home/runner/ld/ldraw/parts && grep -E \"!HELP|!CATEGORY\" 3626a.dat 3815b.dat 3818.dat 3816.dat 3817c.d
+ninja 194 29801 {"command": "cd /home/runner/out/alone/ninja && /home/runner/bw/.venv/bin/python /tmp/multi_probe.py 3815b.dat 3818.dat 
+ninja 195 36740 {"command": "cd /home/runner/ld/ldraw/parts && head -30 hipstud.dat && echo ==== 4-4edge && head -20 4-4edge.dat && echo
+ninja 196 36889 {"command": "cd /home/runner/ld/ldraw/parts && find . -name \"hipstud*\" -o -name \"4-4edge*\" -o -name \"rect.dat\" -o 
+ninja 197 37008 {"command": "cd /home/runner/ld/ldraw && ls && find . -name \"hipstud*\" | head; find . -name \"4-4edge*\" | head"}
+ninja 198 39470 {"command": "cd /home/runner/ld/ldraw/parts && cat 3005.dat | tail -20 && echo ==== && grep -n \"def\\|matrix\\|type\\|1
+ninja 199 39964 {"command": "find /home/runner/bw/.venv/lib/python3.14/site-packages/ldraw2mesh -name \"*.py\" | head -20 && echo === &&
+ninja 200 40531 {"command": "cat /home/runner/bw/.venv/lib/python3.14/site-packages/ldraw2mesh/transform.py && sed -n 1,120p /home/runne

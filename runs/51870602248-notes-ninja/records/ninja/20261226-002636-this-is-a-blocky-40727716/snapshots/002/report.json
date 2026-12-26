@@ -1,0 +1,10 @@
+{
+  "ok": false,
+  "source_sha256": "1a4591d22ab4217661a92d2fc09caf92713b7e8f8ba14ab00a4e141696a911ce",
+  "build_error": "Traceback (most recent call last):\n  File \"/home/runner/bw/packages/brickwright/src/brickwright/tools/validation.py\", line 151, in build_and_validate\n    build = create()\n  File \"/home/runner/out/records/ninja/20261226-002636-this-is-a-blocky-40727716/build.py\", line 26, in create_build\n    assert right_hand is not None\n           ^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n",
+  "error_type": "AssertionError",
+  "checks": [],
+  "dimensions": null,
+  "brick_count": null,
+  "stdout": ""
+}
