@@ -1,0 +1,200 @@
+coffee_machine 1 418 {"command": "ls -la && ls ldraw | head -50"}
+coffee_machine 2 690 {"command": "ls ldraw/parts | head -30; echo ---; ls ldraw/models | head -30; echo ---; cat messages.jsonl"}
+coffee_machine 3 2066 {"command": "ls ldraw/p 2>/dev/null | head; find ldraw -maxdepth 2 -type d | head -20"}
+coffee_machine 4 2287 {"command": "ls ldraw/parts | grep -i -E \"plate|brick|slope|cylinder\" | head -40"}
+coffee_machine 5 2344 {"command": "ls ldraw/parts | head -20; echo ===; ls ldraw/parts | tail -20"}
+coffee_machine 6 2732 {"command": "ls ldraw/parts | grep -E \"^3[0-9]{3}\" | head -30; echo ===; ls ldraw/parts | grep -E \"^4[0-9]{3}\" | hea
+coffee_machine 7 3294 {"command": "cat ldraw/parts/3024.dat 2>/dev/null | head; echo ===; cat ldraw/parts/3001.dat 2>/dev/null | head; echo ==
+coffee_machine 8 3733 {"command": "grep -l \"Baseplate\" ldraw/parts/*.dat 2>/dev/null | head; echo ===; ls ldraw/parts | grep -iE \"baseplate
+coffee_machine 9 3901 {"command": "head -20 ldraw/parts/0901.dat; echo =====; head -20 ldraw/parts/0902.dat"}
+coffee_machine 10 4844 {"command": "grep -h \"^0 Baseplate\" ldraw/parts/*.dat 2>/dev/null | sort | head -40"}
+coffee_machine 11 5546 {"command": "grep -l \"^0 Baseplate  8 x  8$\" ldraw/parts/*.dat; grep -l \"^0 Baseplate 16 x 16$\" ldraw/parts/*.dat"}
+coffee_machine 12 5683 {"command": "grep -h -B0 \"Baseplate  8 x  8$\\|Baseplate 16 x 16$\\|Baseplate  8 x 12$\\|Baseplate  10 x 16$\" ldraw/pa
+coffee_machine 13 5968 {"command": "python3 - <<'EOF'\nimport os, re\nfor f in sorted(os.listdir('ldraw/parts')):\n    if f.endswith('.dat'):\n
+coffee_machine 14 6335 {"command": "head -60 ldraw/parts/3867.dat; echo ===; wc -l ldraw/parts/3867.dat ldraw/parts/819.dat"}
+coffee_machine 15 8286 {"command": "grep -m3 \"^1 \" ldraw/parts/3008.dat; echo ===; grep -m3 \"^1 \" ldraw/parts/3001.dat"}
+coffee_machine 16 9088 {"command": "cat ldraw/parts/stud.dat 2>/dev/null | head -40; echo ===; ls ldraw/parts | grep -i \"stud\" | head"}
+coffee_machine 17 9170 {"command": "ls ldraw/parts/ | grep -iE \"s\\\\\\\\|stud|group\" | head -20; echo ===; find ldraw -iname \"*stud*\" | he
+coffee_machine 18 9290 {"command": "find ldraw -iname \"*stud*\" 2>/dev/null | head; echo ===; find ldraw -iname \"stud.dat\" 2>/dev/null | hea
+coffee_machine 19 9595 {"command": "python3 - <<'EOF'\nimport os, re\nrefs = {}\nfor f in os.listdir('ldraw/parts'):\n    if not f.endswith('.d
+coffee_machine 20 15039 {"command": "ls ldraw/ | head -30; echo ===; ls ldraw/s 2>/dev/null | head -5; echo ===; ls ldraw/p | wc -l; ls ldraw/p 
+coffee_machine 21 15550 {"command": "head -30 ldraw/p/1-16chrd.dat; echo =====; head -30 ldraw/p/1-16con1.dat"}
+coffee_machine 22 16371 {"command": "find / -name \"3008s01.dat\" 2>/dev/null | head; find / -name \"stug8.dat\" 2>/dev/null | head"}
+coffee_machine 23 16514 {"command": "ls ldraw/parts | grep -E \"^stug|^1-4\" | head -20; echo ===; ls ldraw/parts | grep -E \"s01|s02\" | head -
+coffee_machine 24 17450 {"command": "python3 - <<'EOF'\nimport os, re\nnames = {}\nfor f in sorted(os.listdir('ldraw/parts')):\n    if not f.end
+coffee_machine 25 18985 {"command": "python3 - <<'EOF'\nimport os, re\nnames = {}\nfor f in sorted(os.listdir('ldraw/parts')):\n    if not f.end
+coffee_machine 26 22610 {"command": "python3 - <<'EOF'\nimport os, re\nnames = {}\nfor f in sorted(os.listdir('ldraw/parts')):\n    if not f.end
+coffee_machine 27 25760 {"command": "for p in 3001 3002 3003 3004 3005 3006 3007 3008 3009 3017 3020 3021 3022 3032 3040 3068 3059 3069 3070 310
+coffee_machine 28 26198 {"command": "for p in 3005a 3005b 3005c 3100 3107 31075a 31075b 31075c 31079a 31079b 31079c 3067 3068 3069 3070 3052 305
+coffee_machine 29 26648 {"command": "python3 - <<'EOF'\nimport os, re\nnames = {}\nfor f in sorted(os.listdir('ldraw/parts')):\n    if not f.end
+coffee_machine 30 30369 {"command": "python3 - <<'EOF'\nimport os, re\nnames = {}\nfor f in sorted(os.listdir('ldraw/parts')):\n    if not f.end
+coffee_machine 31 33930 {"command": "python3 - <<'EOF'\nimport os, re\nnames = {}\nfor f in sorted(os.listdir('ldraw/parts')):\n    if not f.end
+coffee_machine 32 37000 {"command": "for p in 3020 3021 3022 3023 3025 3026 3027 3028 3029 3030 3031 3031a 3032 3033 3034 3035 3036 3037 3038 30
+coffee_machine 33 37761 {"command": "python3 - <<'EOF'\nimport os, re\nnames = {}\nfor f in sorted(os.listdir('ldraw/parts')):\n    if not f.end
+coffee_machine 34 40167 {"command": "python3 - <<'EOF'\nimport os, re\nnames = {}\nfor f in sorted(os.listdir('ldraw/parts')):\n    if not f.end
+coffee_machine 35 43755 {"command": "python3 - <<'EOF'\nimport os, re\nnames = {}\nfor f in sorted(os.listdir('ldraw/parts')):\n    if not f.end
+coffee_machine 36 45370 {"command": "cat ldraw/parts/49309.dat; echo =====; cat ldraw/parts/98100.dat"}
+coffee_machine 37 46121 {"command": "head -30 ldraw/p/4-4con1.dat; echo ====; head -30 ldraw/p/4-4con4.dat"}
+coffee_machine 38 48006 {"command": "cat -A ldraw/parts/98100.dat | head -30"}
+coffee_machine 39 447 {"command": "ls -la && ls ldraw | head"}
+coffee_machine 40 695 {"command": "cat messages.jsonl | head -50"}
+coffee_machine 41 3912 {"command": "wc -l messages.jsonl && python3 -c \"\nimport json\nwith open('messages.jsonl') as f:\n    msgs = [json.loa
+coffee_machine 42 5056 {"command": "python3 -c \"\nimport json\nwith open('messages.jsonl') as f:\n    msgs = [json.loads(l) for l in f]\nfor i
+coffee_machine 43 5643 {"command": "python3 -c \"\nimport json\nwith open('messages.jsonl') as f:\n    msgs = [json.loads(l) for l in f]\n# pri
+coffee_machine 44 6035 {"command": "python3 -c \"\nimport json\nwith open('messages.jsonl') as f:\n    msgs = [json.loads(l) for l in f]\nfor i
+coffee_machine 45 7272 {"command": "python3 -c \"\nimport json\nwith open('messages.jsonl') as f:\n    msgs = [json.loads(l) for l in f]\nfor i
+coffee_machine 46 9176 {"command": "ls -la; find . -name \"*.ldr\" -not -path \"./ldraw/*\" 2>/dev/null; find . -name \"model*\" -not -path \".
+coffee_machine 47 9537 {"command": "python3 -c \"\nimport json\nwith open('messages.jsonl') as f:\n    msgs = [json.loads(l) for l in f]\nfor i
+coffee_machine 48 9587 {"command": "cat /tmp/calls.txt"}
+coffee_machine 49 13626 {"command": "ls ldraw; echo ===; ls ldraw/parts | wc -l; ls ldraw/p | wc -l; ls ldraw/p | head; echo ===; ls ldraw/s 2>/
+coffee_machine 50 14345 {"command": "python3 - <<'EOF'\nimport os, re\nself_contained = 0\nmissing_refs = 0\nhas_type2 = 0\ntotal = 0\nmissing_e
+coffee_machine 51 14551 {"command": "cat ldraw/parts/3001.dat; echo =====; cat ldraw/parts/3867.dat | head -20"}
+coffee_machine 52 15608 {"command": "find ldraw -name \"s\" -type d; find ldraw -iname \"*stug*\" | head; find ldraw -name \"*.dat\" | grep -iE 
+coffee_machine 53 15719 {"command": "find ldraw -iname \"*stud*\" -o -iname \"*stug*\" | head -20"}
+coffee_machine 54 16439 {"command": "python3 - <<'EOF'\nimport os\nclean = []\nfor f in sorted(os.listdir('ldraw/parts')):\n    if not f.endswit
+coffee_machine 55 20957 {"command": "python3 - <<'EOF'\nimport os, re\nnames = {}\nfor f in sorted(os.listdir('ldraw/parts')):\n    if not f.end
+coffee_machine 56 24244 {"command": "python3 - <<'EOF'\nimport os, re\nfor f in sorted(os.listdir('ldraw/parts')):\n    if not f.endswith('.dat'
+coffee_machine 57 24921 {"command": "python3 - <<'EOF'\nimport os, re\nfor f in sorted(os.listdir('ldraw/parts')):\n    if not f.endswith('.dat'
+coffee_machine 58 28187 {"command": "python3 - <<'EOF'\nimport os, re\nfor f in sorted(os.listdir('ldraw/parts')):\n    if not f.endswith('.dat'
+coffee_machine 59 33136 {"command": "python3 - <<'EOF'\nimport os, re\nfor f in sorted(os.listdir('ldraw/parts')):\n    if not f.endswith('.dat'
+coffee_machine 60 37779 {"command": "python3 - <<'EOF'\nimport os, re\nfor f in sorted(os.listdir('ldraw/parts')):\n    if not f.endswith('.dat'
+coffee_machine 61 40770 {"command": "python3 - <<'EOF'\nimport os, re\nfor f in sorted(os.listdir('ldraw/parts')):\n    if not f.endswith('.dat'
+coffee_machine 62 43991 {"command": "python3 - <<'EOF'\nimport os, re\nfor f in sorted(os.listdir('ldraw/parts')):\n    if not f.endswith('.dat'
+coffee_machine 63 44959 {"command": "cat ldraw/parts/49309.dat; echo ===========; cat ldraw/parts/98100.dat"}
+coffee_machine 64 46372 {"command": "find ldraw -name \"*3001s01*\" 2>/dev/null; find ldraw -name \"*s01*\" 2>/dev/null | head; echo ---; ls ldr
+coffee_machine 65 54164 {"command": "python3 - <<'EOF'\nimport os, re\nfor f in sorted(os.listdir('ldraw/parts')):\n    if not f.endswith('.dat'
+coffee_machine 66 447 {"command": "ls -la && ls ldraw | head"}
+coffee_machine 67 719 {"command": "wc -l messages.jsonl && head -c 3000 messages.jsonl"}
+coffee_machine 68 2238 {"command": "python3 - <<'EOF'\nimport json\nmsgs = [json.loads(l) for l in open('messages.jsonl')]\nprint(\"total messa
+coffee_machine 69 5162 {"command": "ls -la; find . -name \"*.ldr\" -not -path \"./ldraw/*\" 2>/dev/null; find . -name \"*.py\" -not -path \"./l
+coffee_machine 70 5505 {"command": "python3 - <<'EOF'\nimport json\nmsgs = [json.loads(l) for l in open('messages.jsonl')]\nfor i, m in enumera
+coffee_machine 71 9785 {"command": "cd /home/runner/ld/ldraw 2>/dev/null; cd /home/runner 2>/dev/null; cd /home/runner/ld/ldraw 2>/dev/null; pw
+coffee_machine 72 10070 {"command": "cd /home/runner/ld/ldraw && python3 - <<'EOF'\nimport os, re\n# find baseplates\nfor f in sorted(os.listdir
+coffee_machine 73 13223 {"command": "cd /home/runner/ld/ldraw && cat parts/6098.dat && echo ====== && head -30 parts/819.dat && echo ==== && cat
+coffee_machine 74 14555 {"command": "cd /home/runner/ld/ldraw && cat parts/3867.dat && echo ====== && cat parts/stug8.dat 2>/dev/null | head -20
+coffee_machine 75 16213 {"command": "cd /home/runner/ld/ldraw && find . -name \"stug8.dat\" && head -30 $(find . -name \"stug8.dat\" | head -1) 
+coffee_machine 76 17136 {"command": "cd /home/runner/ld/ldraw && python3 - <<'EOF'\nimport os, re\nfor f in sorted(os.listdir('parts')):\n    if
+coffee_machine 77 20671 {"command": "cd /home/runner/ld/ldraw && python3 - <<'EOF'\nimport os, re\nwant = ['3001.dat','3002.dat','3003.dat','300
+coffee_machine 78 21232 {"command": "cd /home/runner/ld/ldraw && python3 - <<'EOF'\nimport os, re\n# list slopes and cylinders and other useful 
+coffee_machine 79 24734 {"command": "cd /home/runner/ld/ldraw && python3 - <<'EOF'\nimport os, re\nfor f in sorted(os.listdir('parts')):\n    if
+coffee_machine 80 25042 {"command": "cd /home/runner/ld/ldraw && python3 - <<'EOF'\nimport os, re\nfor f in sorted(os.listdir('parts')):\n    if
+coffee_machine 81 28573 {"command": "cd /home/runner/ld/ldraw && python3 - <<'EOF'\nimport os, re\nfor f in sorted(os.listdir('parts')):\n    if
+coffee_machine 82 28917 {"command": "cd /home/runner/ld/ldraw && python3 - <<'EOF'\nimport os, re\nnames = {}\nfor f in sorted(os.listdir('parts
+coffee_machine 83 29865 {"command": "cd /home/runner/ld/ldraw && python3 - <<'EOF'\nimport os, re\nfor f in sorted(os.listdir('parts')):\n    if
+coffee_machine 84 33470 {"command": "cd /home/runner/ld/ldraw && python3 - <<'EOF'\nimport os, re\nfor f in sorted(os.listdir('parts')):\n    if
+coffee_machine 85 35657 {"command": "cd /home/runner/ld/ldraw && ls parts | grep -E \"^3008|^3009|^3014\" ; echo ===; cat parts/30089.dat 2>/dev
+coffee_machine 86 37606 {"command": "cd /home/runner/ld/ldraw && for f in 30089a 30089b 30090 30091 30092 30092 30093 30094 30097 30144 30145 30
+coffee_machine 87 39123 {"command": "cd /home/runner/ld/ldraw && python3 - <<'EOF'\nimport os, re\nfor f in sorted(os.listdir('parts')):\n    if
+coffee_machine 88 39581 {"command": "cd /home/runner/ld/ldraw && python3 - <<'EOF'\nimport os, re\nfor f in sorted(os.listdir('parts')):\n    if
+coffee_machine 89 40174 {"command": "cd /home/runner/ld/ldraw && for f in 3004 3005 3006 3008 3009 3010 3011 3012 3013 3014 3015 3016 3017 3018 
+coffee_machine 90 41697 {"command": "cd /home/runner/ld/ldraw && grep -l \"Cylinder  1 x 1$\\|Cylinder 1 x 1$\" parts/*.dat | head; echo ===; gr
+coffee_machine 91 42087 {"command": "cd /home/runner/ld/ldraw && grep -l \"Cylinder\" parts/*.dat | head -5; echo ===; python3 - <<'EOF'\nimport
+coffee_machine 92 42608 {"command": "cd /home/runner/ld/ldraw && grep -ri \"cylinder  1 x 1$\\|cylinder 1 x 1$\" . 2>/dev/null | head; echo ===;
+coffee_machine 93 42693 {"command": "cd /home/runner/ld/ldraw && ls p | head -50; echo ===; ls p | wc -l; ls s 2>/dev/null | wc -l; ls models | 
+coffee_machine 94 43711 {"command": "cd /home/runner/ld/ldraw && head -50 LDConfig.ldr && head -30 Readme.txt"}
+coffee_machine 95 45266 {"command": "cd /home/runner/ld/ldraw && python3 - <<'EOF'\nimport os, re\nfor f in sorted(os.listdir('parts')):\n    if
+coffee_machine 96 45713 {"command": "cd /home/runner/ld/ldraw && grep -ri \"cylinder\" --include=\"*.dat\" . 2>/dev/null | grep -iE \"1x1|1 x 1\
+coffee_machine 97 47000 {"command": "cd /home/runner/ld/ldraw && python3 - <<'EOF'\nimport os, re\nfor f in sorted(os.listdir('parts')):\n    if
+coffee_machine 98 49912 {"command": "cd /home/runner/ld/ldraw && grep -E \"^0 Tile  ?[0-9]\" parts/*.dat | head -30"}
+coffee_machine 99 442 {"command": "pwd && ls -la"}
+coffee_machine 100 687 {"command": "cd /home/runner/out/alone/coffee_machine && head -c 4000 messages.jsonl && echo \"---LINES---\" && wc -l me
+coffee_machine 101 2673 {"command": "cd /home/runner/out/alone/coffee_machine && ls -la && cat messages.jsonl | python3 -c \"\nimport json,sys\n
+coffee_machine 102 2863 {"command": "cd /home/runner/out/alone/coffee_machine && sed -n '1,120p' /tmp/transcript.txt"}
+coffee_machine 103 4754 {"command": "cd /home/runner/out/alone/coffee_machine && grep -E \"model\\.ldr\" /tmp/transcript.txt | head -20; echo --
+coffee_machine 104 7356 {"command": "cd /home/runner/out/alone/coffee_machine && grep -n \"md5\\|\\.py\\|write\\|model\" /tmp/transcript.txt | h
+coffee_machine 105 9836 {"command": "cd /home/runner/out/alone/coffee_machine && sed -n '2770,2900p' /tmp/transcript.txt"}
+coffee_machine 106 14776 {"command": "cd /home/runner/out/alone/coffee_machine && python3 - <<'EOF'\nimport os, re\nitems = []\nfor f in sorted(o
+coffee_machine 107 18272 {"command": "cd /home/runner/out/alone/coffee_machine && python3 - <<'EOF'\nimport os\nnames = []\nfor f in sorted(os.li
+coffee_machine 108 19479 {"command": "cd /home/runner/out/alone/coffee_machine && cat ldraw/parts/3867.dat && echo ===== && cat ldraw/parts/3001.
+coffee_machine 109 22570 {"command": "cd /home/runner/out/alone/coffee_machine && find ldraw -maxdepth 2 -iname \"*color*\" -o -maxdepth 2 -iname
+coffee_machine 110 22941 {"command": "cd /home/runner/out/alone/coffee_machine && grep -riE \"^0 (Red|Brown|White|Black|Light|Dark|Silver|Gray|Gr
+coffee_machine 111 23826 {"command": "cd /home/runner/out/alone/coffee_machine && grep -E \"^0 !COLOUR\" ldraw/LDConfig.ldr | sed 's/  */ /g' | a
+coffee_machine 112 24882 {"command": "cd /home/runner/out/alone/coffee_machine && grep -E \"^0 !COLOUR (Brown|Black|White|Dark_Grey|Dark_Bluish_G
+coffee_machine 113 25837 {"command": "cd /home/runner/out/alone/coffee_machine && grep -E \"CODE\\s+(16|17|18|19|20|21|22|23|24|25|26|27|28)\\s\"
+coffee_machine 114 27056 {"command": "cd /home/runner/out/alone/coffee_machine && ls ldraw/parts | grep -E \"^(3001|3004|3009|3008)\" | head -30;
+coffee_machine 115 27408 {"command": "cd /home/runner/out/alone/coffee_machine && cat ldraw/parts/3001d01.dat && echo ==== && cat ldraw/parts/300
+coffee_machine 116 28186 {"command": "cd /home/runner/out/alone/coffee_machine && cat ldraw/parts/s/3001s01.dat; echo ===; ls ldraw/parts/s | hea
+coffee_machine 117 30263 {"command": "cd /home/runner/out/alone/coffee_machine && find ldraw -iname \"*.mpd\" | head; echo ===; grep -riE \"mpd\"
+coffee_machine 118 30549 {"command": "cd /home/runner/out/alone/coffee_machine && grep -riE \"mpd\" ldraw --include=* -l 2>/dev/null | head; echo
+coffee_machine 119 31015 {"command": "cd /home/runner/out/alone/coffee_machine && ls ldraw/parts | grep -E \"^3(00[0-9]|1[0-9]|2[0-9]|3[0-9]|4[0-
+coffee_machine 120 31434 {"command": "cd /home/runner/out/alone/coffee_machine && ls ldraw/p | head -50 && cat ldraw/p/1-16chrd.dat 2>/dev/null |
+coffee_machine 121 32360 {"command": "cd /home/runner/out/alone/coffee_machine && grep -lE \"^1 6 \" ldraw/parts/*.dat | head -20; echo ===; grep
+coffee_machine 122 33715 {"command": "cd /home/runner/out/alone/coffee_machine && grep -riE \"submodel|mpd\" ldraw/*.ldr ldraw/*.txt ldraw/models
+coffee_machine 123 34157 {"command": "cd /home/runner/out/alone/coffee_machine && find ldraw/models -name \"*.ldr\" | head -5; echo ===; head -40
+coffee_machine 124 35508 {"command": "cd /home/runner/out/alone/coffee_machine && ls ldraw/parts | grep -E \"^(stug8|stud|box|stu|1-4|stug)\" | h
+coffee_machine 125 35613 {"command": "cd /home/runner/out/alone/coffee_machine && grep -h \"stug8\" ldraw/parts/*.dat | head -3; find ldraw -name
+coffee_machine 126 36345 {"command": "cd /home/runner/out/alone/coffee_machine && python3 - <<'EOF'\nimport os, re\nparts_dir = 'ldraw/parts'\nfi
+coffee_machine 127 36531 {"command": "cd /home/runner/out/alone/coffee_machine && find ldraw -name \"stug8.dat\" -o -name \"*stug*\" | head; ls l
+coffee_machine 128 36806 {"command": "cd /home/runner/out/alone/coffee_machine && python3 -c \"\nimport os\np='ldraw/parts/stug8.dat'\nprint(os.p
+coffee_machine 129 37392 {"command": "cd /home/runner/out/alone/coffee_machine && python3 -c \"\nimport os\nfor f in ['3867.dat','3001.dat','819.
+coffee_machine 130 39356 {"command": "cd /home/runner/out/alone/coffee_machine && find ldraw -name \"stud.dat\" -o -name \"1-4edge.dat\" -o -name
+coffee_machine 131 39755 {"command": "cd /home/runner/out/alone/coffee_machine && ls ldraw/parts/s | wc -l && ls ldraw/parts/s | head -30 && find
+coffee_machine 132 40891 {"command": "cd /home/runner/out/alone/coffee_machine && python3 -c \"\nimport os\nfor ref in ['stud4.dat','box5.dat','b
+coffee_machine 133 42791 {"command": "cd /home/runner/out/alone/coffee_machine && python3 - <<'EOF'\nimport os\nparts_dir = 'ldraw/parts'\ncache 
+coffee_machine 134 43807 {"command": "cd /home/runner/out/alone/coffee_machine && which python3 && python3 -c \"import ldraw\" 2>&1 | head -2; pi
+coffee_machine 135 44612 {"command": "cd /home/runner/out/alone/coffee_machine && python3 - <<'EOF'\nimport os\n# find parts whose internal refs 
+coffee_machine 136 47891 {"command": "cd /home/runner/out/alone/coffee_machine && python3 - <<'EOF'\nimport os\nnames={}\nfor f in sorted(os.list
+coffee_machine 137 51925 {"command": "cd /home/runner/out/alone/coffee_machine && python3 - <<'EOF'\nimport os\nnames={}\nfor f in sorted(os.list
+coffee_machine 138 440 {"command": "ls -la && ls ldraw | head"}
+coffee_machine 139 702 {"command": "cat messages.jsonl | head -c 8000"}
+coffee_machine 140 4110 {"command": "ls ldraw/parts | grep -E \"^30(05|10|20|22|24|25|26|27|28|2|3|4|5)\" | head -40; echo ===; ls ldraw/parts |
+coffee_machine 141 4770 {"command": "python3 - <<'EOF'\nimport json\nlines = open('messages.jsonl').read().strip().split('\\n')\nprint(\"total m
+coffee_machine 142 6902 {"command": "ls -la; find . -name \"*.ldr\" -not -path \"./ldraw/*\" -newer messages.jsonl 2>/dev/null; python3 - <<'EOF
+coffee_machine 143 7537 {"command": "head -5 ldraw/parts/3005.dat; echo ===; head -5 ldraw/parts/3004.dat; echo ===; head -5 ldraw/parts/3010.da
+coffee_machine 144 8177 {"command": "for p in 3020 3022 3023 3024 3025 3026 3027 3028 3029 3031 3032 3033 3034 3035 3036 3037 3038 3039 3050 305
+coffee_machine 145 9087 {"command": "for p in 3004 3005 3007 3008 3010 3011 3012 3013 3014 3015 3016 3017 3018 3019 3020 3021 3025 3026 3027 303
+coffee_machine 146 9789 {"command": "grep -l \"Cylinder\" ldraw/parts/*.dat | head -30; echo ===; grep -l \"Cup\\|Mug\\|Coffee\" ldraw/parts/*.d
+coffee_machine 147 10684 {"command": "grep -l \"Cylinder\" ldraw/parts/*.dat | xargs grep -m1 \"^0 \" | sort | head -50"}
+coffee_machine 148 12487 {"command": "grep -h -m1 \"^0 Cylinder\" ldraw/parts/*.dat | sort | head -40; echo ====; grep -h -m1 \"^0 Cone\" ldraw/p
+coffee_machine 149 14012 {"command": "grep -h \"^0 Cylinder  2 x  2$\\|^0 Cylinder 2 x 2$\\|^0 Cylinder  1 x  1$\\|^0 Cylinder 1 x 1$\" -r ldraw/
+coffee_machine 150 15259 {"command": "python3 - <<'EOF'\nimport os, re\npat = re.compile(r'^0\\s+(Cylinder|Tube|Cone|Truncated Cone|Stacking|Jar)
+coffee_machine 151 18897 {"command": "for p in 1744 1745 1746 1747 1748 1749 1742 1743 1974 3033 3038 4047 4048 4049 3031 3038 3039; do [ -f ldra
+coffee_machine 152 19339 {"command": "grep -h \"^0 \" ldraw/parts/*.dat | sort | grep -E \"^0 (Cylinder|Cone|Tube|Flat Cylinder) \" | grep -vE \"
+coffee_machine 153 19986 {"command": "grep -rh \"^0 \" ldraw/parts/*.dat | sort | grep -iE \"cup|mug|glass|beaker|jar|tank|vessel|bottle|hopper\"
+coffee_machine 154 20941 {"command": "for p in 2454adf0 2454adf6 38014 164555d 164555e 20398 2043 2656 2657 4201018g 30179 60596 57895 86210 3301
+coffee_machine 155 21548 {"command": "grep -rh \"^0 \" ldraw/parts/*.dat | sort | grep -iE \"^0 (Cup|Mug|Drink|Glass|Bottle|Can|Tin|Coffee|Espres
+coffee_machine 156 23222 {"command": "grep -rh \"^0 \" ldraw/parts/*.dat | sort | grep -iE \"knob|lever|handle|paddle\" | grep -viE \"minifig|tir
+coffee_machine 157 24103 {"command": "grep -rl -m1 \"^0 Knob\" ldraw/parts/*.dat | head -20; echo ===; grep -rh \"^0 Knob\" ldraw/parts/*.dat | s
+coffee_machine 158 24206 {"command": "grep -rh \"^0 \" ldraw/parts/*.dat | sort | grep -iE \"lever|knob|grip|wheel\" | grep -viE \"minifig|engine
+coffee_machine 159 24800 {"command": "for p in 3001 3001d0 3001d0d 3002 3002d0d 3003 3003d0d 3005 3006 3007 3008 3009 3010 3011 3012 3019 3040 30
+coffee_machine 160 25319 {"command": "for p in 3064b 3067a 3068b 3069b 3070a 3040b 3044b 3048b 3049b 3040a 3062b 3063b; do [ -f ldraw/parts/$p.da
+coffee_machine 161 25990 {"command": "grep -rh \"^0 Plate\" ldraw/parts/*.dat | sort | head -40"}
+coffee_machine 162 26803 {"command": "grep -rh \"^0 Plate  [0-9]\" ldraw/parts/*.dat | sort -u | grep -vE \"Round|Groove|Stud|Notch|Corner|Hinge|
+coffee_machine 163 28044 {"command": "grep -rh \"^0 Plate  [0-9]\" ldraw/parts/*.dat | sort -u -t' ' -k3 -k2 | grep -E \"^0 Plate  [0-9]+ x  [0-9
+coffee_machine 164 28127 {"command": "grep -rh \"^0 Plate\" ldraw/parts/*.dat | grep -E \"^0 Plate +[0-9]+ x +[0-9]+$\" | sort -u "}
+coffee_machine 165 28213 {"command": "grep -rh \"^0 Plate\" ldraw/parts/*.dat | grep -E \"Plate +[0-9]+ x +[0-9]+ *$\" | sort -u | head -50"}
+coffee_machine 166 28297 {"command": "grep -rh \"^0 Plate\" ldraw/parts/*.dat | sed 's/ *$//' | grep -E \"Plate +[0-9]\" | sort -u | tail -40"}
+coffee_machine 167 29288 {"command": "for p in 3026 3027 3028 3029 3030 3031 3032 3033 3034 3035 3036; do [ -f ldraw/parts/$p.dat ] && printf \"%
+coffee_machine 168 29795 {"command": "grep -rh \"^0 \" ldraw/parts/*.dat | sort -u | grep -E \"^0 Cylinder\" | grep -vE \"Dome|Robot|Train|Pneuma
+coffee_machine 169 30361 {"command": "grep -rh \"^0 \" ldraw/parts/*.dat | sort -u | grep -iE \"^0 (Cylinder|Tube)\" | grep -iE \"stud|cap\" | gr
+coffee_machine 170 30635 {"command": "grep -rh \"^0 \" ldraw/parts/*.dat | sort -u | grep -iE \"^0 (Cylinder|Tube|Cone)\" | grep -vE \"Dome|Robot
+coffee_machine 171 31290 {"command": "grep -rh \"^0 \" ldraw/parts/*.dat | sort | uniq -c | sort -rn | grep -iE \"^ *[0-9]+ 0 (Cylinder|Tube)\" |
+coffee_machine 172 32075 {"command": "grep -rl \"Cylinder  1 x  1\\b\" ldraw/parts/ | head; echo ===; grep -rl \"^0 Cylinder  2 x  2\\b\" ldraw/p
+coffee_machine 173 32464 {"command": "grep -m1 \"^0 \" ldraw/parts/30151a.dat ldraw/parts/30151b.dat ldraw/parts/30361a.dat ldraw/parts/30361d.da
+coffee_machine 174 33215 {"command": "python3 - <<'EOF'\nimport os, re\nfrom collections import Counter\nc = Counter()\nfiles = set()\nfor f in o
+coffee_machine 175 33806 {"command": "python3 - <<'EOF'\nimport os, re\nfor f in sorted(os.listdir('ldraw/parts')):\n    if not f.endswith('.dat'
+coffee_machine 176 37105 {"command": "grep -m5 -r \"^0 !COLOUR\\|^0 !COLOUR \" ldraw/parts/ -r 2>/dev/null | head; echo ===; cat ldraw/LDConfig.l
+coffee_machine 177 38423 {"command": "grep \"!COLOUR\" ldraw/LDConfig.ldr | head -80"}
+coffee_machine 178 40918 {"command": "grep \"!COLOUR\" ldraw/LDConfig.ldr | grep -iE \"trans|light|clear|chrome|metallic|silver|white\" | head -4
+coffee_machine 179 42528 {"command": "cat ldraw/parts/38014.dat | head -80"}
+coffee_machine 180 45093 {"command": "python3 - <<'EOF'\nimport os, re\nfor f in sorted(os.listdir('ldraw/parts')):\n    if not f.endswith('.dat'
+coffee_machine 181 46586 {"command": "head -40 ldraw/parts/3022.dat; echo ======; head -40 ldraw/parts/3020.dat"}
+coffee_machine 182 48622 {"command": "cat ldraw/parts/stud.dat; echo =====; head -20 ldraw/parts/box5.dat"}
+coffee_machine 183 456 {"command": "ls -la; cat model.ldr 2>/dev/null | head -50"}
+coffee_machine 184 754 {"command": "wc -l messages.jsonl; python3 -c \"\nimport json\nfor line in open('messages.jsonl'):\n    try:\n        d 
+coffee_machine 185 923 {"command": "python3 -c \"\nimport json\nmsgs = [json.loads(l) for l in open('messages.jsonl')]\nfor i, m in enumerate(m
+coffee_machine 186 3000 {"command": "python3 -c \"\nimport json\nmsgs = [json.loads(l) for l in open('messages.jsonl')]\nfor i, m in enumerate(m
+coffee_machine 187 3068 {"command": "sed -n '/^==================== 60/,$p' messages_dump.txt | head -200"}
+coffee_machine 188 6514 {"command": "python3 -c \"\nimport json\nmsgs = [json.loads(l) for l in open('messages.jsonl')]\nfor i, m in enumerate(m
+coffee_machine 189 10732 {"command": "python3 -c \"\nimport json\nmsgs = [json.loads(l) for l in open('messages.jsonl')]\nimport re\nfor i, m in 
+coffee_machine 190 13999 {"command": "python3 -c \"\nimport json\nmsgs = [json.loads(l) for l in open('messages.jsonl')]\nfor i, m in enumerate(m
+coffee_machine 191 14142 {"command": "python3 -c \"\nimport json\nmsgs = [json.loads(l) for l in open('messages.jsonl')]\nfor i, m in enumerate(m
+coffee_machine 192 14281 {"command": "grep -o -i -E \"(espresso|grinder|dual|grouphead|baseplate|hopper|portafilter|portafilter)[^\\\"]{0,200}\" 
+coffee_machine 193 17241 {"command": "grep -o -E \"[^\\\"]{0,400}portafilter[^\\\"]{0,400}\" messages.jsonl | head -60"}
+coffee_machine 194 19836 {"command": "ls ldraw/; ls ldraw/parts | head; ls ldraw/parts | wc -l; which xvlcg ldview ldr-viewer blender 2>/dev/null
+coffee_machine 195 20257 {"command": "grep -i -E \"^0 Name: (Brick|Plate)( |  )\" ldraw/parts/3001.dat ldraw/parts/3003.dat ldraw/parts/3009.dat 
+coffee_machine 196 21162 {"command": "python3 << 'EOF'\nimport re, os\nnames = {}\nfor f in os.listdir('ldraw/parts'):\n    if not f.endswith('.d
+coffee_machine 197 21625 {"command": "head -20 ldraw/parts/3001.dat; echo ====; grep -i \"name\" ldraw/parts/3001.dat | head"}
+coffee_machine 198 22367 {"command": "python3 << 'EOF'\nimport os\nnames = {}\nfor f in os.listdir('ldraw/parts'):\n    if not f.endswith('.dat')
+coffee_machine 199 23415 {"command": "python3 << 'EOF'\nimport os\nfor f in sorted(os.listdir('ldraw/parts')):\n    if not f.endswith('.dat'): co
+coffee_machine 200 26304 {"command": "python3 << 'EOF'\nimport os\nfor f in sorted(os.listdir('ldraw/parts')):\n    if not f.endswith('.dat'): co

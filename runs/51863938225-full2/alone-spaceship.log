@@ -1,0 +1,200 @@
+spaceship 1 437 {"command": "ls -la && ls ldraw | head -50"}
+spaceship 2 701 {"command": "ls ldraw/parts | head -20 && ls ldraw/parts | wc -l"}
+spaceship 3 904 {"command": "find /home/runner/ld/ldraw -maxdepth 1 -type d && cat /home/runner/ld/ldraw/LDConfig.ldr 2>/dev/null | head
+spaceship 4 1612 {"command": "ls ldraw/p | head; ls ldraw/p | wc -l"}
+spaceship 5 1753 {"command": "grep -il \"canopy\\|cockpit\" ldraw/p/*.dat | head -30"}
+spaceship 6 1817 {"command": "grep -il \"cockpit\\|canopy\\|dome\\|bubble\" ldraw/parts/*.dat | head -30"}
+spaceship 7 2279 {"command": "grep -l \"canopy\\|cockpit\" ldraw/p/*.dat ldraw/parts/*.dat 2>/dev/null | head -30"}
+spaceship 8 2460 {"command": "for f in 30083 30299 30536 32086 40554 41881 42021 61191 94531; do echo \"=== $f ===\"; head -8 ldraw/parts
+spaceship 9 3381 {"command": "grep -l \"Dome\\|Bubble\" ldraw/parts/*.dat | head -40"}
+spaceship 10 3943 {"command": "for f in 1871 20952 20952p01 20952p02 28948 30151 30214 30367 30367a 30367b 30367c; do echo \"=== $f ===\";
+spaceship 11 4774 {"command": "for f in 20398 20398p01 18841 2618 24947 28948; do echo \"=== $f ===\"; head -4 ldraw/parts/$f.dat; done"}
+spaceship 12 5242 {"command": "grep -l \"anopy\" ldraw/parts/*.dat | head -20; echo ---; grep -l \"Strange\\|Space\\|Astron\\|Rocket\\|UFO
+spaceship 13 5792 {"command": "for f in 11289 18990 2337 2418a 2507 2598 30058 30200 30299 2598ps1 2598ps2; do echo \"=== $f ===\"; head -
+spaceship 14 6779 {"command": "cat ldraw/parts/2598.dat | head -40; echo ===; cat ldraw/parts/3001.dat | head -20"}
+spaceship 15 8114 {"command": "find ldraw -name \"3001s01.dat\" | head; find ldraw -name \"2598s01.dat\" | head"}
+spaceship 16 8176 {"command": "cat ldraw/parts/3001.dat; echo =====; head -30 ldraw/p/100662.dat"}
+spaceship 17 8718 {"command": "find /home/runner/ld -name \"*3001*\" 2>/dev/null | head; echo ---; ls /home/runner/ld; echo ---; find /hom
+spaceship 18 9740 {"command": "find /home/runner/ld -name \"3001s01*\" -o -name \"*s01.dat\" | head -10; echo ---; grep -rn \"3001s01\" /h
+spaceship 19 10319 {"command": "ls ldraw/parts/s/ | wc -l; ls ldraw/parts/s/ | grep 3001"}
+spaceship 20 10553 {"command": "ls ldraw/models | head -30; ls ldraw/models | wc -l"}
+spaceship 21 10895 {"command": "find /home/runner/ld -iname \"*minifig*\" -name \"*.ldr\" | head -20; find /home/runner/ld -iname \"*minifi
+spaceship 22 10998 {"command": "grep -l \"Minifigure Head\" ldraw/parts/*.dat | head -20; echo ---; find /home/runner/ld -iname \"*4696*\" 
+spaceship 23 11252 {"command": "grep -l \"Minifigure\\|Minifig\" ldraw/parts/*.dat | wc -l; grep -l \"Minifigure Head\" ldraw/parts/*.dat |
+spaceship 24 11323 {"command": "grep -l \"Minifig\" ldraw/parts/*.dat | head -40"}
+spaceship 25 11842 {"command": "head -20 ldraw/parts/10049.dat; echo ======; head -20 ldraw/parts/10048.dat; echo =====; head -20 ldraw/par
+spaceship 26 13306 {"command": "for f in 4696 4697 3018 3019 3020 3022 3023 3024 3025 3026 3027 3028 3029 3030 3031 3032 3033 3034 3035 303
+spaceship 27 13725 {"command": "for f in 4696 3018 3020 3022 3023 3027 3030 3031 3032 3033 3034; do if [ -f ldraw/parts/$f.dat ]; then echo
+spaceship 28 13995 {"command": "sed -n '1p' ldraw/parts/4696.dat; sed -n '1p' ldraw/parts/4697.dat 2>/dev/null; ls ldraw/parts | grep -E \"
+spaceship 29 14206 {"command": "for f in 4691 4692 4694 4695 4697a 4698; do echo \"=== $f ===\"; sed -n '1p' ldraw/parts/$f.dat; done"}
+spaceship 30 14430 {"command": "grep -l -i \"minifig.*head\\|head.*minifig\" ldraw/parts/*.dat | head -20"}
+spaceship 31 14742 {"command": "for f in 10048 10051 10054 10055 10066 10113 10164 10168; do echo \"=== $f ===\"; sed -n '1p' ldraw/parts/$
+spaceship 32 15029 {"command": "grep -l -i \"Minifig Head\\b\\|Minifig Head \" ldraw/parts/*.dat | head -20; echo ---; grep -i \"Minifig He
+spaceship 33 15345 {"command": "grep -i \"minifig head\" ldraw/parts/*.dat | grep -v -i \"hair\\|helmet\\|hat\\|headdress\\|tie\\|cap\\|ban
+spaceship 34 15936 {"command": "sed -n '1p;5,15p' ldraw/parts/4697a.dat"}
+spaceship 35 16268 {"command": "grep -i \"4696\\|head.*minifig\\|minifig.*head\" -r ldraw --include=\"*.dat\" -l | head; echo ---; grep -i 
+spaceship 36 16487 {"command": "grep -i -E \"minifig (torso|leg|arm|hand|leg|pants)\" ldraw/parts/*.dat | head -30"}
+spaceship 37 17555 {"command": "grep -l -i \"Minifig Torso\" ldraw/parts/*.dat | head -20"}
+spaceship 38 17847 {"command": "grep -h -i \"^0 Minifig Torso$\\|^0 Minifig Torso \" ldraw/parts/*.dat | head -20"}
+spaceship 39 18488 {"command": "grep -h \"^0 Minifig Torso\\b\\|^0 Minifig Head\\b\\|^0 Minifig Legs\\b\\|^0 Minifig Leg\\b\\|^0 Minifig Ar
+spaceship 40 19753 {"command": "grep -h \"^0 Minifig Head$\" ldraw/parts/*.dat; echo ---; grep -h \"^0 Minifig Torso$\" ldraw/parts/*.dat; 
+spaceship 41 20098 {"command": "grep -h \"^0 Minifig\" ldraw/parts/*.dat | grep -v \"Pattern\\|Sticker\\|Leg Right\\|Leg Left\\|Hand\\|Arm\
+spaceship 42 20886 {"command": "find ldraw -name \"*4696*\" -o -name \"*4697*\" | head; echo ---; grep -l \"^0 Minifig Head \" ldraw/parts/
+spaceship 43 21027 {"command": "sed -n '1p' ldraw/parts/102525.dat; sed -n '1p' ldraw/parts/105196.dat; sed -n '1p' ldraw/parts/12607.dat"}
+spaceship 44 21223 {"command": "ls ldraw/p | head -50; echo ---; grep -l -i \"minifig\" ldraw/p/*.dat 2>/dev/null | head -20"}
+spaceship 45 21861 {"command": "grep -l -i \"^0 torso\\|^0 minifig torso\" ldraw/parts/*.dat | head -20"}
+spaceship 46 22184 {"command": "sed -n '1p' ldraw/parts/16360.dat; sed -n '1p' ldraw/parts/12896.dat; sed -n '1p' ldraw/parts/11938.dat"}
+spaceship 47 22698 {"command": "find / -name \"4696*\" 2>/dev/null | head; find / -name \"*minifig*\" 2>/dev/null | head -20"}
+spaceship 48 22814 {"command": "grep -h -i \"^0 head\" ldraw/parts/*.dat | head -20"}
+spaceship 49 22942 {"command": "grep -r \"Minifig Head\" -h ldraw/parts/*.dat | sed 's/^0 //' | sort | uniq -c | sort -rn | head; echo ---;
+spaceship 50 23408 {"command": "grep -r -l \"!CATEGORY Minifig Head$\" ldraw/parts/*.dat | head -40"}
+spaceship 51 23470 {"command": "grep -r -l \"CATEGORY Minifig Head\" ldraw/parts/*.dat | head -40"}
+spaceship 52 24006 {"command": "sed -n '1,25p' ldraw/parts/10305.dat"}
+spaceship 53 24781 {"command": "grep -l \"stud16\" ldraw/parts/*.dat | head -30"}
+spaceship 54 25194 {"command": "sed -n '1p' ldraw/parts/2187.dat; sed -n '1p' ldraw/parts/30168a.dat; sed -n '1p' ldraw/parts/30370.dat"}
+spaceship 55 25474 {"command": "sed -n '1,30p' ldraw/p/1-16chrd.dat"}
+spaceship 56 25983 {"command": "grep -H -l \"CATEGORY Minifig Head\" ldraw/parts/*.dat | xargs grep -h \"^0 \" | grep -v -E \"Hair|Helmet|H
+spaceship 57 26493 {"command": "grep -l \"CATEGORY Minifig Head\" ldraw/parts/*.dat | xargs -I{} sh -c 'echo \"{}: $(sed -n \"1p\" {})\"' |
+spaceship 58 27905 {"command": "grep -ri -l -i \"minifig.head\\b\\|head.*stud.*classic\" -r ldraw/parts | head; echo ---; grep -ri \"mould.
+spaceship 59 28070 {"command": "sed -n '1,25p' ldraw/parts/10756.dat"}
+spaceship 60 28355 {"command": "ls ldraw/parts | grep -E \"^3626\"; sed -n '1,40p' ldraw/parts/3626bpm0.dat"}
+spaceship 61 32171 {"command": "sed -n '1,30p' ldraw/parts/3626.dat"}
+spaceship 62 32447 {"command": "sed -n '1,30p' ldraw/parts/3626b.dat; ls ldraw/parts | grep -E \"^3626b[0-9]*\\.dat\" | head"}
+spaceship 63 33161 {"command": "sed -n '1,30p' ldraw/parts/3626a.dat"}
+spaceship 64 33873 {"command": "grep -l \"Minifig Torso with Arms\" ldraw/parts/*.dat | head; echo ---; grep -rh \"^0 Minifig Torso\" ldraw
+spaceship 65 35071 {"command": "grep -rh \"^0 Minifig Torso$\\|^0 Minifig Torso with Arms and Hands$\" ldraw/parts/*.dat | sort | uniq -c; 
+spaceship 66 35195 {"command": "grep -rh \"^0 Minifig Torso\" ldraw/parts/*.dat | sort | uniq -c | sort -rn > /tmp/torsos.txt; wc -l /tmp/t
+spaceship 67 35864 {"command": "sed -n '1,40p' ldraw/parts/16360.dat"}
+spaceship 68 36403 {"command": "sed -n '1,40p' ldraw/parts/973.dat; echo ===16000; sed -n '1,30p' ldraw/parts/16000.dat; echo ===3820; sed 
+spaceship 69 38036 {"command": "grep -rh \"^0 Minifig Leg\" ldraw/parts/*.dat | grep -v -i \"sticker\\|pattern\" | sort | uniq -c | sort -r
+spaceship 70 38457 {"command": "grep -l \"^0 Minifig Leg Left$\" ldraw/parts/*.dat; grep -l \"^0 Minifig Legs$\\|^0 Minifig Legs \" ldraw/p
+spaceship 71 38567 {"command": "for f in 19732 42687 43220 54276; do sed -n '1p' ldraw/parts/$f.dat; done"}
+spaceship 72 38700 {"command": "grep -l \"Minifig Leg Left\" ldraw/parts/*.dat | head -20; echo ---; grep -l \"^0 Minifig Leg \" ldraw/part
+spaceship 73 39290 {"command": "sed -n '1,30p' ldraw/parts/20460.dat; echo ====LEFTRIGHT; grep -rh \"^0 Minifig Leg Left\\b\\|^0 Minifig Le
+spaceship 74 41968 {"command": "grep -l \"^0 Minifig Leg Left$\" ldraw/parts/*.dat; grep -l \"^0 Minifig Leg Right$\" ldraw/parts/*.dat"}
+spaceship 75 42073 {"command": "grep -l \"Minifig Leg Left$\" ldraw/parts/*.dat; echo ---; grep -rh \"Minifig Leg Left$\" ldraw/parts/*.dat
+spaceship 76 42190 {"command": "grep -rh \"Minifig Leg Left\" ldraw/parts/*.dat | grep -vE \"Pattern|~\" | sort | uniq -c; echo ---; grep -
+spaceship 77 42423 {"command": "grep -l \"^0 Minifig Leg Right$\\|// Minifig Leg Right\" ldraw/parts/*.dat"}
+spaceship 78 42552 {"command": "sed -n '1,40p' ldraw/parts/971.dat"}
+spaceship 79 42735 {"command": "sed -n '1,40p' ldraw/parts/3816.dat"}
+spaceship 80 43701 {"command": "grep -l \"^0 Minifig Leg Left Dual Mould$\\|^0 Minifig Leg Right Dual Mould$\" ldraw/parts/*.dat"}
+spaceship 81 43818 {"command": "grep -rh \"Dual Mould\" ldraw/parts/*.dat | grep \"^0 \" | grep -iv \"pattern\\|sticker\\|leg\\|arm\" | hea
+spaceship 82 44361 {"command": "grep -r \"Minifig Legs\" -h ldraw/parts/*.dat | grep \"^0 \" | grep -v \"Pattern\\|~\\|Sticker\\|Right\\|Le
+spaceship 83 44586 {"command": "grep -rh \"^0 Minifig Leg\" ldraw/parts/000??.dat ldraw/parts/100??.dat ldraw/parts/10??.dat 2>/dev/null | 
+spaceship 84 45715 {"command": "grep -r -l \"Minifig Leg Left\" ldraw/parts/*.dat | xargs grep -h \"^0 Minifig Leg Left\" 2>/dev/null | sor
+spaceship 85 46218 {"command": "grep -r -l \"^0 Minifig Leg Left$\" ldraw/parts/ ; echo ---; grep -rh -A5 \"^0 Minifig Leg Left$\" ldraw/pa
+spaceship 86 46391 {"command": "sed -n '1,40p' ldraw/parts/3817c.dat; echo \"====== 3816c\"; sed -n '1,40p' ldraw/parts/3816c.dat"}
+spaceship 87 47359 {"command": "sed -n '1,30p' ldraw/parts/16001.dat; echo ====; sed -n '1,20p' ldraw/parts/16000.dat | head -25"}
+spaceship 88 48219 {"command": "sed -n '1,60p' ldraw/parts/2507.dat"}
+spaceship 89 463 {"command": "ls -la && ls ldraw | head -50"}
+spaceship 90 740 {"command": "head -c 2000 messages.jsonl; echo ===; wc -l messages.jsonl"}
+spaceship 91 1683 {"command": "python3 - <<'EOF'\nimport json\nmsgs=[]\nfor line in open('messages.jsonl'):\n    msgs.append(json.loads(li
+spaceship 92 4787 {"command": "ls -la; ls ldraw/models | head; find . -name \"model*.ldr\" -not -path \"./ldraw/*\""}
+spaceship 93 5216 {"command": "python3 - <<'EOF'\nimport json\nmsgs=[]\nfor line in open('messages.jsonl'):\n    msgs.append(json.loads(li
+spaceship 94 10945 {"command": "ls ldraw/parts | wc -l; ls ldraw/models | head; which ldraw pgl rendery; echo ---; ls ldraw/p | head -20"}
+spaceship 95 11384 {"command": "grep -i -E \"Minifig Head|Minifig Torso|Minifig Leg|Minifig Arm\" ldraw/parts/colors.dat 2>/dev/null | head
+spaceship 96 12009 {"command": "python3 - <<'EOF'\nimport os,re\n# List parts matching minifig/torso/head/helmet names\npats={}\nfor f in o
+spaceship 97 12159 {"command": "head -5 ldraw/parts/3004.dat; echo ====; head -5 ldraw/parts/3812.dat 2>/dev/null; echo ====; ls ldraw/part
+spaceship 98 12498 {"command": "python3 - <<'EOF'\nimport os,re\nfor f in sorted(os.listdir('ldraw/parts')):\n    if not f.endswith('.dat')
+spaceship 99 15521 {"command": "python3 - <<'EOF'\nimport os,re\nfor f in sorted(os.listdir('ldraw/parts')):\n    if not f.endswith('.dat')
+spaceship 100 18481 {"command": "python3 - <<'EOF'\nimport os,re\nfor f in sorted(os.listdir('ldraw/parts')):\n    if not f.endswith('.dat')
+spaceship 101 21259 {"command": "for p in 3061 3062 3812 3816 3817 16000 16001 8041 8048 3039; do echo \"=== $p ===\"; head -8 ldraw/parts/$
+spaceship 102 22117 {"command": "python3 - <<'EOF'\nimport os,re\nres={}\nfor f in sorted(os.listdir('ldraw/parts')):\n    if not f.endswith
+spaceship 103 25127 {"command": "python3 - <<'EOF'\nimport os,re\nfor f in sorted(os.listdir('ldraw/parts')):\n    if not f.endswith('.dat')
+spaceship 104 28170 {"command": "for p in 3060 3061 3062 3063 3064 3065 806 807; do echo \"=== $p ===\"; head -3 ldraw/parts/$p.dat 2>/dev/n
+spaceship 105 31130 {"command": "ls ldraw/parts | grep -E \"^(306|381|382|383|3821|3824|3834|8073|808|80|8[0-9])[0-9]?\\.dat\" | head -60; e
+spaceship 106 31720 {"command": "grep -il \"minifig\" ldraw/models/*.ldr 2>/dev/null | head; ls ldraw/models | grep -i -E \"minifig|figure\"
+spaceship 107 32002 {"command": "ls ldraw/models; echo ===; python3 - <<'EOF'\nimport os,re\nfor f in sorted(os.listdir('ldraw/parts')):\n  
+spaceship 108 35269 {"command": "grep -l -i \"head\" ldraw/parts/30*.dat | head; echo ===; for f in ldraw/parts/3051.dat ldraw/parts/3061b.d
+spaceship 109 35515 {"command": "for f in 3051 3052 3053 3054 3055 3056 3057 3058 3061b 3061c 3062b; do echo \"=== $f ===\"; head -4 ldraw/p
+spaceship 110 35833 {"command": "grep -ri \"minifigure\" ldraw/parts/*.dat | head -20; echo ====; grep -ri \"head\" ldraw/parts/30*.dat | he
+spaceship 111 37662 {"command": "python3 - <<'EOF'\nimport os,re\nfor f in sorted(os.listdir('ldraw/parts')):\n    if not f.endswith('.dat')
+spaceship 112 40773 {"command": "ls ldraw/parts | grep -E \"^(305|306)\" | head -40; echo ===; for f in 3051 3061; do echo \"===$f\"; cat ld
+spaceship 113 41452 {"command": "python3 - <<'EOF'\nimport os,re\nfor f in sorted(os.listdir('ldraw/parts')):\n    if not f.endswith('.dat')
+spaceship 114 44495 {"command": "python3 - <<'EOF'\nimport os,re\nfor f in sorted(os.listdir('ldraw/parts')):\n    if not f.endswith('.dat')
+spaceship 115 47404 {"command": "python3 - <<'EOF'\nimport os,re\nfor f in sorted(os.listdir('ldraw/parts')):\n    if not f.endswith('.dat')
+spaceship 116 49041 {"command": "head -30 ldraw/parts/973.dat; echo ===; head -30 ldraw/parts/16000.dat"}
+spaceship 117 463 {"command": "ls -la && ls ldraw | head -50"}
+spaceship 118 976 {"command": "python3 -c \"\nimport json\nwith open('messages.jsonl') as f:\n    for i, line in enumerate(f):\n        tr
+spaceship 119 2328 {"command": "python3 -c \"\nimport json\nwith open('messages.jsonl') as f:\n    lines = f.readlines()\nprint(len(lines))
+spaceship 120 6010 {"command": "tail -c 12000 history_tail.txt"}
+spaceship 121 8772 {"command": "ls -la; find . -name \"*.ldr\" -not -path \"./ldraw/*\" | head; ls ldraw/parts | wc -l"}
+spaceship 122 9223 {"command": "rm history_tail.txt; cd ldraw && grep -ril \"gun\\|rifle\\|blaster\\|cannon\\|weapon\" parts --include=*.da
+spaceship 123 9563 {"command": "cd ldraw && for f in parts/10312.dat parts/13358.dat parts/10053.dat parts/10202d01.dat parts/11439.dat par
+spaceship 124 10185 {"command": "cd ldraw && grep -il \"rifle\\|pistol\\|blaster\\|laser\\|armament\\|turret\" parts/*.dat | head -30"}
+spaceship 125 10550 {"command": "cd ldraw && for f in parts/13608.dat parts/13952.dat parts/15391.dat parts/15392.dat parts/15403.dat parts/
+spaceship 126 11184 {"command": "cd ldraw && grep -il \"cannon\\|missile\\|rocket\\|launcher\" parts/*.dat | head -20; echo ---; grep -il \"
+spaceship 127 11626 {"command": "cd ldraw && for f in parts/18277.dat parts/18585.dat parts/18587.dat parts/18588.dat parts/11203p02.dat par
+spaceship 128 12039 {"command": "cd ldraw && cat parts/18588.dat | head -40; echo =====; cat parts/18585.dat | head -60"}
+spaceship 129 15727 {"command": "cd ldraw && for n in 3001 3002 3003 3005 3007 3008 3014 3034 3035 3038 3041 3050 32001 32000 32007 32048 32
+spaceship 130 16291 {"command": "cd ldraw && grep -i \"transparent\" LDConfig.ldr parts/../LDConfig.ldr 2>/dev/null | head -20; echo ----; g
+spaceship 131 17154 {"command": "cd ldraw && grep -n \"CODE   43 \\|CODE   42 \\|CODE   44\\|43 \" LDConfig.ldr | head; grep -n \"Transparen
+spaceship 132 17434 {"command": "cd ldraw && sed -n 235,270p LDConfig.ldr"}
+spaceship 133 19116 {"command": "cd ldraw && cat parts/3001.dat && echo ===== && cat parts/3001s01.dat 2>/dev/null | head"}
+spaceship 134 19530 {"command": "cd ldraw && head -60 parts/s/3001s01.dat 2>/dev/null; ls parts/s | head -5"}
+spaceship 135 20925 {"command": "cd ldraw && for n in 3004 3005 3006 3007 3008 3014 3034 3001 3002 3003 3005 3010 3011 3012 3025 32187 32009
+spaceship 136 21485 {"command": "cd ldraw && grep -l \"Plate\" parts/30*.dat | while read f; do n=$(basename $f .dat); if head -1 $f | grep 
+spaceship 137 23538 {"command": "cd ldraw && grep -l \"Plate 1 x 4\\|Plate 2 x 6\\|Plate 2 x 12\\|Plate 2 x 10\\|Plate 4 x 12\\|Plate 4 x 16
+spaceship 138 23829 {"command": "cd ldraw && grep -h -i \"plate\" parts/30*.dat | grep -v \"with\\|Sticker\\|Pattern\\|Trap\\|Motor\\|Frame\
+spaceship 139 24485 {"command": "cd ldraw && grep -h -o \"Plate  [0-9]* x  [0-9]*\" parts/*.dat | sort | uniq -c | sort -rn | head -40"}
+spaceship 140 25471 {"command": "cd ldraw && cat parts/3034.dat | grep -v \"^0\" | head -30; echo =====; cat parts/3021.dat | grep -v \"^0\"
+spaceship 141 27289 {"command": "cd ldraw && cat parts/s/stud4.dat | tail -20 && echo === && cat parts/s/box3u2p.dat | head -20"}
+spaceship 142 27403 {"command": "cd ldraw && find . -name \"stud4.dat\" | head -3; find . -name \"box3u2p.dat\" | head -3"}
+spaceship 143 27502 {"command": "cd ldraw && cat p/stud4.dat | tail -30 && echo ===== && head -20 p/box3u2p.dat"}
+spaceship 144 31050 {"command": "cd ldraw && find models -name \"*.ldr\" | head -10 && find . -name \"*.ldr\" -path \"*/models/*\" | wc -l"}
+spaceship 145 31128 {"command": "cd ldraw && cat models/car.ldr | head -50 && echo ========= && cat models/pyramid.ldr | head -30"}
+spaceship 146 35162 {"command": "cd ldraw && for p in 3026 3027 3028 3029 3030 3031 3032 3033 3034 3035 3036 3037 3038 3039 3040 3041 3042; 
+spaceship 147 37940 {"command": "cd ldraw && grep -v \"^0\" parts/3005.dat | head -20; echo ===; grep -v \"^0\" parts/3024.dat | head -30"}
+spaceship 148 39623 {"command": "cd ldraw && grep -v \"^0\" parts/3035.dat | grep stud4 | head -20; echo === 3034 ===; grep -v \"^0\" parts/
+spaceship 149 41633 {"command": "cd ldraw && grep -v \"^0\" parts/3034.dat | tail -30"}
+spaceship 150 43339 {"command": "which blender xvfb xterm 2>/dev/null; python3 -c \"import bpy\" 2>&1 | head -2; pip list 2>/dev/null | grep
+spaceship 151 50077 {"command": "cd ldraw && cat > /tmp/ldraw_tools.py << 'EOF'\nimport re, os, math\n\nLDRAW_DIR = '/home/runner/ld/ldraw'\
+spaceship 152 463 {"command": "ls -la && ls ldraw | head -50"}
+spaceship 153 755 {"command": "ls ldraw/parts | head -30 && echo ---- && ls ldraw/models | head -20 && echo ---- && find . -maxdepth 1 -ty
+spaceship 154 1244 {"command": "head -c 2000 messages.jsonl && echo ===== && wc -l messages.jsonl"}
+spaceship 155 2177 {"command": "python3 - <<'EOF'\nimport json\nmsgs=[]\nfor line in open('messages.jsonl'):\n    try: msgs.append(json.loa
+spaceship 156 3428 {"command": "ls ldraw/parts | wc -l; ls ldraw/p 2>/dev/null | head; ls ldraw/models | wc -l"}
+spaceship 157 3632 {"command": "cd ldraw/parts && ls | grep -iE '^(30|31|32|34|36|37|40|41|42|43|44|45|50|51|52|53|54|56|57|58|60|61|62|63|
+spaceship 158 4489 {"command": "cd ldraw/parts && cat 3001.dat | head -5 && echo ---- && cat 3005.dat | head -5 && echo ---- && cat 3014.da
+spaceship 159 4835 {"command": "cd ldraw/parts && cat 3014.dat 2>/dev/null; grep -l \"Tile 2 x 4\" *.dat 2>/dev/null | head; echo ----; for
+spaceship 160 5189 {"command": "cd ldraw/parts && grep -h \"^0 Plate\" *.dat | sort | head -40"}
+spaceship 161 6018 {"command": "cd ldraw/parts && for n in 3022 3023a 3023b 3024 3026 3029 3030 3035 3061 3062 3063 3064 3065; do echo \"==
+spaceship 162 6290 {"command": "cd ldraw/parts && for n in 3022 3023a 3023b 3024 3026 3030 3035 3062 3065; do echo \"== $n\"; sed -n '2p' $
+spaceship 163 6631 {"command": "cd ldraw/parts && for n in 3022 3023a 3024 3026 3030 3035 3062 3065; do echo \"== $n: $(head -1 $n.dat)\"; 
+spaceship 164 7284 {"command": "cd ldraw/parts && grep -h \"^0 Slope\" *.dat | sort | head -40"}
+spaceship 165 8417 {"command": "cd ldraw/parts && grep -h \"^0 Slope  4 x 2 x 0.667\\|^0 Slope  2 x 2 x 0.667\\|^0 Slope  4 x 4 x\" *.dat |
+spaceship 166 8559 {"command": "cd ldraw/parts && grep -h \"Slope.*1 x 2 x 0.5\\|Slope.*2 x 1 x 0.5\\|Slope.*1 x 2 x 0.667\\|Slope.*2 x 2 x
+spaceship 167 8678 {"command": "cd ldraw/parts && grep -h \"^0 Slope\" *.dat | grep -E \"0\\.5|0\\.667\" | grep -vE \"Curved|with|Brick|Pla
+spaceship 168 8846 {"command": "cd ldraw/parts && for n in 3021 3020 3028 3022 3038 3039 3040 3041 3060 3061 3063 3064; do echo \"== $n: $(
+spaceship 169 9132 {"command": "cd ldraw/parts && grep -h \"^0 Slope Brick 45\" *.dat | sort | head -40 && echo ==== && grep -h \"^0 Slope 
+spaceship 170 10997 {"command": "cd ldraw/parts && grep -l \"Slope Brick 45  1 x  2$\\|Slope Brick 45  2 x  2$\\|Slope Brick 45  1 x  4$\\|S
+spaceship 171 11091 {"command": "cd ldraw/parts && grep -h \"^0 Slope Brick 45\" *.dat | grep -E \"1 x  2|2 x  2|1 x  4|2 x  4\" | head -20"
+spaceship 172 11748 {"command": "cd ldraw/parts && grep -l \"^0 Slope Brick 45  2 x  4$\" *.dat && grep -l \"^0 Slope Brick 45  1 x  2$\" *.
+spaceship 173 11859 {"command": "cd ldraw/parts && for n in 3038 3039 3040a 3041; do echo \"== $n: $(head -1 $n.dat 2>/dev/null)\"; done; gr
+spaceship 174 12062 {"command": "cd ldraw/parts && grep -h \"^0 Slope Brick 45  2 x  4 \" *.dat | sort | head -5; echo ===; grep -l \"Slope 
+spaceship 175 12555 {"command": "cd ldraw/parts && python3 - <<'EOF'\nimport os,re\ntarget=[\"Slope Brick 45  2 x  4\",\"Slope Brick 45  2 x
+spaceship 176 12878 {"command": "cd ldraw/parts && python3 - <<'EOF'\nimport os,re\nfor f in sorted(os.listdir('.')):\n    if not f.endswith
+spaceship 177 16538 {"command": "cd ldraw/parts && python3 - <<'EOF'\nimport os,re\nfor f in sorted(os.listdir('.')):\n    if not f.endswith
+spaceship 178 16793 {"command": "cd ldraw/parts && python3 - <<'EOF'\nimport os,re\nfor f in sorted(os.listdir('.')):\n    if not f.endswith
+spaceship 179 16973 {"command": "cd ldraw/parts && for n in 3035 3036 3037 3038 3039 3040a 3041 3042 3043 3044 3045; do echo \"== $n: $(head
+spaceship 180 17443 {"command": "cd ldraw/parts && python3 - <<'EOF'\nimport os\nhits={}\nfor f in sorted(os.listdir('.')):\n    if not f.en
+spaceship 181 17774 {"command": "cd ldraw/parts && python3 - <<'EOF'\nimport os,re\nfor f in sorted(os.listdir('.')):\n    if not f.endswith
+spaceship 182 17967 {"command": "cd ldraw/parts && python3 - <<'EOF'\nimport os,re\nfor f in sorted(os.listdir('.')):\n    if not f.endswith
+spaceship 183 18405 {"command": "cd ldraw/parts && python3 - <<'EOF'\nimport os,re,collections\nc=collections.Counter()\nsamples={}\nfor f i
+spaceship 184 21424 {"command": "cd ldraw/parts && python3 - <<'EOF'\nimport os,re\nfor f in sorted(os.listdir('.')):\n    if not f.endswith
+spaceship 185 22162 {"command": "cd ldraw/parts && for n in 3059 3060 3061 3062 3063 3064 3065 3066 3067 3068 3069 3070 3071; do echo \"== $
+spaceship 186 22543 {"command": "cd ldraw/p && ls | wc -l && ls | grep -iE \"cyl|con\" | head -30"}
+spaceship 187 23065 {"command": "cd ldraw/parts && ls 3060* 3061* 3068* 3069* 2>&1 | head; echo ----; head -20 30367a.dat"}
+spaceship 188 23786 {"command": "cd ldraw/parts && python3 - <<'EOF'\nimport os,re\nfor f in sorted(os.listdir('.')):\n    if not f.endswith
+spaceship 189 26654 {"command": "cd ldraw/parts && for n in 4441 4442 4443 4444 4448 4464 4465 4470 4471 4472 4554 4555 4575 4842 5862; do e
+spaceship 190 27241 {"command": "cd ldraw/parts && python3 - <<'EOF'\nimport os,re\nfor f in sorted(os.listdir('.')):\n    if not f.endswith
+spaceship 191 29502 {"command": "cd ldraw/parts && python3 - <<'EOF'\nimport os,re\nfor f in sorted(os.listdir('.')):\n    if not f.endswith
+spaceship 192 30267 {"command": "cd ldraw/parts && python3 - <<'EOF'\nimport os,re\nfor f in sorted(os.listdir('.')):\n    if not f.endswith
+spaceship 193 33146 {"command": "cd ldraw/parts && python3 - <<'EOF'\nimport os,re\nfor f in sorted(os.listdir('.')):\n    if not f.endswith
+spaceship 194 33265 {"command": "cd ldraw/parts && cat 973.dat && echo ========= && grep -h \"Minifig Head\" *.dat | grep -vE \"Panel|Patter
+spaceship 195 34224 {"command": "cd ldraw/parts && python3 - <<'EOF'\nimport os,re\nfor f in sorted(os.listdir('.')):\n    if not f.endswith
+spaceship 196 34466 {"command": "cd ldraw/parts && grep -l \"CATEGORY Minifig Head\" *.dat 2>/dev/null | head -5; echo ----; grep -h \"CATEG
+spaceship 197 37377 {"command": "cd ldraw/parts && grep -h \"^0 \" *.dat | grep -E \"^0 (Minifig Head|Minifig Torso|Minifig Leg|Minifig Arm|
+spaceship 198 38477 {"command": "cd ldraw/parts && grep -E \"^0 [=~-]?Minifig Head\\b\" *.dat | grep -vE \"Pattern|with|Obsolete\" | head"}
+spaceship 199 38777 {"command": "cd ldraw/parts && grep -E \"^0 =\" *.dat | head -30"}
+spaceship 200 39659 {"command": "cd ldraw/parts && grep -E \"^0 =Minifig\" *.dat | grep -vE \"Pattern|Sticker\" | head -20 && echo ---- && g

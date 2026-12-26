@@ -1,0 +1,27 @@
+{
+  "component_count": 3,
+  "alpha": 0.47058823529411764,
+  "components": [
+    {
+      "index": 0,
+      "color": "#3493EB",
+      "part_indices": [
+        0
+      ]
+    },
+    {
+      "index": 1,
+      "color": "#C8EB34",
+      "part_indices": [
+        1
+      ]
+    },
+    {
+      "index": 2,
+      "color": "#D834EB",
+      "part_indices": [
+        2
+      ]
+    }
+  ]
+}

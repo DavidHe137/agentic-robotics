@@ -1,0 +1,200 @@
+garden 1 450 {"command": "ls && ls ldraw | head -50"}
+garden 2 621 {"command": "ls ldraw/parts | head; echo ---; ls ldraw/parts | wc -l; echo ---; ls ldraw/models 2>/dev/null | head"}
+garden 3 839 {"command": "cat ldraw/parts/003238a.dat; echo ===; find ldraw/parts -name \"*.dat\" | wc -l"}
+garden 4 1920 {"command": "grep -ril \"fence\" ldraw/parts | head -20"}
+garden 5 2385 {"command": "cat ldraw/parts/20693.dat; echo =====; cat ldraw/parts/51270.dat | head -20"}
+garden 6 6063 {"command": "head -5 ldraw/parts/14769pb4.dat ldraw/parts/20693.dat ldraw/parts/30055.dat ldraw/parts/30056.dat ldraw/pa
+garden 7 7099 {"command": "cat ldraw/parts/51270.dat"}
+garden 8 8476 {"command": "head -3 ldraw/parts/3004.dat ldraw/parts/3005.dat ldraw/parts/3001.dat ldraw/parts/3002.dat ldraw/parts/300
+garden 9 8950 {"command": "grep -l \"Baseplate\" ldraw/parts/*.dat | head -30"}
+garden 10 9363 {"command": "head -3 ldraw/parts/2358.dat ldraw/parts/2359.dat ldraw/parts/210.dat ldraw/parts/184.dat ldraw/parts/10.da
+garden 11 9702 {"command": "grep -l \"Plate\" ldraw/parts/*.dat | grep -v p0 | head -30"}
+garden 12 10075 {"command": "grep -h \"0 Plate\" ldraw/parts/*.dat | grep -v \"Round\" | head -40"}
+garden 13 11068 {"command": "grep -h \"0 Baseplate\" ldraw/parts/3*.dat ldraw/parts/4*.dat 2>/dev/null | sort | head -40; echo ===; grep
+garden 14 12939 {"command": "grep -h \"Name: 30\" ldraw/parts/*.dat 2>/dev/null | head; echo ===; grep -l \"Plate  1 x  2$\\|Plate  2 x 
+garden 15 13113 {"command": "for f in 3001 3002 3003 3004 3005 3006 3007 3008 3009 3010; do head -1 ldraw/parts/$f.dat; done"}
+garden 16 13476 {"command": "grep -h \"^0 Plate\" ldraw/parts/*.dat | grep -E \"Plate\\s+1 x 2$|Plate\\s+2 x 4$|Plate\\s+2 x 2$|Plate\\s
+garden 17 13609 {"command": "grep -riE \"plate\" ldraw/parts/*.dat -l | xargs grep -h \"^0 Plate\" 2>/dev/null | grep -E \"Plate\\s+(1 x
+garden 18 13768 {"command": "ls ldraw/parts | grep -E \"^30\" | head -60"}
+garden 19 14253 {"command": "for f in 3021 3022 3023 3024 30022 30027 30014 30015 30016 30018; do head -1 ldraw/parts/$f.dat 2>/dev/null
+garden 20 14578 {"command": "for f in ldraw/parts/30*.dat; do head -1 \"$f\" | grep -q \"^0 Plate\" && echo \"$f: $(head -1 $f)\"; done 
+garden 21 15367 {"command": "grep -h \"^0 Plate Round\\|^0 Baseplate Round\\|^0 Plate  8 x  8\\|^0 Plate 16 x 16\\|^0 Plate 32 x 32\\|^0
+garden 22 16112 {"command": "grep -l \"^0 Plate  8 x  8$\" ldraw/parts/*.dat; echo ===; grep -l \"^0 Plate 1 x 1$\\|^0 Plate 2 x 2$\\|^0
+garden 23 16250 {"command": "grep -lE \"^0 Plate\\s+8 x\\s*8\\s*$\" ldraw/parts/*.dat; echo ---; grep -lE \"^0 Plate\\s+1 x\\s*1\\s*$\" 
+garden 24 16567 {"command": "grep -h \"^0 Plate Round\\|^0 Baseplate Round\" ldraw/parts/*.dat | sort | uniq -c; echo ---; grep -lE \"^0
+garden 25 16673 {"command": "grep -h \"Round\" ldraw/parts/*.dat | grep -E \"^0 (Plate|Baseplate)\" | sort | uniq -c | head -30"}
+garden 26 17548 {"command": "grep -hE \"^0 (Baseplate|Plate)\" ldraw/parts/*.dat | grep -iE \"round\" | sort | uniq -c | grep -viE \"1 x
+garden 27 18548 {"command": "grep -h \"^0 Plant\" ldraw/parts/*.dat | sort | uniq -c | head -40"}
+garden 28 19502 {"command": "grep -h \"^0 Plant\" ldraw/parts/*.dat | grep -i \"pumpkin\\|tree\\|bush\\|corn\\|pumpkin\" | sort | uniq -
+garden 29 21072 {"command": "cat ldraw/parts/stud2a.dat"}
+garden 30 21177 {"command": "ls ldraw/parts/*.dat | xargs grep -l \"^0 Stud \" 2>/dev/null | head -5; echo ---; find ldraw -name \"stud2
+garden 31 21307 {"command": "find ldraw -name \"stud2a*\" 2>/dev/null | head; find ldraw -name \"*.dat\" -path \"*stud*\" | head -10"}
+garden 32 21373 {"command": "grep -rl \"stud2a\" ldraw/parts | head; echo ---; ls ldraw/parts/s | head -20"}
+garden 33 21820 {"command": "find ldraw -name \"*stud*\" | head; echo ---; grep -r \"stud2a\" ldraw/parts/11610.dat | head -3"}
+garden 34 22220 {"command": "cat ldraw/parts/3022.dat; echo ====; cat ldraw/parts/3021.dat"}
+garden 35 23716 {"command": "ls ldraw/parts/stud.dat ldraw/parts/box5.dat ldraw/parts/stud4.dat 2>&1; ls ldraw/parts/s/ | head -5; ls ld
+garden 36 24177 {"command": "find ldraw -name \"box*\" -o -name \"stud*\" -o -name \"4-4*\" 2>/dev/null | head; echo ---; find ldraw -na
+garden 37 24798 {"command": "find ldraw -type d | head -30; echo ---; find ldraw -name \"*.dat\" | sed 's/.*\\///' | grep -vE \"^[0-9]\"
+garden 38 24850 {"command": "ls -la ldraw; ls -la ldraw/parts | head"}
+garden 39 25284 {"command": "find -L ldraw -type d | head -30; echo ---; find -L ldraw -name \"stud*\" | head"}
+garden 40 25537 {"command": "ls ldraw/p | wc -l; ls ldraw/p | head -20; ls ldraw/p/48 | wc -l; ls ldraw/p/8 | head -20"}
+garden 41 25999 {"command": "ls ldraw/p | grep -iE \"stud|box\" ; echo ---; ls ldraw/p/8 | grep -iE \"stud|box\"; echo ---; ls ldraw/p/4
+garden 42 29010 {"command": "head -100 ldraw/LDConfig_TLG.ldr; echo =====; head -60 ldraw/LDConfig.ldr"}
+garden 43 30551 {"command": "ls ldraw/models | head -20; find ldraw/models -name \"*.ldr\" | head"}
+garden 44 30796 {"command": "head -50 ldraw/models/pyramid.ldr; echo ====; head -30 ldraw/models/car.ldr"}
+garden 45 33556 {"command": "grep -h \"^0 \" ldraw/parts/*.dat | grep -iE \"turntable|spinner|spin|rotate|turret|axle|thread\" | sort | 
+garden 46 34714 {"command": "cat ldraw/parts/*.dat 2>/dev/null | grep -B5 -A2 \"CATEGORY Turntable\" | head; echo ===; grep -l \"CATEGOR
+garden 47 34942 {"command": "head -3 ldraw/parts/4842.dat ldraw/parts/4874.dat ldraw/parts/4874c01.dat ldraw/parts/4875.dat ldraw/parts/
+garden 48 35410 {"command": "cat ldraw/parts/4874.dat; echo =====; cat ldraw/parts/4875.dat"}
+garden 49 38311 {"command": "grep -h \"^0 \" ldraw/parts/*.dat | grep -iE \"ladder\" | sort | uniq -c | head -40"}
+garden 50 39434 {"command": "grep -h \"^0 Ladder\\|^0 Fabuland Ladder\\|^0 Plate  1 x  2 with Ladder\" ldraw/parts/*.dat | grep -v \"2.6
+garden 51 39603 {"command": "grep -l \"^0 Fabuland Ladder$\" ldraw/parts/*.dat; grep -l \"^0 Ladder  2 x 12 (Contracted)\" ldraw/parts/*
+garden 52 39727 {"command": "cat ldraw/parts/420.dat | head -60; echo =====; head -5 ldraw/parts/421.dat"}
+garden 53 41165 {"command": "grep -l \"^0 Ladder\\|^0 Fabuland Ladder\\|^0 Duplo Ladder\\|^0 Ladder  2.5\" ldraw/parts/*.dat | while rea
+garden 54 42028 {"command": "cat ldraw/parts/4206.dat"}
+garden 55 47573 {"command": "grep -h \"^0 \" ldraw/parts/*.dat | grep -iE \"well|bucket|shed|cabin|hut\" | sort | uniq -c | head -40"}
+garden 56 49005 {"command": "grep -h \"^0 Cylinder\\|^0 Cylinders\\|^0 Round Brick\\|^0 Round Plate\\|^0 Round Brick 4 x 4\" ldraw/parts
+garden 57 469 {"command": "ls -la && ls ldraw | head"}
+garden 58 734 {"command": "head -c 3000 messages.jsonl"}
+garden 59 2031 {"command": "python3 -c \"\nimport json\nfor line in open('messages.jsonl'):\n    try:\n        d=json.loads(line)\n    
+garden 60 3833 {"command": "ls -la; ls ldraw/models | head -30"}
+garden 61 4761 {"command": "cd ldraw/parts && ls | grep -i -E \"fence|pumpkin|turntable|well|ladder|barrel\" | head -60"}
+garden 62 4844 {"command": "cd ldraw/parts && grep -li fence *.dat | head -30"}
+garden 63 5103 {"command": "cd ldraw/parts && for f in 12602 15332 2040 2214 2583 30055 30056 30077 31021 3185 3359 3633; do echo \"== 
+garden 64 5559 {"command": "cd ldraw/parts && grep -li pumpkin *.dat; echo ---; grep -li turntable *.dat | head; echo ---; grep -li -E 
+garden 65 5803 {"command": "cd ldraw/parts && for f in 20693 20694 20695 3004p0e 51270; do echo \"== $f\"; head -2 $f.dat; done; echo =
+garden 66 6235 {"command": "cd ldraw/parts && grep -li turntable *.dat; echo ---; head -3 51270.dat"}
+garden 67 6782 {"command": "cd ldraw/parts && for f in 4842 4874 4508 2855 2856 9245 9246 9258 65128 76421 9352 35442; do echo \"== $f\
+garden 68 7435 {"command": "cd ldraw/parts && for f in 30516 30658 32273 32274 3403 35443 3680 4128503 4221774 48168 35446 4844a 48452 
+garden 69 8512 {"command": "cd ldraw/parts && for f in 48452 48168 32273 32274 30516 30658 3403 61485 76421 2855 2856 35442 30; do echo
+garden 70 9067 {"command": "cd ldraw/parts && cat 2856.dat; echo =====; cat 2855.dat"}
+garden 71 14927 {"command": "cd ldraw/parts && for f in 76421 48168 48452 30658 3403 30516 30516c01 61485 4842 4874 4875; do echo \"== $
+garden 72 18114 {"command": "cd ldraw/parts && grep -l \"Plate  \" *.dat | head -5; echo ---; for f in 3024 3023 3025 3022 3020 3021 302
+garden 73 18331 {"command": "cd ldraw/parts && for f in 3023 3024 3025 31052 31053 31054 31055; do echo \"== $f\"; head -1 $f.dat 2>/dev
+garden 74 18789 {"command": "cd ldraw/parts && for f in 3023b 3024b 3025b 3026 3027 3029 30624 30625 30626 3070 3071; do echo \"== $f\";
+garden 75 19509 {"command": "cd ldraw/parts && for f in *.dat; do t=$(head -1 $f); case \"$t\" in \"0 Plate\"*) echo \"$f :: $t\";; esac
+garden 76 22186 {"command": "cd ldraw/parts && for f in 15624 15625 15626 15627 15357 14878 14885; do echo \"== $f\"; head -1 $f.dat; do
+garden 77 23295 {"command": "cd ldraw && sed -n '1,60p' models/pyramid.ldr"}
+garden 78 25784 {"command": "cd ldraw && grep -rn \"type 1\\|Type 1\" --include=*.txt . | head -20; ls"}
+garden 79 26853 {"command": "cd ldraw && python3 -c \"\nimport re\nfor line in open('models/pyramid.ldr'):\n    line=line.strip()\n    i
+garden 80 29439 {"command": "cd ldraw && grep -n -i -E \"color|solid\" LDCfgalt.ldr | head -40; echo ====; head -30 LDConfig.ldr"}
+garden 81 30045 {"command": "cd ldraw && sed -n '/^0 \\/\\/ Colour definitions/,/^0 \\/\\//p' LDConfig.ldr | grep -E \"^[0-9]+ \" | sed 
+garden 82 30116 {"command": "cd ldraw && awk 'NR>=30 && NR<=120' LDConfig.ldr | head -100"}
+garden 83 33275 {"command": "cd ldraw/parts && cat 32273.dat && echo \"=========== 32274\" && cat 32274.dat"}
+garden 84 35685 {"command": "cd ldraw/parts && cat 4874.dat && echo \"============4842\" && cat 4842.dat && echo \"============4875\" &&
+garden 85 41598 {"command": "cd ldraw/parts && grep -li \"turntable\" *.dat | xargs -I{} basename {} .dat | while read f; do echo \"== $
+garden 86 42931 {"command": "cd ldraw/parts && grep -E \"^(1|2|3|4) \" 2855.dat | head -40 && echo \"====== 18938\" && grep -E \"^(1|2|3
+garden 87 45721 {"command": "cd ldraw/parts && cat s\\32274s01.dat && echo \"========32273s01\" && cat s\\32273s01.dat && echo \"=======
+garden 88 45857 {"command": "cd ldraw/parts && ls s/ | grep -E \"3227[34]\" && cat \"s/32274s01.dat\" && echo \"========32273s01\" && ca
+garden 89 52649 {"command": "cd ldraw && grep -E \"CODE\\s+(10|16|15|25|2|4|6|8|9|74|10)\\b\" LDConfig.ldr | head -30"}
+garden 90 477 {"command": "ls -la; ls ldraw | head -50"}
+garden 91 846 {"command": "python3 -c \"\nimport json\nwith open('messages.jsonl') as f:\n    for line in f:\n        try:\n          
+garden 92 4599 {"command": "ls -la; find . -name \"*.ldr\" -not -path \"./ldraw/*\" ; python3 -c \"\nimport json\nlines = open('message
+garden 93 6752 {"command": "python3 -c \"\nimport json\nlines = open('messages.jsonl').read().splitlines()\nprint('total:', len(lines))
+garden 94 6811 {"command": "sed -n '1,200p' /tmp/history.txt"}
+garden 95 9821 {"command": "grep -E \"^--- \\[|reasoning|TOOL|output\" /tmp/history.txt | grep -E \"TOOL|reasoning:\" | head -100"}
+garden 96 13353 {"command": "sed -n '200,450p' /tmp/history.txt"}
+garden 97 17582 {"command": "sed -n '450,800p' /tmp/history.txt"}
+garden 98 21277 {"command": "sed -n '800,1200p' /tmp/history.txt"}
+garden 99 25074 {"command": "sed -n '1200,1600p' /tmp/history.txt"}
+garden 100 27938 {"command": "sed -n '1600,2200p' /tmp/history.txt"}
+garden 101 31157 {"command": "sed -n '2200,2800p' /tmp/history.txt"}
+garden 102 35159 {"command": "grep -E \"reasoning:|TOOL:\" /tmp/history.txt | tail -80"}
+garden 103 39424 {"command": "cd ldraw/parts && head -3 4206.dat; echo =====; grep -h \"^0 \" *.dat | grep -i ladder | sort | head -20; e
+garden 104 40522 {"command": "cd ldraw/parts && grep -h \"^0 Ladder\\|^0 Fabuland Ladder\\|^0 Duplo Ladder\" *.dat | sort | head; echo ==
+garden 105 41599 {"command": "cd ldraw/parts && grep -hE \"^0 (Cylinder|Round Brick|Round 4|Round 2|Round 6|Round 8)\" *.dat | grep -v \"
+garden 106 43035 {"command": "cd ldraw/parts && ls | grep -E \"^(30[0-9][0-9]|4[0-9][0-9][0-9])\" | while read f; do t=$(head -1 $f); cas
+garden 107 44549 {"command": "cd ldraw/parts && ls | grep -E \"^(30|31|32|33|34|35|36|37|38|39|4[0-9])\" | while read f; do t=$(head -1 $
+garden 108 46337 {"command": "cd ldraw/parts && grep -hE \"^0 (Cylinder|Round Brick|Round 4|Round 2|Round 6|Round 8|Cone)\" *.dat | grep 
+garden 109 47484 {"command": "cd ldraw/parts && grep -hE \"^0 (Round Brick|Round Plate|Round 2|Round 4|Round 2 x 2|Cylinder)\" *.dat | gr
+garden 110 48961 {"command": "cd ldraw/parts && grep -hE \"^0 (Cylinder|Round Brick|Round Plate|Cylinder)\" *.dat | grep -E \"4 x 4\" | g
+garden 111 491 {"command": "ls -la; ls ldraw | head; cat model.ldr 2>/dev/null | head -50"}
+garden 112 765 {"command": "cat messages.jsonl | head -5; wc -l messages.jsonl"}
+garden 113 1705 {"command": "python3 - <<'EOF'\nimport json\nmsgs=[json.loads(l) for l in open('messages.jsonl')]\nprint(len(msgs))\nfor
+garden 114 3057 {"command": "python3 - <<'EOF'\nimport json\nmsgs=[json.loads(l) for l in open('messages.jsonl')]\nfor i,m in enumerate(
+garden 115 3387 {"command": "python3 - <<'EOF'\nimport json\nmsgs=[json.loads(l) for l in open('messages.jsonl')]\nfor i in [228,230,231
+garden 116 5780 {"command": "ls ldraw; echo ---; ls ldraw/parts | wc -l; echo ---; find ldraw -iname '*pumpkin*' | head -20; echo ---; f
+garden 117 5980 {"command": "find ldraw -iname '*pumpkin*' -o -iname '*ladder*' | head -20; echo ---; ls ldraw/parts | head -30; echo --
+garden 118 6379 {"command": "ls ldraw/p; echo ---; ls ldraw/models | head; echo ---; find ldraw/parts -name '*.dat' | xargs grep -il 'la
+garden 119 11088 {"command": "head -20 ldraw/parts/11299.dat ldraw/parts/13358.dat ldraw/parts/15118.dat ldraw/parts/3519.dat"}
+garden 120 12430 {"command": "grep -il 'fence' ldraw/parts/*.dat | head -20; echo ---; grep -il 'pumpkin\\|gourd' ldraw/parts/*.dat | hea
+garden 121 13051 {"command": "for f in 12602 15332 2040 2583 30055 30056 3185 3186; do echo \"=== $f\"; head -3 ldraw/parts/$f.dat; done"
+garden 122 13618 {"command": "for f in 2424 3999 4000 4000c01 420.dat 41816.dat 41817.dat 41818.dat; do echo \"=== $f\"; head -3 ldraw/pa
+garden 123 14020 {"command": "for f in 2424.dat 3999.dat 4000.dat 31593.dat 4206.dat 4207.dat 4207a.dat 4207b.dat; do echo \"=== $f\"; he
+garden 124 14557 {"command": "grep -il 'well\\|shed\\|pumpkin' ldraw/parts/*.dat | head; echo ---; head -8 ldraw/parts/4207a.dat"}
+garden 125 14858 {"command": "for f in 004490a 14769pb4 19729p01 20693 20694 20695 20695p01 30029 3004p0e 30167; do echo \"=== $f\"; head
+garden 126 15658 {"command": "grep -l 'Baseplate' ldraw/parts/*.dat | head -30; echo ---; head -3 ldraw/parts/3005.dat ldraw/parts/3001.d
+garden 127 16271 {"command": "grep -l 'Baseplate  8 x  8\\|Baseplate  16 x 16\\|Baseplate.*8x8' ldraw/parts/*.dat | head; echo ---; grep 
+garden 128 16495 {"command": "for f in 10.dat 10a.dat 10b.dat 10p01.dat 10p03.dat 2296.dat 3334.dat; do echo \"=== $f\"; head -3 ldraw/pa
+garden 129 16952 {"command": "grep -h '^0 Baseplate' ldraw/parts/10.*.dat ldraw/parts/10.dat ldraw/parts/10a.dat ldraw/parts/10b.dat 2>/d
+garden 130 17040 {"command": "grep -h '^0 Baseplate' ldraw/parts/*.dat | sort -u | head -60"}
+garden 131 18199 {"command": "grep -l '^0 Baseplate  8 x  8 with Sharp Corners\\|^0 Baseplate  8 x  16$\\|^0 Baseplate  16 x  16$\\|^0 Ba
+garden 132 18307 {"command": "grep -H '^0 Baseplate' ldraw/parts/*.dat | grep -E '8 x  8|8 x  16|16 x  16|8 x  12|8 x  24' | grep -v p0 |
+garden 133 18492 {"command": "grep -H '^0 Baseplate  8 x  16\\|^0 Baseplate  16 x  16\\|^0 Baseplate  8 x  12\\|^0 Baseplate  8 x  24' ld
+garden 134 18604 {"command": "grep -H '^0 Baseplate  8 x  16' ldraw/parts/*.dat; echo ---; grep -H '^0 Baseplate  16 x  16' ldraw/parts/*
+garden 135 18720 {"command": "grep -H 'Baseplate  8' ldraw/parts/*.dat | head -20; echo ---; grep -H 'Baseplate  16 x' ldraw/parts/*.dat 
+garden 136 18985 {"command": "grep -H 'Baseplate  16' ldraw/parts/*.dat | grep -vE 'p0|Set|Rounded|Island|Raised|Drive|Control|Train|Fire
+garden 137 19076 {"command": "grep -H 'Baseplate' ldraw/parts/*.dat | grep '16 x 16' | head -20; echo ---; grep -H 'Baseplate' ldraw/part
+garden 138 19906 {"command": "grep -h '^0 ' ldraw/parts/*.dat | grep -i 'axle\\|pin\\|spindle' | sort -u | head -40"}
+garden 139 20906 {"command": "grep -H '^0 Axle\\|^0 Spindle\\|^0 Technic Pin\\|^0 Pin' ldraw/parts/*.dat | grep -vE 'p0|#' | sort -u | he
+garden 140 21918 {"command": "grep -H '^0 Axle' ldraw/parts/*.dat | head -30"}
+garden 141 21994 {"command": "grep -H '^0 ' ldraw/parts/*.dat | grep -iE 'axle|spindle' | grep -vE 'p0|#|!' | head -30"}
+garden 142 23023 {"command": "grep -H 'Technic Axle' ldraw/parts/*.dat | grep -vE 'Vernier|Hole|Stop|with|at' | head -20"}
+garden 143 23094 {"command": "grep -h '^0 ' ldraw/parts/*.dat | grep -i 'axle' | grep -vE 'p0|//' | head -40"}
+garden 144 24156 {"command": "find ldraw -iname '*axle*' | head -20; echo ---; grep -H '15180\\|axle1\\|axle2\\|axle3' ldraw/parts/*.dat 
+garden 145 24678 {"command": "grep -l 's\\\\faxle' ldraw/parts/*.dat | head; echo ---; ls ldraw/parts/s | grep -i axle"}
+garden 146 25040 {"command": "grep -h '^0 Cylinder\\|^0 Round\\|^0 Disc\\|^0 Disc ' ldraw/parts/*.dat | sort -u | head -40"}
+garden 147 26201 {"command": "grep -H '^0 Cylinder  1 x  1 x\\|^0 Cylinder  1 x  1\\b\\|^0 Cylinder  2 x  2 x 1\\b\\|^0 Cylinder  2 x  2 
+garden 148 26348 {"command": "grep -H '^0 Cylinder' ldraw/parts/*.dat | grep -vE 'Robot|Pattern|Grille' | awk -F: '{print $2}' | sort -u 
+garden 149 27626 {"command": "for f in 3004 3005 3007 3008 3009 3010 3012 3014 3015 3701 3702 3703 3704 3705 3706 3707 3708 3709 3710 371
+garden 150 27958 {"command": "grep -H '^0 Cylinder\\|^0 Round' ldraw/parts/*.dat | grep -vE 'Pattern|Robot|Grille|Sticker' | grep -E '1 x
+garden 151 28033 {"command": "grep -H '^0 ' ldraw/parts/*.dat | grep -E 'Cylinder' | grep -vE 'pattern|Pattern|Sticker|Robot' | head -60"
+garden 152 30172 {"command": "for f in 3709b 3709 3004p01 3704a 3705 3706a 3707 3708 3716; do find ldraw/parts -name \"$f*\" -exec head -
+garden 153 31397 {"command": "ls ldraw/parts/s | head -20; ls ldraw/models | head -30; ls ldraw/p | wc -l"}
+garden 154 31931 {"command": "grep -H '^0 ' ldraw/parts/*.dat | grep -iE 'Round Brick|Round 1 x 1|Brick.*Round' | grep -vE 'pattern|Patte
+garden 155 32812 {"command": "head -30 ldraw/parts/18602.dat; echo =====; head -30 ldraw/parts/18603.dat"}
+garden 156 34975 {"command": "grep -H 'Disc' ldraw/parts/*.dat | grep -vE 'p0|#' | head -30"}
+garden 157 36375 {"command": "grep -H '^0 ' ldraw/parts/*.dat | grep -iE 'cup|bucket|tower|tube' | grep -vE 'Pattern|Sticker|Grille|hose|
+garden 158 38977 {"command": "head -40 ldraw/parts/20430.dat; echo =====; grep -H '^0 Cylinder 8\\|^0 Cylinder 4 x 4\\|^0 Cylinder 6 x 6\
+garden 159 39326 {"command": "grep -H '^0 Cylinder\\|^0 Cylinder' ldraw/parts/*.dat | grep -vE 'Pattern|Sticker|Robot|Grille|Stickers|ste
+garden 160 41623 {"command": "cat ldraw/parts/6259.dat | head -60; echo ===; head -40 ldraw/parts/3865.dat; echo ===; head -80 ldraw/part
+garden 161 46205 {"command": "grep -H 'Plate  1 x  4\\|Plate  1 x  2\\|Plate  1 x  8\\|Plate  2 x  2\\|Plate  1 x  16\\|Plate  2 x  4\\|P
+garden 162 47405 {"command": "for f in 3702 3703 3706 3709 3712 3716 3883 3899 30044 3667 3674 3678 3682 3692 3698; do find ldraw/parts -
+garden 163 47628 {"command": "grep -H '^0 Plate  1 x' ldraw/parts/*.dat | grep -vE 'Pattern|Sticker|Hole|Hinge|Wheel|Turn' | head -20"}
+garden 164 48365 {"command": "grep -H '^0 Plate  2 x  4\\|^0 Plate  1 x  4\\|^0 Plate  1 x  2\\|^0 Plate  2 x  2\\|^0 Plate  1 x  2\\b' l
+garden 165 474 {"command": "ls -la && ls ldraw | head"}
+garden 166 729 {"command": "cat messages.jsonl | tail -c 6000"}
+garden 167 3201 {"command": "ls -la; echo ---; ls -la ldraw 2>/dev/null | head; echo ---; find . -name \"model.ldr\" -o -name \"*.ldr\" 
+garden 168 3692 {"command": "python3 - <<'EOF'\nimport json\nmsgs = []\nwith open('messages.jsonl') as f:\n    for line in f:\n        t
+garden 169 7498 {"command": "python3 - <<'EOF'\nimport json\nmsgs = []\nwith open('messages.jsonl') as f:\n    for line in f:\n        t
+garden 170 10796 {"command": "grep -h \"^0 \" ldraw/parts/*.dat 2>/dev/null | grep -iE \"baseplate|plate\" | grep -vE \"Round Corner|corn
+garden 171 12056 {"command": "grep -h \"^0 Baseplate\" ldraw/parts/*.dat | sort | uniq -c | sort -rn"}
+garden 172 15421 {"command": "grep -l \"Baseplate  8 x 16$\\|Baseplate  8 x 12$\\|Baseplate  8 x  8$\\|Baseplate  16 x 16$\\|Baseplate Ro
+garden 173 15554 {"command": "grep -rn \"^0 Baseplate\" ldraw/parts/*.dat | grep -E \"8 x 16|8 x 12|8 x 8|16 x 16\" | grep -v \"Raised\\|
+garden 174 15816 {"command": "grep -rhn \"Turntable\" ldraw/parts/*.dat | grep -vE \"\\.dat:1:0 ~~|\\.dat:1:0 ~|Obsolete\" | head -30"}
+garden 175 16475 {"command": "grep -rln \"Turntable  4 x  4$\\|Turntable  4 x  4 x  2 Locking\" ldraw/parts/*.dat; echo ===; cat ldraw/pa
+garden 176 17003 {"command": "grep -rhn \"Turntable\" ldraw/parts/*.dat | grep -E \"Turntable  4 x  4 (Complete|Base|Top|Dimpled Base|Rou
+garden 177 17260 {"command": "for s in \"Turntable Flat Base  2 x  2\" \"Turntable  4 x  4 Base\" \"Turntable  4 x  4 Top\" \"Turntable F
+garden 178 17394 {"command": "grep -rln \"Turntable\" ldraw/parts/ | head -30"}
+garden 179 17823 {"command": "for f in 18938 18939 251 27448 2855 2856 3403 3679 3680; do echo \"=== $f: $(head -1 ldraw/parts/$f.dat)\";
+garden 180 23294 {"command": "cat ldraw/parts/51270.dat; echo =====; head -60 ldraw/parts/30077.dat"}
+garden 181 26664 {"command": "which ldraw ldraw-rs povray openscad blender 2>/dev/null; python3 -c \"import ldraw\" 2>&1 | head -1; pip l
+garden 182 26823 {"command": "cat ldraw/parts/51270.dat; echo ====; ls ldraw/parts/ | grep -E \"^5127\" ; echo ====; head -50 ldraw/parts
+garden 183 28131 {"command": "ls ldraw/parts/ | grep -E \"^4-4\"; echo ===; cat ldraw/parts/s/51270s01.dat 2>/dev/null | head -30; echo =
+garden 184 29366 {"command": "find ldraw -name \"4-4cylo.dat\"; find ldraw -path \"*s*\" -name \"*.dat\" | head -5; ls ldraw"}
+garden 185 29608 {"command": "find ldraw -iname \"*4-4*\"; echo ===; ls ldraw/p | head; echo ===; ls ldraw/p | wc -l"}
+garden 186 29946 {"command": "ls ldraw/parts/s | head -20; echo ===; ls ldraw/parts/s | wc -l; echo ===; find ldraw/parts -name \"4-4*\" 
+garden 187 30278 {"command": "find ldraw -name \"4-4*\" 2>/dev/null | head; echo \"exit: $?\"; grep -rn \"4-4cylo\\|4-4edge\\|4-4ring3\\|
+garden 188 30798 {"command": "find / -name \"4-4cylo.dat\" 2>/dev/null | head; find / -iname \"*cylo*\" 2>/dev/null | head"}
+garden 189 31361 {"command": "head -30 ldraw/p/4-4cylo.dat; echo ====; ls ldraw/p | wc -l; find ldraw/p -name \"51270*\"; find ldraw/p -n
+garden 190 31720 {"command": "head -5 ldraw/parts/51270.dat; echo ===; grep -n \"4-4cyli\\|4-4edge\\|4-4ring\" ldraw/p/4-4cylo.dat; echo 
+garden 191 32085 {"command": "find ldraw/parts -name \"stud2a.dat\" -o -name \"stud4.dat\" -o -name \"axlehol6.dat\" -o -name \"axlehol3.
+garden 192 32547 {"command": "for f in stud2a.dat box4.dat axlehol6.dat 4-4cyli.dat 2-4edge.dat stud3.dat 1-8edge.dat; do echo \"== $f:\"
+garden 193 33127 {"command": "find ldraw/parts -name \"box4-7a.dat\" -o -name \"box2-5.dat\" -o -name \"rect.dat\" | head; echo ===; find
+garden 194 34497 {"command": "find ldraw/parts -maxdepth 1 -name \"*.dat\" | wc -l; find ldraw/parts -maxdepth 1 -name \"box*\" | head; f
+garden 195 35126 {"command": "grep -o \"[a-zA-Z0-9_/-]*\\.dat\" ldraw/parts/30077.dat | sort | uniq -c | sort -rn | head -20; echo ===; f
+garden 196 35525 {"command": "find ldraw/p -type d; echo ===; ls ldraw/p | head -30; find ldraw/p -name \"*.dat\" | wc -l"}
+garden 197 36277 {"command": "ls ldraw/p/8 | head -20; echo ===; ls ldraw/p/48 | head -20; echo ===; ls -la ldraw/ | head; echo ===; head
+garden 198 37767 {"command": "ls ldraw/models | head; echo ===; find ldraw/models -name \"*.ldr\" | head -3; echo ===; head -30 $(find ld
+garden 199 39422 {"command": "head -40 ldraw/parts/819.dat"}
+garden 200 40418 {"command": "tail -30 ldraw/parts/819.dat; echo ===; head -30 ldraw/parts/3867.dat"}
