@@ -1,0 +1,65 @@
+{
+  "ok": true,
+  "source_sha256": "f1378a90184bf2acb883b7cecee1b81235576e13a31ab657297f98dffc1ce9a3",
+  "build_error": null,
+  "error_type": null,
+  "checks": [
+    {
+      "name": "no_floating",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "no_collisions",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "connected",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "at least 20 parts",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "orange is the dominant accent color",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "white chest and snout present",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "black paws and nose present",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ears include small orange slopes",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "sits as a 4-stud-wide fox",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ear tips reach the top of the build",
+      "passed": true,
+      "detail": null
+    }
+  ],
+  "dimensions": {
+    "width": 4.0,
+    "depth": 4.0,
+    "height": 6.499999999999999
+  },
+  "brick_count": 20,
+  "stdout": ""
+}

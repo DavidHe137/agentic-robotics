@@ -1,0 +1,64 @@
+{
+  "id": "20261225-233213-stylized-geometric-sitti-71db9a86",
+  "created": "2026-12-25T23:32:13Z",
+  "status": "created",
+  "validated_source_sha256": null,
+  "exported_source_sha256": null,
+  "finalized": false,
+  "stop_reason": null,
+  "over_budget": false,
+  "prompt": "Stylized geometric sitting fox built from orange bricks with white chest and snout accents, black paws and nose, small orange slope ears",
+  "prompt_image": null,
+  "generation": {
+    "model": null,
+    "effort": null,
+    "external": true,
+    "config": {
+      "model": null,
+      "effort": null,
+      "max_validations": 50,
+      "max_turns": 200,
+      "max_cost": 5.0,
+      "build_timeout": 30.0,
+      "render_timeout": 60.0,
+      "request_timeout": null,
+      "subagents_enabled": false,
+      "is_subagent": false,
+      "subagent_tiers": {
+        "openai": {
+          "smart": "openai/gpt-6-astra",
+          "balanced": "openai/gpt-6-sol",
+          "fast": "openai/gpt-6-luna"
+        },
+        "anthropic": {
+          "smart": "anthropic/claude-opus-4-8",
+          "balanced": "anthropic/claude-sonnet-5",
+          "fast": "anthropic/claude-haiku-4-5"
+        },
+        "google": {
+          "smart": "gemini/gemini-pro-latest",
+          "balanced": "gemini/gemini-flash-latest",
+          "fast": "gemini/gemini-flash-lite-latest"
+        }
+      },
+      "max_parallel_subagents": 4,
+      "subagent_max_turns": 100,
+      "subagent_max_cost": 1.0,
+      "max_critique_rounds": 0,
+      "critique_mode": "continue",
+      "critique_model": null,
+      "critique_effort": null,
+      "max_viewpoint_iterations": 6,
+      "viewpoint_model": null,
+      "viewpoint_effort": null
+    }
+  },
+  "turns": 0,
+  "validations": 0,
+  "validation_failures": null,
+  "critique_rounds": 0,
+  "tool_calls": {},
+  "timing": null,
+  "usage": null,
+  "forked_from": null
+}

@@ -1,0 +1,10 @@
+{
+  "ok": false,
+  "source_sha256": "e28a84ac36884628d6a440a653c333daad4ed2d69b54bcea1797df37e875e5d5",
+  "build_error": "Traceback (most recent call last):\n  File \"/home/runner/bw/packages/brickwright/src/brickwright/tools/validation.py\", line 151, in build_and_validate\n    build = create()\n  File \"/home/runner/out/records/fox/20261225-232639-this-is-a-stylized-82a8a8ca/build.py\", line 15, in create_build\n    build.add(bl.brick(1, 2, color=ORANGE), (0, 0, 0))\n              ~~~~~~~~^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/bw/packages/bricklayer/src/bricklayer/construction/basic.py\", line 113, in brick\n    return _BRICKS.element(Box(width, depth, height), color)\n           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/bw/packages/bricklayer/src/bricklayer/construction/_factories.py\", line 74, in element\n    return Element(self.find(shape, variant).ldraw_id, color)\n                   ~~~~~~~~~^^^^^^^^^^^^^^^^\n  File \"/home/runner/bw/packages/bricklayer/src/bricklayer/construction/_factories.py\", line 95, in find\n    raise InvalidPartError(\n    ...<2 lines>...\n    )\nbricklayer.parts.catalog.InvalidPartError: 1x2x1 is not a real Brick -- did you mean 2x1x1? (dims are width-first; rotate parts if needed); closest available dimensions: 2x1x1, 1x1x1, 2x1x2, 2x2x1, 3x1x1\n",
+  "error_type": "InvalidPartError",
+  "checks": [],
+  "dimensions": null,
+  "brick_count": null,
+  "stdout": ""
+}

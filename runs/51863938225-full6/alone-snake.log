@@ -1,0 +1,200 @@
+snake 1 427 {"command": "ls; ls ldraw | head"}
+snake 2 565 {"command": "ls ldraw; ls ldraw/parts 2>/dev/null | head"}
+snake 3 777 {"command": "ls ldraw/parts | wc -l; ls ldraw/models 2>/dev/null | head; ls ldraw/p 2>/dev/null | head"}
+snake 4 1045 {"command": "ls ldraw/parts | grep -i -E \"snake|snek|serpent\" | head -50"}
+snake 5 1107 {"command": "grep -ril snake ldraw/parts | head -20; echo ---; grep -ril serpent ldraw/parts | head"}
+snake 6 1544 {"command": "grep -i snake ldraw/parts/004490i.dat | head; echo ===; grep -i serpent ldraw/parts/43746.dat | head; echo 
+snake 7 1696 {"command": "grep -il serpent ldraw/parts/*.dat | xargs grep -i serpent | head -60"}
+snake 8 2375 {"command": "cat ldraw/parts/43936.dat; echo =====; cat ldraw/parts/43746.dat"}
+snake 9 3556 {"command": "for f in 43746 43747 43748 43750 43936 43936p01; do echo ===$f; cat ldraw/parts/$f.dat; done"}
+snake 10 5436 {"command": "ls ldraw/parts/s | grep -E \"4374|43936|40394\" "}
+snake 11 5657 {"command": "cd ldraw/parts/s && for f in 43936s01.dat 43936s02.dat 43936s03.dat; do echo ===$f; cat $f; done"}
+snake 12 11886 {"command": "grep -i \"snake\" ldraw/parts/*.dat | grep -v -i \"sticker\\|keywords\" | head -40"}
+snake 13 12855 {"command": "cat ldraw/parts/30115.dat; echo ======; cat ldraw/parts/38801.dat; echo =====; cat ldraw/parts/28588.dat"}
+snake 14 18011 {"command": "cd ldraw/parts/s && head -50 43746s01.dat && echo ======= && grep -c \"\" 43746s01.dat"}
+snake 15 20633 {"command": "cd ldraw && grep -h \"^1 \" models/*.ldr 2>/dev/null | head -5; echo ===; grep -r \"^1 \" parts/s/43746s01.
+snake 16 22138 {"command": "cd ldraw && cat LDCfgalt.ldr | head -80"}
+snake 17 24266 {"command": "cd ldraw && grep -i \"green\" LDCfgalt.ldr"}
+snake 18 28884 {"command": "cd ldraw && ls models | head -20; echo ===; grep -rh \"^1 \" models 2>/dev/null | head -20"}
+snake 19 30747 {"command": "python3 << 'EOF'\nlines = [\"1 16 0 0 0 1 0 0 0 1 0 0 0 1 car.ldr\",\n         \"1 1 -40 -24 60 1 0 0 0 1 0
+snake 20 33463 {"command": "cd ldraw && unzip -l mklist-c.zip | head -30 && unzip -l mklist.exe 2>/dev/null | head; file mklist.exe mkl
+snake 21 34204 {"command": "find / -name \"*.py\" -path \"*ldraw*\" 2>/dev/null | head; pip list 2>/dev/null | grep -i -E \"ldraw|leco|
+snake 22 34599 {"command": "ls /home/runner/bw/packages/bricklayer; ls /home/runner/bw/packages/bricklayer/src 2>/dev/null"}
+snake 23 34707 {"command": "find /home/runner/bw/packages/bricklayer -name \"*.py\" | head -30; cat /home/runner/bw/packages/bricklayer
+snake 24 35968 {"command": "find /home/runner/bw/packages/bricklayer/src -name \"*.py\" | head -50; echo ===; wc -l $(find /home/runner
+snake 25 37275 {"command": "cd /home/runner/bw/packages/bricklayer && cat src/bricklayer/__init__.py | head -100"}
+snake 26 37871 {"command": "python3 -c \"import bricklayer; print(bricklayer.__file__)\" 2>&1 | head; python3 -c \"import bricklayer; p
+snake 27 38130 {"command": "cd /home/runner/bw/packages/bricklayer && python3 -c \"\nimport sys; sys.path.insert(0, 'src')\nimport bric
+snake 28 38591 {"command": "pip install numpy 2>&1 | tail -2"}
+snake 29 38734 {"command": "cd /home/runner/bw/packages/bricklayer && python3 -c \"\nimport sys; sys.path.insert(0, 'src')\nimport bric
+snake 30 38985 {"command": "pip install pydantic 2>&1 | tail -1 && cd /home/runner/bw/packages/bricklayer && python3 -c \"\nimport sys;
+snake 31 39299 {"command": "grep -n \"import fcl\" -r /home/runner/bw/packages/bricklayer/src | head; grep -n \"fcl\\.\" -r /home/runne
+snake 32 40087 {"command": "cd ldraw/parts/s && cat 43936s03.dat | head -80"}
+snake 33 42613 {"command": "grep -n \"def parse\" -r /home/runner/bw/packages/bricklayer/src | head; ls /home/runner/bw/packages/brickl
+snake 34 42986 {"command": "sed -n 1,150p /home/runner/bw/packages/bricklayer/src/bricklayer/io/writer.py"}
+snake 35 45444 {"command": "sed -n 1,200p /home/runner/bw/packages/bricklayer/src/bricklayer/ldraw/conversion.py"}
+snake 36 47025 {"command": "sed -n 1,120p /home/runner/bw/packages/bricklayer/src/bricklayer/geometry/linalg.py"}
+snake 37 48309 {"command": "grep -n \"from_flattened\\|from_array\\|def flatten\\|flatten\" /home/runner/bw/packages/bricklayer/src/bri
+snake 38 455 {"command": "ls -la && ls ldraw | head"}
+snake 39 784 {"command": "ls -la; cat messages.jsonl | tail -20"}
+snake 40 4031 {"command": "grep -o '\"role\": \"assistant\"[^}]*' messages.jsonl | head -5; echo ---; python3 -c \"\nimport json\nfor 
+snake 41 5183 {"command": "ls ldraw/parts | grep -E \"^(4374|4375|4393|4403|4374|4399|4377|4378|4394|4400|4388|4390|4398)\" | head -60
+snake 42 5498 {"command": "cat ldraw/parts/43746.dat; echo =====; cat ldraw/parts/43936.dat"}
+snake 43 6372 {"command": "ls ldraw/parts/s | grep -E \"^(4374|4375|4393|4395|4403|4400|4377|4378)\" | head -50; echo ====; cat ldraw/
+snake 44 7054 {"command": "cat ldraw/parts/43750.dat; echo ====; cat ldraw/parts/s/43750s01.dat 2>/dev/null | head -30; ls ldraw/parts
+snake 45 7563 {"command": "cat ldraw/parts/s/43936s01.dat | head -50; echo ====; wc -l ldraw/parts/s/43936s01.dat ldraw/parts/s/43936s
+snake 46 8997 {"command": "python3 -c \"\nimport json\nmsgs=[json.loads(l) for l in open('messages.jsonl')]\nfor msg in msgs:\n    if 
+snake 47 9055 {"command": "sed -n '1,120p' /tmp/reasoning.txt"}
+snake 48 11864 {"command": "sed -n '120,300p' /tmp/reasoning.txt"}
+snake 49 15649 {"command": "sed -n '300,503p' /tmp/reasoning.txt"}
+snake 50 18982 {"command": "cat ldraw/parts/s/43936s02.dat"}
+snake 51 24426 {"command": "cat ldraw/parts/s/43746s01.dat"}
+snake 52 31675 {"command": "grep -rl \"43746\" ldraw/models 2>/dev/null | head; ls ldraw/models | head -30"}
+snake 53 32505 {"command": "head -80 ldraw/parts/s/43747s01.dat; echo =====43747s02; cat ldraw/parts/s/43747s02.dat"}
+snake 54 35962 {"command": "grep -ril basilisk ldraw 2>/dev/null | head; grep -ril \"serpent\" ldraw 2>/dev/null | grep -v \"\\.dat\" |
+snake 55 36152 {"command": "grep -i -B3 -A15 \"serpent\\|basilisk\" ldraw/models/Note2402CA.txt | head -80"}
+snake 56 38649 {"command": "cat ldraw/LDConfig.ldr | head -50; echo ====; grep -i -E \"1-line|atom|format\" ldraw/LDConfig.ldr | head"}
+snake 57 39687 {"command": "grep -E \"Dark_Green|Dark Green|Forest\" ldraw/LDConfig.ldr | head; echo ===; grep -E \"^0 !COLOUR\" ldraw/
+snake 58 41059 {"command": "grep -n \"1-4tang\" ldraw/parts/s/43936s02.dat; python3 -c \"\nline='1 16 0 0 0 6 0 0 0 0 -6 0 -1 0 1-4tang
+snake 59 41524 {"command": "cat ldraw/parts/1-4tang.dat; echo ===; head -20 ldraw/parts/connect.dat"}
+snake 60 41663 {"command": "find ldraw -name \"*1-4tang*\"; find ldraw -name \"connect.dat\"; find ldraw -name \"*4-4cyli*\" | head; fi
+snake 61 42023 {"command": "ls ldraw/parts | grep -i -E \"1-4|connect|stug|stud2|rect1|rect3|ring8|ring18|ndis|cyli|cylo|disc\" | head 
+snake 62 42210 {"command": "ls ldraw/parts | head -40; echo ===; ls ldraw/parts | grep -E \"^(stud|4-4|2-4|rect|1-4)\" | head -50"}
+snake 63 42941 {"command": "for f in 1-4tang.dat connect.dat stug2-2x2.dat stud2a.dat stud2.dat rect1.dat rect3.dat 2-4ring8.dat 2-4rin
+snake 64 43471 {"command": "find ldraw -name \"1-4tang*\" -o -name \"stug*\" -o -name \"rect1*\" -o -name \"connect*\" | head -20; echo
+snake 65 44893 {"command": "ls ldraw/parts | grep -E \"^(stud|us|cs|con|cyllipse|bend|cone|cyl)\" | head -40; echo ====; ls ldraw/parts
+snake 66 44972 {"command": "grep -il \"cylinder\" ldraw/parts/*.dat | head -20; echo ===; grep -il \"cone\" ldraw/parts/*.dat | head -2
+snake 67 46078 {"command": "ls ldraw/parts | grep -E \"^(stud|s0|stud_)\" | head -30; echo ===; ls ldraw/parts | grep -E \"^(3064|3065|
+snake 68 46189 {"command": "cat ldraw/parts/3067.dat 2>/dev/null | head -30; echo ====3065; cat ldraw/parts/3065.dat 2>/dev/null | head
+snake 69 47007 {"command": "find ldraw -iname \"stud*\" | head -20; echo ===; find ldraw -iname \"*stug*\" | head; echo ===; find ldraw
+snake 70 47303 {"command": "for f in 3001.dat 3004.dat 3005.dat 3007.dat 3009.dat 3010.dat 3035.dat 3061.dat 3064.dat 3068.dat 3069.dat
+snake 71 47885 {"command": "cat ldraw/parts/s/3065s01.dat | head -40; echo ===; find ldraw/parts/s -name \"3065*\"; echo; find ldraw/pa
+snake 72 48451 {"command": "for f in stug-1x2.dat box4t.dat box5.dat stud.dat box.dat; do if [ -f \"ldraw/parts/$f\" ]; then echo \"EXI
+snake 73 451 {"command": "ls -la && ls ldraw | head -50"}
+snake 74 829 {"command": "ls models p .cache .local 2>/dev/null | head -50; echo ---; wc -l messages.jsonl"}
+snake 75 1083 {"command": "python3 -c \"\nimport json\nwith open('messages.jsonl') as f:\n    for line in f:\n        try:\n          
+snake 76 3666 {"command": "python3 -c \"\nimport json\nwith open('messages.jsonl') as f:\n    for i, line in enumerate(f):\n        tr
+snake 77 3931 {"command": "python3 -c \"\nimport json\nwith open('messages.jsonl') as f:\n    msgs = [json.loads(l) for l in f]\nprint
+snake 78 7323 {"command": "cd /home/runner/ld/ldraw/parts 2>/dev/null || cd ldraw/parts; pwd; for f in 43746.dat 43747.dat 43748.dat 4
+snake 79 8924 {"command": "cd ldraw/parts && cat 43747s01.dat | head -80 && echo ===== && cat 43747s02.dat | head -100"}
+snake 80 9015 {"command": "cd ldraw/parts && ls s | grep -E \"4374|43936\" "}
+snake 81 9252 {"command": "cd ldraw/parts/s && head -100 43745s01.dat; echo ===== 43745s02; head -50 43745s02.dat; echo ===== 43745p01
+snake 82 14333 {"command": "cd ldraw/parts/s && for f in 43746s01.dat 43936s01.dat 43747s01.dat 43748s01.dat 43747s02.dat 43748s02.dat;
+snake 83 14670 {"command": "ls ldraw/models 2>/dev/null; find ldraw -iname \"*serpent*\" -o -iname \"*snake*\" -o -iname \"*basilisk*\"
+snake 84 15993 {"command": "cd ldraw/parts && cat 40394.dat; echo ====; cat 43750.dat; echo ==== ; grep -i \"4375\\|4374\" ../models/*.
+snake 85 18102 {"command": "cd ldraw/parts && cat 43748.dat && echo ===== && cat 43748s01.dat | head -5 && echo ===== && cat 1.dat 2>/d
+snake 86 18480 {"command": "cd ldraw/parts && sed -n '1,40p' 43748s01.dat; echo ======; wc -l 43748s01.dat 43747s01.dat 43746s01.dat 43
+snake 87 18769 {"command": "cd ldraw/parts && cat 3004.dat | tail -20; echo =====; cat s/43748s01.dat | head -40"}
+snake 88 20167 {"command": "cd ldraw/parts && grep -E \"KEYWORDS|HELP|Name\" 43747.dat 43748.dat 43750.dat 43936.dat 43746.dat"}
+snake 89 21488 {"command": "cd ldraw/parts && cat > /tmp/bbox.py << 'EOF'\nimport sys, os, re\n\ndef parse_file(path):\n    pts = []\n 
+snake 90 21699 {"command": "cd ldraw/parts && head -30 s/43746s01.dat && head -5 s/43936s01.dat"}
+snake 91 24984 {"command": "grep -rn \"type 1\" ldraw/*.txt ldraw/*.ldr 2>/dev/null | head; ls ldraw/*.txt | head"}
+snake 92 25108 {"command": "grep -rln \"Type 1\" ldraw/parts | head -3; grep -rn \"x1\\|x-axis\" ldraw/models/*.ldr 2>/dev/null | head 
+snake 93 26285 {"command": "grep -rh \"^1 \" ldraw/models/*.ldr | head -20"}
+snake 94 32402 {"command": "mkdir -p /tmp/tools && cat > /tmp/tools/ldraw_parser.py << 'EOF'\nimport os, re, math\n\nPARTS = \"/home/ru
+snake 95 32575 {"command": "cd /tmp/tools && sed -i '1i import sys' ldraw_parser.py && python3 ldraw_parser.py 43746.dat 43936.dat 4374
+snake 96 34437 {"command": "cd /tmp/tools && python3 - << 'EOF'\nimport re\n# Find the problematic record: iterate all parts referenced
+snake 97 39908 {"command": "grep -rh \"^4 \" ldraw/parts/*.dat | head -5; echo ===; grep -rh \"^5 \" ldraw/parts/*.dat | head -5; echo 
+snake 98 43479 {"command": "cd /tmp/tools && cat > ldraw_parser.py << 'EOF'\nimport sys, os, re\n\nPARTS = \"/home/runner/ld/ldraw/part
+snake 99 44278 {"command": "cd ldraw/parts/s && cat 43936s01.dat && echo \"===== 43936s04\" && head -40 43936s04.dat"}
+snake 100 48446 {"command": "cd ldraw/parts/s && cat 43746s02.dat && echo =====43936s02 && cat 43936s02.dat"}
+snake 101 449 {"command": "ls -la; ls ldraw | head"}
+snake 102 795 {"command": "wc -l messages.jsonl; head -c 3000 messages.jsonl"}
+snake 103 2039 {"command": "ls -la; tail -c 6000 messages.jsonl"}
+snake 104 4740 {"command": "grep -o 'model.ldr' messages.jsonl | wc -l; grep -o 'serpent\\|snake\\|segment' messages.jsonl | sort | uni
+snake 105 5232 {"command": "python3 - <<'EOF'\nimport json\nmsgs=[json.loads(l) for l in open('messages.jsonl')]\nprint(len(msgs))\nfor
+snake 106 8439 {"command": "python3 - <<'EOF'\nimport json\nmsgs=[json.loads(l) for l in open('messages.jsonl')]\nfor i,m in enumerate(
+snake 107 12502 {"command": "python3 - <<'EOF'\nimport json\nmsgs=[json.loads(l) for l in open('messages.jsonl')]\nfor i,m in enumerate(
+snake 108 15623 {"command": "python3 - <<'EOF'\nimport json\nmsgs=[json.loads(l) for l in open('messages.jsonl')]\nfor i,m in enumerate(
+snake 109 19067 {"command": "python3 - <<'EOF'\nimport json\nmsgs=[json.loads(l) for l in open('messages.jsonl')]\nfor i,m in enumerate(
+snake 110 22756 {"command": "ls ldraw; echo ====; ls ldraw/p | head -30; echo ====; find ldraw/p -name \"*.dat\" | wc -l; echo ====; hea
+snake 111 23611 {"command": "ls ldraw/p | grep -E \"stug|stud|1-4tang|grip\" | head -40; echo ===; find ldraw/p -iname \"*stug*\" -o -in
+snake 112 24938 {"command": "ls ldraw/parts/43746*.dat ldraw/parts/43747*.dat ldraw/parts/43748*.dat ldraw/parts/43750*.dat ldraw/parts/
+snake 113 25284 {"command": "cat ldraw/parts/43746.dat; echo ======43936s01; cat ldraw/parts/s/43936s01.dat; echo ======43936s02; cat ld
+snake 114 32420 {"command": "cd ldraw/p && for f in stug2-2x2.dat peghole.dat 2-4ring8.dat 2-4ring18.dat 2-4ndis.dat 4-4cyli.dat 4-4edge
+snake 115 32833 {"command": "grep -n \"stug2-2x2\" -B2 -A2 ldraw/parts/s/43936s01.dat | cat -A | head -20"}
+snake 116 34350 {"command": "sed -n '1,40p' ldraw/p/stug2-2x2.dat; echo ===; sed -n '1,60p' ldraw/p/peghole.dat"}
+snake 117 35770 {"command": "python3 - <<'EOF'\nlines=open('ldraw/p/stug2-2x2.dat','rb').read().splitlines()\nfor ln in lines:\n    ln=l
+snake 118 36682 {"command": "grep -i -A5 -B5 \"type-1\\|type 1\\|1-line\\|1 line\" ldraw/LDConfig.ldr | head -60"}
+snake 119 36767 {"command": "grep -i -E \"^0 !|^0 //\" ldraw/LDCfgalt.ldr 2>/dev/null | head -30; echo ====; head -60 ldraw/LDConfig.ldr
+snake 120 38937 {"command": "cat -A ldraw/p/stud2.dat | grep -v '^0' | head -40"}
+snake 121 40484 {"command": "cat -A ldraw/p/4-4edge.dat | grep -v -E \"^0|^$\"; echo ====4-4cyli; cat -A ldraw/p/4-4cyli.dat | grep -v -
+snake 122 44345 {"command": "grep -ri -n -E \"1-line|type 1|type-1\" ldraw/ --include=*.ldr --include=*.txt -i | head -20"}
+snake 123 45329 {"command": "find ldraw/models -name \"*.ldr\" | head -10; echo ===; find ldraw -name \"*.ldr\" | grep -v models | head"
+snake 124 45410 {"command": "cat ldraw/models/pyramid.ldr; echo =====CAR; head -40 ldraw/models/car.ldr"}
+snake 125 48605 {"command": "pip list 2>/dev/null | grep -i -E \"lde|ldraw|parse\"; python3 -c \"import ldraw\" 2>&1 | head -2; ls /home
+snake 126 459 {"command": "ls -la && cat model.ldr 2>/dev/null | head -50"}
+snake 127 784 {"command": "head -c 2000 messages.jsonl"}
+snake 128 1995 {"command": "python3 -c \"\nimport json\nwith open('messages.jsonl') as f:\n    lines = f.readlines()\nprint('total line
+snake 129 5751 {"command": "python3 -c \"\nimport json\nwith open('messages.jsonl') as f:\n    lines = f.readlines()\nfor i, l in enume
+snake 130 9879 {"command": "python3 -c \"\nimport json\nwith open('messages.jsonl') as f:\n    lines = f.readlines()\nfor i, l in enume
+snake 131 14034 {"command": "python3 -c \"\nimport json\nmsgs=[json.loads(l) for l in open('messages.jsonl')]\nprint(len(msgs))\nfor i,m
+snake 132 17582 {"command": "ls ldraw/p | wc -l; ls ldraw/p | grep -E \"stug|stud|connect|ring|edge|disc|cyli|cylo|rect1|rect2p|peghole|
+snake 133 18737 {"command": "python3 << 'EOF'\nimport os, re\n\nROOT = \"ldraw\"\nPARTS = os.path.join(ROOT, \"parts\")\n\ndef resolve(r
+snake 134 18985 {"command": "grep -rn \"1-4chrd\\|1-4cylo\" ldraw/parts/s/43746s0*.dat ldraw/parts/s/43936s0*.dat ldraw/parts/s/43747s*.
+snake 135 19541 {"command": "ls ldraw/parts/8/ 2>/dev/null | head; find ldraw -name \"1-4chrd.dat\" -o -name \"1-4cylo.dat\" | head"}
+snake 136 19989 {"command": "ls ldraw/p | grep -E \"1-4(chrd|cylo|cyli)\" ; echo ===; find ldraw -name \"1-4chrd*\" ; find ldraw -name \
+snake 137 20277 {"command": "find /home/runner/ld/ldraw -name \"1-4cylo.dat\" 2>&1; echo \"exit: $?\"; ls -la /home/runner/ld/ldraw/p/1-
+snake 138 21190 {"command": "grep -E \"^1 \" ldraw/parts/3001.dat; echo ===; cat ldraw/parts/p 2>/dev/null; head -30 ldraw/parts/s/3001s
+snake 139 21965 {"command": "ls ldraw/p | grep -E \"^(stud4|box5|box3u2p|connect|peghole|rect1|rect2p|1-4cylo|1-4chrd|stug2)\" ; echo ==
+snake 140 23820 {"command": "python3 << 'EOF'\nimport os\n\nROOT = \"ldraw\"\nPARTS = os.path.join(ROOT, \"parts\")\n\ndef resolve(ref):
+snake 141 25430 {"command": "cat ldraw/parts/43746.dat"}
+snake 142 26340 {"command": "cat ldraw/parts/43747.dat ldraw/parts/43748.dat ldraw/parts/43750.dat"}
+snake 143 27262 {"command": "cd ldraw/parts/s && cat 43747s01.dat && echo \"=====43747s02\" && cat 43747s02.dat"}
+snake 144 32619 {"command": "cd ldraw/parts/s && cat 43748s01.dat && echo \"=====43748s02\" && cat 43748s02.dat"}
+snake 145 37547 {"command": "cd ldraw/parts/s && cat 43936s02.dat && echo \"=====43936s03\" && cat 43936s03.dat"}
+snake 146 43070 {"command": "cat ldraw/p/1-4tang.dat 2>/dev/null | head -30; echo ===; ls ldraw/p | grep -E \"^(1-4tang|1-4cylo|4-4cyli|
+snake 147 44325 {"command": "cd ldraw/parts/s && cat 43936s01.dat && echo \"========= 43936s04\" && cat 43936s04.dat"}
+snake 148 52327 {"command": "cd ldraw/parts/s && grep -n \"1-4tang\" 43936s02.dat 43746s02.dat 43746s03.dat 43936s03.dat 43746s01.dat"}
+snake 149 459 {"command": "ls -la && cat model.ldr 2>/dev/null | head -50"}
+snake 150 754 {"command": "ls ldraw/ && ls ldraw/parts | head -20 && ls ldraw/parts | wc -l"}
+snake 151 1143 {"command": "python3 -c \"\nimport json\nwith open('messages.jsonl') as f:\n    lines = f.readlines()\nprint(len(lines))
+snake 152 2988 {"command": "python3 -c \"\nimport json\nwith open('messages.jsonl') as f:\n    lines = f.readlines()\nfor i, l in enume
+snake 153 3043 {"command": "cat /tmp/reasoning.txt | tail -150"}
+snake 154 6691 {"command": "cd ldraw && ls parts | grep -E \"^(43[0-9]{3}|44[0-9]{3}|46[0-9]{3})\" | head -50; echo ===; ls models | gr
+snake 155 7067 {"command": "cd ldraw && ls parts | grep -E \"^(4374[0-9]|4375|43936|4393[0-9])\" ; echo ===; grep -ril \"serpent\\|basi
+snake 156 7475 {"command": "cd ldraw/parts && for f in 43746.dat 43747.dat 43748.dat 43750.dat 43751.dat 43936.dat; do echo \"===== $f 
+snake 157 12026 {"command": "cd ldraw/parts/s && for f in 43936s01.dat 43936s02.dat 43936s03.dat 43936s04.dat; do echo \"===== $f =====\
+snake 158 17330 {"command": "cd ldraw/parts && cat 1-4tang.dat; echo ========; ls s | grep -E \"^(4374[0-9]|43936)\"; echo ====; head -4
+snake 159 17586 {"command": "cd ldraw/parts && head -60 s/43746s01.dat; echo \"==== s02\"; head -60 s/43746s02.dat"}
+snake 160 21754 {"command": "cd ldraw && ls parts | grep -E \"tang|1-4\" ; echo ===; ls parts/s | grep -E \"1-4|tang\" | head"}
+snake 161 21900 {"command": "cd ldraw && find . -name \"*tang*\" -o -name \"*1-4*\" | head; echo ===; find . -name \"connect.dat\"; echo
+snake 162 22213 {"command": "cd ldraw && ls parts/s | head -30; echo ===; grep -rn \"1-4tang\" parts/s/*.dat | head; echo ===; grep -rn 
+snake 163 23426 {"command": "cd ldraw && find . -name \"1-4tang.dat\"; echo ===; find . -name \"connect.dat\"; echo ===; find . -name \"
+snake 164 24418 {"command": "cd ldraw && ls p | head -40; echo ===; ls p | wc -l; ls parts | wc -l; ls p/48 2>/dev/null | head"}
+snake 165 25157 {"command": "cd ldraw && cat p/1-4tang.dat; echo =====; grep -rn \"43936s02\\|43746s02\\|43747s02\\|43748s02\" parts/439
+snake 166 26109 {"command": "cd ldraw && sed -n '1,20p' parts/s/43936s02.dat; echo ...; grep -E \"40394\" -r parts | head; echo ===; cat
+snake 167 27987 {"command": "cd ldraw/parts/s && head -60 43747s01.dat && echo \"==== S02\" && head -40 43747s02.dat && echo \"==== 4374
+snake 168 34658 {"command": "cd ldraw/parts/s && wc -l *.dat | grep -E \"4374|4375|43936\" && sed -n '40,200p' 43747s01.dat"}
+snake 169 40494 {"command": "cd ldraw && grep -rln \"43936\\|43746\\|43747\\|43748\\|43750\" models/ 2>/dev/null | head -20"}
+snake 170 40587 {"command": "cd ldraw && grep -n -i \"serpent\\|basilisk\\|snake\" models/Note2402CA.txt | head -40; echo ====; head -60
+snake 171 41954 {"command": "cd ldraw && cat p/connect.dat && echo === && head -40 parts/s/43746s03.dat && echo \"==== s04\" && head -40
+snake 172 47121 {"command": "cd ldraw/parts/s && sed -n '40,161p' 43746s01.dat"}
+snake 173 55762 {"command": "mkdir -p /tmp/work && cd /tmp/work && cat > ldraw_bbox.py << 'EOF'\nimport sys, math\n\nMAT_CACHE = {}\n\nd
+snake 174 455 {"command": "ls -la && ls ldraw | head"}
+snake 175 837 {"command": "ls -la .cache .local 2>/dev/null; find . -maxdepth 2 -name \"*.ldr\" -not -path \"./ldraw/*\" 2>/dev/null; 
+snake 176 1208 {"command": "ls .local/bin; which ldraw ldr2obj 2>/dev/null; find / -name \"*.ldr\" -path \"*tools*\" 2>/dev/null | head
+snake 177 1365 {"command": "head -c 4000 messages.jsonl"}
+snake 178 3177 {"command": "python3 -c \"\nimport json\nmsgs=[json.loads(l) for l in open('messages.jsonl')]\nprint(len(msgs))\nfor i,m
+snake 179 7286 {"command": "ls ldraw/parts | grep -E \"^(4374|43936)\" ; echo ---; ls ldraw/parts | grep -i -E \"animal|serpent|basilis
+snake 180 7554 {"command": "for f in 43936.dat 43936p01.dat 43745.dat 43746.dat 43747.dat 43748.dat; do echo \"===== $f =====\"; cat ld
+snake 181 12015 {"command": "ls ldraw/parts/s/ 2>/dev/null | head; echo ---; ls ldraw/parts | wc -l; find ldraw -name \"43746s*\" -o -na
+snake 182 12370 {"command": "head -60 ldraw/parts/30115.dat 2>/dev/null; echo ====; cat ldraw/parts/43746p01.dat 2>/dev/null | head -50"
+snake 183 15478 {"command": "ls ldraw/parts | grep -E \"^1-1tube\" | head; echo ---; ls ldraw/parts | grep -E \"^1-1cy|^1-1cyl\" | head;
+snake 184 15569 {"command": "ls ldraw/parts | grep -E \"tube\" | head -30; echo ---; ls ldraw/parts | grep -E \"^1-\" | grep -iE \"cyl\"
+snake 185 15672 {"command": "ls ldraw/parts | head -20; echo; ls ldraw/parts | wc -l; ls ldraw/parts | grep -cE \"^[0-9]\""}
+snake 186 15880 {"command": "ls ldraw/parts | grep -E \"tube\" | head -40; echo ===; ls ldraw/parts | grep -E \"^(1|2)-1\" | head -40"}
+snake 187 15999 {"command": "find ldraw/parts -name \"*tube*\" | head -30; echo ===; find ldraw/parts -name \"*cyl*\" | head -30"}
+snake 188 16064 {"command": "find ldraw -name \"*tube*\" | head; echo ===; find ldraw -type d | head -20"}
+snake 189 16165 {"command": "readlink ldraw; ls -la ldraw | head; stat ldraw/parts | head -3; find ldraw/parts -maxdepth 1 | wc -l"}
+snake 190 16340 {"command": "ls /home/runner/ld/ldraw/parts | tail -20; echo ===; ls /home/runner/ld/ldraw/parts | grep -E \"tube\" | he
+snake 191 16630 {"command": "find ldraw/parts -name \"*cyl*\" | head -20; echo ===; find ldraw/parts -name \"*cone*\" | head -20; echo =
+snake 192 16710 {"command": "find ldraw/parts -type f | sed 's/.*\\.//' | sort | uniq -c; echo ===; find ldraw/parts -type f | head -5"}
+snake 193 16934 {"command": "grep -ril \"cylinder\" ldraw/parts --include=\"*.dat\" | head -20; echo ===; grep -ril \"cone\" ldraw/parts
+snake 194 17382 {"command": "ls ldraw/parts | grep -E \"^1-4\" | head -60"}
+snake 195 17467 {"command": "ls ldraw/parts | grep -iE \"1-4\" | head -60; echo ===; ls ldraw/parts | grep -iE \"1x1|1-1\" | head -40"}
+snake 196 17660 {"command": "find ldraw/parts -name \"4-4cylo.dat\"; find ldraw/parts -name \"*.dat\" | head -3; find ldraw/parts -name 
+snake 197 17855 {"command": "grep -l \"Brick\" ldraw/parts/*.dat 2>/dev/null | head -20"}
+snake 198 18158 {"command": "for f in 003381a.dat 003605a.dat 003667a.dat; do echo \"===== $f =====\"; head -12 ldraw/parts/$f; done"}
+snake 199 18910 {"command": "grep -l \"1x1\" ldraw/parts/*.dat 2>/dev/null | head -20; echo ===; grep -ril \"cube\" ldraw/parts | head -
+snake 200 19305 {"command": "head -30 ldraw/parts/2048.dat; echo =====; head -30 ldraw/parts/10p01.dat"}

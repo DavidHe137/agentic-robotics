@@ -1,0 +1,200 @@
+fox 1 457 {"command": "ls ./ldraw; ls ./ldraw/parts | head -50; ls ./ldraw/parts | wc -l"}
+fox 2 956 {"command": "ls ./ldraw/parts | grep -iE \"cone|slope|brick\" | head -80"}
+fox 3 1015 {"command": "ls ./ldraw/parts | head; echo ---; ls ./ldraw/p | head -30"}
+fox 4 1521 {"command": "cat ./ldraw/parts/003238a.dat 2>/dev/null; echo ---; ls ./ldraw/parts/ | wc -l; ls ./ldraw/parts | grep -E 
+fox 5 3333 {"command": "grep -E \"^!COLOUR\" ./ldraw/LDConfig.ldr | head -60; echo ===; grep -iE \"orange|white|black\" ./ldraw/LDC
+fox 6 4877 {"command": "for f in 3004 3005 3006 3007 3008 3009 3010 3011 3012 3013 3014 3015 3016 3101 3102 3108 3110 3663 3664 366
+fox 7 5732 {"command": "for f in 3004 3005 3006 3007 3008 3009 3010 3011 3013 3110 3664 3665 3666 3668 3701 3821 3623 3034 3035 303
+fox 8 6870 {"command": "grep -l \"Brick  2 x  2\" ./ldraw/parts/30*.dat | head; echo ---; grep -l \"Brick  2 x  4\" ./ldraw/parts/3
+fox 9 7364 {"command": "head -8 ./ldraw/parts/3003.dat; echo ===; head -8 ./ldraw/parts/3001.dat; echo ===; head -10 ./ldraw/parts/
+fox 10 8088 {"command": "grep -lE \"Slope Brick 45  1 x  1\" ./ldraw/parts/*.dat | head; echo ---; grep -lE \"Cone\" ./ldraw/parts/*
+fox 11 8630 {"command": "head -8 ./ldraw/parts/35464.dat; echo ===; grep -lE \"Cone  ?1 x 1\" ./ldraw/parts/*.dat ./ldraw/p/*.dat 2>
+fox 12 9029 {"command": "grep -lE \"1 x 1\" ./ldraw/parts/*.dat | xargs grep -l \"Slope\" 2>/dev/null; echo ---; head -6 ./ldraw/par
+fox 13 9493 {"command": "head -6 ./ldraw/parts/11291.dat ./ldraw/parts/2336.dat ./ldraw/parts/2339.dat ./ldraw/parts/2399.dat ./ldra
+fox 14 10596 {"command": "grep -lE \"Slope Brick 45\" ./ldraw/p/*.dat | head; echo ---; grep -m2 -E \"1 x 1\" ./ldraw/p/*.dat | grep 
+fox 15 11675 {"command": "grep -lE \"Round Tile\" ./ldraw/parts/*.dat | head -20; echo ---; grep -lE \"Cylinder\" ./ldraw/parts/*.dat
+fox 16 13553 {"command": "grep -m1 \"Name\\|0 Tile\" ./ldraw/parts/3067.dat ./ldraw/parts/3068.dat ./ldraw/parts/32521.dat ./ldraw/pa
+fox 17 13826 {"command": "head -12 ./ldraw/parts/229.dat ./ldraw/parts/3614.dat ./ldraw/parts/3067.dat ./ldraw/parts/3068.dat"}
+fox 18 14508 {"command": "grep -lE \"Tile  1 x  1 Round|Tile 1 x 1 Round\" ./ldraw/parts/*.dat ./ldraw/p/*.dat 2>/dev/null; echo ---;
+fox 19 18580 {"command": "for f in 11609 15470 15570 32607 3498 5264 6141 7610 25893; do echo \"== $f: $(grep -m1 '^0 ' ./ldraw/parts
+fox 20 19516 {"command": "for f in 3019 3020 3042 3047 3048 3049 3048a 3049a 304826 3067 3005 3004 3003 3001 3002 3035 3057 3058 3059
+fox 21 19927 {"command": "for f in 3019 3018 3017 3016 3014 3021 3022 3057 3004 3005; do echo \"== $f\"; head -8 ./ldraw/parts/$f.dat
+fox 22 20260 {"command": "grep -m1 -E \"^0 [A-Z]\" ./ldraw/parts/3048.dat; echo; grep -m1 -E \"^0 [A-Z]\" ./ldraw/parts/3049.dat; ech
+fox 23 20420 {"command": "cat ./ldraw/parts/3048.dat ./ldraw/parts/3049.dat ./ldraw/parts/304826.dat"}
+fox 24 21186 {"command": "grep -lE \"Slope Brick 45  1 x  2\\b\" ./ldraw/parts/*.dat; echo ---; grep -lE \"Slope Brick 45  1 x  2 \" 
+fox 25 21928 {"command": "grep -m1 -E \"^0 \" ./ldraw/parts/3024.dat ./ldraw/parts/3021.dat ./ldraw/parts/3020.dat 2>/dev/null; echo 
+fox 26 23238 {"command": "grep -hE \"^0 Slope Brick 45\" ./ldraw/parts/*.dat | sort | uniq -c | sort -rn | head -40"}
+fox 27 24621 {"command": "grep -hE \"^0 Slope Brick 45  1 x\" ./ldraw/parts/*.dat | sort | uniq -c | sort -rn; echo ===; grep -lE \"^
+fox 28 24994 {"command": "grep -m1 -E \"^0 [A-Z]\" ./ldraw/p/*.dat 2>/dev/null | grep -iE \"slope\" | head -40"}
+fox 29 25862 {"command": "cat ./ldraw/parts/3040.dat; echo ====; cat ./ldraw/parts/3044.dat; echo ====; cat ./ldraw/parts/3043.dat | 
+fox 30 26941 {"command": "head -1 ./ldraw/parts/3040b.dat ./ldraw/parts/3044b.dat ./ldraw/parts/3040c.dat; echo ---; grep -lE \"^0 Sl
+fox 31 27714 {"command": "cat ./ldraw/parts/u7030.dat; echo ===; cat ./ldraw/parts/3040b.dat | head -30"}
+fox 32 29325 {"command": "ls ./ldraw/p/ | grep -E \"^3004|^3005|^3003|^3001|^3002|^3024|^3026|^3022\" ; echo ---; head -20 ./ldraw/p/
+fox 33 29423 {"command": "cat ./ldraw/parts/3004.dat; echo ===; ls ./ldraw/parts | grep -E \"3004\" | head"}
+fox 34 29966 {"command": "ls ./ldraw/parts | grep -E \"^s\" | head; find ./ldraw -maxdepth 2 -name \"3004s01.dat\" 2>/dev/null; find 
+fox 35 30268 {"command": "head -30 ./ldraw/parts/s/3004s01.dat; echo ===; head -40 ./ldraw/parts/s/3005s01.dat"}
+fox 36 32699 {"command": "which ldraw ldraw-info 2>/dev/null; python3 -c \"import trimesh\" 2>&1 | head -1; ls /usr/local/bin | grep 
+fox 37 32791 {"command": "pip install trimesh 2>&1 | tail -2"}
+fox 38 35592 {"command": "grep -m3 -E \"^1 \" ./ldraw/parts/s/3005s01.dat | awk '{print NF; print}'; echo ---; grep -m3 -E \"^1 \" ./
+fox 39 37777 {"command": "head -20 ./ldraw/parts/s/box4t.dat; echo ===; head -10 ./ldraw/parts/s/box5.dat; echo ===; head -10 ./ldraw
+fox 40 37939 {"command": "ls ./ldraw/parts/s | head -40; find ./ldraw -name \"box4t.dat\" 2>/dev/null | head"}
+fox 41 38386 {"command": "ls ./ldraw/p | grep -E \"^(stud|box|2-4|4-4|1-4|1-16|ridge|axles|1-2boxes)\" | head -40; echo ===; head -10
+fox 42 38919 {"command": "head -12 ./ldraw/p/stud.dat; echo ===; ls ./ldraw/p | grep -E \"^(box|stud)\" | head; echo ===; grep -m2 -r
+fox 43 39806 {"command": "ls ./ldraw/parts/stud.dat ./ldraw/parts/box4t.dat ./ldraw/parts/box5.dat 2>&1; echo ===; cat ./ldraw/p/stud
+fox 44 40371 {"command": "grep -E \"^1 |^4 \" ./ldraw/p/stud.dat; echo ===; grep -E \"^1 |^4 |^3 \" ./ldraw/p/box4t.dat | head -8"}
+fox 45 40836 {"command": "ls ./ldraw/parts/s/ | grep -E \"^stud|^box|^1-4|^4-4\" | head -20; echo ===; grep \"^1 \" ./ldraw/parts/s/3
+fox 46 41084 {"command": "find ./ldraw -name \"stud3.dat\" | head; find ./ldraw -name \"box5.dat\" | head; find ./ldraw -name \"stud.
+fox 47 41251 {"command": "find ./ldraw -name \"*stud*\" | head -20; echo ===; find ./ldraw -name \"box5*\" | head"}
+fox 48 41344 {"command": "ls -la ./; ls -la ./ldraw | head"}
+fox 49 41660 {"command": "ls -la /home/runner/ld/ldraw/ 2>&1 | head; find /home/runner/ld/ldraw -name \"stud3.dat\" 2>&1 | head"}
+fox 50 42217 {"command": "ls /home/runner/ld/ldraw/p/stud3.dat /home/runner/ld/ldraw/p/box5.dat /home/runner/ld/ldraw/p/box4t.dat /ho
+fox 51 43261 {"command": "ls ./ldraw/models 2>/dev/null | head; find ./ldraw/models -name \"*.ldr\" 2>/dev/null | head -5"}
+fox 52 43414 {"command": "head -60 ./ldraw/models/car.ldr"}
+fox 53 44982 {"command": "ls ./ldraw/parts/3829c01.dat ./ldraw/p/3829c01.dat 2>&1"}
+fox 54 49095 {"command": "cat ./ldraw/p/4-4cyli.dat; echo =====; cat ./ldraw/p/4-4edge.dat; echo =====; head -30 ./ldraw/p/4-4disc.da
+fox 55 474 {"command": "ls /home/user 2>/dev/null; pwd; ls"}
+fox 56 570 {"command": "cd /home/runner/out/alone/fox && ls -la && cat messages.jsonl 2>/dev/null | head -50"}
+fox 57 4485 {"command": "cd /home/runner/out/alone/fox && python3 - <<'EOF'\nimport json\nmsgs=[]\nfor line in open('messages.jsonl'
+fox 58 6031 {"command": "cd /home/runner/out/alone/fox && ls ldraw && ls ldraw/parts | wc -l && head -5 ldraw/parts/3004.dat ldraw/p
+fox 59 6445 {"command": "cd /home/runner/out/alone/fox && grep -iE \"orange|black|white\" ldraw/LDConfig.ldr | head -40"}
+fox 60 7789 {"command": "cd /home/runner/out/alone/fox && grep -E \"!COLOUR (Black|White|Orange|Bright Orange)\" ldraw/LDConfig.ldr"
+fox 61 8373 {"command": "cd /home/runner/out/alone/fox && for f in 3001 3002 3004 3005 3006 3007 3010 3022 3023 3024 3040 3041 3042 
+fox 62 9443 {"command": "cd /home/runner/out/alone/fox && grep -lE \"Slope Brick 45  1 x  1\" ldraw/parts/*.dat | head; echo ---; fo
+fox 63 10266 {"command": "cd /home/runner/out/alone/fox && grep -E \"^0 Slope\" ldraw/parts/*.dat | head -60"}
+fox 64 12773 {"command": "cd /home/runner/out/alone/fox && grep -E \"^0 Slope Brick 45  \" ldraw/parts/*.dat | grep -vE \"Curved|with
+fox 65 13118 {"command": "cd /home/runner/out/alone/fox && grep -E \"^0 Slope Brick 45  1 x \" ldraw/parts/*.dat | head -30; echo ===
+fox 66 13530 {"command": "cd /home/runner/out/alone/fox && cat ldraw/parts/35464.dat | head -20; echo ===; cat ldraw/parts/u7030.dat 
+fox 67 15170 {"command": "cd /home/runner/out/alone/fox && grep -iE \"unit|scale|stud\" ldraw/LDConfig.ldr | head; echo ===; grep -ri
+fox 68 15258 {"command": "cd /home/runner/out/alone/fox && head -60 ldraw/Readme.txt && grep -riE \"10\" ldraw/Readme.txt | head"}
+fox 69 16058 {"command": "cd /home/runner/out/alone/fox && cat ldraw/parts/3005.dat"}
+fox 70 16964 {"command": "cd /home/runner/out/alone/fox && cat ldraw/parts/s/3005s01.dat 2>/dev/null | head -40; echo ===; cat ldraw/
+fox 71 18215 {"command": "cd /home/runner/out/alone/fox && cat ldraw/parts/s/3005s01.dat | grep -E \"stud.dat|box\" | head; echo ===;
+fox 72 18446 {"command": "cd /home/runner/out/alone/fox && find ldraw -name \"stud.dat\" -o -name \"box4t.dat\" | head; ls ldraw/p | 
+fox 73 18973 {"command": "cd /home/runner/out/alone/fox && ls ldraw/parts/s 2>/dev/null | head; find ldraw -iname \"box4t*\" | head; 
+fox 74 19224 {"command": "cd /home/runner/out/alone/fox && find ldraw -iname \"*stud*\" | head; echo ===; find ldraw -iname \"*box4t*
+fox 75 19467 {"command": "cd /home/runner/out/alone/fox && ls ldraw/parts/s | wc -l && ls ldraw/parts/s | grep -iE \"stud|box\" | hea
+fox 76 20057 {"command": "cd /home/runner/out/alone/fox && ls ldraw/parts | grep -iE \"^stud|^box\" | head; echo ===; grep -rn \"stud
+fox 77 20353 {"command": "cd /home/runner/out/alone/fox && find .cache .local -maxdepth 5 2>/dev/null | head -40; ls -la .cache .loca
+fox 78 21777 {"command": "cd /home/runner/out/alone/fox && find ldraw -name \"stud23d.dat\" -o -name \"box4o4a.dat\" -o -name \"box2-
+fox 79 22172 {"command": "cd /home/runner/out/alone/fox && find ldraw -name \"1-16stud4.dat\"; echo ---; ls ldraw/parts/s | wc -l; fi
+fox 80 22694 {"command": "cd /home/runner/out/alone/fox && find ldraw/p -maxdepth 1 -name \"*.dat\" | head; echo ---; find ldraw/p -i
+fox 81 23368 {"command": "cd /home/runner/out/alone/fox && ls ldraw/p | head -30; echo ---; ls ldraw/p | wc -l; echo ---; ls -la ldra
+fox 82 23977 {"command": "cd /home/runner/out/alone/fox && ls ldraw/p/stud.dat ldraw/p/box4t.dat ldraw/p/box2-5.dat ldraw/p/box4.dat 
+fox 83 24646 {"command": "cd /home/runner/out/alone/fox && cat ldraw/parts/3004.dat && echo ==== && cat ldraw/parts/s/3004s01.dat | g
+fox 84 26557 {"command": "cd /home/runner/out/alone/fox && ls ldraw/models; find ldraw/models -name \"*.ldr\" -o -name \"*.dat\" | he
+fox 85 27762 {"command": "cd /home/runner/out/alone/fox && cat ldraw/models/pyramid.dat && echo ========== && cat ldraw/models/pyrami
+fox 86 29768 {"command": "cd /home/runner/out/alone/fox && head -100 ldraw/LDConfig.ldr"}
+fox 87 32921 {"command": "cd /home/runner/out/alone/fox && cat ldraw/models/pyramid.ldr; echo =====; cat ldraw/models/car.ldr 2>/dev/
+fox 88 35413 {"command": "cd /home/runner/out/alone/fox && grep -A 40 -i \"type.*1\\|file format\\|1 line\" ldraw/LDConfig_TLG.ldr | 
+fox 89 38253 {"command": "cd /home/runner/out/alone/fox && grep -m3 \"^1 \" ldraw/models/pyramid.ldr | while read -r line; do i=0; fo
+fox 90 41133 {"command": "cd /home/runner/out/alone/fox && grep -rn \"type 1\\|Type 1\\|1 line\\|1-line\" ldraw/Readme.txt ldraw/CA*.
+fox 91 43199 {"command": "cd /home/runner/out/alone/fox && find / -maxdepth 6 -iname \"*ldraw*\" -not -path \"*/ldraw/*\" 2>/dev/null
+fox 92 43410 {"command": "file /home/runner/bw/.venv/bin/ldraw2mesh; head -50 /home/runner/bw/.venv/bin/ldraw2mesh 2>/dev/null"}
+fox 93 43698 {"command": "ls /home/runner/bw/.venv/lib/python*/site-packages/ldraw2mesh/ 2>/dev/null; grep -rn \"scale\\|angle\" /hom
+fox 94 44802 {"command": "grep -rn \"1 <color>\\|def parse\\|type 1\\|type_1\\|'1'\" /home/runner/bw/.venv/lib/python3.14/site-packag
+fox 95 44886 {"command": "cd /home/runner/bw/.venv/lib/python3.14/site-packages/ldraw2mesh && cat library.py | head -80; echo ====; c
+fox 96 46088 {"command": "cd /home/runner/out/alone/fox && /home/runner/bw/.venv/bin/ldraw2mesh --help 2>&1 | head -60"}
+fox 97 46520 {"command": "cd /home/runner/out/alone/fox && /home/runner/bw/.venv/bin/ldraw2mesh -o /tmp/pyr.glb ldraw/models/pyramid.
+fox 98 46707 {"command": "cd /home/runner/out/alone/fox && /home/runner/bw/.venv/bin/ldraw2mesh -o /tmp/car.glb ldraw/models/car.ldr 
+fox 99 46898 {"command": "cat /home/runner/bw/.venv/lib/python3.14/site-packages/ldraw2mesh/_native.pyi; echo ===; sed -n 1,80p /home
+fox 100 48878 {"command": "cd /home/runner/out/alone/fox && grep -h \"^1 \" ldraw/models/*.ldr | sort | uniq -c | sort -rn | head -30"
+fox 101 468 {"command": "ls -la && ls ldraw 2>/dev/null | head"}
+fox 102 816 {"command": "tail -c 4000 messages.jsonl; echo ===; ls .cache .local"}
+fox 103 3010 {"command": "grep -o \"model.ldr\" messages.jsonl | head; echo ===; python3 -c \"\nimport json\nwith open('messages.json
+fox 104 6238 {"command": "python3 -c \"\nimport json\nmsgs=[]\nfor line in open('messages.jsonl'):\n    line=line.strip()\n    if not
+fox 105 6644 {"command": "ls -la /home/runner/out/alone/fox 2>/dev/null; ls -la /home/runner/out/alone/snake 2>/dev/null; ls /home/ru
+fox 106 7251 {"command": "/home/runner/bw/.venv/bin/brickwright --help 2>&1 | head -50; echo ====; /home/runner/bw/.venv/bin/ldraw2me
+fox 107 7845 {"command": "/home/runner/bw/.venv/bin/brickwright external --help 2>&1 | head -60"}
+fox 108 8396 {"command": "python3 -c \"\nimport json\nmsgs=[]\nfor line in open('messages.jsonl'):\n    line=line.strip()\n    if not
+fox 109 11364 {"command": "/home/runner/bw/.venv/bin/brickwright external init --help 2>&1 | head -40; echo =====; /home/runner/bw/.ve
+fox 110 11958 {"command": "/home/runner/bw/.venv/bin/brickwright external instructions 2>&1 | head -150"}
+fox 111 13986 {"command": "/home/runner/bw/.venv/bin/brickwright external validate --help 2>&1 | head -40; echo =====; /home/runner/bw
+fox 112 15227 {"command": "ls -la records 2>/dev/null; /home/runner/bw/.venv/bin/brickwright ls 2>&1 | head -30; echo ===; /home/runne
+fox 113 15945 {"command": "/home/runner/bw/.venv/bin/brickwright external init \"Stylized geometric sitting fox built from orange bric
+fox 114 16085 {"command": "cat /home/runner/out/alone/fox/records/20261225-233213-stylized-geometric-sitti-71db9a86/build.py"}
+fox 115 16441 {"command": "/home/runner/bw/.venv/bin/python -c \"import bricklayer; print(bricklayer.__file__)\"; ls /home/runner/bw/.
+fox 116 16541 {"command": "cat /home/runner/bw/packages/bricklayer/src/bricklayer/__init__.py; ls /home/runner/bw/packages/bricklayer/
+fox 117 17155 {"command": "sed -n 1,200p /home/runner/bw/packages/bricklayer/src/bricklayer/construction/__init__.py 2>/dev/null || ls
+fox 118 17501 {"command": "sed -n 1,300p /home/runner/bw/packages/bricklayer/src/bricklayer/construction/basic.py"}
+fox 119 18786 {"command": "sed -n 1,150p /home/runner/bw/packages/bricklayer/src/bricklayer/construction/angled.py"}
+fox 120 19718 {"command": "sed -n 1,250p /home/runner/bw/packages/bricklayer/src/bricklayer/construction/_factories.py"}
+fox 121 21364 {"command": "ls /home/runner/bw/packages/bricklayer/src/bricklayer/modeling/ /home/runner/bw/packages/bricklayer/src/bri
+fox 122 21675 {"command": "sed -n 1,250p /home/runner/bw/packages/bricklayer/src/bricklayer/modeling/build.py"}
+fox 123 24097 {"command": "/home/runner/bw/.venv/bin/python -c \"\nfrom bricklayer.docs import api_reference\nprint(api_reference())\"
+fox 124 25474 {"command": "grep -n \"search_parts\" -A 60 /tmp/api_ref.txt | head -120"}
+fox 125 27437 {"command": "/home/runner/bw/.venv/bin/python -c \"\nimport bricklayer as bl\nprint([c for c in dir(bl) if not c.startsw
+fox 126 28036 {"command": "/home/runner/bw/.venv/bin/python -c \"\nimport bricklayer as bl\nspecs = bl.search_parts('slope', limit=12)
+fox 127 28492 {"command": "/home/runner/bw/.venv/bin/python -c \"\nimport bricklayer as bl\nprint([c for c in dir(bl.Color) if not c.s
+fox 128 30153 {"command": "sed -n 250,420p /home/runner/bw/packages/bricklayer/src/bricklayer/modeling/build.py"}
+fox 129 32347 {"command": "grep -n \"class Rotation\" -A 80 /home/runner/bw/packages/bricklayer/src/bricklayer/geometry/linalg.py | he
+fox 130 32446 {"command": "grep -rn \"class Rotation\" /home/runner/bw/packages/bricklayer/src/bricklayer/ | head; grep -rn \"DEG_\" /
+fox 131 32681 {"command": "sed -n 150,260p /home/runner/bw/packages/bricklayer/src/bricklayer/geometry/spatial.py"}
+fox 132 34157 {"command": "grep -n \"_add_grid\" -A 80 /home/runner/bw/packages/bricklayer/src/bricklayer/modeling/build.py | head -12
+fox 133 35802 {"command": "grep -n \"def _add_grid\" -A 70 /home/runner/bw/packages/bricklayer/src/bricklayer/modeling/build.py"}
+fox 134 38980 {"command": "/home/runner/bw/.venv/bin/python -c \"\nimport bricklayer as bl\nfor s in bl.search_parts(category='Brick',
+fox 135 39561 {"command": "/home/runner/bw/.venv/bin/python -c \"\nimport bricklayer as bl\nfor w,d in [(4,3),(4,2),(4,1),(3,3),(2,3),
+fox 136 41986 {"command": "/home/runner/bw/.venv/bin/python -c \"\nimport bricklayer as bl\nfrom bricklayer import Box\nspecs = bl.sea
+fox 137 42262 {"command": "/home/runner/bw/.venv/bin/python -c \"\nimport bricklayer as bl\nfrom bricklayer import Box\nfor w in range
+fox 138 44855 {"command": "/home/runner/bw/.venv/bin/python -c \"\nimport bricklayer as bl\nfrom bricklayer import Box\nfor s in bl.se
+fox 139 45853 {"command": "/home/runner/bw/.venv/bin/python -c \"\nimport bricklayer as bl\nfrom bricklayer import Box\nfor cat in ['S
+fox 140 45977 {"command": "/home/runner/bw/.venv/bin/python -c \"\nimport bricklayer as bl\nfrom bricklayer import Box\nimport brickla
+fox 141 47163 {"command": "/home/runner/bw/.venv/bin/python -c \"\nimport bricklayer as bl\nfrom bricklayer import Box\nfor w,d in [(1
+fox 142 48931 {"command": "/home/runner/bw/.venv/bin/python -c \"\nimport bricklayer as bl\nfor args in [(2,1,1),(1,2,1),(2,2,1),(1,3,
+fox 143 463 {"command": "ls -la && ls ldraw | head -50"}
+fox 144 853 {"command": "cat messages.jsonl | tail -20; echo ====; ls records .local .cache"}
+fox 145 4449 {"command": "find records -type f | head -50; echo ===; ls -la records/*"}
+fox 146 4763 {"command": "cat records/20261225-233213-stylized-geometric-sitti-71db9a86/build.py; echo ====; cat records/20261225-233
+fox 147 6039 {"command": "python3 -c \"import bricklayer; print(bricklayer.__file__)\"; python3 -c \"import brickwright; print(brickw
+fox 148 7327 {"command": "ls ldraw/parts | head; echo ===; ls ldraw/parts | wc -l; echo ===; ls ldraw/models | head"}
+fox 149 7546 {"command": "find ldraw -name \"*.ldr\" | head; echo ===; find ldraw/models -name \"*.ldr\" | head"}
+fox 150 7624 {"command": "cat ldraw/models/car.ldr; echo ====; cat ldraw/models/pyramid.ldr"}
+fox 151 11405 {"command": "head -60 ldraw/LDCfgalt.ldr; echo =====; head -40 ldraw/LDConfig.ldr"}
+fox 152 15033 {"command": "grep -r -i \"type 1\\|type-1\" ldraw --include=*.txt -l 2>/dev/null | head; echo ===; ls ldraw; echo ===; c
+fox 153 15904 {"command": "head -30 ldraw/parts/3001.dat; echo =====; head -20 ldraw/parts/3003.dat"}
+fox 154 21341 {"command": "ls .cache/pip 2>/dev/null; pip list 2>/dev/null | head -30; which ldview ldraw makeldraw 2>/dev/null"}
+fox 155 21789 {"command": "cat ldraw/parts/3003.dat; echo ======; cat ldraw/parts/3004.dat; echo ======; cat ldraw/parts/3005.dat"}
+fox 156 24721 {"command": "python3 -c \"import numpy; print(numpy.__version__)\"; pip download ldraw 2>&1 | head -3; echo ===; timeout
+fox 157 24922 {"command": "pip install ldraw 2>&1 | tail -5"}
+fox 158 25216 {"command": "python3 -c \"import ldraw; print(ldraw.__file__); print(dir(ldraw))\""}
+fox 159 25428 {"command": "cat /home/runner/out/alone/fox/.local/lib/python3.14/site-packages/ldraw/__init__.py | head -100; ls -R /ho
+fox 160 27041 {"command": "cat \"ldraw/parts/s/3001s01.dat\" 2>/dev/null || find ldraw -name \"3001s01.dat\" | head"}
+fox 161 29137 {"command": "cat ldraw/parts/stud4.dat; echo ====; cat ldraw/parts/stud.dat"}
+fox 162 29240 {"command": "ls ldraw/parts | grep -i stud | head -20; echo ===; find ldraw -name \"stud*\" | head"}
+fox 163 29380 {"command": "find ldraw -name \"stud.dat\" -o -name \"stud4.dat\" | head; echo ===; grep -rl \"stud\" ldraw/parts --incl
+fox 164 29597 {"command": "ls ldraw/p | head -50; echo ===; ls ldraw/p | wc -l"}
+fox 165 30078 {"command": "ls ldraw/p | grep -E \"^(stud|box)\" | head -20; echo ===; head -20 ldraw/p/1-16stud4.dat"}
+fox 166 30930 {"command": "cat \"ldraw/parts/s/3003s01.dat\"; echo =====; ls ldraw/parts/s | head"}
+fox 167 31304 {"command": "cat \"ldraw/parts/s/3003s02.dat\"; echo =====; cat \"ldraw/parts/s/3001s01.dat\" 2>/dev/null | head -30"}
+fox 168 32468 {"command": "grep -i -A5 \"search\\|PATH\\|LIBRARY\" ldraw/LDConfig.ldr | head -40; echo ===; grep -i \"search\" ldraw/L
+fox 169 32560 {"command": "grep -i \"search\\|path\\|directory\\|folder\" ldraw/LDConfig.ldr | head; echo ===; grep -i \"!SEARCH\\|!LI
+fox 170 33077 {"command": "find ldraw -name \"stud4.dat\" -o -name \"box5.dat\" -o -name \"box3u2p.dat\" -o -name \"stug-2x2.dat\" 2>/
+fox 171 33168 {"command": "find ldraw -name \"*.dat\" 2>/dev/null | wc -l; ls ldraw/parts | wc -l; ls ldraw/parts/s 2>/dev/null | wc -
+fox 172 33328 {"command": "ls ldraw/parts | head -3; ls ldraw/parts | tail -3; readlink ldraw; ls -la /home/runner/ld/ldraw 2>&1 | hea
+fox 173 33878 {"command": "find -L ldraw -name \"stud4.dat\" -o -name \"box5.dat\" -o -name \"box3u2p.dat\" -o -name \"stug-2x2.dat\" 
+fox 174 34121 {"command": "grep -i -E \"path|search|directory\" ldraw/LDConfig.ldr ldraw/LDCfgalt.ldr | head -20"}
+fox 175 34182 {"command": "tail -60 ldraw/LDConfig.ldr; echo =====; cat ldraw/LDConfig_TLG.ldr"}
+fox 176 36896 {"command": "ls ldraw/parts | grep -E \"^(3020|3023|3024|3025|3026|3027|3028|3298|3299|3300|3301|3302|3303|3304|3305|330
+fox 177 38939 {"command": "for p in 3022 3026 3027 3028 3023 3299 3300 3306 3307 3308 3309 3310 3312 3313 3314 3315 3316 3317; do echo
+fox 178 39420 {"command": "for p in 3022 3023 3026 3027 3028 3299 3300 3301 3302 3303 3304 3305 3307 3308 3314 3317 3318 3319 3320 332
+fox 179 39827 {"command": "sed -n '2p' ldraw/parts/3022.dat; sed -n '2p' ldraw/parts/3023.dat; sed -n '2p' ldraw/parts/3026.dat; sed -
+fox 180 40032 {"command": "for p in 3020 3021 3022 3023 3026 3027 3028 3298 3299 3300 3305 3307 3308 3317; do echo -n \"$p: \"; sed -n
+fox 181 40455 {"command": "grep -l \"Slope\" ldraw/parts/*.dat 2>/dev/null | head -40"}
+fox 182 41027 {"command": "for f in $(grep -l \"^0 Slope Brick 45\" ldraw/parts/*.dat 2>/dev/null); do echo \"$f : $(sed -n '1p' $f)\"
+fox 183 42292 {"command": "grep -l \"^0 Slope Brick 45\" ldraw/parts/*.dat 2>/dev/null | xargs -I{} sh -c 'echo \"{} : $(sed -n \"1p\"
+fox 184 42963 {"command": "grep -l \"^0 Slope\" ldraw/parts/*.dat 2>/dev/null | xargs -I{} sh -c 'sed -n \"1p\" {}' | sort | grep -E \
+fox 185 44031 {"command": "cat ldraw/p/box5.dat"}
+fox 186 45976 {"command": "timeout 20 python3 -c \"\nimport urllib.request\nurl='https://www.ldraw.org/images/formats/Format.pdf'\ntry
+fox 187 46220 {"command": "timeout 25 python3 -c \"\nimport urllib.request\nfor url in ['https://www.ldraw.org/documentation/Format.ht
+fox 188 46436 {"command": "timeout 20 python3 -c \"\nimport urllib.request\nurl='https://github.com/ldraw/ldraw/blob/master/Format.md'
+fox 189 46675 {"command": "python3 -c \"import matplotlib; print(matplotlib.__version__)\"; python3 -c \"import trimesh; print(trimesh
+fox 190 46796 {"command": "pip install matplotlib trimesh 2>&1 | tail -2"}
+fox 191 46912 {"command": "pip install trimesh 2>&1 | tail -5"}
+fox 192 48611 {"command": "cat ldraw/p/stud4.dat; echo ====; cat ldraw/p/stug-2x2.dat"}
+fox 193 460 {"command": "ls -la && ls ldraw | head"}
+fox 194 830 {"command": "ls records && cat messages.jsonl | tail -5 | head -c 2000"}
+fox 195 1540 {"command": "ls -R records | head -50; find records -type f | head -50"}
+fox 196 1772 {"command": "cat records/20261225-233213-stylized-geometric-sitti-71db9a86/meta.json; echo ====; cat records/20261225-23
+fox 197 2935 {"command": "python3 -c \"import bricklayer; print(bricklayer.__file__)\" 2>&1; python3 -c \"import brickwright; print(b
+fox 198 3128 {"command": "ls ldraw/parts 2>/dev/null | head; find ldraw -maxdepth 2 | head -30"}
+fox 199 3239 {"command": "ls ldraw; ls ldraw/parts | wc -l"}
+fox 200 3477 {"command": "ls -la; find . -name \"model.ldr\" 2>/dev/null; find . -name \"*.ldr\" -path \"*out*\" 2>/dev/null | head"}
