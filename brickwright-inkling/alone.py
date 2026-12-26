@@ -23,7 +23,9 @@ Description: {caption}"""
 SYSTEM = "You are a coding agent. Work in the current directory with the bash tool; the LDraw parts library is in ./ldraw. Python 3 is available. Finish the task without asking questions, then reply without a tool call."
 TOOLS = [{"type": "function", "function": {"name": "bash", "description": "Run a bash command in the workspace and return its output (cut to 8000 characters).",
           "parameters": {"type": "object", "properties": {"command": {"type": "string"}}, "required": ["command"]}}}]
-env = {"PATH": os.environ["PATH"], "HOME": str(work)}
+home = Path("/tmp/home") / name
+home.mkdir(parents=True, exist_ok=True)
+env = {"PATH": os.environ["PATH"], "HOME": str(home)}
 log = open(out / f"alone-{name}.messages.jsonl", "w", buffering=1)
 messages, resets = [], 0
 

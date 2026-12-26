@@ -58,8 +58,10 @@ jobs:
         run: |
           rm -f $OUT/alone/*/ldraw
           grep -rlF -e "$TINKER_API_KEY" -e "$GH_PUSH" $OUT | xargs -r rm -v
-          find $OUT -type f \( -name '*.glb' -o -name '*.dat' \) -delete
-          find $OUT -type f -size +8M -delete
+          rm -rf $OUT/alone/*/.[a-z]* $OUT/alone/*/*venv*
+          find $OUT -type f ! \( -name '*.json' -o -name '*.jsonl' -o -name '*.log' -o -name '*.ldr' -o -name 'build.py' -o -name 'build.png' \) -delete
+          find $OUT -name '*.pretty.json' -delete
+          find $OUT -type f -size +2M -delete
           du -sh $OUT
           git remote set-url origin "https://x-access-token:$GH_PUSH@github.com/${{ github.repository }}"
           git config --global user.name "github-actions[bot]"
