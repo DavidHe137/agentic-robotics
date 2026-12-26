@@ -10,9 +10,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        prompt: [facts]
+        prompt: [minimal, axes]
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 300
     env:
       EPISODES: 100
       TINKER_API_KEY: ${{ secrets.TINKER_API_KEY }}

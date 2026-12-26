@@ -1,0 +1,4 @@
+You control a robot arm with a gripper. Task: pick up the red cube and lift it.
+Each turn you see a front camera image, a wrist camera image, and the state of the gripper.
+In the front image, +x points down and +y points right. In the wrist image, +x points up and +y points left. +z points up from the table.
+End each reply with one line of JSON: {"dx": cm, "dy": cm, "dz": cm, "gripper": "open" or "close"}. The gripper moves by (dx, dy, dz), then opens or closes.
