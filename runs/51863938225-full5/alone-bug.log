@@ -1,0 +1,199 @@
+bug 1 460 {"command": "ls -la && ls ldraw | head -50"}
+bug 2 722 {"command": "ls ldraw/parts | head -50 && echo --- && ls ldraw/parts | wc -l"}
+bug 3 1068 {"command": "cat messages.jsonl"}
+bug 4 2523 {"command": "ls ldraw/parts | grep -iE \"cone|claw|stinger|spike|fang|wing|leg|horn\" | head -60"}
+bug 5 2585 {"command": "ls ldraw/parts | head -100; echo ---; ls ldraw/p 2>/dev/null | head"}
+bug 6 3634 {"command": "ls ldraw/parts | grep -E \"^(3001|3002|3003|3004|3005|3006|3007|3008|3009|3010|3011|3012|3013|3014|3015|301
+bug 7 3867 {"command": "head -30 ldraw/parts/3001.dat; echo ===; head -20 ldraw/parts/3004.dat"}
+bug 8 4587 {"command": "ls ldraw/p/s 2>/dev/null | head; find ldraw -name \"3001s01.dat\" | head"}
+bug 9 4654 {"command": "find ldraw -name \"*s01.dat\" | head; echo ---; head -40 ldraw/parts/3004.dat"}
+bug 10 5080 {"command": "find ldraw -name \"3004s01*\"; find ldraw -type d | head -20"}
+bug 11 5136 {"command": "ls -la ldraw; ls ldraw/parts | wc -l; du -sh ldraw"}
+bug 12 5241 {"command": "ls -la /home/runner/ld/ldraw/; ls /home/runner/ld/ldraw/parts | head -5"}
+bug 13 5822 {"command": "ls /home/runner/ld/ldraw/p; ls /home/runner/ld/ldraw/p/s 2>/dev/null | head -5"}
+bug 14 10637 {"command": "find /home/runner/ld/ldraw -name \"*3004s01*\" -o -name \"s\" -type d | head; ls /home/runner/ld/ldraw/part
+bug 15 10746 {"command": "ls /home/runner/ld/ldraw/parts/s | head -30; ls /home/runner/ld/ldraw/parts/s | wc -l"}
+bug 16 11423 {"command": "grep -iE \"magenta|BRIGHT\" /home/runner/ld/ldraw/LDConfig.ldr | head -30"}
+bug 17 12214 {"command": "grep -iE \"!COLOUR\" /home/runner/ld/ldraw/LDConfig.ldr | grep -iE \"blue|black|magenta|dark\" | head -30"}
+bug 18 13414 {"command": "grep -iE \"!COLOUR\" /home/runner/ld/ldraw/LDConfig.ldr | grep -iE \"purple|violet|pink\" "}
+bug 19 15431 {"command": "grep -B3 \"CODE    26 \" /home/runner/ld/ldraw/LDConfig.ldr; echo ===; grep -B3 \"CODE     5 \" /home/runne
+bug 20 16364 {"command": "ls /home/runner/ld/ldraw/parts | grep -E \"^(4[0-9]{3}|5[0-9]{3}|6[0-9]{3}|7[0-9]{3})\" | head -80"}
+bug 21 17056 {"command": "cd /home/runner/ld/ldraw/parts && for p in 4000 4001 4002 4003 4005 4006 4007 4008 4010 4015 4023 4025 4026
+bug 23 17607 {"command": "cd /home/runner/ld/ldraw/parts && for p in 4000 4003 4005 4019 4023 4030 4031 4032 4035 4049 4053 4055 4056
+bug 24 17951 {"command": "cd /home/runner/ld/ldraw/parts && grep -l \"Technic Beam\" *.dat | head -20; echo ===; grep -l \"Cone\" *.d
+bug 25 18253 {"command": "cd /home/runner/ld/ldraw/parts && grep -h -l \"Technic Beam\" *.dat | head; echo ===; grep -h \"Technic Bea
+bug 26 18420 {"command": "cd /home/runner/ld/ldraw/parts && for f in 152.dat 153.dat 120.dat 2391.dat 2825.dat 32006.dat; do echo \"=
+bug 27 19214 {"command": "cd /home/runner/ld/ldraw/parts && grep -h -E \"^0 Technic (Beam|Axle|Pin|Liftarm)\" *.dat | sort | head -60
+bug 28 20028 {"command": "cd /home/runner/ld/ldraw/parts && grep -h -E \"^0 Technic (Beam|Liftarm|Plate|Pin)\" *.dat | sort | head -1
+bug 29 22331 {"command": "cd /home/runner/ld/ldraw/parts && grep -l \"^0 Technic Beam  2$\" *.dat; grep -l \"^0 Technic Beam  3$\" *.
+bug 30 22458 {"command": "cd /home/runner/ld/ldraw/parts && grep -hE \"^0 Technic Beam  2 |^0 Technic Beam  3 |^0 Technic Beam  4 |^0
+bug 31 24065 {"command": "cd /home/runner/ld/ldraw/parts && for name in \"Technic Beam  2$\" \"Technic Beam  3$\" \"Technic Beam  4$\
+bug 32 24258 {"command": "cd /home/runner/ld/ldraw/parts && grep -l -E \"^0 Technic Beam  2 \" *.dat; grep -l -E \"^0 Technic Beam  1
+bug 33 24489 {"command": "cd /home/runner/ld/ldraw/parts && for f in 2502.dat 3167.dat 32140.dat 41677.dat 50904.dat; do echo \"== $f
+bug 34 24838 {"command": "cd /home/runner/ld/ldraw/parts && grep -E \"^0 Technic Beam\" *.dat | grep -vE \"Liftarm|Bent|Triangle|H-sh
+bug 35 25591 {"command": "cd /home/runner/ld/ldraw/parts && grep -E \"^0 Technic Beam  (2|4|6|9)\\b\" *.dat | sort -u"}
+bug 36 26380 {"command": "cd /home/runner/ld/ldraw/parts && grep -E \"^0 Technic (Beam|Axle Pin|Axle) \" *.dat | grep -vE \"Liftarm|B
+bug 37 27087 {"command": "cd /home/runner/ld/ldraw/parts && grep -E \"^0 (Cone|Cone .*x.*|Round Cone)\" *.dat | sort -u | head -30"}
+bug 38 27919 {"command": "cd /home/runner/ld/ldraw/parts && grep -E \"^0 Cylinder|^0 Round Cylinder|^0 Slope|^0 Curved\" *.dat | sort
+bug 39 29173 {"command": "cd /home/runner/ld/ldraw/parts && grep -E \"^0 Cylinder\" *.dat | grep -vE \"Pattern|Sticker|Coat|Dome|Elbo
+bug 40 29528 {"command": "cd /home/runner/ld/ldraw/parts && grep -E \"^0 Cylinder\" *.dat | sort -u | grep -E \"^.*Cylinder  [12] x\"
+bug 41 29771 {"command": "cd /home/runner/ld/ldraw/parts && grep -E \"^0 Round Cylinder|^0 Cyl\" *.dat | sort -u | grep -vE \"Pattern
+bug 42 31120 {"command": "cd /home/runner/ld/ldraw/parts && grep -E \"^0 Cylinder  [0-9]\" *.dat | grep -vE \"Dome|Hemisphere|Half|El
+bug 43 31614 {"command": "cd /home/runner/ld/ldraw/parts && head -1 30089.dat 30088.dat 30087.dat 30084.dat 30080.dat 30090.dat 2>/de
+bug 44 33056 {"command": "cd /home/runner/ld/ldraw/parts && head -1 3001.dat 3005.dat 3006.dat 3007.dat 3008.dat 3009.dat 3010.dat 30
+bug 45 33725 {"command": "cd /home/runner/ld/ldraw/parts && head -1 3024.dat 3025.dat 3026.dat 3027.dat 3028.dat 3029.dat 3030.dat 30
+bug 46 34862 {"command": "cd /home/runner/ld/ldraw/parts && grep -E \"^0 Technic\" *.dat | grep -iE \"brick|plate|liftarm.*boss|2 x 2
+bug 47 36081 {"command": "cd /home/runner/ld/ldraw/parts && grep -E \"^0 Technic Brick  2 x 4\" *.dat | sort -u; grep -E \"^0 Technic
+bug 48 36196 {"command": "cd /home/runner/ld/ldraw/parts && grep -E \"^0 Technic (Brick|Plate)\" *.dat | grep -E \"(2 x 2|1 x 2|2 x 4
+bug 49 36281 {"command": "cd /home/runner/ld/ldraw/parts && grep -E \"^0 Technic (Brick|Plate)\" *.dat | grep -vE \"Pattern\" | sort 
+bug 50 39387 {"command": "cd /home/runner/ld/ldraw/parts && cat 3700.dat"}
+bug 51 41329 {"command": "which brickcmd brick.io blender render lcad 2>/dev/null; ls /usr/local/bin | head -30; python3 -c \"import 
+bug 52 43426 {"command": "cd /home/runner/ld/ldraw/parts && cat 43857.dat"}
+bug 53 44771 {"command": "pip list 2>/dev/null | grep -iE \"ldraw|render|3d|mesh|shape|occ|trimesh|numpy|scipy\" ; python3 -c \"impor
+bug 54 44886 {"command": "pip install trimesh 2>&1 | tail -2; echo ---; timeout 20 pip download trimesh --no-deps -d /tmp/x 2>&1 | ta
+bug 55 47195 {"command": "ls /home/runner/ld/ldraw/models | head; find /home/runner/ld/ldraw/models -name \"*.ldr\" | head"}
+bug 56 47361 {"command": "cat /home/runner/ld/ldraw/models/pyramid.ldr"}
+bug 57 49279 {"command": "cd /home/runner/ld/ldraw/parts && grep -E \"^0 Technic Beam  4$\" *.dat; grep -E \"^0 (Sphere|Round Sphere)
+bug 58 484 {"command": "ls -la && ls ldraw | head"}
+bug 59 829 {"command": "ls -la .cache .local .rustup 2>/dev/null; ls; cat messages.jsonl | head -50"}
+bug 60 4463 {"command": "ls -la; find . -name \"*.ldr\" -not -path \"./ldraw/*\" 2>/dev/null; tail -30 messages.jsonl | cut -c1-400"
+bug 61 8091 {"command": "python3 -c \"\nimport json\nfor line in open('messages.jsonl'):\n    try:\n        d = json.loads(line)\n  
+bug 62 8220 {"command": "python3 -c \"\nimport json\nlines = open('messages.jsonl').read().splitlines()\nprint(len(lines))\nfor line
+bug 63 8464 {"command": "python3 -c \"\nimport json\nlines = open('messages.jsonl').read().splitlines()\nfor line in lines:\n    d =
+bug 64 8579 {"command": "python3 -c \"\nimport json\nlines = open('messages.jsonl').read().splitlines()\nfor line in lines[:3]:\n   
+bug 65 9298 {"command": "python3 -c \"\nimport json\nlines = open('messages.jsonl').read().splitlines()\nout = []\nfor line in lines
+bug 66 9361 {"command": "sed -n '1,200p' /tmp/reasoning.txt"}
+bug 67 12109 {"command": "sed -n '200,420p' /tmp/reasoning.txt"}
+bug 68 15098 {"command": "sed -n '420,700p' /tmp/reasoning.txt"}
+bug 69 17542 {"command": "cd /home/runner/ld/ldraw/parts && for p in 3001 3002 3004 3005 3006 3020 3024 272 4589 3942 43857 32523 325
+bug 70 18074 {"command": "cd /home/runner/ld/ldraw/parts && grep -l \"Sphere\" *.dat | head; echo ===; grep -l \"Cylinder\" *.dat | g
+bug 71 18501 {"command": "cd /home/runner/ld/ldraw/parts && for p in 15395 22119 24130 24132 20401 18990 15361 127 128 2440 2439 263 
+bug 72 19067 {"command": "cd /home/runner/ld/ldraw/parts && grep -l -E \"^0 (Decoration Ball|Round Ball|Ball|Dome|Spike|1 x 1 Spare)\
+bug 73 19313 {"command": "cd /home/runner/ld/ldraw/parts && for p in 24482 24947 6908 15361 2530 2531 2532 2533; do [ -f $p.dat ] && 
+bug 74 19800 {"command": "cd /home/runner/ld/ldraw/parts && for p in 2502 2545 3068 2450 2536 2539 2540 2541; do [ -f $p.dat ] && ech
+bug 75 20183 {"command": "cd /home/runner/ld/ldraw/parts && for p in 2923 3127a 3127b 10187 11089 15362 30082; do [ -f $p.dat ] && ec
+bug 76 20513 {"command": "cd /home/runner/ld/ldraw/parts && head -60 10187.dat; echo ====== 11089; head -40 11089.dat"}
+bug 77 23852 {"command": "cd /home/runner && pip install trimesh numpy 2>&1 | tail -3"}
+bug 78 24037 {"command": "python3 -c \"import trimesh, numpy; print(trimesh.__version__, numpy.__version__)\""}
+bug 79 24201 {"command": "grep -n \"^1 \" /home/runner/ld/ldraw/parts/3001.dat | head; echo ===; grep -rn \"^1 \" /home/runner/ld/ldr
+bug 80 26157 {"command": "cd /home/runner/ld/ldraw/parts && grep -h \"^2 \" *.dat | head -5; echo ===; grep -h \"^3 \" *.dat | head -
+bug 81 30250 {"command": "mkdir -p /tmp/build && cat > /tmp/build/ldraw_parse.py << 'EOF'\nimport os, re, sys\nimport numpy as np\n\n
+bug 82 30510 {"command": "ls /home/runner/ld/ldraw/parts/s/ | head; echo ===; ls /home/runner/ld/ldraw/parts/s/s 2>/dev/null | head"}
+bug 83 30958 {"command": "cd /tmp/build && python3 - << 'EOF'\nimport re\nsrc = open('ldraw_parse.py').read()\nsrc = src.replace('''d
+bug 84 31251 {"command": "ls /home/runner/ld/ldraw/parts/s/3001s01.dat; head -5 /home/runner/ld/ldraw/parts/3001.dat"}
+bug 85 31695 {"command": "grep -n \"replace\" /tmp/build/ldraw_parse.py; ls /home/runner/ld/ldraw/parts/s/ | grep 3001"}
+bug 86 32207 {"command": "cd /tmp/build && python3 - << 'EOF'\nimport ldraw_parse as lp\nimport os\n# list all sub-refs in 3001.dat r
+bug 87 32634 {"command": "find /home/runner/ld/ldraw -name \"stud4.dat\" 2>/dev/null; find /home/runner/ld/ldraw -name \"box5.dat\" 2
+bug 88 32898 {"command": "find /home/runner/ld/ldraw -name \"3001s01.dat\"; echo ===; find /home/runner/ld/ldraw -name \"box3u2p.dat\
+bug 89 33493 {"command": "cd /tmp/build && python3 - << 'EOF'\nsrc = open('ldraw_parse.py').read()\nsrc = src.replace(\"\"\"    rel =
+bug 90 34439 {"command": "cd /tmp/build && python3 /tmp/build/ldraw_parse.py 3001 3002 3004 3020 43857 32523 3704 3705 4519 3749 272 
+bug 91 35231 {"command": "cd /tmp/build && python3 - << 'EOF'\nsrc = open('ldraw_parse.py').read()\nsrc = src.replace(\"ops.append(('
+bug 92 37015 {"command": "head -40 /home/runner/ld/ldraw/parts/s/3001s01.dat; echo ==== stud4; cat /home/runner/ld/ldraw/p/stud4.dat"
+bug 93 40130 {"command": "cat /home/runner/ld/ldraw/models/pyramid.ldr"}
+bug 94 41775 {"command": "cd /home/runner/ld/ldraw && sed -n '1,40p' p/box5.dat | grep -E \"^[0-9]\" | head -20; echo ====; grep -E \
+bug 95 44392 {"command": "grep -vE \"^0\" /home/runner/ld/ldraw/p/box5.dat"}
+bug 96 47278 {"command": "cd /tmp/build && python3 - << 'EOF'\nimport ldraw_parse as lp\nimport numpy as np\nfor f in ['stud4.dat','s
+bug 97 48774 {"command": "cd /tmp/build && python3 - << 'EOF'\nimport ldraw_parse as lp\nimport numpy as np\nmeshes = lp.build_mesh('
+bug 98 509 {"command": "ls -la; ls ./ldraw 2>/dev/null | head; cat model.ldr 2>/dev/null | head -50"}
+bug 99 880 {"command": "ls ldraw/; ls ldraw/parts 2>/dev/null | head; find ldraw -maxdepth 2 -type d | head -30"}
+bug 100 1081 {"command": "ls ldraw/parts | wc -l; ls ldraw/models | head; tail -c 4000 messages.jsonl"}
+bug 101 2924 {"command": "ls -la .cache .local 2>/dev/null; find . -maxdepth 3 -name \"*.ldr\" -o -maxdepth 3 -name \"*.py\" -o -maxd
+bug 102 3513 {"command": "python3 -c \"\nimport json\nmsgs=[]\nfor line in open('messages.jsonl'):\n    try: msgs.append(json.loads(l
+bug 103 6776 {"command": "ls -la .local/bin; which python3 ldraw ldr2png 2>/dev/null; pip list 2>/dev/null | head -30; python3 --vers
+bug 104 7778 {"command": "python3 -c \"\nimport json\nmsgs=[]\nfor line in open('messages.jsonl'):\n    try: msgs.append(json.loads(l
+bug 105 13508 {"command": "cat ldraw/parts/3001.dat; echo ======; head -50 ldraw/parts/s/3001s01.dat 2>/dev/null; echo ======; ls ldra
+bug 106 18979 {"command": "cat ldraw/parts/s/3001s01.dat | tail -20; echo =====BOX5; cat ldraw/parts/s/box5.dat 2>/dev/null || find ld
+bug 107 22725 {"command": "cat ldraw/parts/stud4.dat 2>/dev/null; echo ====; find ldraw -name \"stud4.dat\" | head; echo ====; cat $(f
+bug 108 22838 {"command": "find ldraw -name \"*.dat\" -path \"*stud*\" | head -20; echo ===; ls ldraw/parts | grep -i stud; echo ===; 
+bug 109 23081 {"command": "find ldraw -name \"stud.dat\"; find ldraw -name \"box5.dat\"; find ldraw -name \"stud4s*.dat\" | head; find
+bug 110 23176 {"command": "ls ldraw/p | head -50; echo ====; ls ldraw/parts | grep -E \"^(box|stud|1-)\" | head; echo ===; grep -n \"s
+bug 111 24262 {"command": "find ldraw -name \"stud2.dat\" -o -name \"box3u2p.dat\" -o -name \"stud2s*\" | head; echo ===; grep -rn \"1
+bug 112 25097 {"command": "ls ldraw/p | grep -i stud; echo ===; ls ldraw/parts/s | grep -i stud | head; echo ===; ls ldraw/parts | wc 
+bug 113 26155 {"command": "cat ldraw/p/stud4.dat; echo =====; cat ldraw/p/box5.dat 2>/dev/null | tail -10; echo ====; ls ldraw/p | gre
+bug 114 29113 {"command": "grep -h \"^1 \" ldraw/parts/*.dat | awk '{print NF}' | sort | uniq -c | head -30; echo ====; grep -h \"^1 \
+bug 115 31105 {"command": "grep -h \"^1 \" ldraw/parts/*.dat | grep -vE \"^1 16 0+ [0-9.]+ 0+ 1 0 0 0 1 0 0 0 1 \" | head -20"}
+bug 116 35253 {"command": "curl -s --max-time 30 \"https://ldraw.org/ldraw/parts/all.dat\" -o /dev/null -w \"%{http_code}\\n\" 2>&1 | 
+bug 117 35662 {"command": "awk '$1==1{print NF\": \"$0}' ldraw/parts/1.dat | head -3; echo ===; awk '$1==1{print NF\": \"$0}' ldraw/pa
+bug 118 37488 {"command": "grep -hE \"^1 \" ldraw/parts/*.dat | awk '{print $5,$6,$7,$8,$9,$10,$11,$12,$13,$14}' | sort | uniq -c | so
+bug 119 39946 {"command": "grep -hE \"stud4.dat\" ldraw/parts/1.dat | head -3 | awk '{for(i=1;i<=NF;i++) printf \"$%d=%s \", i, $i; pr
+bug 120 40592 {"command": "grep -F \"box3u2p.dat\" ldraw/parts/s/3001s01.dat | awk '{for(i=1;i<=NF;i++) printf \"$%d=%s \", i, $i; pri
+bug 121 41575 {"command": "ls ldraw/p/48 2>/dev/null | head; echo ===; find ldraw -name \"box4-4a.dat\" -o -name \"box3u2p.dat\" -o -n
+bug 122 41944 {"command": "ls ldraw/parts/s | grep -iE \"^(box|stud|1-)\" | head -40; echo ===; ls ldraw/parts/s | wc -l"}
+bug 123 42111 {"command": "head -40 ldraw/p/box.dat; echo =====; head -30 ldraw/p/box3u2p.dat 2>/dev/null; echo =====; ls ldraw/p | gr
+bug 124 46136 {"command": "grep -l \"0.985\" ldraw/parts/s/*.dat | head -3; echo ===; grep -h \"0.985\" ldraw/parts/s/*.dat | head -5 
+bug 125 46754 {"command": "grep -hE \"^1 [0-9]+ [^ ]+ [^ ]+ [^ ]+ [^ ]\" ldraw/parts/*.dat ldraw/parts/s/*.dat | grep -E \"0\\.9|0\\.1
+bug 126 48651 {"command": "cat ldraw/p/1-4ndis.dat"}
+bug 127 478 {"command": "ls -la && ls ldraw | head"}
+bug 128 849 {"command": "ls -la /home/runner 2>/dev/null; find / -maxdepth 3 -name \"model.ldr\" 2>/dev/null; cat messages.jsonl | h
+bug 129 4486 {"command": "ls -la /home/runner/out /home/runner/work 2>/dev/null; echo ===; ls /home/runner/ld"}
+bug 130 5839 {"command": "ls /home/runner/ld/ldraw; find /home/runner/ld/ldraw -iname \"*color*\" | head"}
+bug 131 6015 {"command": "ls /home/runner/ld/ldraw/parts/dat | head; ls /home/runner/ld/ldraw/models | head; find /home/runner/ld/ldr
+bug 132 6588 {"command": "ls /home/runner/ld/ldraw/p /home/runner/ld/ldraw/models; cd /home/runner/ld/ldraw/parts && grep -il \"magen
+bug 133 11191 {"command": "grep -E \"^1 [0-9]+\" /home/runner/ld/ldraw/LDConfig.ldr | head -60"}
+bug 134 11275 {"command": "head -100 /home/runner/ld/ldraw/LDConfig.ldr; echo ====; head -50 /home/runner/ld/ldraw/LDConfig_TLG.ldr 2>
+bug 135 13954 {"command": "grep -E \"!COLOUR\" /home/runner/ld/ldraw/LDConfig.ldr | grep -iE \"blue|magenta|purple|pink\" "}
+bug 136 16648 {"command": "grep -B1 \"CODE   272\" /home/runner/ld/ldraw/LDConfig.ldr; grep -B1 \"CODE     0 \" /home/runner/ld/ldraw/
+bug 137 17909 {"command": "cd /home/runner/ld/ldraw/parts && grep -h -i \"technic beam\" *.dat | head; echo ===ARMS; grep -h -i \"tech
+bug 138 18149 {"command": "cd /home/runner/ld/ldraw/parts && cat 120.dat; echo =====; grep -l -i \"beam 1\" *.dat | head"}
+bug 139 18533 {"command": "cd /home/runner/ld/ldraw/parts && grep -h -i \"^0 //\" *.dat 2>/dev/null | sort | uniq -c | sort -rn | head
+bug 140 19879 {"command": "cd /home/runner/ld/ldraw/parts && for f in $(grep -l -i \"technic beam\" *.dat); do n=$(grep -m1 '^0 Techni
+bug 141 20881 {"command": "cd /home/runner/ld/ldraw/parts && head -20 18654.dat; echo ====150; head -20 150.dat 2>/dev/null; echo ====
+bug 142 22499 {"command": "cd /home/runner/ld/ldraw/parts && for f in 3001 3002 3004 3005 3006 3007 3008 3020 3021 3022 3023 3024 3025
+bug 143 23227 {"command": "cd /home/runner/ld/ldraw/parts && grep -h \"^0 Cylinder 2\" *.dat | grep -v -i \"stud\" | sort | uniq | hea
+bug 144 23979 {"command": "cd /home/runner/ld/ldraw/parts && grep -l \"^0 Cone  1 x  1$\" *.dat; echo ===; grep -l \"^0 Cylinder 1 x\"
+bug 145 24091 {"command": "cd /home/runner/ld/ldraw/parts && grep -h -i \"cone\" *.dat | grep \"^0\" | grep -vE \"Pattern|Sticker|On |
+bug 146 24761 {"command": "cd /home/runner/ld/ldraw/parts && grep -l -E \"^0 Cone  1 x  1$|^0 Cone  1 x  1 with Stop$\" *.dat; echo ==
+bug 147 24848 {"command": "cd /home/runner/ld/ldraw/parts && grep -h -E \"^0 Cone|^0 =Cone\" *.dat | sort | uniq -c | sort -rn | head 
+bug 148 25952 {"command": "cd /home/runner/ld/ldraw/parts && grep -l -E \"^0 =Cone  1 x  1$|^0 Cone  1 x  1$\" *.dat; echo ===; grep -
+bug 149 27366 {"command": "cd /home/runner/ld/ldraw/parts && grep -h -E \"^0 .*(Technic (Brick|Axle|Pin|Hinge|Beam|Liftarm)|Hinge)\" *
+bug 150 28345 {"command": "cd /home/runner/ld/ldraw/parts && grep -h -E \"^0 Technic Axle\" *.dat | grep -v \"~\" | sort | uniq -c | s
+bug 151 29015 {"command": "cd /home/runner/ld/ldraw/parts && grep -l -E \"^0 Technic Axle  4\" *.dat; echo ===PB; grep -h -E \"^0 Tech
+bug 152 30107 {"command": "cd /home/runner/ld/ldraw/parts && grep -h -E \"^0 Technic Brick  1 x  4\" *.dat | grep -v \"~\" | sort | un
+bug 153 30801 {"command": "cd /home/runner/ld/ldraw/parts && grep -l -E \"^0 Technic Brick  1 x  4 with Holes$\" *.dat; grep -l -E \"^
+bug 154 30961 {"command": "cd /home/runner/ld/ldraw/parts && grep -h -E \"^0 Technic Brick  1 x  4 with\" *.dat | grep -v \"~\" | sort
+bug 155 31449 {"command": "cd /home/runner/ld/ldraw/parts && python3 -c \"\nimport os, re\nfor f in sorted(os.listdir('.')):\n    if n
+bug 156 33568 {"command": "cd /home/runner/ld/ldraw/parts && python3 -c \"\nimport os\nfor f in sorted(os.listdir('.')):\n    if not f
+bug 157 34768 {"command": "cd /home/runner/ld/ldraw/parts && python3 -c \"\nimport os, re\nfor f in sorted(os.listdir('.')):\n    if n
+bug 158 35081 {"command": "cd /home/runner/ld/ldraw/parts && head -30 6188.dat; echo ===4589; head -20 4589.dat; echo ===15901-like-1x
+bug 159 35861 {"command": "cd /home/runner/ld/ldraw/parts && python3 -c \"\nimport os,re\nfor f in sorted(os.listdir('.')):\n    if no
+bug 160 36097 {"command": "cd /home/runner/ld/ldraw/parts && python3 -c \"\nimport os,re\nfor f in sorted(os.listdir('.')):\n    if no
+bug 161 37790 {"command": "cd /home/runner/ld/ldraw/parts && python3 -c \"\nimport os,re\nfor f in sorted(os.listdir('.')):\n    if no
+bug 162 39919 {"command": "cd /home/runner/ld/ldraw/parts && python3 -c \"\nimport os\nfor f in ['3050.dat','3051.dat','3052.dat','306
+bug 163 40460 {"command": "cd /home/runner/ld/ldraw/parts && cat 3001.dat | head -60"}
+bug 164 41483 {"command": "cd /home/runner/ld/ldraw/parts && python3 -c \"\nimport os,re\nfor f in sorted(os.listdir('.')):\n    if no
+bug 165 42770 {"command": "cd /home/runner/ld/ldraw/parts && cat 104.dat; echo ===CLAW; head -60 15362.dat"}
+bug 166 47032 {"command": "cd /home/runner/ld/ldraw/parts && python3 -c \"\nimport os\nfor f in sorted(os.listdir('.')):\n    if not f
+bug 167 48195 {"command": "cd /home/runner/ld/ldraw/parts && head -60 3942a.dat; echo ====; head -80 104.dat | tail -50"}
+bug 168 480 {"command": "ls -la && ls ldraw | head -50"}
+bug 169 853 {"command": "ls -la; cat model.ldr 2>/dev/null | head -50; ls .cache .local 2>/dev/null"}
+bug 170 1222 {"command": "python3 -c \"\nimport json\nwith open('messages.jsonl') as f:\n    for line in f:\n        try:\n          
+bug 171 1670 {"command": "python3 -c \"\nimport json\nwith open('messages.jsonl') as f:\n    for line in f:\n        try:\n          
+bug 172 1727 {"command": "sed -n '1,120p' msg_dump.txt"}
+bug 173 3931 {"command": "grep -n \"model.ldr\" msg_dump.txt | head -20; echo ====; grep -n \"stinger\\|insectoid\\|mantis\\|beetle\\
+bug 174 6175 {"command": "sed -n '3232,3500p' msg_dump.txt"}
+bug 175 9941 {"command": "sed -n '3500,4200p' msg_dump.txt"}
+bug 176 14798 {"command": "ls ldraw/parts | grep -i claw | head -30; echo ===; ls ldraw/parts | grep -iE \"technic|beam|axle\" | head 
+bug 177 14918 {"command": "ls ldraw/parts | wc -l; ls ldraw/parts | head; find ldraw -name \"*claw*\" | head; find ldraw -iname \"*tec
+bug 178 15197 {"command": "ls ldraw/parts/10187* ldraw/parts/11089* ldraw/parts/15362* 2>&1; echo ===; ls ldraw/parts | grep -E \"^(10
+bug 179 15497 {"command": "for f in 10187 11089 15362; do echo \"== $f\"; head -12 ldraw/parts/$f.dat; done"}
+bug 180 15945 {"command": "sed -n '12,80p' ldraw/parts/10187.dat; echo ====11089; sed -n '12,60p' ldraw/parts/11089.dat"}
+bug 181 19404 {"command": "sed -n '12,60p' ldraw/parts/15362.dat; echo ======; grep -i \"15362\" -r ldraw/models 2>/dev/null | head"}
+bug 182 21043 {"command": "which python3; python3 --version; pip list 2>/dev/null | head -30; which blender freecad chromium google-ch
+bug 183 21596 {"command": "pip list 2>/dev/null | grep -iE \"ldraw|lego|blender|trimesh|numpy|pillow|matplotlib\" ; echo ===; which no
+bug 184 21727 {"command": "npm ls -g --depth=0 2>/dev/null; npm cache ls 2>/dev/null | head; ls /usr/local/lib/node_modules 2>/dev/nul
+bug 185 22383 {"command": "timeout 10 curl -sI https://example.com 2>&1 | head -3; echo \"exit: $?\""}
+bug 186 23751 {"command": "find ldraw -iname \"*pal*\" -o -iname \"*color*\" | grep -v parts | head; echo ===; find ldraw -name \"*.tx
+bug 187 23845 {"command": "sed -n '1,60p' ldraw/Readme.txt; echo ====; grep -rn \"palette\\|color\" ldraw/Readme.txt ldraw/LDConfig.ld
+bug 188 25732 {"command": "timeout 30 curl -s \"https://raw.githubusercontent.com/orionp123/ldraw/master/p/LDConfig.ldr\" | head -80; 
+bug 189 26200 {"command": "timeout 30 curl -s \"https://en.wikipedia.org/wiki/LDraw\" | python3 -c \"\nimport sys,re,html\nt = sys.std
+bug 190 26590 {"command": "for url in \"https://raw.githubusercontent.com/l3d-tools/LDRAW/master/p/LDConfig.ldr\" \"https://raw.github
+bug 191 27626 {"command": "head -100 ldraw/LDConfig.ldr"}
+bug 192 30214 {"command": "grep \"!COLOUR\" ldraw/LDConfig.ldr | sed -n '40,120p'; grep -c \"!COLOUR\" ldraw/LDConfig.ldr"}
+bug 193 33901 {"command": "sed -n '1,60p' ldraw/parts/3001.dat"}
+bug 194 34293 {"command": "cat ldraw/parts/s/3001s01.dat"}
+bug 195 36634 {"command": "cat ldraw/parts/s/box5.dat; echo ======; cat ldraw/parts/s/box3u2p.dat 2>/dev/null; find ldraw -name box5.d
+bug 196 36755 {"command": "find ldraw -name \"box5.dat\" -o -name \"box3u2p.dat\" -o -name \"stud4.dat\" | head; echo; find ldraw -nam
+bug 197 36903 {"command": "find ldraw -name \"*.dat\" | wc -l; find ldraw -name \"box5.dat\"; find ldraw -name \"stud.dat\"; ls ldraw/
+bug 198 37301 {"command": "find -L ldraw -name \"box5.dat\" | head; echo ===; find -L ldraw -name \"stud4.dat\"; echo ===; find -L ldr
+bug 199 37452 {"command": "cat ldraw/p/box5.dat; echo ====; cat ldraw/p/stud4.dat; echo ====; cat ldraw/p/stud.dat 2>/dev/null | head 
+bug 200 45219 {"command": "cat -A ldraw/parts/s/3001s01.dat | sed -n '20,45p'"}

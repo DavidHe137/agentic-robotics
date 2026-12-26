@@ -1,0 +1,200 @@
+train 1 444 {"command": "ls -la && ls ldraw | head -50"}
+train 2 716 {"command": "ls ldraw/parts | head -30 && echo --- && ls ldraw/parts | wc -l && echo --- && cat messages.jsonl"}
+train 3 1851 {"command": "cd ldraw/parts && ls | grep -E \"^(4[0-9]|5[0-9]|8[0-9])\" | grep -iE \"cylinder|wheel|stack|smoke\" | head
+train 4 1928 {"command": "cd ldraw/parts && grep -l -i \"smoke\" *.dat | head; echo ---; grep -l -i \"wheel\" *.dat | head -20"}
+train 5 2172 {"command": "cd ldraw/parts && grep -l -iE \"boiler|train|loco\" *.dat | head; echo ---; grep -l -i \"smokestack\\|funne
+train 6 2366 {"command": "cd ldraw/parts && head -5 003437a.dat 003439a.dat 003441a.dat 191485a.dat"}
+train 7 2810 {"command": "cd ldraw && ls p && echo --- && ls models | head"}
+train 8 8328 {"command": "cd ldraw/parts && ls | grep -iE \"wheel\" | head -40; echo ---; ls | wc -l"}
+train 9 8681 {"command": "cd ldraw/parts && head -3 4-4cylo.dat 4-4cyls.dat 4-4ring1.dat 2-4cylo.dat 3-6cylo.dat 2-16chrd.dat 1-4cylo
+train 10 9270 {"command": "cd ldraw && ls p | wc -l && ls p | head && echo --- && ls parts | sed 's/[0-9]//g' | sort | uniq -c | sort 
+train 11 9560 {"command": "cd ldraw && grep -l -i \"tire\\|wheel\" parts/*.dat | head -30"}
+train 12 9869 {"command": "cd ldraw && head -4 parts/110100.dat parts/100942.dat parts/10715.dat parts/105162.dat"}
+train 13 10477 {"command": "cd ldraw && head -3 parts/3001.dat parts/3005.dat parts/3034.dat parts/3023.dat parts/3024.dat 2>/dev/null;
+train 14 11420 {"command": "cd ldraw && grep -l -iE \"funnel|smoke|stack|chimney\" parts/*.dat | head -20; echo ---; grep -l -iE \"curv
+train 15 11965 {"command": "cd ldraw && head -3 parts/2142.dat parts/40375.dat parts/30157a.dat parts/30157b.dat; echo ---; grep -l -iE
+train 16 12529 {"command": "cd ldraw && grep -l -i \"cylinder\" parts/*.dat | head -30"}
+train 17 12850 {"command": "cd ldraw && head -3 parts/10247.dat parts/127.dat parts/1744.dat parts/1749.dat parts/15361.dat parts/19466
+train 18 13535 {"command": "cd ldraw && head -3 p/4-4cyli.dat p/4-4cylo.dat p/2-4cyli.dat p/1-16cyli.dat p/4-4cylc.dat p/1-4cyli.dat p/
+train 19 15095 {"command": "cd ldraw && ls models && find . -iname \"*train*\" -o -iname \"*loco*\" | head -20"}
+train 20 16532 {"command": "cd ldraw && cat parts/100942.dat | head -20 && grep -E \"^1 |^0 \" parts/100942.dat | head -30"}
+train 21 17143 {"command": "cd ldraw && ls parts | grep -E \"^s\" | head; find . -name \"100942s01.dat\" | head; echo ---; grep -l -E \
+train 22 17365 {"command": "cd ldraw && head -6 parts/10050.dat parts/10051.dat parts/10052.dat parts/10053.dat parts/10048.dat parts/1
+train 23 18668 {"command": "cd ldraw && grep -l -iE \"^0 Wheel\" parts/*.dat | head -40"}
+train 24 19085 {"command": "cd ldraw && grep -l -iE \"^0 Wheel\" parts/*.dat | tail -30 && echo --- && head -3 parts/18976.dat parts/18
+train 25 19688 {"command": "cd ldraw && head -3 parts/93594.dat parts/93595.dat parts/93593.dat parts/80441.dat parts/86652.dat parts/8
+train 26 20741 {"command": "cd ldraw && cat parts/80441.dat"}
+train 27 20980 {"command": "cd ldraw && cat parts/s/80441s01.dat parts/s/80441s02.dat"}
+train 28 23367 {"command": "cd ldraw && ls parts | grep -E \"cyli|cylo|cylc|cyls\" | head -30"}
+train 29 23428 {"command": "cd ldraw && grep -l -iE \"^0 Cylinder\" parts/*.dat | head -40"}
+train 30 24568 {"command": "cd ldraw && head -3 parts/30360.dat parts/30361a.dat parts/30367a.dat parts/1974.dat parts/24593.dat parts/
+train 31 25335 {"command": "cd ldraw && cat p/4-4cylc.dat | head -30 && echo ======= && cat p/4-4cyls.dat | head -50"}
+train 32 27622 {"command": "cd ldraw && cat p/4-4cyli.dat && echo ==== && cat p/4-4edge.dat | head -30"}
+train 33 30641 {"command": "cd ldraw && sed -n '1,40p' parts/3001.dat"}
+train 34 31927 {"command": "cd ldraw && cat Readme.txt | head -60 && cat LDConfig.ldr 2>/dev/null | head -40"}
+train 35 33734 {"command": "cd ldraw && cat models/pyramid.dat"}
+train 36 33936 {"command": "cd ldraw && cat models/pyramid.ldr | head -40 && echo ====== && cat models/car.ldr | head -40"}
+train 37 35992 {"command": "cd ldraw && head -6 parts/4315.dat parts/4600.dat parts/3031.dat parts/3024.dat && grep -E \"SCALE|UNIT|mm\
+train 38 36521 {"command": "cd ldraw && grep -iE \"scale|unit\" LDConfig.ldr LDConfig_TLG.ldr | head -20"}
+train 39 36600 {"command": "cd ldraw && python3 -c \"\nimport re\ndata = open('parts/3031.dat').read()\nprint(data)\" | head -80"}
+train 40 39769 {"command": "cd ldraw && grep -rl \"1-16cyli\\|4-4cyli\\|4-4cylo\" parts/ | head; echo ---; grep -rl \"p/1-4cyli\\|p/4-4
+train 41 39916 {"command": "cd ldraw && head -30 parts/10042.dat && echo ===== && grep -l \"1-4cyli\" parts/*.dat | head -5"}
+train 42 41815 {"command": "cd ldraw && ls *.txt && find . -maxdepth 1 -iname \"*.doc\" -o -maxdepth 1 -iname \"*spec*\" | head"}
+train 43 42551 {"command": "which ldraw2json LDView blender openscad 2>/dev/null; pip list 2>/dev/null | grep -iE \"ldraw|scad\" ; pyth
+train 44 42670 {"command": "ls /home/runner/out /home/runner/work /home/runner/bw /home/runner/ld 2>/dev/null; which python3; python3 -
+train 45 42920 {"command": "cat /home/runner/bw/AGENTS.md 2>/dev/null | head -60; echo =====; cat /home/runner/bw/README.md 2>/dev/null
+train 46 44151 {"command": "ls /home/runner/bw/packages; echo ---; cat /home/runner/out/alone-train.log 2>/dev/null | head -40; echo --
+train 47 46891 {"command": "ls -R /home/runner/bw/packages/bricklayer | head -50"}
+train 48 47272 {"command": "cat /home/runner/bw/packages/bricklayer/README.md | head -80"}
+train 49 47788 {"command": "cd /tmp && python3 -c \"import bricklayer; print(bricklayer.__file__)\" 2>&1 | head -3; python3 -c \"import
+train 50 48081 {"command": "cd /home/runner/bw && cat packages/bricklayer/pyproject.toml | head -60 && ls packages/brickwright"}
+train 51 463 {"command": "ls -la && ls ldraw | head -50"}
+train 52 748 {"command": "ls -la; [ -f model.ldr ] && cat model.ldr | head -100"}
+train 53 910 {"command": "tail -c 6000 messages.jsonl"}
+train 54 3773 {"command": "python3 - <<'EOF'\nimport json\nmsgs = []\nwith open('messages.jsonl') as f:\n    for line in f:\n        l
+train 55 6691 {"command": "cd /home/runner/ld/ldraw 2>/dev/null; ls; ls parts | head; ls parts | wc -l"}
+train 56 6914 {"command": "cd /home/runner/ld/ldraw && grep -il \"smoke\" parts/*.dat | head -20; echo ---; grep -il \"wheel\" parts/*
+train 57 7427 {"command": "cd /home/runner/ld/ldraw && head -20 parts/11094.dat parts/11125.dat parts/122c04.dat 2>/dev/null; echo ===
+train 58 8867 {"command": "cd /home/runner/ld/ldraw && grep -il \"barrel\\|boiler\\|cylinder\" parts/*.dat | xargs grep -h \"0 Name:\"
+train 59 9611 {"command": "cd /home/runner/ld/ldraw && cat parts/127.dat parts/127c01.dat parts/127c02.dat | head -80"}
+train 60 10542 {"command": "cd /home/runner/ld/ldraw && grep -i \"0 ~\" parts/*.dat | grep -i \"cylinder\" | grep -v \"Pneumatic\" | he
+train 61 11100 {"command": "cd /home/runner/ld/ldraw && grep -i \"0 ~\" parts/*.dat | grep -iE \"cyl\" | head -80"}
+train 62 12879 {"command": "cd /home/runner/ld/ldraw && grep -i \"0 ~\" parts/*.dat | grep -iE \"^parts/[^:]+:0 ~(Cylinder[^P]|Barrel|S
+train 63 13087 {"command": "cd /home/runner/ld/ldraw && grep -l \"cyli\" parts/*.dat | head -40"}
+train 64 13457 {"command": "cd /home/runner/ld/ldraw && head -12 parts/0901.dat parts/0902.dat parts/0903.dat parts/10247.dat parts/104
+train 65 14430 {"command": "cd /home/runner/ld/ldraw && ls p models | head -30 && du -sh . && ls parts | wc -l"}
+train 66 14741 {"command": "cd /home/runner/ld/ldraw && ls p | head; echo ---; ls p | wc -l"}
+train 67 15423 {"command": "cd /home/runner/ld/ldraw && grep -h \"0 ~\" parts/*.dat | grep -E \"^0 ~(Cylinder|Cone|Funnel|Trumpet|Wedge
+train 68 17754 {"command": "cd /home/runner/ld/ldraw && grep -h \"0 ~\" parts/*.dat | grep -iE \"cone|funnel|flare|trumpet\" | sort | h
+train 69 17925 {"command": "cd /home/runner/ld/ldraw && grep -l -i \"Duplo Train Steam Engine Boiler\" parts/*.dat"}
+train 70 18033 {"command": "cd /home/runner/ld/ldraw && cat parts/4570.dat parts/4571.dat && head -60 parts/73355.dat"}
+train 71 22173 {"command": "cd /home/runner/ld/ldraw && cat parts/73355p01.dat parts/73355p02.dat | head -100 && cat parts/4570.dat | t
+train 72 24928 {"command": "cd /home/runner/ld/ldraw && grep -h \"0 ~\" parts/*.dat | sort | grep -vE \"Technic|Pneumatic|Shock|Magnet|
+train 73 26137 {"command": "cd /home/runner/ld/ldraw && grep -h \"0 ~\" parts/*.dat | sort | grep -E \"^0 ~Cylinder\" | head -60"}
+train 74 26491 {"command": "cd /home/runner/ld/ldraw && grep -h \"0 ~\" parts/*.dat | sort | grep -E \"x 2 ?(\\.|x|LDU|Stud)\" | head -
+train 75 26777 {"command": "cd /home/runner/ld/ldraw && for f in $(grep -l \"4-4cyli\" parts/*.dat); do head -1 \"$f\"; done | sort | u
+train 76 27616 {"command": "cd /home/runner/ld/ldraw && grep -h \"^0 Cylinder\" parts/*.dat | sort | head -60"}
+train 77 29330 {"command": "cd /home/runner/ld/ldraw && grep -h \"^0 Cylinder\" parts/*.dat | sort | grep -vE \"Robot|Pattern|Pattern|S
+train 78 30401 {"command": "cd /home/runner/ld/ldraw && grep -h \"^0 Cylinder\" parts/*.dat | sort | grep -E \"2 x [0-9]|3 x [0-9]\" | 
+train 79 30657 {"command": "cd /home/runner/ld/ldraw && for n in \"Cylinder  2 x  2 x  2 with Crystallized\" \"Cylinder  2 x  4 x  4\" 
+train 80 30834 {"command": "cd /home/runner/ld/ldraw && head -40 parts/20430.dat parts/6218.dat parts/263.dat parts/30151a.dat"}
+train 81 32824 {"command": "cd /home/runner/ld/ldraw && cat parts/6259.dat"}
+train 82 33307 {"command": "cd /home/runner/ld/ldraw && cat parts/s/6259s02.dat 2>/dev/null || find . -name \"6259s02*\""}
+train 83 35779 {"command": "cd /home/runner/ld/ldraw && cat parts/3004.dat && head -40 parts/s/3004? 2>/dev/null; ls parts/s | head"}
+train 84 36606 {"command": "cd /home/runner/ld/ldraw && cat parts/stud2.dat && cat parts/s/3004s01.dat"}
+train 85 36705 {"command": "cd /home/runner/ld/ldraw && find . -name \"stud2*\" -path \"*/parts/*\" | head; find . -name \"3004s01*\" |
+train 86 36799 {"command": "cd /home/runner/ld/ldraw && cat parts/s/3004s01.dat && find . -name \"stud*\" -path \"*s/*\" | head -20"}
+train 87 37440 {"command": "cd /home/runner/ld/ldraw && find . -name \"stud.dat\" -o -name \"box5.dat\" -o -name \"4-4cyli.dat\" | head
+train 88 37632 {"command": "cd /home/runner/ld/ldraw && cat p/stud.dat && head -30 p/4-4cyli.dat"}
+train 89 39385 {"command": "cd /home/runner/ld/ldraw && cat LDConfig.ldr && head -40 LDCfgalt.ldr"}
+train 90 42890 {"command": "cd /home/runner/ld/ldraw && cat p/box5.dat p/stud.dat p/stud3.dat p/4-4edge.dat 2>/dev/null | head -60; ls 
+train 91 44856 {"command": "cd /home/runner/ld/ldraw && cat parts/3022.dat | tail -20"}
+train 92 45686 {"command": "cd /home/runner/ld/ldraw && head -8 parts/3022.dat && cat p/stud4.dat"}
+train 93 52336 {"command": "which ldraw render44 jlecock vdl 2>/dev/null; python3 -c \"import trimesh; print('trimesh', trimesh.__versi
+train 94 474 {"command": "ls -la; ls ldraw | head; ls ldraw | wc -l"}
+train 95 753 {"command": "ls ldraw; ls ldraw/LDConfig.ldr 2>/dev/null; find /home/runner/ld/ldraw -maxdepth 1 -type d"}
+train 96 959 {"command": "ls ldraw/p | head -20; ls ldraw/p | wc -l; ls ldraw/parts | head -20; ls ldraw/parts | wc -l"}
+train 97 1431 {"command": "ls ldraw/parts | grep -i wheel | head -40; echo ---; ls ldraw/p | grep -i wheel | head -40"}
+train 98 1520 {"command": "ls ldraw/parts | grep -iE \"wheel|tire|rim\" | head -40; echo ---; ls ldraw/p | grep -iE \"wheel|tire|rim|c
+train 99 2178 {"command": "ls ldraw/parts | grep -iE \"tyre|tire\" | head; echo ---; ls ldraw/p | grep -iE \"tyre|tire\" | head; echo 
+train 100 2395 {"command": "ls ldraw/parts | grep -E \"^(3|4|5|6|7|8|9|1[0-9])-\" | head -50; echo ---; ls ldraw/p | wc -l; ls ldraw/pa
+train 101 2498 {"command": "ls ldraw/parts | grep -E \"^[0-9]+\" | grep -iE \"tire|tyre|wheel\" | head -20; echo ===; ls ldraw/parts | 
+train 102 2610 {"command": "ls ldraw/parts | sed -E 's/^([0-9]+)[^0-9].*/\\1/' | sort | uniq -c | sort -rn | head -30"}
+train 103 2876 {"command": "ls ldraw/parts | grep -iE \"cylinder|cyl\" | head -40"}
+train 104 2946 {"command": "cat ldraw/p/1-16cylc.dat; echo =====; cat ldraw/p/1-4cyli.dat | head -30"}
+train 105 3939 {"command": "head -c 3000 messages.jsonl"}
+train 106 5142 {"command": "ls -la; find . -name \"*.ldr\" -not -path \"./ldraw/*\" | head"}
+train 107 5535 {"command": "python3 -c \"\nimport json\nfor line in open('messages.jsonl'):\n    d = json.loads(line)\n    role = d.get
+train 108 7596 {"command": "ls ldraw/p | grep -iE \"cone|funnel|stack|pipe|arch|tube|round\" | head -60"}
+train 109 7740 {"command": "ls ldraw/p | grep -iE \"con|pipe|duct|rail|beam\" | head -60; echo ====; ls ldraw/parts | grep -iE \"cone|f
+train 110 8461 {"command": "for f in 1-4con1 1-4con2 1-4con3 1-4con4 1-4con5 1-4con6 1-4con7 1-4con8 1-4con9 1-4con12 1-4con13 1-4con14
+train 111 9811 {"command": "grep -ri \"wheel\" ldraw/parts --include=\"*.dat\" -l | head; echo ===; grep -ri \"wheel\" ldraw/p -l | hea
+train 112 10116 {"command": "for f in 003437a 100942 100943 105162; do echo \"== $f\"; head -8 ldraw/parts/$f.dat; done"}
+train 113 10547 {"command": "grep -ri \"^0 Wheel\" ldraw/parts --include=\"*.dat\" | head -40"}
+train 114 12151 {"command": "grep -ri \"^0 Wheel\" ldraw/parts --include=\"*.dat\" | grep -viE \"rim|tyre|tire|spoke\" | head -40"}
+train 115 13253 {"command": "for f in 867 3739 4288 55889; do echo \"== $f\"; head -6 ldraw/parts/$f.dat; done; grep -ri \"^0 Wheel\" ld
+train 116 13596 {"command": "cat ldraw/parts/867.dat"}
+train 117 16295 {"command": "grep -ri \"^0 Axle\" ldraw/parts --include=\"*.dat\" | head -30; echo ===; grep -ri \"^0 Pin\" ldraw/parts 
+train 118 16374 {"command": "grep -riE \"0 (Axle|Pin|Axle Hole|Axle pin)\" ldraw/parts --include=\"*.dat\" | head -30"}
+train 119 18051 {"command": "grep -riE \"^0 (Half|Half Cylinder|Arch|Tube|Pipe|Round|Segment)\" ldraw/parts --include=\"*.dat\" -i | hea
+train 120 19647 {"command": "for f in 1-4cylh 1-4cyls 1-4cyli 1-4con1 1-4con12; do echo \"== $f\"; head -4 ldraw/p/$f.dat; done"}
+train 121 20002 {"command": "head -40 ldraw/p/1-4con1.dat; echo =====; head -40 ldraw/p/1-4con12.dat"}
+train 122 21591 {"command": "grep -riE \"^0 (Sphere|Dome|Half Sphere)\" ldraw/parts --include=\"*.dat\" | head -30; echo ===; ls ldraw/p
+train 123 21952 {"command": "head -4 ldraw/parts/6908.dat; echo ===; head -4 ldraw/parts/86500.dat; echo ===; head -4 ldraw/p/1-8sphc.da
+train 124 22295 {"command": "grep -riE \"^0 (Tube|Pipe)\" ldraw/parts --include=\"*.dat\" | head -20; echo ===; grep -riE \"^0 Cylinder\
+train 125 23968 {"command": "cat ldraw/parts/30360.dat"}
+train 126 27487 {"command": "ls ldraw/parts/s 2>/dev/null | head; ls ldraw/parts/48 2>/dev/null | head"}
+train 127 27864 {"command": "ls ldraw/parts | grep -E \"^3004\" | head -10; echo ===; cat ldraw/parts/3004.dat 2>/dev/null | head -30"}
+train 128 28355 {"command": "ls ldraw/parts | grep -E \"^(3005|3008|3010|3011|3009|3006|3007)\\.dat\"; echo ===; head -8 ldraw/parts/300
+train 129 28841 {"command": "for f in 3001 3002 3003 3004 3005 3006 3007 3008 3009 3010 3011 3014 3015 3016 3017 3018 3050 3051 30373; d
+train 130 29502 {"command": "grep -riE \"^0 Cylinder\" ldraw/parts --include=\"*.dat\" | head -60"}
+train 131 31942 {"command": "grep -riE \"^0 .*Horizontal\" ldraw/parts --include=\"*.dat\" | grep -iE \"cylinder|tube|barrel\" | head -2
+train 132 32633 {"command": "head -60 ldraw/parts/55237l.dat"}
+train 133 34402 {"command": "cat ldraw/parts/93168.dat; echo ===; ls ldraw/parts/s | grep -i 93168"}
+train 134 37198 {"command": "grep -riE \"^0 (Funnel|Stack|Chimney|Pipe|Vent)\" ldraw/parts --include=\"*.dat\" | head -30; echo ===; gre
+train 135 38416 {"command": "grep -riE \"^0 (Cylinder Half|Half Cylinder|Half Cylinder Tube)\" ldraw/parts --include=\"*.dat\" | head; e
+train 136 39762 {"command": "ls ldraw/parts | grep -E \"^stud|^rect|^4-4\" | head -40"}
+train 137 39845 {"command": "find ldraw -name \"stud.dat\" | head; find ldraw -name \"4-4cylo.dat\" -o -name \"4-4cyli.dat\" | head"}
+train 138 39927 {"command": "find ldraw -iname \"*stud*\" -name \"*.dat\" | head -20; echo ===; find ldraw -name \"4-4*\" | head -20"}
+train 139 40065 {"command": "find /home/runner/ld/ldraw -name \"stud.dat\" | head; echo ===; ls /home/runner/ld/ldraw/parts | grep -E \"
+train 140 40201 {"command": "ls /home/runner/ld/ldraw/p | wc -l; echo ===; find /home/runner/ld/ldraw/p -name \"*.dat\" | wc -l; echo ==
+train 141 40714 {"command": "ls /home/runner/ld/ldraw/parts/s/ | grep -E \"30360|93168\"; echo ===; cat /home/runner/ld/ldraw/p/4-4cylo.
+train 142 41764 {"command": "cat /home/runner/ld/ldraw/parts/s/3004s01.dat"}
+train 143 42459 {"command": "ls /home/runner/ld/ldraw/models | head -50; ls /home/runner/ld/ldraw/models | wc -l"}
+train 144 43485 {"command": "grep -v \"^0 \\|^!\" /home/runner/ld/ldraw/parts/s/3004s01.dat; echo ===stud3; cat /home/runner/ld/ldraw/p/
+train 145 44864 {"command": "cat /home/runner/ld/ldraw/p/4-4edge.dat; echo ===box5; cat /home/runner/ld/ldraw/p/box5.dat 2>/dev/null || 
+train 146 46370 {"command": "grep -v \"^0 \\|^!\" /home/runner/ld/ldraw/p/box4t.dat; echo ===; grep -v \"^0 \\|^!\" /home/runner/ld/ldra
+train 147 48804 {"command": "grep -vE \"^0|^!\" /home/runner/ld/ldraw/LDCfgalt.ldr | head -20"}
+train 148 467 {"command": "ls -la && ls ldraw | head"}
+train 149 742 {"command": "ls -la; cat model.ldr 2>/dev/null | head -50; wc -l messages.jsonl"}
+train 150 999 {"command": "python3 -c \"\nimport json\nwith open('messages.jsonl') as f:\n    for line in f:\n        try:\n          
+train 151 4580 {"command": "python3 -c \"\nimport json\nmsgs = []\nwith open('messages.jsonl') as f:\n    for line in f:\n        try:\
+train 152 5234 {"command": "sed -n '810,863p' /tmp/history.txt"}
+train 153 7143 {"command": "python3 -c \"\nimport json\nmsgs = []\nwith open('messages.jsonl') as f:\n    for line in f:\n        try: 
+train 154 7193 {"command": "cat /tmp/mdl.txt"}
+train 155 9275 {"command": "python3 -c \"\nimport json\nmsgs = []\nwith open('messages.jsonl') as f:\n    for line in f:\n        try: 
+train 156 11845 {"command": "python3 -c \"\nimport json\nmsgs = []\nwith open('messages.jsonl') as f:\n    for line in f:\n        try: 
+train 157 15094 {"command": "python3 -c \"\nimport json\nmsgs = []\nwith open('messages.jsonl') as f:\n    for line in f:\n        try: 
+train 158 17861 {"command": "which bricklayer brickwright ldrrender ldraw-render 2>/dev/null; pip list 2>/dev/null | grep -iE \"brick|ld
+train 159 18018 {"command": "cd /home/runner/bw && cat AGENTS.md README.md 2>/dev/null | head -80; ls packages; ls packages/* 2>/dev/nul
+train 160 19762 {"command": "which uv python3 python pip; python3 --version; ls /home/runner/bw/packages/bricklayer/src; find /home/runn
+train 161 21092 {"command": "cd /home/runner/bw && find packages/bricklayer -type f | head -40 && echo === && cat packages/bricklayer/py
+train 162 22474 {"command": "cd /home/runner/bw && ls packages/bricklayer/src/bricklayer && cat packages/bricklayer/src/bricklayer/__ini
+train 163 23175 {"command": "python3 -c \"import bricklayer; print(bricklayer.__file__)\" 2>&1 | head -5; echo ---; cd /home/runner/bw &
+train 164 23380 {"command": "cd /home/runner/bw && uv run python -m bricklayer 2>&1 | head -100"}
+train 165 24703 {"command": "cd /home/runner/bw && uv run python -m bricklayer 2>&1 | wc -l && uv run python -m bricklayer 2>&1 | sed -n
+train 166 26667 {"command": "cd /home/runner/bw && uv run python -m bricklayer > /tmp/bricklayer_docs.txt 2>&1 && grep -n \"^#### \\|^##
+train 167 28671 {"command": "sed -n '1083,1265p' /tmp/bricklayer_docs.txt"}
+train 168 30861 {"command": "sed -n '1265,1335p' /tmp/bricklayer_docs.txt && sed -n '269,370p' /tmp/bricklayer_docs.txt"}
+train 169 33051 {"command": "cd /home/runner/bw && ls packages/bricklayer/src/bricklayer/io packages/bricklayer/src/bricklayer/ldraw pac
+train 170 33561 {"command": "cd /home/runner/bw && grep -rn \"def write_ldraw\\|def read_ldraw\\|def render\" packages/bricklayer/src pa
+train 171 34043 {"command": "cd /home/runner/bw && sed -n '1,160p' packages/bricklayer/src/bricklayer/io/writer.py"}
+train 172 36383 {"command": "cd /home/runner/bw && uv run python -c \"\nimport bricklayer as bl\nfor term in ['wheel','boiler','funnel',
+train 173 37873 {"command": "cd /home/runner/bw && uv run python -c \"\nimport bricklayer as bl\nfor term in ['train','steam','engine','
+train 174 39334 {"command": "sed -n '500,615p' /tmp/bricklayer_docs.txt"}
+train 175 40697 {"command": "cd /home/runner/bw && sed -n '1,120p' packages/bricklayer/src/bricklayer/parts/search.py"}
+train 176 42526 {"command": "cd /home/runner/bw && uv run python -c \"\nimport bricklayer as bl\nfor term in ['Technic Wheel','Round Pla
+train 177 46613 {"command": "cd /home/runner/bw && uv run python -c \"\nimport bricklayer as bl\nfor term in ['Axle','Half Cylinder','Cy
+train 178 50005 {"command": "cd /home/runner/bw && grep -rn -i \"wheel\" packages/bricklayer/tests packages/bricklayer/src --include=\"*
+train 179 471 {"command": "ls -la && cat model.ldr 2>/dev/null | head -50"}
+train 180 694 {"command": "tail -c 20000 messages.jsonl"}
+train 181 3897 {"command": "ls -la .cache/ && find .cache -type f | head -50"}
+train 182 4203 {"command": "grep -o \"model.ldr[^\\\"]*\" messages.jsonl | sort | uniq -c | head; grep -c \"assistant\" messages.jsonl"
+train 183 4959 {"command": "ls /home/runner/ 2>/dev/null; python3 -c \"import bricklayer; print(bricklayer.__file__)\" 2>&1 | head -2; 
+train 184 5077 {"command": "ls /home/runner/bw /home/runner/out /home/runner/work 2>/dev/null | head -40; ls /home/runner/ld | head"}
+train 185 5611 {"command": "python3 - <<'EOF'\nimport json\nfor line in open('messages.jsonl'):\n    try:\n        m = json.loads(line)
+train 186 5666 {"command": "head -c 3000 messages.jsonl; echo; wc -l messages.jsonl"}
+train 187 7231 {"command": "python3 - <<'EOF' > transcript.txt\nimport json\nfor i, line in enumerate(open('messages.jsonl')):\n    try
+train 188 7284 {"command": "sed -n '1,150p' transcript.txt"}
+train 189 8886 {"command": "sed -n '/\\[290\\]/,/\\[340\\]/p' transcript.txt | head -200"}
+train 190 12460 {"command": "sed -n '/\\[300\\]/,$p' transcript.txt | head -150"}
+train 191 12513 {"command": "grep -n \"^===== \\[\" transcript.txt | tail -20"}
+train 192 12782 {"command": "sed -n '5985,6600p' transcript.txt"}
+train 193 15518 {"command": "find /home/runner -maxdepth 4 -name \"*.ldr\" 2>/dev/null | grep -v \"ld/ldraw\" | head -20; find /home/run
+train 194 17404 {"command": "grep -n -i -E \"model\\.ldr|smokestack|locomotiv|boil|cab\" transcript.txt | head -60"}
+train 195 19865 {"command": "grep -n \"Duplo Train\\|Smokestack\\|funnel\\|Funnel\\|Cylinder\\|cab\" transcript.txt | sed -n '60,120p'"}
+train 196 23153 {"command": "cd /home/runner/bw && cat README.md | head -100; echo ====; cat packages/bricklayer/README.md 2>/dev/null |
+train 197 25696 {"command": "cd /home/runner/bw && cat packages/bricklayer/src/bricklayer/__init__.py | head -100 && echo ===== && ls pa
+train 198 26286 {"command": "cd /home/runner/bw && which uv; python3 --version; python3 -m bricklayer --help 2>&1 | head -3; uv run --he
+train 199 26582 {"command": "cd /home/runner/bw && cat packages/bricklayer/pyproject.toml"}
+train 200 27411 {"command": "cd /home/runner/bw && timeout 120 uv run python -c \"import bricklayer; print('ok', bricklayer.__file__)\" 

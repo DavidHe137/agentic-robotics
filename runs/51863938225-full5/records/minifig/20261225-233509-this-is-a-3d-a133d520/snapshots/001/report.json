@@ -1,0 +1,55 @@
+{
+  "ok": false,
+  "source_sha256": "aa325490a644239a5c5cc71fe9428351e47889b9e9f1b4cf6803e6d0364592a5",
+  "build_error": null,
+  "error_type": null,
+  "checks": [
+    {
+      "name": "no_floating",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "no_collisions",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "connected",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "minifigure has 10 parts",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "red baseball cap present",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "yellow head and two yellow hands",
+      "passed": false,
+      "detail": "head=[Element(Minifig Head with Standard Grin Pattern (Blocked Hollow Stud), Yellow)], hands=[Element(Minifig Hand, Yellow)]"
+    },
+    {
+      "name": "plain white torso",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "blue legs",
+      "passed": true,
+      "detail": null
+    }
+  ],
+  "dimensions": {
+    "width": 3.2003416705730494,
+    "depth": 2.144,
+    "height": 4.469401041666666
+  },
+  "brick_count": 10,
+  "stdout": ""
+}

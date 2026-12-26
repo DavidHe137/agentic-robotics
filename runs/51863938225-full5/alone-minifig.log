@@ -1,0 +1,200 @@
+minifig 1 434 {"command": "ls && ls ldraw | head"}
+minifig 2 587 {"command": "find ldraw -type d | head -50; echo ---; find ldraw -name \"*.dat\" | wc -l"}
+minifig 3 641 {"command": "ls -la ldraw; cat messages.jsonl | head -5"}
+minifig 4 1459 {"command": "ls -la /home/runner/ld/ldraw 2>/dev/null | head; find /home/runner/ld/ldraw -name \"*.dat\" 2>/dev/null | w
+minifig 5 1787 {"command": "find /home/runner/ld/ldraw -type d | head -30"}
+minifig 6 2007 {"command": "ls /home/runner/ld/ldraw/parts | head -30; echo ---; ls /home/runner/ld/ldraw/parts/s | head -30; echo ---;
+minifig 7 2624 {"command": "cd /home/runner/ld/ldraw; ls parts | grep -i -E \"minifig|head|torso|leg|arm|hand|neck|shoe\" | head -50"}
+minifig 8 2705 {"command": "cd /home/runner/ld/ldraw; grep -ri \"minifig\" --include=\"*.dat\" -l . | head -20; echo ---; ls models | h
+minifig 9 3073 {"command": "cd /home/runner/ld/ldraw; grep -i \"minifig\\|Part Name\" parts/003238a.dat | head; echo ===; head -20 part
+minifig 10 3594 {"command": "cd /home/runner/ld/ldraw; grep -ri \"minifig\" --include=\"*.dat\" -l parts p | grep -v sticker | head -20;
+minifig 11 4183 {"command": "cd /home/runner/ld/ldraw; grep -ri \"minifig\" --include=\"*.dat\" -l . | wc -l; grep -ri \"Minifigure\" --
+minifig 12 4288 {"command": "cd /home/runner/ld/ldraw; grep -ri \"minifigure\" --include=\"*.dat\" -l . | grep -v \"s\\\\\\\\\\|s/\" | h
+minifig 13 4352 {"command": "cd /home/runner/ld/ldraw; grep -ril \"minifigure\" -r . | head -30"}
+minifig 14 4768 {"command": "cd /home/runner/ld/ldraw; grep -il \"minifigure head\\|minifig head\" -r parts p | head; echo ---; grep -il
+minifig 15 5165 {"command": "cd /home/runner/ld/ldraw; head -3 parts/10048.dat parts/10051.dat parts/10066.dat parts/10113.dat parts/128
+minifig 16 5506 {"command": "cd /home/runner/ld/ldraw; grep -li \"minifig head\" parts/*.dat | head -20"}
+minifig 17 5761 {"command": "cd /home/runner/ld/ldraw; grep -li \"head with\\|head without\\|^0 Head\" parts/*.dat | head -20; echo ===;
+minifig 18 6014 {"command": "cd /home/runner/ld/ldraw; head -1 parts/100662.dat parts/102525.dat parts/10756.dat parts/20512.dat"}
+minifig 19 6261 {"command": "cd /home/runner/ld/ldraw; grep -li \"smile\" parts/*.dat | head -20"}
+minifig 20 6524 {"command": "cd /home/runner/ld/ldraw; head -1 parts/3001pe1.dat parts/3004p0b.dat parts/24581p01.dat"}
+minifig 21 6779 {"command": "cd /home/runner/ld/ldraw; grep -l \"^0 Minifig.*Head$\" parts/*.dat; echo ===; grep -l \"^0 Minifig Head[^ 
+minifig 22 6852 {"command": "cd /home/runner/ld/ldraw; grep -h \"^0 Minifig.*Head\" parts/*.dat | sort | head -40"}
+minifig 23 8140 {"command": "cd /home/runner/ld/ldraw; grep -h \"^0 Minifig Head\" parts/*.dat | sort | grep -v -i \"alien\\|baby\\|mask
+minifig 24 9239 {"command": "cd /home/runner/ld/ldraw; grep -h \"^0 Minifig Head[^ ]* [^ ]\" parts/*.dat | sort -u | grep -vi \"pattern\
+minifig 25 9933 {"command": "cd /home/runner/ld/ldraw; grep -h \"^0 Minifig Head  2\" parts/*.dat p/*.dat 2>/dev/null | sort -u | head -
+minifig 26 10051 {"command": "cd /home/runner/ld/ldraw; grep -h \"^0 \" parts/10095*.dat 2>/dev/null | head; ls parts | grep -E \"^1009|^
+minifig 27 10985 {"command": "cd /home/runner/ld/ldraw; grep -h -i \"^0 .*head\" parts/*.dat | grep -vi \"pattern\\|alien\\|baby\\|mask\\
+minifig 28 12343 {"command": "cd /home/runner/ld/ldraw; python3 - <<'EOF'\nimport os\nfor f in sorted(os.listdir('parts')):\n    if not f
+minifig 29 15278 {"command": "cd /home/runner/ld/ldraw; ls parts | grep -E \"^(100|3945|101|102)\" | head -40; head -1 parts/100322c01.da
+minifig 30 15606 {"command": "cd /home/runner/ld/ldraw; grep -h \"^0 \" parts/100.dat parts/10050.dat parts/10052.dat parts/10053.dat par
+minifig 31 16539 {"command": "cd /home/runner/ld/ldraw; head -30 parts/3665.dat 2>/dev/null; ls parts | grep -E \"^3665\""}
+minifig 32 16768 {"command": "cd /home/runner/ld/ldraw; head -40 parts/3665a.dat"}
+minifig 33 17332 {"command": "cd /home/runner/ld/ldraw; grep -h \"^0 Minifig Torso\" parts/*.dat | sort -u | grep -vi \"pattern\\|hollow\
+minifig 34 17888 {"command": "cd /home/runner/ld/ldraw; python3 - <<'EOF'\nimport os\nhits=[]\nfor f in sorted(os.listdir('parts')):\n   
+minifig 35 19057 {"command": "cd /home/runner/ld/ldraw; python3 - <<'EOF'\nimport os\nfor f in sorted(os.listdir('parts')):\n    if not f
+minifig 36 22220 {"command": "cd /home/runner/ld/ldraw; python3 - <<'EOF'\nimport os\nfor f in sorted(os.listdir('parts')):\n    if not f
+minifig 37 22451 {"command": "cd /home/runner/ld/ldraw; grep -h \"^0 Minifig\" parts/*.dat | grep -i \"head\" | grep -i -E \"smile|face|p
+minifig 38 25172 {"command": "cd /home/runner/ld/ldraw; python3 - <<'EOF'\nimport os\nfor f in sorted(os.listdir('parts')):\n    if not f
+minifig 39 27606 {"command": "cd /home/runner/ld/ldraw; cat parts/3626a.dat; echo =====; cat parts/3626bpc42.dat 2>/dev/null | head -30"}
+minifig 40 28973 {"command": "cd /home/runner/ld/ldraw; python3 - <<'EOF'\nimport os\nfor f in sorted(os.listdir('parts')):\n    if not f
+minifig 41 32182 {"command": "cd /home/runner/ld/ldraw; python3 - <<'EOF'\nimport os\nfor f in sorted(os.listdir('parts')):\n    if not f
+minifig 42 34960 {"command": "cd /home/runner/ld/ldraw; head -20 parts/15.dat"}
+minifig 43 35412 {"command": "cd /home/runner/ld/ldraw; head -25 parts/3818.dat; echo =====; head -25 parts/3819.dat; echo =====; head -3
+minifig 44 36912 {"command": "cd /home/runner/ld/ldraw; head -30 parts/973.dat; echo =====; cat parts/93219.dat"}
+minifig 45 38412 {"command": "cd /home/runner/ld/ldraw; cat parts/15.dat; echo ====; cat parts/3820.dat | tail -40"}
+minifig 46 41481 {"command": "cd /home/runner/ld/ldraw; cat parts/973.dat"}
+minifig 47 42302 {"command": "cd /home/runner/ld/ldraw; find . -name \"*.ldr\" | head -20; echo ---; grep -rl \"973\" --include=\"*.ldr\"
+minifig 48 42412 {"command": "cd /home/runner/ld/ldraw; cat models/car.ldr"}
+minifig 49 45452 {"command": "cd /home/runner/ld/ldraw; grep -rl \"973.dat\\|3626a.dat\\|3818.dat\\|93219.dat\" . 2>/dev/null"}
+minifig 50 49978 {"command": "cd /home/runner/ld/ldraw; cat parts/17.dat | tail -30; echo ====; cat parts/18.dat | tail -40"}
+minifig 51 466 {"command": "pwd && ls -la && ls ./ldraw | head"}
+minifig 52 751 {"command": "ls /home/runner/ld/ldraw | head -30; echo ---; find /home/runner/ld/ldraw -iname '*head*' | head -50"}
+minifig 53 920 {"command": "find /home/runner/ld/ldraw/parts -iname '*head*' | head -50; echo ---; find /home/runner/ld/ldraw/parts -in
+minifig 54 998 {"command": "ls /home/runner/ld/ldraw/parts | head; echo ---; ls /home/runner/ld/ldraw/parts/p 2>/dev/null | head"}
+minifig 55 1148 {"command": "ls /home/runner/ld/ldraw/parts | wc -l; find /home/runner/ld/ldraw -maxdepth 2 -type d; echo ---; ls /home/
+minifig 56 1430 {"command": "ls /home/runner/ld/ldraw/p | head; echo ---; ls /home/runner/ld/ldraw/p/8 | head -20; echo ---; ls /home/ru
+minifig 57 1788 {"command": "ls /home/runner/ld/ldraw/parts | grep -iE 'torso|leg|head|hand|arm|cap' | head -60"}
+minifig 58 1896 {"command": "grep -rilE 'minifig' /home/runner/ld/ldraw --include=*.dat --include=*.ldr -s | head; echo ---; find /home/
+minifig 59 2334 {"command": "cat /home/runner/ld/ldraw/parts/003238a.dat; echo =====; cat /home/runner/ld/ldraw/parts/003238i.dat"}
+minifig 60 3507 {"command": "grep -il 'torso' /home/runner/ld/ldraw/parts/*.dat | head -30"}
+minifig 61 4200 {"command": "head -20 /home/runner/ld/ldraw/parts/003428b.dat; echo =====; head -20 /home/runner/ld/ldraw/parts/004603c.
+minifig 62 4782 {"command": "grep -il 'head' /home/runner/ld/ldraw/parts/*.dat | head -40"}
+minifig 63 5569 {"command": "head -30 /home/runner/ld/ldraw/parts/100.dat; echo =====; head -30 /home/runner/ld/ldraw/parts/10051.dat"}
+minifig 64 6612 {"command": "grep -iE '^0 (Minifig|Head|Cap|Hand|Arm|Leg|Torso)' /home/runner/ld/ldraw/parts/*.dat | grep -v track | hea
+minifig 65 8796 {"command": "grep -iE '^0 Minifig (Head|Legs|Torso|Arm|Hand|Cap|Cap )' /home/runner/ld/ldraw/parts/*.dat | grep -vE 'p0[
+minifig 66 11136 {"command": "grep -E '^0 Minifig Head' /home/runner/ld/ldraw/parts/*.dat | grep -viE 'p[0-9]|panda|simpson|yeti|raccoon|
+minifig 67 12491 {"command": "grep -E '^0 Minifig Head Round' /home/runner/ld/ldraw/parts/*.dat | grep -vE 'p[0-9][a-z]|x[0-9]' | head -4
+minifig 68 13089 {"command": "grep -hE '^0 [A-Za-z]' /home/runner/ld/ldraw/parts/*.dat | sort | uniq -c | sort -rn | head -80"}
+minifig 69 14438 {"command": "grep -hE '^0 Minifig' /home/runner/ld/ldraw/parts/*.dat | sort | head -100"}
+minifig 70 16077 {"command": "grep -hE '^0 Minifig' /home/runner/ld/ldraw/parts/*.dat | sort | grep -E 'Head |Legs|Torso|Hand|Cap' | grep
+minifig 71 17050 {"command": "grep -l '^0 Minifig Baseball Cap with Button on Top' /home/runner/ld/ldraw/parts/*.dat; echo ---; grep -l '
+minifig 72 17279 {"command": "grep -lE '^0 Minifig Head( |$)' /home/runner/ld/ldraw/parts/*.dat | head; echo ---; grep -hE '^0 Minifig (L
+minifig 73 18142 {"command": "grep -lE '^0 Minifig Hand$' /home/runner/ld/ldraw/parts/*.dat /home/runner/ld/ldraw/parts/**/*.dat 2>/dev/n
+minifig 74 18268 {"command": "grep -rE '^0 Minifig Hand ' /home/runner/ld/ldraw -l | head; echo ---; grep -rE '^0 Minifig Legs ' /home/ru
+minifig 75 19045 {"command": "grep -rE '^0 Minifig (Head|Legs|Torso|Hand|Arm|Cap)' /home/runner/ld/ldraw/parts/*.dat | grep -vE 'p[0-9]|x
+minifig 76 21180 {"command": "cat /home/runner/ld/ldraw/parts/3626a.dat; echo =====; cat /home/runner/ld/ldraw/parts/17.dat"}
+minifig 77 24103 {"command": "head -10 /home/runner/ld/ldraw/parts/2495.dat; echo =====; head -20 /home/runner/ld/ldraw/parts/3680.dat 2>
+minifig 78 24835 {"command": "grep -rE '^0 Minifig (Legs|Hand)' /home/runner/ld/ldraw/parts/*.dat | grep -vE 'p[0-9]|x[0-9]' | head -30; 
+minifig 79 26516 {"command": "cat /home/runner/ld/ldraw/parts/93219.dat; echo =====; cat /home/runner/ld/ldraw/parts/3820.dat"}
+minifig 80 31642 {"command": "head -8 /home/runner/ld/ldraw/parts/15.dat; echo =====; head -8 /home/runner/ld/ldraw/parts/17.dat; echo ==
+minifig 81 32038 {"command": "find /home/runner/ld/ldraw/models -iname '*minifig*' | head -20; echo ---; find /home/runner/ld/ldraw/model
+minifig 82 32154 {"command": "cat /home/runner/ld/ldraw/parts/15.dat | tail -30; echo =====; head -60 /home/runner/ld/ldraw/parts/17.dat 
+minifig 83 36764 {"command": "cd /home/runner/ld/ldraw && sed -n '1,20p' parts/17.dat | cat -A | head -25"}
+minifig 84 37571 {"command": "cd /home/runner/ld/ldraw && python3 -c \"\nline = open('parts/17.dat','rb').read().decode('utf-8','replace'
+minifig 85 39709 {"command": "cd /home/runner/ld/ldraw && python3 -c \"\nfor l in open('parts/17.dat','rb').read().decode('utf-8','replac
+minifig 86 39917 {"command": "cd /home/runner/ld/ldraw && python3 -c \"\nfor l in open('parts/17.dat','rb').read().decode('utf-8','replac
+minifig 87 40422 {"command": "cd /home/runner/ld/ldraw && cat parts/rect.dat | head -30; echo =====; head -40 parts/rect3.dat"}
+minifig 88 40540 {"command": "cd /home/runner/ld/ldraw && find . -iname 'rect*' | head; echo ---; find . -iname '*.dat' -path '*rect*' | 
+minifig 89 40759 {"command": "cd /home/runner/ld/ldraw && cat p/rect.dat; echo =====; cat p/rect3.dat | head -40"}
+minifig 90 42656 {"command": "cd /home/runner/ld/ldraw && python3 -c \"\nimport glob\nfor f in ['p/stud.dat','p/4-4disc.dat','p/1-4cyls2.
+minifig 91 44902 {"command": "cd /home/runner/ld/ldraw && cat p/4-4edge.dat"}
+minifig 92 47616 {"command": "head -50 /home/runner/out/alone/minifig/messages.jsonl"}
+minifig 93 50662 {"command": "cd /home/runner/out/alone/minifig && python3 -c \"\nimport json\nfor i,line in enumerate(open('messages.jso
+minifig 94 479 {"command": "ls /workspace 2>/dev/null; ls .; ls ldraw 2>/dev/null | head"}
+minifig 95 623 {"command": "pwd; ls; ls ldraw | head -50"}
+minifig 96 787 {"command": "find ldraw -maxdepth 2 | head -50; echo ---; ls ldraw/models 2>/dev/null | head"}
+minifig 97 957 {"command": "find ldraw -maxdepth 3 -type d | head -30; echo ---; ls ldraw/parts | head"}
+minifig 98 1080 {"command": "find ldraw -maxdepth 1; echo ---; find ldraw -name '*.dat' | wc -l"}
+minifig 99 1225 {"command": "ls -la ldraw; file ldraw/parts 2>/dev/null; stat ldraw/parts"}
+minifig 100 1540 {"command": "ls /home/runner/ld/ldraw | head -30; echo ---; ls /home/runner/ld/ldraw/parts | wc -l; ls /home/runner/ld/l
+minifig 101 1913 {"command": "ls /home/runner/ld/ldraw/p | wc -l; ls /home/runner/ld/ldraw/parts | wc -l; head -20 /home/runner/ld/ldraw/
+minifig 102 2031 {"command": "cat /home/runner/ld/ldraw/parts/3058.dat"}
+minifig 103 2322 {"command": "cat messages.jsonl | head -50; echo ---; ls model.ldr 2>/dev/null && cat model.ldr | head -20"}
+minifig 104 5372 {"command": "python3 - <<'EOF'\nimport json\nfor line in open('messages.jsonl'):\n    m = json.loads(line)\n    role = m
+minifig 105 8535 {"command": "python3 - <<'EOF'\nimport json\nlines = open('messages.jsonl').read().splitlines()\nfor line in lines[-6:]:
+minifig 106 12674 {"command": "cd /home/runner/ld/ldraw && grep -h -i \"^0 .*cap\" parts/*.dat | sort -u | grep -vi -E \"jerkin|medical|fi
+minifig 107 13860 {"command": "cd /home/runner/ld/ldraw && grep -l -i \"baseball\" parts/*.dat p/*.dat | head -20"}
+minifig 108 14117 {"command": "cd /home/runner/ld/ldraw && grep -h \"^0 \" parts/12896.dat parts/35660.dat parts/93219.dat parts/93220.dat
+minifig 109 14807 {"command": "cd /home/runner/ld/ldraw && cat parts/93219.dat; echo ======; cat parts/93219p01.dat 2>/dev/null | head -30
+minifig 110 15617 {"command": "cd /home/runner/ld/ldraw && grep -l -i \"baseball cap\" parts/*.dat p/*.dat"}
+minifig 111 15818 {"command": "cd /home/runner/ld/ldraw && cat parts/63710p01.dat | head -20; echo ===; grep -h \"^0 Minifig\" parts/9360*
+minifig 112 16351 {"command": "cd /home/runner/ld/ldraw && grep -h -i \"baseball\" parts/*.dat p/*.dat | sort -u | head -20"}
+minifig 113 16819 {"command": "cd /home/runner/ld/ldraw && grep -l -i \"ballcap\" parts/*.dat p/*.dat | head -20"}
+minifig 114 16906 {"command": "cd /home/runner/ld/ldraw && head -40 parts/4485.dat; echo ===; grep -h \"^0 \" parts/35660p01.dat | head -5
+minifig 115 17924 {"command": "cd /home/runner/ld/ldraw && cat parts/93219.dat"}
+minifig 116 18629 {"command": "cd /home/runner/ld/ldraw && cat parts/s\\93219s01.dat 2>/dev/null || ls parts/s | grep 93219"}
+minifig 117 18696 {"command": "cd /home/runner/ld/ldraw && cat \"parts/s/93219s01.dat\""}
+minifig 118 23883 {"command": "cd /home/runner/ld/ldraw && grep -l -E \"^0 Minifig Head [A-Z]\" parts/*.dat | head -20; echo ---; grep -h 
+minifig 119 24174 {"command": "cd /home/runner/ld/ldraw && grep -h \"^0 Minifig Head\" parts/3065.dat parts/3068.dat parts/3069.dat 2>/dev
+minifig 120 24309 {"command": "cd /home/runner/ld/ldraw && for f in 3062 3063 3065 3066 3067 3068 3069; do echo \"=== $f\"; grep \"^0 \" p
+minifig 121 24615 {"command": "cd /home/runner/ld/ldraw && grep -h \"^0 \" parts/3068b.dat parts/3069b.dat | head -20"}
+minifig 122 25076 {"command": "cd /home/runner/ld/ldraw && grep -h \"^0 Minifig Head \" parts/*.dat | sort -u | head -40"}
+minifig 123 25932 {"command": "cd /home/runner/ld/ldraw && grep -h \"^0 Minifig Head \" parts/*.dat | sort -u | grep -v -i -E \"pattern|al
+minifig 124 26586 {"command": "cd /home/runner/ld/ldraw && grep -l -E \"^0 Minifig Head$\" parts/*.dat; grep -l -E \"^0 Minifig Head  \" p
+minifig 125 26687 {"command": "cd /home/runner/ld/ldraw && head -20 parts/79435.dat; echo ===; grep -h \"^0 \" p/79435*.dat 2>/dev/null | 
+minifig 126 27200 {"command": "cd /home/runner/ld/ldraw && grep -l -i \"no face\" parts/*.dat | head; echo ---; grep -h -i -E \"^0 Minifig
+minifig 127 28024 {"command": "cd /home/runner/ld/ldraw && grep -h \"Minifig Head\" parts/*.dat | grep -v -iE \"pattern|alien|cuboid|giant
+minifig 128 28686 {"command": "cd /home/runner/ld/ldraw && grep -r -l \"minifig\" models --include=*.ldr -i | head -5; echo ---; grep -rh 
+minifig 129 28786 {"command": "cd /home/runner/ld/ldraw && grep -h -i \"hollow\" parts/*.dat | grep -i \"head\" | sort -u | head -20; echo
+minifig 130 29429 {"command": "cd /home/runner/ld/ldraw && grep -l \"Minifig Head with Hollow Stud\" parts/*.dat; grep -l \"Minifig Head w
+minifig 131 29522 {"command": "cd /home/runner/ld/ldraw && cat parts/3626b.dat; echo ======3626c; cat parts/3626c.dat"}
+minifig 132 30967 {"command": "cd /home/runner/ld/ldraw && grep -h \"^0 \" parts/*.dat | grep -iE \"^0 (Torso|Minifig Torso)\" | sort -u |
+minifig 133 31421 {"command": "cd /home/runner/ld/ldraw && grep -l \"^0 Minifig Torso$\" parts/*.dat"}
+minifig 134 31522 {"command": "cd /home/runner/ld/ldraw && grep -l -E \"^0 Minifig Torso$\" parts/*.dat; grep -rn \"^0 Minifig Torso\" par
+minifig 135 31613 {"command": "cd /home/runner/ld/ldraw && grep -h -E \"^0 Minifig Torso\" parts/*.dat | grep -v -iE \"pattern|sticker|hel
+minifig 136 31999 {"command": "cd /home/runner/ld/ldraw && grep -l -E \"^0 Minifig Torso$\" parts/*.dat p/*.dat"}
+minifig 137 32113 {"command": "cd /home/runner/ld/ldraw && grep -il -E \"^0 minifig torso\\s*$\" parts/*.dat p/*.dat"}
+minifig 138 32173 {"command": "cd /home/runner/ld/ldraw && head -30 parts/973.dat"}
+minifig 139 32817 {"command": "cd /home/runner/ld/ldraw && cat parts/973.dat"}
+minifig 140 33549 {"command": "cd /home/runner/ld/ldraw && grep -h -E \"^0 (Arm|Hand)\" parts/*.dat | sort -u | head -40"}
+minifig 141 33894 {"command": "cd /home/runner/ld/ldraw && grep -h -E \"^0 (Minifig Arm|Minifig Hand|Torso.*(Arm|Hand))\" parts/*.dat | so
+minifig 142 34474 {"command": "cd /home/runner/ld/ldraw && grep -l -E \"^0 Minifig Arm Left$\" parts/*.dat; grep -l -E \"^0 Minifig Arm Ri
+minifig 143 34637 {"command": "cd /home/runner/ld/ldraw && for f in 2495 2531 3820 11092; do echo \"=== $f\"; grep \"^0 \" parts/$f.dat | 
+minifig 144 34836 {"command": "cd /home/runner/ld/ldraw && cat parts/3820.dat; echo =======; grep \"^0 \" parts/11092.dat parts/3820.dat p
+minifig 145 39880 {"command": "cd /home/runner/ld/ldraw && for n in 15407 30031 61482 65611 93553 14397; do echo \"=== $n\"; grep \"^0 \" 
+minifig 146 40126 {"command": "cd /home/runner/ld/ldraw && grep -l -E \"^0 Minifig Arm Left$\" parts/*.dat p/*.dat; grep -l -E \"^0 Minifi
+minifig 147 40243 {"command": "cd /home/runner/ld/ldraw && grep -h -E \"^0 Minifig Arm\" parts/*.dat p/*.dat | grep -v -iE \"pattern|banda
+minifig 148 40757 {"command": "cd /home/runner/ld/ldraw && grep -l -E \"^0 Minifig Arm Left$\" parts/*.dat; grep -l -E \"^0 Minifig Arm Ri
+minifig 149 40903 {"command": "cd /home/runner/ld/ldraw && grep -l -E \"^0 Minifig Arm Left\\s*$\" parts/*.dat; grep -l -E \"^0 Minifig Ar
+minifig 150 40986 {"command": "cd /home/runner/ld/ldraw && head -40 parts/3819.dat; echo ======; head -40 parts/3818.dat"}
+minifig 151 42671 {"command": "cd /home/runner/ld/ldraw && grep -h -E \"^0 (Legs|Minifig Legs|Minifig Leg)\" parts/*.dat | sort -u | grep 
+minifig 152 42983 {"command": "cd /home/runner/ld/ldraw && grep -l -E \"^0 Minifig Legs\\s*$\" parts/*.dat p/*.dat; grep -h -i -E \"^0 Min
+minifig 153 43133 {"command": "cd /home/runner/ld/ldraw && grep -l -E \"^0 Minifig Leg Left\\s*$\" parts/*.dat p/*.dat; grep -l -E \"^0 Mi
+minifig 154 43220 {"command": "cd /home/runner/ld/ldraw && head -30 parts/3816c.dat && echo ===== && head -30 parts/3817c.dat"}
+minifig 155 44177 {"command": "cd /home/runner/ld/ldraw && ls models | head; ls models | wc -l"}
+minifig 156 44946 {"command": "cd /home/runner/ld/ldraw && cat \"parts/s/3626cs01.dat\" | tail -30"}
+minifig 157 45360 {"command": "cd /home/runner/ld/ldraw && head -60 \"parts/s/3626cs02.dat\""}
+minifig 158 46002 {"command": "cd /home/runner/ld/ldraw && find . -iname \"*minifig*\" -name \"*.ldr\" | head; find . -iname \"*.ldr\" -pa
+minifig 159 46074 {"command": "cd /home/runner/ld/ldraw && cat models/car.ldr | head -60"}
+minifig 160 47776 {"command": "cd /home/runner/ld/ldraw && cat parts/3817c.dat"}
+minifig 161 48333 {"command": "cd /home/runner/ld/ldraw && cat \"parts/s/3817cs01.dat\" | head -60"}
+minifig 162 470 {"command": "ls -la && ls ldraw | head -50"}
+minifig 163 770 {"command": "ls -la ldraw/parts | head -30; echo ---; ls -la ldraw/models | head; echo ---; cat messages.jsonl | head -5
+minifig 164 3023 {"command": "cd /home/runner 2>/dev/null; pwd; python3 -c \"\nimport json\nwith open('messages.jsonl') as f:\n    lines 
+minifig 165 3174 {"command": "find / -name messages.jsonl -not -path '/proc/*' 2>/dev/null; pwd; ls"}
+minifig 166 3773 {"command": "python3 -c \"\nimport json\nwith open('messages.jsonl') as f:\n    lines = f.readlines()\nprint('lines', le
+minifig 167 5392 {"command": "sed -n '100,250p' /tmp/msg_summary.txt"}
+minifig 168 7103 {"command": "sed -n '250,4078p' /tmp/msg_summary.txt | head -300"}
+minifig 169 10173 {"command": "sed -n '350,650p' /tmp/msg_summary.txt"}
+minifig 170 13357 {"command": "grep -n \"=== assistant\" /tmp/msg_summary.txt | tail -40"}
+minifig 171 15498 {"command": "sed -n '3300,3450p' /tmp/msg_summary.txt"}
+minifig 172 18410 {"command": "sed -n '3450,3800p' /tmp/msg_summary.txt"}
+minifig 173 21569 {"command": "sed -n '3800,4078p' /tmp/msg_summary.txt"}
+minifig 174 25150 {"command": "ls -la; echo ---; cat model.ldr 2>/dev/null | head -50"}
+minifig 175 25750 {"command": "grep -n -i -E \"3820|3818|3819|arm\" /tmp/msg_summary.txt | head -60"}
+minifig 176 27941 {"command": "sed -n '1100,1330p' /tmp/msg_summary.txt"}
+minifig 177 32194 {"command": "cd /home/runner/ld/ldraw && head -1 parts/3626a.dat parts/3626b.dat parts/3626c.dat parts/93219.dat parts/1
+minifig 178 34293 {"command": "cd /home/runner/ld/ldraw && cat parts/3626a.dat; echo ===17; cat parts/17.dat; echo ===18; cat parts/18.dat
+minifig 179 37392 {"command": "cd /home/runner/ld/ldraw && cat parts/15.dat; echo ===HEAD; cat \"parts/s/3626as01.dat\" | tail -25; echo =
+minifig 180 41622 {"command": "cd /home/runner/ld/ldraw && head -30 parts/s/box4o4a.dat 2>/dev/null; cd parts && find . -name \"box4o4a.da
+minifig 181 41712 {"command": "cd /home/runner/ld/ldraw && find . -name \"box4o4a.dat\"; find . -name \"stud.dat\"; find . -name \"stud2.d
+minifig 182 41850 {"command": "cd /home/runner/ld/ldraw && cat p/box4o4a.dat; echo ====; cat p/stud.dat | tail -20; echo ===stud2; cat p/s
+minifig 183 44169 {"command": "which blender povray l3d render 2>/dev/null; pip list 2>/dev/null | grep -i -E \"ldraw|render|l3d\" | head;
+minifig 184 44973 {"command": "cd /home/runner/ld/ldraw && grep -l \"box4o4a\" parts/*.dat | head; echo ---; grep -h \"box4o4a\" parts/*.d
+minifig 185 46869 {"command": "cd /home/runner/ld/ldraw && find . -name \"*.ldr\" -o -name \"*.mpd\" | head -20; echo ---; grep -rl \"973.
+minifig 186 46979 {"command": "cd /home/runner/ld/ldraw && cat models/car.ldr"}
+minifig 187 49819 {"command": "cd /home/runner/ld/ldraw && cat p/rect.dat 2>/dev/null || find . -name \"rect.dat\" | head"}
+minifig 188 469 {"command": "ls -la && ls ldraw 2>/dev/null | head"}
+minifig 189 742 {"command": "tail -c 4000 messages.jsonl"}
+minifig 190 2517 {"command": "ls -la; find . -name \"*.ldr\" -not -path \"./ldraw/*\" | head; find . -name \"notes*\" -o -name \"*.md\" -
+minifig 191 3081 {"command": "cd /home/runner/ld 2>/dev/null; ls; cd - >/dev/null; python3 - <<'EOF'\nimport json\nmsgs=[]\nwith open('me
+minifig 192 6216 {"command": "python3 - <<'EOF'\nimport json\nmsgs=[]\nwith open('messages.jsonl') as f:\n    for line in f:\n        lin
+minifig 193 9066 {"command": "cd /home/runner/ld/ldraw 2>/dev/null; pwd; ls p | head -50; ls p | wc -l"}
+minifig 194 9559 {"command": "cd /home/runner/ld/ldraw && ls p | grep -E \"^(3626|973|3816|3817|3818|3819|3820|3821)\" "}
+minifig 195 9675 {"command": "cd /home/runner/ld/ldraw && find . -name \"3626*\" -o -name \"973.dat\" -o -name \"3816*\" -o -name \"3820*
+minifig 196 10007 {"command": "cd /home/runner/ld/ldraw && find . -name \"973.dat\" -o -name \"3816*\" -o -name \"3820*\" -o -name \"3818*
+minifig 197 10504 {"command": "cd /home/runner/ld/ldraw && find . -name \"973*.dat\" | grep -v textures | head; echo ---; find . -name \"3
+minifig 198 11028 {"command": "cd /home/runner/ld/ldraw && grep -l -i \"cap\" parts/*.dat | head -30"}
+minifig 199 11381 {"command": "cd /home/runner/ld/ldraw && grep -l -i \"baseball\" parts/*.dat | head; echo ---; grep -i -l -i \"baseball\
+minifig 200 11762 {"command": "cd /home/runner/ld/ldraw && for f in 12896 13543 35660 93219 93220; do echo \"=== $f ===\"; head -20 parts/

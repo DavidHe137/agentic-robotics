@@ -1,0 +1,55 @@
+{
+  "ok": true,
+  "source_sha256": "2cdd65c56f2b49c63499c3ca98701031e7ee29e70e3c2e574193970d8be036dd",
+  "build_error": null,
+  "error_type": null,
+  "checks": [
+    {
+      "name": "no_floating",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "no_collisions",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "connected",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "minifigure has 10 parts",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "red baseball cap present",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "yellow head and two yellow hands",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "plain white torso",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "blue legs",
+      "passed": true,
+      "detail": null
+    }
+  ],
+  "dimensions": {
+    "width": 3.2003416705730494,
+    "depth": 2.144,
+    "height": 4.469401041666666
+  },
+  "brick_count": 10,
+  "stdout": ""
+}

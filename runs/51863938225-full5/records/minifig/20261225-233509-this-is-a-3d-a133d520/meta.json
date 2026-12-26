@@ -1,0 +1,104 @@
+{
+  "id": "20261225-233509-this-is-a-3d-a133d520",
+  "created": "2026-12-25T23:35:09Z",
+  "status": "valid",
+  "validated_source_sha256": "1d7dd6e225be7ec971a4a75955a2aeb40f6f7009c7e68928dafa6d267f7d3a21",
+  "exported_source_sha256": "1d7dd6e225be7ec971a4a75955a2aeb40f6f7009c7e68928dafa6d267f7d3a21",
+  "finalized": true,
+  "stop_reason": "finalized",
+  "over_budget": false,
+  "prompt": "This is a 3D model of a classic LEGO minifigure, featuring a yellow head and hands, a red baseball cap, a plain white torso, and blue legs, shown from multiple angles against a white background.",
+  "prompt_image": null,
+  "generation": {
+    "model": "openai/inkling",
+    "effort": "high",
+    "external": false,
+    "config": {
+      "model": "openai/inkling",
+      "effort": "high",
+      "max_validations": 50,
+      "max_turns": 200,
+      "max_cost": 5.0,
+      "build_timeout": 30.0,
+      "render_timeout": 60.0,
+      "request_timeout": 1800.0,
+      "subagents_enabled": false,
+      "is_subagent": false,
+      "subagent_tiers": {
+        "openai": {
+          "smart": "openai/gpt-6-astra",
+          "balanced": "openai/gpt-6-sol",
+          "fast": "openai/gpt-6-luna"
+        },
+        "anthropic": {
+          "smart": "anthropic/claude-opus-4-8",
+          "balanced": "anthropic/claude-sonnet-5",
+          "fast": "anthropic/claude-haiku-4-5"
+        },
+        "google": {
+          "smart": "gemini/gemini-pro-latest",
+          "balanced": "gemini/gemini-flash-latest",
+          "fast": "gemini/gemini-flash-lite-latest"
+        }
+      },
+      "max_parallel_subagents": 4,
+      "subagent_max_turns": 100,
+      "subagent_max_cost": 1.0,
+      "max_critique_rounds": 0,
+      "critique_mode": "continue",
+      "critique_model": null,
+      "critique_effort": null,
+      "max_viewpoint_iterations": 6,
+      "viewpoint_model": null,
+      "viewpoint_effort": null
+    }
+  },
+  "turns": 51,
+  "validations": 4,
+  "validation_failures": {
+    "build_errors": {},
+    "failing_checks": {
+      "yellow head and two yellow hands": 1
+    }
+  },
+  "critique_rounds": 0,
+  "tool_calls": {
+    "explore": 21,
+    "read_build": 2,
+    "write_build": 1,
+    "validate": 4,
+    "edit_build": 5,
+    "render": 18,
+    "finalize": 1
+  },
+  "timing": {
+    "total": 404.182,
+    "llm": 247.621,
+    "tools": {
+      "explore": 54.379,
+      "read_build": 0.0,
+      "write_build": 0.002,
+      "validate": 10.626,
+      "edit_build": 0.009,
+      "render": 85.841,
+      "finalize": 5.378
+    },
+    "other": 0.326
+  },
+  "usage": {
+    "prompt_tokens": 1672429,
+    "completion_tokens": 31889,
+    "total_tokens": 1704318,
+    "cost_usd": 0.0,
+    "known_cost_usd": 0.0,
+    "prompt_tokens_details": {
+      "cached_tokens": 1623424
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": null,
+      "accepted_prediction_tokens": null,
+      "rejected_prediction_tokens": null
+    }
+  },
+  "forked_from": null
+}
