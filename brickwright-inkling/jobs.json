@@ -1,26 +1,140 @@
 [
 {
-"name": "peek-bw-minifig",
+"name": "notes-seattle_needle",
 "effort": "high",
-"arms": "bw",
-"names": "minifig"
+"arms": "bw,alone",
+"names": "seattle_needle"
 },
 {
-"name": "peek-bw-car",
+"name": "notes-crab",
 "effort": "high",
-"arms": "bw",
-"names": "car"
+"arms": "bw,alone",
+"names": "crab"
 },
 {
-"name": "peek-bw-fox",
+"name": "notes-spaceship",
 "effort": "high",
-"arms": "bw",
+"arms": "bw,alone",
+"names": "spaceship"
+},
+{
+"name": "notes-atv",
+"effort": "high",
+"arms": "bw,alone",
+"names": "atv"
+},
+{
+"name": "notes-copter",
+"effort": "high",
+"arms": "bw,alone",
+"names": "copter"
+},
+{
+"name": "notes-bug",
+"effort": "high",
+"arms": "bw,alone",
+"names": "bug"
+},
+{
+"name": "notes-fox",
+"effort": "high",
+"arms": "bw,alone",
 "names": "fox"
 },
 {
-"name": "peek-alone-car",
+"name": "notes-ninja",
 "effort": "high",
-"arms": "alone",
+"arms": "bw,alone",
+"names": "ninja"
+},
+{
+"name": "notes-flowers",
+"effort": "high",
+"arms": "bw,alone",
+"names": "flowers"
+},
+{
+"name": "notes-scene",
+"effort": "high",
+"arms": "bw,alone",
+"names": "scene"
+},
+{
+"name": "notes-coffee_machine",
+"effort": "high",
+"arms": "bw,alone",
+"names": "coffee_machine"
+},
+{
+"name": "notes-car",
+"effort": "high",
+"arms": "bw,alone",
 "names": "car"
+},
+{
+"name": "notes-boat",
+"effort": "high",
+"arms": "bw,alone",
+"names": "boat"
+},
+{
+"name": "notes-train",
+"effort": "high",
+"arms": "bw,alone",
+"names": "train"
+},
+{
+"name": "notes-snake",
+"effort": "high",
+"arms": "bw,alone",
+"names": "snake"
+},
+{
+"name": "notes-squirrel",
+"effort": "high",
+"arms": "bw,alone",
+"names": "squirrel"
+},
+{
+"name": "notes-dragon",
+"effort": "high",
+"arms": "bw,alone",
+"names": "dragon"
+},
+{
+"name": "notes-station",
+"effort": "high",
+"arms": "bw,alone",
+"names": "station"
+},
+{
+"name": "notes-garden",
+"effort": "high",
+"arms": "bw,alone",
+"names": "garden"
+},
+{
+"name": "notes-piano",
+"effort": "high",
+"arms": "bw,alone",
+"names": "piano"
+},
+{
+"name": "notes-robot",
+"effort": "high",
+"arms": "bw,alone",
+"names": "robot"
+},
+{
+"name": "notes-minifig",
+"effort": "high",
+"arms": "bw,alone",
+"names": "minifig"
+},
+{
+"name": "notes-bunker",
+"effort": "high",
+"arms": "bw,alone",
+"names": "bunker"
 }
 ]

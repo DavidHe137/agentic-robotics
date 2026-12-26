@@ -5,6 +5,9 @@ from pathlib import Path
 import litellm
 
 LIMIT, TURNS = 48000, 200
+NOTES = ("Stop here: the conversation is almost full and will restart. Reply in plain text, with no tool call, with notes to yourself: "
+         "the design you settled on, every part you will use (part id, size, how it is placed), format facts you learned, "
+         "what is done and the next step. Only these notes and the files in the workspace will be kept.")
 name, out, effort = sys.argv[1], Path(sys.argv[2]).resolve(), sys.argv[3]
 caption = json.load(open(Path(__file__).parent / "prompts.json"))[name]
 work = out / "alone" / name
@@ -21,7 +24,7 @@ SYSTEM = "You are a coding agent. Work in the current directory with the bash to
 TOOLS = [{"type": "function", "function": {"name": "bash", "description": "Run a bash command in the workspace and return its output (cut to 8000 characters).",
           "parameters": {"type": "object", "properties": {"command": {"type": "string"}}, "required": ["command"]}}}]
 env = {"PATH": os.environ["PATH"], "HOME": str(work)}
-log = open(work / "messages.jsonl", "w", buffering=1)
+log = open(out / f"alone-{name}.messages.jsonl", "w", buffering=1)
 messages, resets = [], 0
 
 
@@ -36,24 +39,33 @@ def start(extra=""):
     add({"role": "user", "content": PROMPT + extra})
 
 
-def ask():
-    return litellm.completion(model="openai/inkling", api_key="proxy", api_base=f"http://127.0.0.1:8080/alone-{name}/v1", messages=messages,
+def ask(extra=(), effort=effort):
+    return litellm.completion(model="openai/inkling", api_key="proxy", api_base=f"http://127.0.0.1:8080/alone-{name}/v1", messages=[*messages, *extra],
                               tools=TOOLS, reasoning_effort=effort, allowed_openai_params=["reasoning_effort"], timeout=1800)
 
 
-AGAIN = "\n\nYou are continuing earlier work; the conversation was restarted to save space. Your files are still in the workspace."
+def restart():
+    try:
+        m = ask([{"role": "user", "content": NOTES}], "low").choices[0].message
+        text = m.content or getattr(m, "reasoning_content", None) or "none"
+    except litellm.BadRequestError as exc:
+        print("no notes", repr(exc)[:300], flush=True)
+        text = "none"
+    start("\n\nYou are continuing earlier work; the conversation was restarted to save space. Your files are still in the workspace. Your notes:\n\n" + text)
+
+
 start()
 tokens = truncated = turn = 0
 for turn in range(1, TURNS + 1):
     if tokens > LIMIT:
         resets += 1
-        start(AGAIN)
+        restart()
     try:
         r = ask()
     except litellm.BadRequestError as exc:
         print("context reset after", repr(exc)[:300], flush=True)
         resets += 1
-        start(AGAIN)
+        restart()
         r = ask()
     tokens = r.usage.total_tokens
     m = r.choices[0].message
