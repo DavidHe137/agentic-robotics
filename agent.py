@@ -67,6 +67,12 @@ def transcript(record):
     return "\n\n".join(lines) + "\n"
 
 
+def save(out, seed, system, turns, success):
+    record = {"seed": seed, "success": success, "system": system, "turns": turns}
+    (out / "episode.json").write_text(json.dumps(record, indent=1))
+    (out / "transcript.md").write_text(transcript(record))
+
+
 def episode(seed, system, out):
     out = out / f"{seed:03d}"
     out.mkdir(parents=True)
@@ -104,15 +110,14 @@ def episode(seed, system, out):
             print(f"seed {seed}, action {number}: no valid action after {len(reply):,} tokens in {turn['seconds']:.0f} s", flush=True)
             break
         print(f"seed {seed}, action {number}: {turn['answer'].strip().rpartition(chr(10))[2]} after {len(reply):,} tokens in {turn['seconds']:.0f} s", flush=True)
+        save(out, seed, system, turns, env.success)
         messages += parsed
         env.move(delta)
         env.set_gripper(gripper)
         if env.success:
             break
     env.close()
-    record = {"seed": seed, "success": env.success, "system": system, "turns": turns}
-    (out / "episode.json").write_text(json.dumps(record, indent=1))
-    (out / "transcript.md").write_text(transcript(record))
+    save(out, seed, system, turns, env.success)
     return {
         "seed": seed, "success": env.success, "turns": len(turns),
         "tokens": sum(turn["tokens"] for turn in turns), "seconds": round(sum(turn["seconds"] for turn in turns), 1),
