@@ -1,0 +1,60 @@
+{
+  "ok": true,
+  "source_sha256": "3f3b4449111a13648f637b3d301d35ee560501aabe7ca865eec04f446b117590",
+  "build_error": null,
+  "error_type": null,
+  "checks": [
+    {
+      "name": "no_floating",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "no_collisions",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "connected",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "two prominent white eyes",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "two small round objects (acorns)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "two ears",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "bushy tail rises well above the head",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "tall sitting squirrel silhouette",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "reasonable part count",
+      "passed": true,
+      "detail": null
+    }
+  ],
+  "dimensions": {
+    "width": 4.0,
+    "depth": 5.6,
+    "height": 11.166666666666668
+  },
+  "brick_count": 25,
+  "stdout": ""
+}

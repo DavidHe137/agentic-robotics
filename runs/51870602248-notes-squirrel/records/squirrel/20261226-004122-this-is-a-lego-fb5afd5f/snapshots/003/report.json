@@ -1,0 +1,60 @@
+{
+  "ok": false,
+  "source_sha256": "d561ecaa604e2e98cf272c0c0612d5adc9b56903461a6b2c896c14acdd6ea834",
+  "build_error": null,
+  "error_type": null,
+  "checks": [
+    {
+      "name": "no_floating",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "no_collisions",
+      "passed": false,
+      "detail": "2 collisions: chest @ Position(0, 1, 3)  overlaps  tail @ Position(-1, 0, 3); chest @ Position(0, 1, 3)  overlaps  tail_b @ Position(1, 0, 3)"
+    },
+    {
+      "name": "connected",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "two prominent white eyes",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "two small round objects (acorns)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "two ears",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "bushy tail rises well above the head",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "tall sitting squirrel silhouette",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "reasonable part count",
+      "passed": true,
+      "detail": null
+    }
+  ],
+  "dimensions": {
+    "width": 4.0,
+    "depth": 3.5999999999999996,
+    "height": 10.166666666666668
+  },
+  "brick_count": 28,
+  "stdout": ""
+}

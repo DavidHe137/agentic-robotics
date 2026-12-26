@@ -1,0 +1,105 @@
+{
+  "id": "20261226-004122-this-is-a-lego-fb5afd5f",
+  "created": "2026-12-26T00:41:22Z",
+  "status": "valid",
+  "validated_source_sha256": "dddd0bbdcf75cab250e43374b0f425e5eed82641411d5576f27ce7841dbe8501",
+  "exported_source_sha256": "dddd0bbdcf75cab250e43374b0f425e5eed82641411d5576f27ce7841dbe8501",
+  "finalized": true,
+  "stop_reason": "finalized",
+  "over_budget": false,
+  "prompt": "This is a LEGO model of a black squirrel, constructed with dark grey and light grey bricks, featuring a large bushy tail, prominent white eyes, and holding two small, round objects in its paws.",
+  "prompt_image": null,
+  "generation": {
+    "model": "openai/inkling",
+    "effort": "high",
+    "external": false,
+    "config": {
+      "model": "openai/inkling",
+      "effort": "high",
+      "max_validations": 50,
+      "max_turns": 200,
+      "max_cost": 5.0,
+      "build_timeout": 30.0,
+      "render_timeout": 60.0,
+      "request_timeout": 1800.0,
+      "subagents_enabled": false,
+      "is_subagent": false,
+      "subagent_tiers": {
+        "openai": {
+          "smart": "openai/gpt-6-astra",
+          "balanced": "openai/gpt-6-sol",
+          "fast": "openai/gpt-6-luna"
+        },
+        "anthropic": {
+          "smart": "anthropic/claude-opus-4-8",
+          "balanced": "anthropic/claude-sonnet-5",
+          "fast": "anthropic/claude-haiku-4-5"
+        },
+        "google": {
+          "smart": "gemini/gemini-pro-latest",
+          "balanced": "gemini/gemini-flash-latest",
+          "fast": "gemini/gemini-flash-lite-latest"
+        }
+      },
+      "max_parallel_subagents": 4,
+      "subagent_max_turns": 100,
+      "subagent_max_cost": 1.0,
+      "max_critique_rounds": 0,
+      "critique_mode": "continue",
+      "critique_model": null,
+      "critique_effort": null,
+      "max_viewpoint_iterations": 6,
+      "viewpoint_model": null,
+      "viewpoint_effort": null
+    }
+  },
+  "turns": 102,
+  "validations": 8,
+  "validation_failures": {
+    "build_errors": {},
+    "failing_checks": {
+      "reasonable part count": 1,
+      "no_collisions": 1
+    }
+  },
+  "critique_rounds": 0,
+  "tool_calls": {
+    "explore": 59,
+    "read_build": 7,
+    "write_build": 5,
+    "render": 17,
+    "validate": 8,
+    "multi_edit_build": 5,
+    "finalize": 1
+  },
+  "timing": {
+    "total": 1286.941,
+    "llm": 1097.41,
+    "tools": {
+      "explore": 110.141,
+      "read_build": 0.001,
+      "write_build": 0.005,
+      "render": 60.449,
+      "validate": 15.21,
+      "multi_edit_build": 0.006,
+      "finalize": 3.279
+    },
+    "other": 0.44
+  },
+  "usage": {
+    "prompt_tokens": 3648013,
+    "completion_tokens": 147167,
+    "total_tokens": 3795180,
+    "cost_usd": 0.0,
+    "known_cost_usd": 0.0,
+    "prompt_tokens_details": {
+      "cached_tokens": 3449088
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": null,
+      "accepted_prediction_tokens": null,
+      "rejected_prediction_tokens": null
+    }
+  },
+  "forked_from": null
+}
