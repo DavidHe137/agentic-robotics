@@ -1,0 +1,204 @@
+piano 1 417 {"command": "ls; ls ldraw | head"}
+piano 2 550 {"command": "find ldraw -maxdepth 2 | head -50; echo ---; ls ldraw"}
+piano 3 720 {"command": "find ldraw/parts -maxdepth 1 | head -20; echo ---; find ldraw/parts -name \"*.dat\" | wc -l; echo ---; find
+piano 4 1202 {"command": "cd ldraw/parts && ls | grep -i -E \"hinge\" | head -20"}
+piano 5 1296 {"command": "cd ldraw/parts && ls | grep -i -E \"hinge|slide\" | head -20; echo ---; ls | grep -E \"^(3003|3004|3005|300
+piano 6 1436 {"command": "cd ldraw/parts && ls | grep -E \"key|piano|tan|black\" -i | head -20; echo ---; ls | grep -i -E \"key\" | h
+piano 7 1621 {"command": "cd ldraw/parts && cat 3001.dat | head -20; echo ====; cat 3004.dat | head -20"}
+piano 8 2262 {"command": "cd ldraw/parts && grep -l \"Key\\|keyboard\" *.dat 2>/dev/null | head; echo ---; ls | grep -E \"technic\" -
+piano 9 2400 {"command": "cd ldraw/parts && head -8 004589d.dat; echo ===; head -8 19118.dat; echo ===; head -8 168155f.dat"}
+piano 10 2893 {"command": "find ldraw -name \"*color*\" -o -name \"*.clr\" | head; find / -name \"LDConfig*\" -not -path \"*/ldraw/*\"
+piano 11 2962 {"command": "cat ldraw/LDCfgalt.ldr 2>/dev/null | head -50; echo ====; ls ldraw/models | head -20"}
+piano 12 4663 {"command": "cd ldraw/parts && cat 3001s01.dat 2>/dev/null | head -30; ls s/ 2>/dev/null | head"}
+piano 13 4818 {"command": "cd ldraw/parts && cat 3001s01.dat 2>/dev/null | head -40 || find / -name \"3001s01.dat\" 2>/dev/null | head
+piano 14 4888 {"command": "find ldraw -name \"3001s01.dat\" | head; find ldraw -name \"3004s01.dat\" | head"}
+piano 15 4962 {"command": "find ldraw -name \"*3001*\" | head; echo ---; grep -rn \"3001s01\" ldraw/parts/3001.dat"}
+piano 16 5164 {"command": "cd ldraw/parts && cat 3001.dat; echo =====; cat 3004.dat"}
+piano 17 6005 {"command": "cd ldraw/parts && find . -name \"3001s01*\"; ls s | wc -l; ls s | grep \"^3001\" | head"}
+piano 18 6314 {"command": "cd ldraw/parts && cat s/3001s01.dat | head -40"}
+piano 19 7542 {"command": "cd ldraw/parts && ls | grep -E \"^4\" | head -30; echo ---; ls | grep -iE \"technic|Technic\" | head -20"}
+piano 20 7801 {"command": "cd ldraw/parts && for f in 4000.dat 4003.dat 4006.dat 40066.dat 4019.dat 4022.dat 40234.dat; do echo \"== $
+piano 21 8142 {"command": "cd ldraw/parts && ls | grep -E \"^(409|410|411|412|413|414|415|416)\" | head -40"}
+piano 22 8479 {"command": "cd ldraw/parts && for f in 4091.dat 4092.dat 4093.dat 41014.dat 41041.dat 4019.dat; do echo \"== $f\"; head
+piano 23 8753 {"command": "cd ldraw/parts && grep -i \"technic\" *.dat -m1 | grep -E \"^[^:]+:0 [A-Z]\" | head -40"}
+piano 24 9877 {"command": "cd ldraw/parts && grep -iE \"^0 Technic Brick\" *.dat | head -30"}
+piano 25 10824 {"command": "cd ldraw/parts && grep -iE \"^0 Technic (Plate|Slope|Gear|Pin|Axle|Hinge|Wheel)\" *.dat | head -40"}
+piano 26 12094 {"command": "cd ldraw/parts && grep -E \"^0 (Brick|Plate|Tile|Slope|Wedge|Beam|Cone|Round Brick) \" *.dat | head -50"}
+piano 27 13727 {"command": "cd ldraw/parts && for f in 3005.dat 3009.dat 3001.dat 3002.dat 3006.dat 3009a.dat 3001b.dat 3005b.dat 30051
+piano 28 14134 {"command": "cd ldraw/parts && grep -E \"^0 (Plate|Tile|Slope) \" *.dat | grep -E \"(Plate 2 x 6|Plate 2 x 8|Tile 2 x 8|
+piano 29 14458 {"command": "cd ldraw/parts && grep -E \"^0 Tile 2 x 2 \" *.dat | grep -vE \"Round|Cut|Inverted\" | head; echo ---; grep
+piano 30 14632 {"command": "cd ldraw/parts && grep -E \"Tile 2 x 2 \" *.dat | grep -v p0 | head; echo ---; grep -E \"Plate 2 x 2 \" *.d
+piano 31 14964 {"command": "cd ldraw/parts && ls | grep -E \"^31|^32\" | head -40"}
+piano 32 15331 {"command": "cd ldraw/parts && for f in 31000.dat 31001.dat 31012.dat 31022.dat 31023.dat 3110.dat 3111.dat 3109.dat 310
+piano 33 15820 {"command": "cd ldraw/parts && grep -E \"^0 Tile 1 x 1|^0 Tile 2 x 2|^0 Tile 2 x 4|^0 Tile 2 x 6|^0 Tile 2 x 8\" *.dat |
+piano 34 16022 {"command": "cd ldraw/parts && grep -E \"^0 (Tile|Plate|Brick) \" -r . 2>/dev/null | awk -F: '{print $0}' | head -5; ech
+piano 35 16402 {"command": "cd ldraw/parts && grep -E \"^0 Tile  1 x 1|^0 Tile  1 x 2|^0 Tile  2 x 2|^0 Tile  2 x 4|^0 Tile  2 x 6|^0 T
+piano 36 16477 {"command": "cd ldraw/parts && head -2 3068b.dat 2>/dev/null; grep -l \"Tile\" 3*.dat | head -20"}
+piano 37 16754 {"command": "cd ldraw/parts && for f in 3068.dat 3068b.dat 3068c.dat 3068d.dat 3069.dat 3070.dat 3071.dat 3072.dat 3073.
+piano 38 16984 {"command": "cd ldraw/parts && ls 30*.dat | head -60; echo ---; ls | grep -E \"^30\" | wc -l"}
+piano 39 17702 {"command": "cd ldraw/parts && for f in 3005.dat 3006.dat 3007.dat 3008.dat 3009.dat 30010.dat 30011.dat 30012.dat 30013
+piano 40 18447 {"command": "cd ldraw/parts && grep -E \"^0 Tile  2 x  6|^0 Tile  2 x  4|^0 Tile  2 x  8|^0 Tile  2 x  10|^0 Tile  2 x  
+piano 41 19554 {"command": "cd ldraw/parts && grep -E \"^0 Plate  2 x  2|^0 Plate  6 x\" *.dat | head -20; echo ---; grep -E \"^0 Wedge
+piano 42 21539 {"command": "cd ldraw/parts && grep -E \"^0 Plate  2 x  2$|^0 Plate  1 x  2$|^0 Plate  2 x  4$|^0 Plate  1 x  4$|^0 Plat
+piano 43 21675 {"command": "cd ldraw/parts && grep -E \"^0 (Plate|Tile|Brick|Slope|Wedge|Bit)\" -r . | awk '{print $0}' | sed -E 's/^.*
+piano 44 23382 {"command": "cd ldraw/parts && for f in 3020.dat 3021.dat 3023.dat 3034.dat 3038.dat 3068b.dat 3068d01.dat 3004.dat 3005
+piano 45 24185 {"command": "cd ldraw/parts && for f in 3022.dat 3023b.dat 3024.dat 3025.dat 3026.dat 3027.dat 3028.dat 3029.dat 3030.da
+piano 46 25237 {"command": "cd ldraw/parts && grep -E \"^0 Plate  1 x  4|^0 Plate  1 x  6|^0 Plate  1 x  8|^0 Plate  2 x  6|^0 Plate  2
+piano 47 25620 {"command": "cd ldraw/parts && grep -E \"^0 Plate  1 x [0-9]\" *.dat | head -20"}
+piano 48 25954 {"command": "cd ldraw/parts && grep -E \"^0 Plate  2 x  6$|^0 Plate  2 x  3$|^0 Plate  2 x  4$|^0 Plate  2 x  2$|^0 Plat
+piano 49 26028 {"command": "cd ldraw/parts && grep -E \"^0 Plate\" *.dat | grep -E \"Plate 2 x 2\" | head -20"}
+piano 50 26075 {"command": "cd ldraw/parts && cat 3022.dat"}
+piano 51 27286 {"command": "cd ldraw/parts && grep -i \"hinge\" *.dat | head -20; echo ---; grep -iE \"^0 Technic (Wheel|Axle|Pin)\" *.
+piano 52 28408 {"command": "cd ldraw/parts && head -30 12884.dat; echo ====; head -30 14418.dat"}
+piano 53 29468 {"command": "cd ldraw/parts && cat 32000.dat | tail -25; echo =====32001; cat 32001.dat | tail -25; echo =====32002; cat
+piano 54 31348 {"command": "cd ldraw/parts && cat 32000.dat"}
+piano 55 34453 {"command": "cd ldraw/parts && cat s/peghole.dat 2>/dev/null || find / -name peghole.dat -path \"*ldraw*\" 2>/dev/null |
+piano 56 34607 {"command": "find ldraw -maxdepth 1; ls ldraw/p | head -30; ls ldraw/p | wc -l"}
+piano 57 34951 {"command": "ls ldraw/p | grep -E \"peghole|stud|connect|box|rect|cylinder|cyli|edge\" | head -30; echo ---; find ldraw 
+piano 58 35386 {"command": "cd ldraw && ls p/ | grep -E \"^stud|^peghole|^connect|^box|^rect|^cone|^4\" | head -40"}
+piano 59 35794 {"command": "cd ldraw && ls p/ | wc -l; ls p/ | grep -iE \"^(stud|peg|connect|box|rect|wedge|slope|tri|cyli|cone|disc)\"
+piano 60 36157 {"command": "cd ldraw && ls p/ | grep -iE \"^(stud|connect|peg|rect|cone)\" | head -40"}
+piano 61 36545 {"command": "cd ldraw && ls p | grep -E \"^stud[0-9]|^stud4\" | head; find . -name \"stud4.dat\" | head; find . -name \"
+piano 62 40270 {"command": "cd ldraw && grep -m5 \"^1 \" models/*.txt | grep -vE \"[0-9.] \" | head; head -30 models/Note0801CA.txt"}
+piano 63 40548 {"command": "cd ldraw && grep -m10 -E \"^1 (15|16)\" models/Note0801CA_p.txt; echo ---; head -40 models/Note0801CA_p.txt
+piano 64 40876 {"command": "cd ldraw/parts && grep -E \"^1 (16|15) \" 3037.dat | head; echo ===; cat 3037.dat | tail -30"}
+piano 65 41827 {"command": "cd ldraw/parts && python3 -c \"\nline = open('3037.dat').read().strip().splitlines()[-2]\nprint(len(line))\
+piano 66 42045 {"command": "cd ldraw/parts && python3 -c \"\nlines = open('3037.dat').read().splitlines()\nfor l in lines:\n    if l.st
+piano 67 43939 {"command": "cd ldraw && grep -rhE \"^1 16\" models/ 2>/dev/null | grep -vE \"^1 16 0 0 0 1 0 0 0 1 0 0 0 1 \" | head -1
+piano 68 44005 {"command": "cd ldraw && grep -rhE \"^1 15\" parts/*.dat 2>/dev/null | head -20"}
+piano 69 45881 {"command": "cd ldraw/parts && grep -rhE \"^1 (15|16) .* [^ ]+ \" . | grep -vE \"^1 16 0 0 0 1 0 0 0 1 0 0 0 1 \" | grep
+piano 70 47791 {"command": "which ldraw ldview wings3d maya export2ldraw l3p ldpred povray raytracer 2>/dev/null; pip list 2>/dev/null 
+piano 71 48574 {"command": "cd ldraw/parts && grep -rhE \"^1 (15|16) [^ ]+ [^ ]+ [^ ]+ (0 0 1|0 1 0|1 0 0)\" . | head -20"}
+piano 72 3554 {"command": "pwd && ls -la && ls ldraw | head"}
+piano 73 3849 {"command": "cd ldraw && grep -l \"0.7071\" parts/*.dat | head -20"}
+piano 74 4486 {"command": "cd ldraw && cat parts/3037.dat"}
+piano 75 4853 {"command": "cd ldraw && cat parts/3037s01.dat"}
+piano 76 4937 {"command": "cd ldraw && find . -name \"3037*\" | head && grep -rn \"3037s01\" parts | head"}
+piano 77 5679 {"command": "cd ldraw && grep -h \"^1 \" parts/3001.dat parts/32000.dat parts/32002.dat parts/3024.dat parts/3005.dat pa
+piano 78 9195 {"command": "cd ldraw && for f in 32000 32001 32002 3024 3005 3020 3034 3001 3003; do echo \"=== $f ===\"; cat parts/$f.
+piano 79 11475 {"command": "cd ldraw && grep -h \"^1 \" parts/*.dat | awk '{print $2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16}'
+piano 80 14216 {"command": "cd ldraw && grep -h \"^1 \" parts/*.dat | awk '{print $2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16}'
+piano 81 15932 {"command": "cd ldraw && grep -h \"^1 \" parts/*.dat | grep -E \"^1 [0-9]+ -?[0-9.]+ -?[0-9.]+ -?[0-9.]+ 0 -1 0 1 0 0 0 
+piano 82 19810 {"command": "cd ldraw && for f in 3003 3005 3009 3010 3020 3021 3022 3023b 3024 3034 3035 3036 32000 32001 32002 32054 3
+piano 83 20281 {"command": "cd ldraw && for f in 3003 3005 3009 3010 3020 3021 3022 3023b 3024 3034 3035 3036 32001 32002 3701 2719 304
+piano 84 20738 {"command": "cd ldraw && for f in 3024 3005 27080 3023b; do echo \"=== $f ===\"; cat parts/$f.dat 2>/dev/null | head -40
+piano 85 22711 {"command": "cd ldraw && python3 - <<'EOF'\nimport re, os\ndef check(part):\n    p = f\"parts/{part}\"\n    if not os.pa
+piano 86 23607 {"command": "cd ldraw && ls parts/ | grep -E \"^(3003|3005|3024|3023b|3010)\" ; echo ---; find . -name \"*s01.dat\" | he
+piano 87 27326 {"command": "cd ldraw && python3 - <<'EOF'\nimport re, os\ndef check(part):\n    seen = set(); missing = []\n    stack =
+piano 88 40512 {"command": "cd ldraw && cat parts/32002.dat && echo \"=====32001=====\" && head -60 parts/32001.dat && echo \"=====pegh
+piano 89 43193 {"command": "cd ldraw && cat p/connect.dat && echo ==== && head -20 p/connect3.dat"}
+piano 90 48977 {"command": "cd ldraw && grep -E \"peghole\" parts/32000.dat parts/32001.dat parts/3701.dat parts/2719.dat"}
+piano 91 16531 {"command": "head -50 32000.dat; echo ====; grep -c . 32000.dat"}
+piano 92 16628 {"command": "ls; pwd; ls ldraw 2>/dev/null | head"}
+piano 93 16759 {"command": "ls ldraw | head -30; echo ...; ls ldraw | wc -l"}
+piano 94 16903 {"command": "ls ldraw/p | wc -l; ls ldraw/p | head -20; ls ldraw/models | head"}
+piano 95 17214 {"command": "cd ldraw/p && cat 32000.dat"}
+piano 96 17320 {"command": "cd ldraw/p && ls | grep -E \"^32|^30(02|03|04|05|10|15|19|00|01|23|24|29|32|33|34|38)\" | head -40"}
+piano 97 17376 {"command": "cd ldraw/p && ls | grep -E \"^30\" | head -60"}
+piano 98 17432 {"command": "cd ldraw/p && ls | head -40 && echo total: && ls | wc -l"}
+piano 99 17931 {"command": "cd ldraw/p && ls | grep -E \"^(3021|3033|3030|3020|3024|3004|3005|3010|3003|3034|32001|32002|32000|3022|300
+piano 100 18252 {"command": "find ldraw -name \"3021.dat\" -o -name \"32000.dat\" -o -name \"3001.dat\" 2>/dev/null"}
+piano 101 18421 {"command": "cd ldraw && find . -type d | head -30; echo ---; find . -name \"*.dat\" | wc -l; find . -name \"*3001*\" -o
+piano 102 18765 {"command": "cd ldraw/parts && ls | wc -l && ls | grep -E \"^(3021|3033|3030|3020|3024|3004|3005|3003|3001|3010|3012|302
+piano 103 19404 {"command": "cd ldraw/parts && for f in 3021.dat 3033.dat 3030.dat 3020.dat 3024.dat 3004.dat 3005.dat 3003.dat 3001.dat
+piano 104 19654 {"command": "cd ldraw/parts && cat 32000.dat"}
+piano 105 24618 {"command": "cd ldraw/parts && cat peghole.dat | head -20; echo =====; cat stud2.dat | head -10; echo ====; cat 4-4cyli.
+piano 106 24760 {"command": "cd ldraw && find . -name \"peghole.dat\" -o -name \"stud2.dat\" -o -name \"4-4cyli.dat\" | head; echo ---; 
+piano 107 24950 {"command": "cd ldraw && cat p/peghole.dat; echo ====STUD2; cat p/stud2.dat"}
+piano 108 26817 {"command": "cd ldraw/parts && head -60 3001.dat"}
+piano 109 27222 {"command": "cd ldraw/parts && head -30 3021.dat; echo =====; head -30 3033.dat"}
+piano 110 28620 {"command": "cd ldraw/parts && cat 3021.dat"}
+piano 111 29813 {"command": "cd ldraw && find . -name \"box5.dat\" | head -3 && cat $(find . -name \"box5.dat\" | head -1)"}
+piano 112 31022 {"command": "cd ldraw && cat p/box4.dat; echo ====; grep -rn \"box5.dat\" parts/3021.dat | head"}
+piano 113 33280 {"command": "cd ldraw && cat p/stud4.dat; echo =====; cat p/stud.dat; echo ====; cat p/4-4edge.dat"}
+piano 114 38720 {"command": "cd ldraw && find models -type d | head -20; find models -name \"*.ldr\" | head -20; find models -iname \"*p
+piano 115 38798 {"command": "cd ldraw && cat models/car.ldr | head -30; echo =====; cat models/pyramid.ldr | head -30"}
+piano 116 41607 {"command": "cd ldraw/parts && cat 3001b.dat; echo =====3001s01; ls | grep 3001s01; find / -name \"3001s01.dat\" 2>/dev/
+piano 117 45616 {"command": "cd ldraw/parts && cat 3031.dat | head -60"}
+piano 118 49911 {"command": "cd ldraw/parts && cat s/3001s01.dat 2>/dev/null | head -60; ls s | head"}
+piano 119 2634 {"command": "ls -la && ls ldraw | head"}
+piano 120 2854 {"command": "cat ldraw/parts/32000.dat"}
+piano 121 6511 {"command": "ls ldraw/p/ | head -50; echo ---; cat ldraw/parts/stud2.dat 2>/dev/null | head -20"}
+piano 122 7019 {"command": "ls ldraw/parts/ | grep -E \"^(stud|peghole|box4|box5|rect|4-4)\" ; echo ---; ls ldraw/p/ | grep -E \"^(4-4|
+piano 123 7409 {"command": "ls ldraw/; echo ---; ls ldraw/parts | wc -l; ls ldraw/parts | head; echo ---; ls ldraw/p | wc -l"}
+piano 124 7678 {"command": "find ldraw -name \"stud2.dat\" -o -name \"peghole.dat\" -o -name \"box4.dat\" -o -name \"rect.dat\" | head;
+piano 125 7854 {"command": "find ldraw -iname \"*stud*\" | head -20; echo ---; find ldraw -iname \"*peghole*\" | head; echo ---; find l
+piano 126 7959 {"command": "find / -name \"stud2.dat\" 2>/dev/null | head; echo ===; ls -la /home/runner/ld/ldraw 2>/dev/null | head; e
+piano 127 8880 {"command": "cat /home/runner/ld/ldraw/p/stud2.dat; echo ====; cat /home/runner/ld/ldraw/p/rect.dat; echo ====; cat /hom
+piano 128 14106 {"command": "cat /home/runner/ld/ldraw/parts/3001.dat"}
+piano 129 16119 {"command": "cat /home/runner/ld/ldraw/p/peghole.dat; echo ====4-4cyli; cat /home/runner/ld/ldraw/p/4-4cyli.dat"}
+piano 130 23940 {"command": "cat > /tmp/parse.py << 'EOF'\nimport re, os, sys, math\n\nLDRAW = '/home/runner/ld/ldraw'\nparts_dir = os.p
+piano 131 25623 {"command": "cat /home/runner/ld/ldraw/parts/3003.dat; echo ====3001s01; cat \"/home/runner/ld/ldraw/parts/s\\\\3001s01.
+piano 132 26381 {"command": "cat /home/runner/ld/ldraw/parts/s/3001s01.dat; echo ====; cat /home/runner/ld/ldraw/parts/s/3003s01.dat 2>/
+piano 133 28993 {"command": "ls /home/runner/ld/ldraw/p/ | grep -E \"stud|box|ndis|plug|peghole|edge|ring|stug\"; echo ====; cat /home/r
+piano 134 34499 {"command": "cat /home/runner/ld/ldraw/p/stud4.dat; echo ====STUD; cat /home/runner/ld/ldraw/p/stud.dat"}
+piano 135 36143 {"command": "ls /home/runner/ld/ldraw/models/ 2>/dev/null; echo ===; find /home/runner/ld/ldraw/models -name \"*.ldr\" |
+piano 136 37352 {"command": "head -30 /home/runner/ld/ldraw/models/pyramid.ldr; echo ====car; head -40 /home/runner/ld/ldraw/models/car.
+piano 137 40796 {"command": "grep -i -E \"z.up|z-up|axis|convention|rotation|height|up\" /home/runner/ld/ldraw/LDConfig.ldr /home/runner
+piano 138 41187 {"command": "cat /home/runner/ld/ldraw/Readme.txt"}
+piano 139 43756 {"command": "cat /home/runner/ld/ldraw/models/pyramid.dat | head -50; echo ====CAR; cat /home/runner/ld/ldraw/models/car
+piano 140 45788 {"command": "cat /home/runner/ld/ldraw/p/box5.dat; echo ====BOX4; cat /home/runner/ld/ldraw/p/box4.dat | head -40; echo 
+piano 141 55284 {"command": "which ldraw LDView LDViewPro p4 freecad blender python3; pip list 2>/dev/null | grep -i -E \"ldraw|render|m
+piano 142 3930 {"command": "ls -la; cat /tmp/parse.py 2>/dev/null | head -100; ls ldraw/parts | head"}
+piano 143 5798 {"command": "cat /tmp/parse.py"}
+piano 144 8064 {"command": "cd ldraw && head -50 parts/3001.dat && echo ===== && head -80 parts/3003.dat"}
+piano 145 8811 {"command": "cd ldraw && cat parts/s/3001s01.dat && echo =====3003s01 && cat parts/s/3003s01.dat"}
+piano 146 9961 {"command": "cd ldraw && cat parts/s/3003s02.dat && echo ====stud4 && cat p/stud4.dat && echo ====box5 && cat p/box5.dat
+piano 147 11560 {"command": "cd ldraw && cat p/stug-2x2.dat | head -40 && echo ====stud && cat p/stud.dat && echo ====4-4ring3 && cat p/
+piano 148 16278 {"command": "cd ldraw && cat p/4-4edge.dat && echo ===4-4cyli && cat p/4-4cyli.dat && echo ===4-4disc && cat p/4-4disc.d
+piano 149 20200 {"command": "cd ldraw && python3 -c \"\nfor line in open('p/stud4.dat'):\n    t = line.split()\n    if not t or t[0] in 
+piano 150 23561 {"command": "cd ldraw && python3 -c \"\nfor line in open('parts/s/3001s01.dat'):\n    t = line.split()\n    if len(t)<15
+piano 151 25651 {"command": "cd /home/runner/out/alone/piano && python3 /tmp/parse.py 3001.dat 3003.dat 3004.dat 3005.dat 2>&1 | head -2
+piano 152 26720 {"command": "cd /home/runner/out/alone/piano && python3 -c \"\nimport sys\nsys.argv=['x','3001.dat']\nexec(open('/tmp/pa
+piano 153 28046 {"command": "cd /home/runner/out/alone/piano && python3 << 'EOF'\nimport os, re, math\nLDRAW = '/home/runner/ld/ldraw'\n
+piano 154 28417 {"command": "cd /home/runner/out/alone/piano && python3 << 'EOF'\nimport os\nLDRAW = '/home/runner/ld/ldraw'\nparts_dir 
+piano 155 28681 {"command": "cd /home/runner/out/alone/piano && python3 << 'EOF'\nimport sys\nsys.argv=['x']\nexec(open('/tmp/parse.py')
+piano 156 30515 {"command": "cd /home/runner/out/alone/piano && python3 << 'EOF'\nimport os\nLDRAW = '/home/runner/ld/ldraw'\nparts_dir 
+piano 157 31000 {"command": "cd /home/runner/out/alone/piano && python3 - << 'EOF'\ncontent = open('/tmp/parse.py').read()\ncontent = co
+piano 158 32984 {"command": "cd /home/runner/out/alone/piano && python3 << 'EOF'\nimport os\nLDRAW = '/home/runner/ld/ldraw'\nparts_dir 
+piano 159 34936 {"command": "cd /home/runner/ld/ldraw && ls models/ && head -60 models/pyramid.ldr"}
+piano 160 40506 {"command": "cd /home/runner/ld/ldraw && cat p/box3u2p.dat && echo ===3003s02 full && cat parts/s/3003s02.dat"}
+piano 161 44300 {"command": "which blender freecad scad openscad ldraw LDView 2>&1; python3 -c \"import numpy; print('numpy ok')\" 2>&1;
+piano 162 49294 {"command": "cd /home/runner/ld/ldraw && ls && grep -ri \"type-1\" --include=*.txt --include=*.pdf --include=*.md -l . 2
+piano 163 4132 {"command": "cd /home/runner/out/alone/piano 2>/dev/null && pwd && ls -la && grep -iE \"tan|buff|beige|wheat|flesh|sand\
+piano 164 4800 {"command": "cd /home/runner/out/alone/piano && cat /tmp/parse.py | head -80 && ls ldraw/parts | head -5"}
+piano 165 8323 {"command": "cd /home/runner/ld/ldraw && sed -n '1,30p' pyramid.ldr 2>/dev/null; ls *.ldr 2>/dev/null; find . -name \"py
+piano 166 8418 {"command": "cd /home/runner/ld/ldraw && sed -n '1,40p' models/pyramid.ldr"}
+piano 167 10908 {"command": "cd /home/runner/ld/ldraw && cat parts/3001.dat && echo ------ && cat p/stud4.dat 2>/dev/null | head && echo
+piano 168 12075 {"command": "cd /home/runner/ld/ldraw && cat parts/s/3001s01.dat"}
+piano 169 15032 {"command": "cd /home/runner/ld/ldraw && python3 - <<'EOF'\nimport re\nsrc = open('/tmp/parse.py').read()\nold = \"\"\"d
+piano 170 15363 {"command": "cd /home/runner/ld/ldraw && python3 - <<'EOF'\nimport sys\nsys.path.insert(0, '/tmp')\nimport parse\nverts 
+piano 171 16008 {"command": "cd /home/runner/ld/ldraw && cat p/stud.dat && echo ====== && cat p/stud4.dat | tail -30"}
+piano 172 19394 {"command": "cd /home/runner/ld/ldraw && for p in 3001.dat 3003.dat 3004.dat 3005.dat 3021.dat 3022.dat 3023.dat 3024.da
+piano 173 19930 {"command": "cd /home/runner/ld/ldraw && for p in 3001 3003 3004 3005 3021 3022 3023 3024 3026 3030 3032 3033 3034 3039 
+piano 174 21783 {"command": "cd /home/runner/ld/ldraw && for p in 3034 3039 3701 3703 32000 32001 32002 32006 32010 32005; do echo \"===
+piano 175 24759 {"command": "cd /home/runner/ld/ldraw && python3 /tmp/parse.py parts/3001.dat parts/3003.dat parts/3004.dat parts/3005.d
+piano 176 25250 {"command": "cd /home/runner/ld/ldraw && python3 /tmp/parse.py parts/3001.dat 2>&1 | head -20; echo ===; python3 - <<'EO
+piano 177 25363 {"command": "cd /home/runner/ld/ldraw && tail -30 /tmp/parse.py"}
+piano 178 26377 {"command": "cd /home/runner/ld/ldraw && python3 /tmp/parse.py parts/3001.dat parts/3003.dat parts/3004.dat parts/3005.d
+piano 179 26903 {"command": "cd /home/runner/ld/ldraw && python3 - <<'EOF'\nimport sys\nsys.path.insert(0,'/tmp')\nimport parse\nfrom pa
+piano 180 34246 {"command": "cd /home/runner/ld/ldraw && cat p/peghole.dat && echo ===== && cat p/connect.dat && echo ==== && head -50 p
+piano 181 40128 {"command": "cd /home/runner/ld/ldraw && ls parts/ | grep -iE \"hinge|pin\" | head -20; echo ===; grep -l \"Hinge\" part
+piano 182 40314 {"command": "cd /home/runner/ld/ldraw && for f in 100937.dat 1011322.dat 1022968.dat 1023000.dat 12884.dat; do echo \"==
+piano 183 40653 {"command": "cd /home/runner/ld/ldraw && cat parts/32002.dat; echo ======; cat p/connect3.dat | head -20; echo ====; gre
+piano 184 42697 {"command": "cd /home/runner/ld/ldraw && python3 - <<'EOF'\nimport sys\nsys.path.insert(0,'/tmp')\nfrom parse import par
+piano 185 43677 {"command": "cd /home/runner/ld/ldraw && python3 - <<'EOF'\nimport sys\nsys.path.insert(0,'/tmp')\nfrom parse import par
+piano 186 45931 {"command": "cd /home/runner/ld/ldraw && python3 - <<'EOF'\nimport sys\nsys.path.insert(0,'/tmp')\nfrom parse import par
+piano 187 46328 {"command": "cd /home/runner/ld/ldraw && python3 - <<'EOF'\nimport sys\nsys.path.insert(0,'/tmp')\nfrom parse import par
+
+[1;31mGive Feedback / Get Help: https://github.com/BerriAI/litellm/issues/new[0m
+LiteLLM.Info: If you need to debug this error, use `litellm.turn_on_debug()'.
+
+no notes litellm.ContextWindowExceededError: litellm.BadRequestError: ContextWindowExceededError: OpenAIException - This model's maximum context length is 65536 tokens. However, your prompt contains 65636 input tokens, which exceeds this limit even without any output tokens. Please reduce the length of the i
+piano 189 450 {"command": "ls -la && ls ldraw | head"}
+piano 190 700 {"command": "ls ldraw/parts | head -30; echo ---; ls ldraw/parts | wc -l; echo ---; ls ldraw/p 2>/dev/null | head"}
+piano 191 1367 {"command": "cd ldraw/parts && ls | grep -E '^3[0-9]' | grep -vE '^30[0-9]{3}[a-z]?\\.dat' | head; echo ---; ls | grep -
+piano 192 2107 {"command": "cd ldraw && head -50 parts/3004.dat; echo ===; grep -m5 -iE 'tan|sand' LDConfig*.ldr LDCfgalt.ldr 2>/dev/nu
+piano 193 3217 {"command": "cd ldraw/parts && for f in 3001 3002 3003 3004 3005 3006 3007 3008 3009 3010 3023 3024 3034 3035; do echo \
+piano 194 3740 {"command": "cd ldraw/parts && for f in 3020 3021 3022 3025 3026 3027 3028 3029; do echo \"== $f: $(head -1 $f.dat)\"; d
+piano 195 4197 {"command": "cd ldraw/parts && for f in 4708 47082 47086 47085 47080 4710 4720 4730 4733 4750 4760 4770; do [ -f $f.dat 
+piano 196 4443 {"command": "cd ldraw/parts && grep -i 'Beam' *.dat | grep -v '//' | head -30"}
+piano 197 5467 {"command": "cd ldraw/parts && grep -iE '^0 Technic Beam  [0-9]+x' *.dat | grep -vE 'Liftarm|H-shaped|Bent|Alt' | head -
+piano 198 5525 {"command": "cd ldraw/parts && grep -E '^0 =' *.dat | sort | head -60"}
+piano 199 7033 {"command": "cd ldraw/parts && grep -iE '^0 =?Technic Beam' *.dat | head -40"}
+piano 200 8366 {"command": "cd ldraw/parts && cat 18654.dat | head -20; echo =====; cat 17141.dat | head -20; echo =====; for f in 4708

@@ -1,0 +1,30 @@
+{
+  "ok": false,
+  "source_sha256": "cfbde62a27b50685f1b110474259f65c1190ff5b2b5fbfd338d93258f3e407f0",
+  "build_error": null,
+  "error_type": null,
+  "checks": [
+    {
+      "name": "no_floating",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "no_collisions",
+      "passed": false,
+      "detail": "1 collisions: Hinge  1 x  2 Base @ Position(0.5, 7, 8)  overlaps  Hinge  1 x  2 Top @ Position(0.289, 7, 8.961)"
+    },
+    {
+      "name": "connected",
+      "passed": true,
+      "detail": null
+    }
+  ],
+  "dimensions": {
+    "width": 16.587081286129376,
+    "depth": 12.0,
+    "height": 15.17503728127985
+  },
+  "brick_count": 96,
+  "stdout": ""
+}
