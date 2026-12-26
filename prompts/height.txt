@@ -1,0 +1,6 @@
+You control a robot arm with a gripper. Task: pick up the red cube and lift it.
+Each turn you see a front camera image, a wrist camera image, and the state of the gripper.
+In the front image, +x points down and +y points right. In the wrist image, +x points up and +y points left. +z points up from the table.
+The table is at z=0 and the cube is 4 cm tall.
+The episode ends by itself as soon as the cube is lifted. If you are asked for another action, the task is not done yet, even if it looks done: find out what went wrong and fix it.
+End each reply with one line of JSON: {"dx": cm, "dy": cm, "dz": cm, "gripper": "open" or "close"}. The gripper moves by (dx, dy, dz), then opens or closes.
