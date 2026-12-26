@@ -1,0 +1,107 @@
+{
+  "id": "20261225-232620-this-is-a-lego-7ca3dfa5",
+  "created": "2026-12-25T23:26:20Z",
+  "status": "invalid",
+  "validated_source_sha256": "9418322c62a1c2be84162d84f7c734e9b6cc376e8bb807fb53bb4daeb0d2365e",
+  "exported_source_sha256": null,
+  "finalized": false,
+  "stop_reason": "max_turns",
+  "over_budget": false,
+  "prompt": "This is a LEGO model of a black squirrel, constructed with dark grey and light grey bricks, featuring a large bushy tail, prominent white eyes, and holding two small, round objects in its paws.",
+  "prompt_image": null,
+  "generation": {
+    "model": "openai/inkling",
+    "effort": "high",
+    "external": false,
+    "config": {
+      "model": "openai/inkling",
+      "effort": "high",
+      "max_validations": 50,
+      "max_turns": 200,
+      "max_cost": 5.0,
+      "build_timeout": 30.0,
+      "render_timeout": 60.0,
+      "request_timeout": 1800.0,
+      "subagents_enabled": false,
+      "is_subagent": false,
+      "subagent_tiers": {
+        "openai": {
+          "smart": "openai/gpt-6-astra",
+          "balanced": "openai/gpt-6-sol",
+          "fast": "openai/gpt-6-luna"
+        },
+        "anthropic": {
+          "smart": "anthropic/claude-opus-4-8",
+          "balanced": "anthropic/claude-sonnet-5",
+          "fast": "anthropic/claude-haiku-4-5"
+        },
+        "google": {
+          "smart": "gemini/gemini-pro-latest",
+          "balanced": "gemini/gemini-flash-latest",
+          "fast": "gemini/gemini-flash-lite-latest"
+        }
+      },
+      "max_parallel_subagents": 4,
+      "subagent_max_turns": 100,
+      "subagent_max_cost": 1.0,
+      "max_critique_rounds": 0,
+      "critique_mode": "continue",
+      "critique_model": null,
+      "critique_effort": null,
+      "max_viewpoint_iterations": 6,
+      "viewpoint_model": null,
+      "viewpoint_effort": null
+    }
+  },
+  "turns": 200,
+  "validations": 7,
+  "validation_failures": {
+    "build_errors": {
+      "InvalidPartError": 1
+    },
+    "failing_checks": {
+      "connected": 2,
+      "has prominent white eyes": 2,
+      "holds two round objects": 2,
+      "has bushy tail": 1
+    }
+  },
+  "critique_rounds": 0,
+  "tool_calls": {
+    "explore": 183,
+    "write_build": 6,
+    "render": 11,
+    "validate": 7,
+    "multi_edit_build": 1,
+    "edit_build": 1
+  },
+  "timing": {
+    "total": 4467.122,
+    "llm": 3869.094,
+    "tools": {
+      "explore": 525.124,
+      "write_build": 0.013,
+      "render": 53.41,
+      "validate": 18.457,
+      "multi_edit_build": 0.001,
+      "edit_build": 0.001
+    },
+    "other": 1.022
+  },
+  "usage": {
+    "prompt_tokens": 6544562,
+    "completion_tokens": 622585,
+    "total_tokens": 7167147,
+    "cost_usd": 0.0,
+    "known_cost_usd": 0.0,
+    "prompt_tokens_details": {
+      "cached_tokens": 6089088
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": null,
+      "accepted_prediction_tokens": null,
+      "rejected_prediction_tokens": null
+    }
+  },
+  "forked_from": null
+}

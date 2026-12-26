@@ -1,0 +1,200 @@
+squirrel 1 440 {"command": "ls -la && ls ldraw | head"}
+squirrel 2 680 {"command": "ls ldraw && ls ldraw/parts | head -30"}
+squirrel 3 1013 {"command": "ls ldraw/parts | wc -l && ls ldraw/parts | grep -i -E \"smooth|round|sphere|ball|eye|head\" | head -50"}
+squirrel 4 1133 {"command": "ls ldraw/parts | grep -iE \"eye\" "}
+squirrel 5 1206 {"command": "cat ldraw/parts/3002peye.dat | head -40; grep -ril \"eye\" ldraw/parts | head"}
+squirrel 6 1596 {"command": "grep -l -i \"eye\" ldraw/parts/*.dat | head -20; echo ---; ls ldraw/parts | grep -E \"^300\" | head -40"}
+squirrel 7 2316 {"command": "grep -l -iE \"eye|Eye\" ldraw/parts/*.dat | xargs grep -i \"name:\" | head -30"}
+squirrel 8 3114 {"command": "grep -h -i \"^0 Name\" ldraw/parts/10057pm0.dat ldraw/parts/10057pm1.dat ldraw/parts/3003pe1.dat ldraw/part
+squirrel 9 3390 {"command": "head -30 ldraw/parts/3003pe1.dat; echo =====; head -30 ldraw/parts/3003pe2.dat"}
+squirrel 10 4727 {"command": "for f in $(grep -l -i \"eye\" ldraw/parts/*.dat); do grep -h -m1 \"^0 \" \"$f\" | grep -v \"^0 Name\\|^0 Au
+squirrel 11 5837 {"command": "grep -l -i \"squirrel\" ldraw/parts/*.dat | head; echo ---; grep -l -i \"animal\" ldraw/parts/*.dat | head 
+squirrel 12 6324 {"command": "for f in 11568 22385p166 3437pe1 5386 80679 80679p01 80679p02 80679p03; do grep -h -m2 \"^0 \" ldraw/parts/
+squirrel 13 7099 {"command": "grep -h -m1 \"^0 \" ldraw/parts/*.dat | grep -iE \"ball|sphere|round\" | sort | uniq -c | sort -rn | head -
+squirrel 14 7969 {"command": "grep -h -m1 \"^0 \" ldraw/parts/*.dat | grep -iE \"Sphere|Ball \" | sort | uniq -c | sort -rn | head -30"}
+squirrel 15 8805 {"command": "grep -l -i \"acorn\" ldraw/parts/*.dat; echo ---; grep -h -m1 \"^0 \" ldraw/parts/*.dat | grep -iE \"Acorn|
+squirrel 16 9177 {"command": "grep -h -m2 \"^0 \" ldraw/parts/3069bp0v.dat ldraw/parts/37681.dat ldraw/parts/98138p86.dat"}
+squirrel 17 9458 {"command": "ls ldraw/parts | grep -iE \"ball|sph\" | grep -v p | head -40"}
+squirrel 18 9536 {"command": "grep -h -m1 \"^0 \" ldraw/parts/*.dat | grep -iE \"sphere|ball\" | grep -v Obsolete | sort | head -40"}
+squirrel 19 10425 {"command": "grep -l -m1 \"Ball 52mm Diameter\" ldraw/parts/*.dat; echo ---; grep -l -m1 \"Brick Round Sphere\" ldraw/pa
+squirrel 20 10641 {"command": "grep -h -m2 \"^0 \" ldraw/parts/22119.dat ldraw/parts/40000.dat ldraw/parts/23065.dat ldraw/parts/51930.dat
+squirrel 21 11115 {"command": "for f in $(grep -l -i \"eye\" ldraw/parts/*.dat); do grep -h -m1 \"^0 \" \"$f\" | grep -v \"^0 Name\"; done
+squirrel 22 12815 {"command": "cat ldraw/parts/3005.dat; echo ======; cat ldraw/parts/3001.dat"}
+squirrel 23 14143 {"command": "cat ldraw/parts/11568.dat; echo =====; cat ldraw/parts/5386.dat"}
+squirrel 24 16972 {"command": "grep -l -m1 \"^0 Plate  1 x 1\" ldraw/parts/*.dat | head; echo ---; grep -h -m1 \"^0 \" ldraw/parts/3700.da
+squirrel 25 17273 {"command": "grep -h -m1 \"^0 \" ldraw/parts/*.dat | grep -E \"^0 Plate\" | sort | head -40"}
+squirrel 26 18107 {"command": "grep -l -m1 \"^0 Plate  1 x  1 Round\" ldraw/parts/*.dat | head; echo ---; ls ldraw/parts | grep -E \"^302[
+squirrel 27 18350 {"command": "for f in 11609 3020 3021 3022 3023 3024 3025 3028; do grep -h -m1 \"^0 \" ldraw/parts/$f.dat; done"}
+squirrel 28 18590 {"command": "for f in $(grep -l -m1 \"^0 Plate  1 x  1$\" ldraw/parts/*.dat); do echo $f; grep -h -m1 \"^0 \" ldraw/part
+squirrel 29 18992 {"command": "head -25 ldraw/parts/3024.dat"}
+squirrel 30 19542 {"command": "grep -l -m1 \"^0 Brick  1 x  1 Round\" ldraw/parts/*.dat | head; echo ===; grep -l -m1 \"^0 Tile  1 x 1 Rou
+squirrel 31 19747 {"command": "grep -h -m2 \"^0 \" ldraw/parts/4588.dat ldraw/parts/3062a.dat ldraw/parts/3062b.dat; echo ===; grep -l -m1
+squirrel 32 20168 {"command": "for d in \"Brick  2 x  2 Round\" \"Tile  1 x  1 Round\" \"Tile  2 x  2 Round\" \"Plate  1 x  1 Round\" \"Br
+squirrel 33 21006 {"command": "for f in 3006 3007 3008 3009 3010 3011 3012 3013 3014 3015 3016 3017 3018 3019; do grep -h -m1 \"^0 \" ldra
+squirrel 34 21280 {"command": "for f in 3006 3007 3008 3009 3010 3011 3012 3013 3014 3015 3016 3017 3018 3019 3006b 3007b 3008b; do [ -f l
+squirrel 35 21596 {"command": "grep -l -m1 \"^0 Slope  1 x 2\" ldraw/parts/*.dat | head -5; echo ===; for f in $(grep -l -m1 \"^0 Slope  1
+squirrel 36 21668 {"command": "grep -h -m1 \"^0 Slope\" ldraw/parts/*.dat | sort | uniq -c | sort -rn | head -30"}
+squirrel 37 22777 {"command": "grep -h -m1 \"^0 \" ldraw/parts/*.dat | grep -E \"Slope\" | grep -vE \"Sticker|Pattern|Obsolete|Concave|Cur
+squirrel 38 23684 {"command": "grep -l -m1 \"^0 =Slope Brick 45  2 x  2\" ldraw/parts/*.dat; grep -l -m1 \"^0 =Slope Brick 31  1 x  1 x  0
+squirrel 39 24486 {"command": "for f in 3004 3005 3002 3003 3001; do grep -h -m1 \"^0 \" ldraw/parts/$f.dat; done; echo ===; grep -l -m1 \
+squirrel 40 24890 {"command": "grep -h -m1 \"^0 Slope Brick 45\" ldraw/parts/*.dat | sort | uniq -c; echo ===; grep -l -m1 \"^0 Slope Bric
+squirrel 41 28328 {"command": "grep -l -m1 \"^0 Slope Brick 45  1 x 2$\" ldraw/parts/*.dat; grep -l -m1 \"^0 Slope Brick 45  1 x 1$\" ldra
+squirrel 42 28421 {"command": "grep -l -m1 \"^0 Slope Brick 45  1 x 2\" ldraw/parts/*.dat | xargs -I{} sh -c 'grep -h -m1 \"^0 \" {}' | so
+squirrel 43 28516 {"command": "grep -l -m1 \"Slope Brick 45  1 x 2\" ldraw/parts/*.dat | head; echo ===; grep -l -m1 \"Slope Brick 45\" ld
+squirrel 44 28605 {"command": "grep -l -m1 \"Slope Brick 45\" ldraw/parts/*.dat | head -5 | xargs -I{} sh -c 'echo {}; grep -m1 \"^0 \" {}
+squirrel 45 28978 {"command": "for f in 3016 3017 3018 3019 3010 3133 3134 3135; do [ -f ldraw/parts/$f.dat ] && echo \"$f:\" && grep -m1 
+squirrel 46 29322 {"command": "grep -h -m1 \"^0 \" ldraw/parts/*.dat | grep -E \"Slope.*1 x 2\" | grep -vE \"Double|Triple|Convex|Concave|
+squirrel 47 29411 {"command": "grep -h -m1 \"^0 \" ldraw/parts/*.dat | grep -E \"^0 ( =)?Slope Brick 45\" | sort | uniq -c | sort -rn | he
+squirrel 48 30793 {"command": "grep -h -m1 \"^0 \" ldraw/parts/*.dat | grep -E \"^0 ( =)?Slope Brick 45  1 x  [0-9]|^0 ( =)?Slope Brick 45
+squirrel 49 32494 {"command": "grep -l -m1 \"^0 Slope Brick 45  2 x  2  \" ldraw/parts/*.dat; grep -h -m1 \"^0 Slope Brick 45  2 x  2\" ld
+squirrel 50 35308 {"command": "for f in ldraw/parts/*.dat; do h=$(head -1 \"$f\"); case \"$h\" in \"0 Slope Brick 45  2 x  2\") echo \"$f\
+squirrel 51 35525 {"command": "grep -l -m1 \"2 x  2$\" ldraw/parts/35277.dat ldraw/parts/18862.dat ldraw/parts/33847.dat ldraw/parts/35338
+squirrel 52 35918 {"command": "grep -h -m1 -E \"^0 =?Slope Brick 45  1 x  2$|^0 =?Slope Brick 45  1 x  1$\" ldraw/parts/*.dat | sort | uni
+squirrel 53 36056 {"command": "ls ldraw/parts | grep -E \"^30(3[5-9]|4[0-9])\"; echo ===; grep -h -m1 \"^0 \" ldraw/parts/3015.dat ldraw/p
+squirrel 54 38571 {"command": "for f in 3035 3036 3037 3038 3039 3040; do echo \"$f: $(grep -m1 '^0 ' ldraw/parts/$f.dat)\"; done"}
+squirrel 55 38897 {"command": "for f in 3006 3007 3008 3009 3010 3011 3012 3013 3014 3015 3016 3017 3018 3019; do [ -f ldraw/parts/$f.dat 
+squirrel 56 39649 {"command": "for f in ldraw/parts/*.dat; do line=$(sed -n '1p' \"$f\"); case \"$line\" in *\"Slope Brick 45  1\"*) echo 
+squirrel 57 40247 {"command": "for f in ldraw/parts/*.dat; do line=$(sed -n '1p' \"$f\"); case \"$line\" in *Slope*45*) echo \"$f :: $line
+squirrel 58 41644 {"command": "for f in ldraw/parts/*.dat; do line=$(sed -n '1p' \"$f\"); case \"$line\" in \"0 Slope Brick 45  1\"*) echo
+squirrel 59 42592 {"command": "cat ldraw/parts/s/3001s01.dat | head -60"}
+squirrel 60 43946 {"command": "grep -rn \"COLOUR\" ldraw/LDConfig.ldr ldraw/LDConfig_TLG.ldr 2>/dev/null | head; echo ===; ls ldraw/models
+squirrel 61 44496 {"command": "grep -E \"^0 !COLOUR\" ldraw/LDConfig.ldr"}
+squirrel 62 47514 {"command": "grep -h -m2 \"^0 \" ldraw/parts/15469.dat; grep -h -m1 \"^0 \" ldraw/parts/37837.dat ldraw/parts/20953.dat"
+squirrel 63 47714 {"command": "for f in ldraw/parts/*.dat; do line=$(sed -n '1p' \"$f\"); case \"$line\" in \"0 Brick  2 x  2 Round\"*|\"0
+squirrel 64 48481 {"command": "grep -l -m1 -E \"^0 Plate +1 x +1 Round$\" ldraw/parts/*.dat; grep -l -m1 -E \"^0 Plate +1 x 1 Round$\" ldr
+squirrel 65 474 {"command": "ls -la; ls ldraw | head; ls ldraw | wc -l"}
+squirrel 66 756 {"command": "ls -L ldraw; echo ---; ls -L ldraw/parts | head -50; echo ---; ls -L ldraw/parts | wc -l"}
+squirrel 67 1186 {"command": "cat messages.jsonl | head -100"}
+squirrel 68 4440 {"command": "python3 - <<'EOF'\nimport json\nfor line in open('messages.jsonl'):\n    m = json.loads(line)\n    role = m
+squirrel 69 7932 {"command": "ls ldraw/parts | grep -E \"^(300[0-9]|3004|3005|3006|3007|3008|3009|301|302)\" | head -60"}
+squirrel 70 8426 {"command": "cd ldraw/parts && grep -l -iE \"eye\" *.dat | head -20; echo ---; head -20 3003pe1.dat 2>/dev/null; echo --
+squirrel 71 9571 {"command": "cd ldraw/parts && grep -iE \"sphere|ball\" *.dat | grep -E \"^[0-9]+.*(Name|0 )\" | head -40; echo ====; gr
+squirrel 72 10828 {"command": "cd ldraw/parts && head -12 20401.dat 15395.dat 20953.dat 2529.dat 290.dat 30083.dat 4412.dat"}
+squirrel 73 12312 {"command": "cd ldraw/parts && grep -iE \"0 (Ball|Sphere|Round)\" *.dat | head -40"}
+squirrel 74 12726 {"command": "cd ldraw/parts && head -10 33176.dat; echo ===; head -12 20401.dat; echo ===; grep -iE \"0 (Cone|Cylinder)\
+squirrel 75 14974 {"command": "cd ldraw/parts && cat 33176.dat; echo ======; cat 20953.dat | tail -30"}
+squirrel 76 19143 {"command": "cd ldraw/parts && for f in 3001.dat 3002.dat 3004.dat 3005.dat 3006.dat 3008.dat 3009.dat 3010.dat 3024.dat
+squirrel 77 19614 {"command": "cd ldraw/parts && ls | grep -E \"^3(0[0-9][0-9]|1[0-9][0-9]|2[0-9][0-9])\\.dat\" | grep -vE \"p[0-9]|d[0-9]
+squirrel 78 20128 {"command": "cd ldraw/parts && for f in 3007.dat 3009.dat 3011.dat 3017.dat 3018.dat 3020.dat 3021.dat 3022.dat 3023.dat
+squirrel 79 20834 {"command": "cd ldraw/parts && grep -E \"^0 Cylinder  1 x 1\" *.dat | head -20; echo ====; grep -E \"^0 (Round|Cone)\" *
+squirrel 80 21447 {"command": "cd ldraw/parts && grep -E \"^0 Cylinder\" *.dat | grep -vE \"p[0-9]|:\" | grep -E \"(1 x 1|1 x 2|2 x 2|2 x 
+squirrel 81 21563 {"command": "cd ldraw/parts && ls | grep -E \"^3(0|1)[0-9][0-9]\" | xargs -I{} sh -c 'echo -n \"{}: \"; head -1 {}' 2>/d
+squirrel 82 23431 {"command": "cd ldraw/parts && grep -iE \"Brick.*Round\" *.dat | grep -vE \"Sticker|Pattern|p[0-9]\" | head -30"}
+squirrel 83 24382 {"command": "cd ldraw/parts && grep -iE \"Cylinder|Round\" *.dat | grep -vE \"Sticker|Pattern|p[0-9]|Wheel|Rim|Tyre|Bump
+squirrel 84 24449 {"command": "cd ldraw/parts && grep -hE \"^0 (Cylinder|Sphere|Dome)\" *.dat | sort | head -50"}
+squirrel 85 26025 {"command": "cd ldraw/parts && grep -E \"^0 Cylinder  2 x  2 with Dome Top$\" *.dat; grep -E \"^0 Cylinder  2 x  2 with 
+squirrel 86 26104 {"command": "cd ldraw/parts && cat 30367a.dat | tail -30"}
+squirrel 87 26879 {"command": "which ldrawviewer POV-Ray magick convert python3; python3 -c \"import numpy\" 2>&1 | head -1; ls /home/runn
+squirrel 88 27339 {"command": "cd ldraw/parts && for f in 3003.dat 3020.dat 3021.dat 3022.dat 3024.dat 3001.dat 3005.dat 3002.dat 3004.dat
+squirrel 89 29586 {"command": "cd ldraw/parts && cat 20401.dat | tail -40; echo ======; cat 4589.dat"}
+squirrel 90 31988 {"command": "cd ldraw/parts && grep -E \"^0 (Decoration|Magnet|Rubber|Round)\" *.dat | grep -viE \"sticker|pattern|hedge
+squirrel 91 33932 {"command": "cd ldraw/parts && grep -iE \"^0 (Head|Minifig|Human|Dog|Cat|Animal|Clown|Babies|Elf|Bat)\" *.dat | grep -v 
+squirrel 92 34672 {"command": "cd ldraw/parts && grep -riE \"animal|squirrel|snake|bird|fox|wolf|dog|cat|owl|fish|monkey|horse|elephant|ti
+squirrel 93 38086 {"command": "cd ldraw/parts && grep -E \"^0 (Brick|Plate|Slope|Tile|Duplo|Cone|Cylinder|Round)\" *.dat 2>/dev/null | gre
+squirrel 94 38256 {"command": "cd ldraw/parts && grep -E \"^0 Brick  2 x 6|^0 Brick  2 x 5|^0 Brick  2 x 7|^0 Brick  1 x 3|^0 Plate  2 x 6
+squirrel 95 38450 {"command": "cd ldraw/parts && for f in *.dat; do head -1 \"$f\" | grep -qE \"^0 Brick  2 x\" && echo \"$f: $(head -1 $f
+squirrel 96 40274 {"command": "cd ldraw/parts && grep -E \"^0 Plate\" *.dat 2>/dev/null | grep -v p[0-9] | grep -v d[0-9] | sort | head -6
+squirrel 97 48640 {"command": "cd ldraw/parts && cat s/30367as01.dat 2>/dev/null; echo ====; ls s | head; ls s | wc -l"}
+squirrel 98 466 {"command": "ls -la; ls ldraw 2>/dev/null | head"}
+squirrel 99 726 {"command": "ls /home/runner/ld/ldraw; echo ---; tail -c 3000 messages.jsonl"}
+squirrel 100 2176 {"command": "ls -la; find . -name \"*.ldr\" -not -path \"./ldraw/*\" | head; which python3; python3 -c \"import sys; pri
+squirrel 101 2739 {"command": "python3 - <<'EOF'\nimport json\nfor line in open('messages.jsonl'):\n    try:\n        m = json.loads(line)
+squirrel 102 5892 {"command": "cd ldraw/parts && for f in *.dat; do head -1 \"$f\" | grep -qiE \"eye\" && echo \"$f: $(head -1 $f)\"; done
+squirrel 103 7499 {"command": "cd ldraw/parts && head -20 11568.dat && echo ====== && cat 11568p01.dat | head -30"}
+squirrel 104 9095 {"command": "cd ldraw/parts && grep -E \"^0 (Plate|Brick|Tile|Cone|Cylinder|Round)\" *.dat 2>/dev/null | grep -vE \"p[0-
+squirrel 105 12367 {"command": "cd ldraw/parts && for f in 3004.dat 3005.dat 3002.dat 3002a.dat 3063a.dat 3063b.dat 3062a.dat 3062b.dat 245
+squirrel 106 13006 {"command": "cd ldraw/parts && for f in $(grep -lE \"^0 Plate\" *.dat); do n=$(head -1 \"$f\"); case \"$n\" in *Square*|
+squirrel 107 13477 {"command": "cd ldraw/parts && python3 - <<'EOF'\nimport os\npats = {\n 'Plate 1 x 1': None, 'Plate 1 x 2': None, 'Plate
+squirrel 108 13569 {"command": "cd ldraw/parts && grep -E \"^0 Plate  [0-9]\" *.dat | grep -vE \"Panel|Grid|Tile|Watertight|Landing|Mount|F
+squirrel 109 15467 {"command": "cd ldraw/parts && grep -E \"^0 Plate  1 x  2$\" *.dat; grep -E \"^0 Plate  1 x  1$\" *.dat; grep -E \"^0 Pl
+squirrel 110 16069 {"command": "cd ldraw/parts && for f in 3020.dat 3021.dat 3022.dat 3024.dat 3025.dat 3027.dat 3026.dat 3028.dat 3029.dat
+squirrel 111 16725 {"command": "cd ldraw/parts && grep -E \"^0 Plate\" *.dat | grep -E \" 1 x  2$| 1 x  1$| 2 x  2$| 1 x  3$\" | head; echo
+squirrel 112 17049 {"command": "cd ldraw/parts && grep -lE \"^0 Plate\" *.dat | xargs grep -E \"^0 Plate\" | grep -E \"1 x\" | grep -vE \"T
+squirrel 113 18569 {"command": "cd ldraw/parts && grep -E \"^0 (Ball|Sphere|Round  ?2|Round ?1|Cylinder)\" *.dat | grep -vE \"Panel|Frame|G
+squirrel 114 20734 {"command": "cd ldraw/parts && grep -E \"^0 Sphere|^0 Ball\" *.dat | grep -vE \"Panel|Frame|Grid|Tile|Capsule\" | sort |
+squirrel 115 20883 {"command": "cd ldraw/parts && cat 33176.dat | head -60 && echo ========== && head -30 4589.dat"}
+squirrel 116 23859 {"command": "cd ldraw/parts && head -40 4-8sphe.dat && echo ===== && head -30 3062a.dat && echo ===== && head -40 3063a.
+squirrel 117 23943 {"command": "cd ldraw/parts && ls s | grep -i sphe; ls *.dat | grep -i sphe | head"}
+squirrel 118 24031 {"command": "cd ldraw/parts && find . -name \"4-8sphe.dat\" -o -name \"4-4sphe*\" | head; find . -path \"*4-8*\" | head"
+squirrel 119 24220 {"command": "find /home/runner/ld/ldraw -name \"4-8sphe.dat\" -o -name \"4-4cyli.dat\" -o -name \"4-4edge.dat\" -o -name
+squirrel 120 25779 {"command": "cd ldraw/parts && head -50 3005.dat && echo ===== && grep -E \"^0 (Brick|Beam|Cone|Round)\" *.dat | grep -E
+squirrel 121 26189 {"command": "cd ldraw/parts && cat s/3005s01.dat 2>/dev/null | head -40; echo ====; cat 3004.dat | head -30"}
+squirrel 122 27915 {"command": "cd ldraw/parts && cat 3020.dat | sed -n '1,40p'"}
+squirrel 123 30360 {"command": "cd ldraw/parts && find /home/runner/ld/ldraw -name \"box4t.dat\" -o -name \"box5.dat\" -o -name \"stud.dat\
+squirrel 124 34280 {"command": "which ldr2png ldrawg vretool node npm python3; python3 -c \"import PIL; print('PIL ok')\" 2>&1 | head -1; p
+squirrel 125 36199 {"command": "cd ldraw/parts && cat 3063a.dat && echo ====== && head -10 3004.dat && echo ===== && cat 4-4cyli.dat | head
+squirrel 126 40293 {"command": "cd ldraw && ls models; ls models/examples 2>/dev/null | head; ls models/* 2>/dev/null | head -20"}
+squirrel 127 41656 {"command": "cd ldraw && head -40 models/car.ldr && echo ====== && head -60 models/car.dat"}
+squirrel 128 46619 {"command": "cd ldraw && find . -name \"4-4edge.dat\" | head && head -30 p/4-4edge.dat"}
+squirrel 129 48476 {"command": "cd ldraw && sed -n '1,80p' Readme.txt 2>/dev/null; echo ======; cat LDCfgalt.ldr 2>/dev/null | head -40"}
+squirrel 130 467 {"command": "ls -la && ls ldraw | head -50"}
+squirrel 131 756 {"command": "ls -la; cat messages.jsonl | head -5; ls ldraw/parts | head -30"}
+squirrel 132 2054 {"command": "python3 -c \"\nimport json\nmsgs = [json.loads(l) for l in open('messages.jsonl')]\nprint(len(msgs))\nfor m
+squirrel 133 3454 {"command": "python3 -c \"\nimport json\nmsgs = [json.loads(l) for l in open('messages.jsonl')]\nprint(len(msgs))\nfor i
+squirrel 134 4092 {"command": "python3 -c \"\nimport json\nmsgs = [json.loads(l) for l in open('messages.jsonl')]\nfor i, m in enumerate(m
+squirrel 135 5967 {"command": "cd /home/runner/ld/ldraw 2>/dev/null || cd ldraw; ls parts | wc -l; find parts -iname '*sphere*' -o -iname 
+squirrel 136 6041 {"command": "cd ldraw && ls p; ls models | head; find . -iname '*ball*' -o -iname '*sphere*' | head -30"}
+squirrel 137 10703 {"command": "cd ldraw && ls parts | grep -iE 'ball|sphere|egg|fruit|nut|cherry'"}
+squirrel 138 10780 {"command": "cd ldraw && ls p | grep -iE 'ball|sphere|egg|nut|fruit' ; grep -ri 'ball' p --include='*.dat' -l | head"}
+squirrel 139 10905 {"command": "cd ldraw && cat p/4-4cyl19sph40.dat && cat p/axlesphe.dat | head -40"}
+squirrel 140 13016 {"command": "cd ldraw && head -20 parts/8-8sphe.dat && grep -n \"0 Name\\|0 Cylinder\\|0 Sphere\" parts/8-8sphe.dat | he
+squirrel 141 13093 {"command": "cd ldraw && find . -name '*sphe*' | head -20"}
+squirrel 142 13377 {"command": "cd ldraw && grep -E '^0 (Name|Box|Sphere|Cylinder)' p/1-8sphe.dat p/2-8sphe.dat p/4-8sphe.dat p/8-8sphe.dat
+squirrel 143 13961 {"command": "cd ldraw && sed -n '1,30p' p/1-8sphe.dat && grep -E '^1 |^2 ' p/1-8sphe.dat | head -5 && grep -E '^1 ' p/8-
+squirrel 144 15391 {"command": "cd ldraw && grep -E '^3 ' p/1-8sphe.dat | head -3; echo ===; grep -E '^3 ' p/8-8sphe.dat | head -3; echo ==
+squirrel 145 15593 {"command": "cd ldraw && sed -n '20,40p' p/8-8sphe.dat && cat p/4-8sphe.dat | sed -n '18,40p'"}
+squirrel 146 15881 {"command": "cd ldraw && wc -l p/8-8sphe.dat && sed -n '1,25p' p/4-8sphe.dat"}
+squirrel 147 16874 {"command": "cd ldraw && ls *.dat p/*.dat 2>/dev/null | head; find . -maxdepth 2 -iname '*color*'"}
+squirrel 148 17083 {"command": "cd ldraw && find . -maxdepth 2 -iname '*col*' -o -maxdepth 2 -iname '*hex*' | head; grep -i 'dark grey\\|da
+squirrel 149 17578 {"command": "cd ldraw && cat LDConfig.ldr | head -50; echo ====; ls models | head -50"}
+squirrel 150 19038 {"command": "cd ldraw && grep -E '^0 !COLOUR.*(Black|White|Grey|Gray|Tan|Brown|Red|Yellow|Orange|Blue|Green)' LDConfig.l
+squirrel 151 21811 {"command": "cd ldraw/parts && for f in 3001 3002 3003 3004 3005 3006 3007 3008 3009 3010 3020 3022 3030 3031 3032 3033 
+squirrel 152 22151 {"command": "cd ldraw/parts && grep -m1 -B3 '^0 Name: 3002' 3002.dat; echo ===; grep -m1 -B3 '^0 Name: 3020' 3020.dat; e
+squirrel 153 22483 {"command": "cd ldraw/parts && for f in 3001 3002 3003 3004 3005 3006 3007 3008 3009 3010 3022 3030 3031 3032 3033 3034 
+squirrel 154 23062 {"command": "cd ldraw/parts && grep -l -E '^0 Round' *.dat | head -20"}
+squirrel 155 23142 {"command": "cd ldraw/parts && grep -h -E '^0 (Round|Cylinder|Cone|Wedge|Slope|Dome)' *.dat | sort | uniq -c | sort -rn 
+squirrel 156 24026 {"command": "cd ldraw/parts && grep -h -E '^0 Round' *.dat | sort | uniq -c | sort -rn"}
+squirrel 157 24180 {"command": "cd ldraw/parts && grep -E '^0' 3031.dat | head -3; grep -E '^0' 3035.dat | head -3; echo ===; grep -E '^0' 
+squirrel 158 24448 {"command": "cd ldraw/parts && grep -E '^0 ' *.dat | grep -iE 'round|1 x 1 ' | head -40"}
+squirrel 159 25709 {"command": "cd ldraw/parts && grep -h -E '^0' *.dat | grep -iE 'round' | grep -v Sticker | sort -u | head -30"}
+squirrel 160 26769 {"command": "cd ldraw/parts && grep -E '^0' *.dat | grep -E 'Plate|Brick' | grep -v Sticker | sort -t: -k2 | uniq -f2 | 
+squirrel 161 28750 {"command": "cd ldraw/parts && grep -h -E '^0 ' *.dat | grep -iE 'Round (Brick|Plate|Tile|Cap)' | sort -u | head -20"}
+squirrel 162 28945 {"command": "cd ldraw/parts && grep -l 'ROUND PLATE 1 x 1' *.dat; grep -E '^0' 3027.dat 3028.dat 3029.dat 3030.dat 2>/de
+squirrel 163 29512 {"command": "cd ldraw/parts && grep -rE '1 x 1 Round|1 x 1  Round|Round 1 x 1' *.dat 2>/dev/null | grep -v '^.*!HELP' | 
+squirrel 164 31974 {"command": "cd ldraw/parts && grep -m1 -E '^0 ' 3039.dat; grep -m1 -E '^0 ' 3040.dat; grep -m1 -E '^0 ' 3060.dat; grep 
+squirrel 165 32278 {"command": "cd ldraw/parts && ls | grep -iE 'round' | head -20"}
+squirrel 166 32402 {"command": "cd ldraw/parts && for f in 30360 30362 30363 30364 30365 30367 30368 30369 30371 30372 30373 30374 30375 30
+squirrel 167 33334 {"command": "cd ldraw/parts && grep -E '^0 (Cone|Dome|Slope Brick 45|Triangle|Wedge)' *.dat | sort | grep -vE 'Sticker|3
+squirrel 168 34614 {"command": "cd ldraw/parts && grep -E '^0 (Cone|Dome) 1' *.dat | grep -v Sticker | head -20; echo ===; grep -E '^0 Dome
+squirrel 169 34705 {"command": "cd ldraw/parts && grep -E '^0 (Cone|Dome)' *.dat | grep -vE 'Sticker' | grep -E '\\b1 x 1\\b|1x1' | head -2
+squirrel 170 34776 {"command": "cd ldraw/parts && grep -E '^0 (Cone|Dome)' *.dat | grep -vE 'Sticker' | sort | head -40"}
+squirrel 171 36925 {"command": "cd ldraw/parts && grep -E '^[123] ' 3005.dat | head -10"}
+squirrel 172 37011 {"command": "cd ldraw/parts && cat s/3005s01.dat"}
+squirrel 173 38096 {"command": "cd ldraw/parts && cat s/stud.dat 2>/dev/null; echo ===; cat s/box4t.dat 2>/dev/null"}
+squirrel 174 38168 {"command": "cd ldraw/parts && ls s | head -20; find . -name 'box4t.dat' -o -name 'stud.dat' | head"}
+squirrel 175 38405 {"command": "cd ldraw/parts && find . -path ./s -prune -o -name 'box4t.dat' -print -o -name 'stud.dat' -print | head; ls
+squirrel 176 38473 {"command": "cd ldraw/parts && find . -name 'box4t*'; find . -name 'stud*' | head; ls | wc -l"}
+squirrel 177 38630 {"command": "cd ldraw && find . -name 'stud.dat' -o -name 'box4t.dat' | head; ls"}
+squirrel 178 38798 {"command": "cd ldraw && cat p/stud.dat && sed -n '1,40p' p/box4t.dat"}
+squirrel 179 41469 {"command": "cd ldraw && ls models | head; echo ===; find models -name '*.ldr' | head"}
+squirrel 180 41620 {"command": "cd ldraw && cat models/pyramid.ldr && head -50 models/car.ldr"}
+squirrel 181 47284 {"command": "cd ldraw/parts && cat 3001.dat && ls s | grep -E '^3001'"}
+squirrel 182 47749 {"command": "cd ldraw/parts && cat s/3001s01.dat"}
+squirrel 183 51059 {"command": "cd ldraw/parts && head -5 4315.dat; head -5 4600.dat; head -5 3031.dat; head -5 3020.dat"}
+squirrel 184 458 {"command": "ls -la && ls ldraw | head"}
+squirrel 185 713 {"command": "wc -l messages.jsonl && head -c 3000 messages.jsonl"}
+squirrel 186 1962 {"command": "ls -la; ls *.ldr 2>/dev/null; tail -c 4000 messages.jsonl"}
+squirrel 187 3967 {"command": "python3 - <<'EOF'\nimport json\nmsgs = [json.loads(l) for l in open('messages.jsonl')]\nprint(len(msgs))\n#
+squirrel 188 5920 {"command": "ls ldraw/parts | wc -l; ls ldraw/parts | grep -iE \"ball|sphere\" | head -40"}
+squirrel 189 6018 {"command": "ls ldraw/parts | head -50; echo ---; ls ldraw/p 2>/dev/null | head"}
+squirrel 190 6517 {"command": "ls ldraw/parts | grep -E \"^(3|4|6|9|1)\" | grep -iE \"ball|round|cone|ear|eye|snout\" | head -50; echo ===
+squirrel 191 6604 {"command": "grep -ril \"ball\\|sphere\" ldraw/parts | head; echo ===; ls ldraw/parts | grep -E \"^400\" | head -40"}
+squirrel 192 6843 {"command": "grep -ril \"ball\" ldraw/parts | head -20; echo ===; grep -i \"desc\\|Name\" ldraw/parts/100943.dat | head"
+squirrel 193 7432 {"command": "for p in 3001 3002 3003 3005 3004 3006 3007 3020 3019 3031 3034; do echo \"== $p ==\"; grep -iE \"^0 Name|^
+squirrel 194 8859 {"command": "for p in 3034 3035 3036 3030 3031 36001 4000 40002 40003 40004 40005 40006 40007 4010 4011 4012 4013 4014 4
+squirrel 195 12119 {"command": "grep -i \"^0 Name\" ldraw/parts/*.dat | grep -iE \"cone|ball|sphere|round\" | head -60"}
+squirrel 196 12195 {"command": "head -30 ldraw/parts/3002s01.dat 2>/dev/null; ls ldraw/parts | head -5; ls ldraw/p | head -30"}
+squirrel 197 12651 {"command": "grep -iE \"^0 (cone|ball|sphere|round|ear|eye|tile|slope|head|stud|cylinder|cone)\" ldraw/parts/*.dat | hea
+squirrel 198 14649 {"command": "grep -iE \"^0 (Name|.*(cone|ball|sphere|round|ear|eye|snout|ears))\" ldraw/parts/*.dat 2>/dev/null | grep -
+squirrel 199 16342 {"command": "for f in ldraw/parts/*.dat; do l=$(head -2 \"$f\" | grep -v \"^0 Name\" | head -1); case \"$l\" in *Cone*|*
+squirrel 200 16559 {"command": "grep -i \"cone\" ldraw/parts/30000.dat ldraw/parts/30001.dat ldraw/parts/30002.dat 2>/dev/null | head; echo

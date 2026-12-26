@@ -1,0 +1,45 @@
+{
+  "ok": true,
+  "source_sha256": "45cfa54fd1c2fe07f5c7e2efd5755b4bf16e662a2b8db877472742502f262e6a",
+  "build_error": null,
+  "error_type": null,
+  "checks": [
+    {
+      "name": "no_floating",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "no_collisions",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "connected",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "has prominent white eyes",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "holds two round objects",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "has bushy tail",
+      "passed": true,
+      "detail": null
+    }
+  ],
+  "dimensions": {
+    "width": 4.0,
+    "depth": 4.0,
+    "height": 7.166666666666666
+  },
+  "brick_count": 20,
+  "stdout": ""
+}

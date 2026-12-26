@@ -1,0 +1,108 @@
+{
+  "id": "20261225-232620-this-is-a-blocky-789397eb",
+  "created": "2026-12-25T23:26:20Z",
+  "status": "valid",
+  "validated_source_sha256": "6f9371f5e56cb80744663ace94e5d8609ef96504b7d78ad94f91cd76493faa75",
+  "exported_source_sha256": "6f9371f5e56cb80744663ace94e5d8609ef96504b7d78ad94f91cd76493faa75",
+  "finalized": true,
+  "stop_reason": "finalized",
+  "over_budget": false,
+  "prompt": "This is a blocky, stylized LEGO minifigure of a ninja or martial artist, constructed primarily from black bricks with white and brown accents for its headband and torso, and posed dynamically as if in mid-action.",
+  "prompt_image": null,
+  "generation": {
+    "model": "openai/inkling",
+    "effort": "high",
+    "external": false,
+    "config": {
+      "model": "openai/inkling",
+      "effort": "high",
+      "max_validations": 50,
+      "max_turns": 200,
+      "max_cost": 5.0,
+      "build_timeout": 30.0,
+      "render_timeout": 60.0,
+      "request_timeout": 1800.0,
+      "subagents_enabled": false,
+      "is_subagent": false,
+      "subagent_tiers": {
+        "openai": {
+          "smart": "openai/gpt-6-astra",
+          "balanced": "openai/gpt-6-sol",
+          "fast": "openai/gpt-6-luna"
+        },
+        "anthropic": {
+          "smart": "anthropic/claude-opus-4-8",
+          "balanced": "anthropic/claude-sonnet-5",
+          "fast": "anthropic/claude-haiku-4-5"
+        },
+        "google": {
+          "smart": "gemini/gemini-pro-latest",
+          "balanced": "gemini/gemini-flash-latest",
+          "fast": "gemini/gemini-flash-lite-latest"
+        }
+      },
+      "max_parallel_subagents": 4,
+      "subagent_max_turns": 100,
+      "subagent_max_cost": 1.0,
+      "max_critique_rounds": 0,
+      "critique_mode": "continue",
+      "critique_model": null,
+      "critique_effort": null,
+      "max_viewpoint_iterations": 6,
+      "viewpoint_model": null,
+      "viewpoint_effort": null
+    }
+  },
+  "turns": 57,
+  "validations": 4,
+  "validation_failures": {
+    "build_errors": {},
+    "failing_checks": {
+      "white accents (headband head + gloves)": 1
+    }
+  },
+  "critique_rounds": 0,
+  "tool_calls": {
+    "explore": 34,
+    "write_build": 1,
+    "validate": 4,
+    "render": 9,
+    "multi_edit_build": 5,
+    "bash": 1,
+    "edit_build": 1,
+    "read_build": 1,
+    "finalize": 1
+  },
+  "timing": {
+    "total": 399.485,
+    "llm": 235.031,
+    "tools": {
+      "explore": 96.301,
+      "write_build": 0.001,
+      "validate": 12.293,
+      "render": 50.088,
+      "multi_edit_build": 0.01,
+      "bash": 0.0,
+      "edit_build": 0.002,
+      "read_build": 0.0,
+      "finalize": 5.219
+    },
+    "other": 0.54
+  },
+  "usage": {
+    "prompt_tokens": 1935295,
+    "completion_tokens": 29495,
+    "total_tokens": 1964790,
+    "cost_usd": 0.0,
+    "known_cost_usd": 0.0,
+    "prompt_tokens_details": {
+      "cached_tokens": 1877248
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": null,
+      "accepted_prediction_tokens": null,
+      "rejected_prediction_tokens": null
+    }
+  },
+  "forked_from": null
+}

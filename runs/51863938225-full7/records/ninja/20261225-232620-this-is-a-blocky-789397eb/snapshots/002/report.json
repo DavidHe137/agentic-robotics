@@ -1,0 +1,50 @@
+{
+  "ok": true,
+  "source_sha256": "cfc50bb320eed501d143be25e52e732bfeccae60563066506646cd9ae11e2e65",
+  "build_error": null,
+  "error_type": null,
+  "checks": [
+    {
+      "name": "no_floating",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "no_collisions",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "connected",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "primarily black",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "white accents (gloves + headband head)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "brown torso accent",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "articulated limbs (separate legs)",
+      "passed": true,
+      "detail": null
+    }
+  ],
+  "dimensions": {
+    "width": 3.020421830399567,
+    "depth": 2.895414475112118,
+    "height": 4.20435904787671
+  },
+  "brick_count": 9,
+  "stdout": "parts: Counter({Element(Minifig Hand, White): 2, Element(Minifig Hips, Black): 1, Element(Minifig Leg Right, Black): 1, Element(Minifig Leg Left, Black): 1, Element(Minifig Torso, Reddish Brown): 1, Element(Minifig Arm Right, Black): 1, Element(Minifig Arm Left, Black): 1, Element(Minifig Head with White Headband and Cheek Lines, Frown / Determined 2-Sided Pattern, Yellow): 1})\n"
+}

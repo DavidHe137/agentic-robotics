@@ -1,0 +1,50 @@
+{
+  "ok": false,
+  "source_sha256": "9418322c62a1c2be84162d84f7c734e9b6cc376e8bb807fb53bb4daeb0d2365e",
+  "build_error": null,
+  "error_type": null,
+  "checks": [
+    {
+      "name": "no_floating",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "no_collisions",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "connected",
+      "passed": false,
+      "detail": "Expected 1 connected component(s), found 3"
+    },
+    {
+      "name": "has prominent white eyes",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "holds two round objects",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "has bushy tail",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "has two ears",
+      "passed": true,
+      "detail": null
+    }
+  ],
+  "dimensions": {
+    "width": 4.0,
+    "depth": 5.0,
+    "height": 6.166666666666666
+  },
+  "brick_count": 23,
+  "stdout": ""
+}
