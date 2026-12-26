@@ -1,0 +1,40 @@
+{
+  "ok": true,
+  "source_sha256": "0e197f52d1eb6cd05288a5d7919b3bcb07520f62ad7a87819ed9fbd2d9451743",
+  "build_error": null,
+  "error_type": null,
+  "checks": [
+    {
+      "name": "no_floating",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "no_collisions",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "connected",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "minifig is ~4 bricks tall",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "has red baseball cap",
+      "passed": true,
+      "detail": null
+    }
+  ],
+  "dimensions": {
+    "width": 3.200341670573049,
+    "depth": 2.144,
+    "height": 4.469401041666666
+  },
+  "brick_count": 10,
+  "stdout": ""
+}
