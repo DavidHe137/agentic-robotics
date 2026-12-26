@@ -1,6 +1,7 @@
 import base64
 import functools
 import io
+import itertools
 import json
 import multiprocessing
 import sys
@@ -18,18 +19,13 @@ from env import GRIPPER, Lift
 MODEL = "thinkingmachines/Inkling-2-Mini:peft:65536:free"
 EFFORT = 0.5
 MAX_TOKENS = 8192
-MAX_ACTIONS = 8
+CONTEXT = 65536
 WORKERS = 8
 IMAGE_SIZE = 1024
 
-SYSTEM = f"""You control a Franka robot arm with a parallel gripper. Task: pick up the red cube and lift it.
-Each turn you see two camera images (first the front camera, then the wrist camera) and the gripper's tool point in cm, where z is the height above the table.
-Axes: +x points toward the front camera (down in the front image), +y points to the right in the front image, +z points up.
-The front camera is at x=50.0 y=0.0 z=55.0 cm, looks along the direction (-0.71, 0.00, -0.71) and has a 45 degree field of view.
-The cube's center is 2 cm above the table while it rests there; to grasp it, the tool point must be at that height when the gripper closes.
-Before each move, compute the x and y of the cube's center from where it appears in the front image and the camera pose above.
-Reply with one JSON action on the last line: {{"dx": cm, "dy": cm, "dz": cm, "gripper": "open" or "close"}}. The arm moves by (dx, dy, dz), then sets the gripper.
-The episode ends when the task is done, or after {MAX_ACTIONS} actions."""
+SYSTEM = """You control a robot arm with a gripper. Task: pick up the red cube and lift it.
+Each turn you see a front camera image, a wrist camera image, and the state of the gripper.
+End each reply with one line of JSON: {"dx": cm, "dy": cm, "dz": cm, "gripper": "open" or "close"}. The gripper moves by (dx, dy, dz), then opens or closes."""
 
 
 @functools.cache
@@ -83,7 +79,7 @@ def episode(seed, out):
     env = Lift(seed)
     messages = system_message()
     turns = []
-    for number in range(1, MAX_ACTIONS + 1):
+    for number in itertools.count(1):
         images, observation = env.images(IMAGE_SIZE), describe(env, number)
         messages += user_message(images, observation)
         for name, image in zip(["front", "wrist"], images):
@@ -91,6 +87,8 @@ def episode(seed, out):
 
         spans, parser = renderer.render_for_completion(messages)
         prompt = token_spans_to_tinker_model_input(spans)
+        if prompt.length + MAX_TOKENS > CONTEXT:
+            break
         start = time.time()
         reply = sampler.sample(prompt, 1, params).result().sequences[0].tokens
         turn = {
