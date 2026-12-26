@@ -1,0 +1,200 @@
+atv 1 439 {"command": "ls && ls ldraw | head -50"}
+atv 2 594 {"command": "ls ldraw/parts | head -30 && ls ldraw/parts | wc -l"}
+atv 3 971 {"command": "ls ldraw/parts | grep -i -E \"tire|tyre|wheel\" | head -50"}
+atv 4 1045 {"command": "ls ldraw/parts | grep -E \"^3\" | wc -l; ls ldraw/parts | grep -E \"^4\" | wc -l"}
+atv 5 1149 {"command": "grep -ril \"tire\" ldraw/parts --include=*.dat | head; echo ---; grep -ril \"wheel\" ldraw/parts --include=
+atv 6 1457 {"command": "grep -ril \"tire\" ldraw/parts --include=*.dat | wc -l; grep -ril \"tire\" ldraw/parts --include=*.dat"}
+atv 7 1820 {"command": "head -20 ldraw/parts/s/6057s01.dat ldraw/parts/s/6057s02.dat ldraw/parts/s/6057s03.dat"}
+atv 8 3331 {"command": "head -10 ldraw/parts/4592.dat; echo ====; head -10 ldraw/parts/3626cpm3.dat; echo ====; head -10 ldraw/part
+atv 9 3881 {"command": "grep -ril \"Tyre\\|Tire\\|Wheel\\|Rim\" ldraw/parts --include=*.dat | grep -v /s/ | head -30"}
+atv 10 4348 {"command": "for f in 003435a 003437a 003439a 003497e 004318b 004416a 004695a 10040 100942; do echo \"== $f\"; grep -E \
+atv 11 4922 {"command": "grep -l -i -E \"^0 .*(wheel|tyre|tire)\" ldraw/parts/*.dat ldraw/parts/**/*.dat 2>/dev/null | head -60"}
+atv 12 5707 {"command": "grep -l -i -E \"^0 .*(wheel|tyre|tire)\" ldraw/parts/*.dat ldraw/parts/**/*.dat 2>/dev/null | wc -l; grep -
+atv 13 9978 {"command": "for f in 3641 24314 15317 11957 2346 2857 2807 2995 2815 2902 2860; do p=ldraw/parts/$f.dat; [ -f $p ] && e
+atv 14 11748 {"command": "cat ldraw/parts/2857.dat | head -40; echo =====; cat ldraw/parts/2995.dat | head -40"}
+atv 15 13493 {"command": "tail -10 ldraw/parts/2995.dat; echo ====; tail -10 ldraw/parts/2857.dat; echo ====; cat ldraw/parts/s/2995s
+atv 16 14918 {"command": "cat ldraw/parts/4-4cylo.dat 2>/dev/null || find ldraw -name \"4-4cylo.dat\" | head; find ldraw/parts -name 
+atv 17 14993 {"command": "find ldraw -name \"*4-4cylo*\"; find ldraw -name \"48*\" -path \"*cylo*\" | head"}
+atv 18 15164 {"command": "find ldraw -name \"4-4cylo.dat\" 2>/dev/null; ls ldraw/parts | head -5; find ldraw -type d | head -30"}
+atv 19 15311 {"command": "find / -name \"4-4cylo.dat\" 2>/dev/null | head; find ldraw -name \"*cylo*\" 2>/dev/null | head"}
+atv 20 15483 {"command": "pwd; ls; ls ldraw; ls /home/runner/ld/ldraw 2>/dev/null"}
+atv 21 15760 {"command": "ls /home/runner/ld/ldraw/p | head; echo; cat /home/runner/ld/ldraw/p/48/4-4cylo.dat 2>/dev/null; echo; head
+atv 22 16419 {"command": "ls ldraw/p | head -20; find ldraw/p -name \"4-4cylo.dat\" | head"}
+atv 23 17270 {"command": "cat ldraw/p/48/4-4cylo.dat; echo =====; cat ldraw/p/48/4-4cyli.dat; echo =====; cat ldraw/p/48/4-4edge.dat 
+atv 24 18793 {"command": "which python3; python3 --version; python3 -c \"import ldraw\" 2>&1 | head -2; pip list 2>/dev/null | head -
+atv 25 19494 {"command": "cat ldraw/p/4-4cylo.dat ldraw/p/4-4cyli.dat ldraw/p/4-4edge.dat"}
+atv 26 23717 {"command": "ls ldraw/parts | grep -E \"^3005\" | head; echo ===; cat ldraw/parts/3005.dat 2>/dev/null | head -30"}
+atv 27 25562 {"command": "find ldraw/models -name \"*.ldr\" | head; echo ===; head -40 $(find ldraw/models -name \"*.ldr\" | head -1)
+atv 28 31083 {"command": "grep -rn \"type 1\" -i ldraw/*.txt ldraw/Readme.txt 2>/dev/null | head; grep -rn -i \"color\" ldraw/LDCfgal
+atv 29 31842 {"command": "grep -A5 -B5 \"type-1\\|type 1\\|Part Instance\\|part instance\" ldraw/Readme.txt ldraw/CAreadme.txt 2>/dev
+atv 30 31902 {"command": "head -60 ldraw/Readme.txt; echo =====; head -40 ldraw/CAreadme.txt"}
+atv 31 35627 {"command": "cat ldraw/parts/3005.dat"}
+atv 32 36226 {"command": "cat ldraw/parts/s/3005s01.dat"}
+atv 33 37347 {"command": "cat ldraw/parts/stud.dat 2>/dev/null | head -30; find ldraw/p -name \"stud.dat\" -o -name \"box4t.dat\" -o 
+atv 34 37450 {"command": "cat ldraw/p/stud.dat; echo =====; head -30 ldraw/p/box4t.dat"}
+atv 35 41509 {"command": "head -30 ldraw/parts/4315.dat; echo ====; head -30 ldraw/parts/4600.dat"}
+atv 36 43670 {"command": "cat ldraw/LDCfgalt.ldr | head -30; echo ======; grep -rln \"scale\" ldraw/parts/*.dat | head -5"}
+atv 37 44332 {"command": "grep -E \"^1 \" ldraw/parts/191915e.dat | head -10"}
+atv 38 45306 {"command": "python3 << 'EOF'\nfor line in [\n    \"1 16 0 0 0 1 0 0 0 1 0 0 0 1 s\\\\3005s01.dat\",\n    \"1 16 0 -0.25
+atv 39 49061 {"command": "grep -n -E \"^1 \" ldraw/LDConfig.ldr | head -10; echo ===; cat ldraw/models/pyramid.ldr"}
+atv 40 4909 {"command": "cd /home/runner/out/alone/atv && ls && head -50 ldraw/models/car.ldr && echo ================ && head -60 l
+atv 41 10252 {"command": "cd /home/runner/out/alone/atv && python3 -c \"\nfor line in open('ldraw/models/pyramid.ldr'):\n    line = l
+atv 42 13195 {"command": "cd /home/runner/out/alone/atv && timeout 8 curl -sI https://www.ldraw.org/forums/viewtopic.php?t=4 2>&1 | h
+atv 43 13436 {"command": "cd /home/runner/out/alone/atv && timeout 20 curl -sL \"https://www.ldraw.org/forums/viewtopic.php?t=616\" -
+atv 44 13574 {"command": "cd /home/runner/out/alone/atv && timeout 20 curl -sL \"https://www.ldraw.org/wiki/page/LDraw_Format\" -o /t
+atv 45 13757 {"command": "cd /home/runner/out/alone/atv && timeout 60 pip install ldraw 2>&1 | tail -5"}
+atv 46 14042 {"command": "cd /home/runner/out/alone/atv && python3 -c \"\nimport ldraw\nprint(dir(ldraw))\nprint(ldraw.__file__)\n\" 
+atv 47 14224 {"command": "cd /home/runner/out/alone/atv && sed -n 1,100p .local/lib/python3.14/site-packages/ldraw/__init__.py"}
+atv 48 14631 {"command": "cd /home/runner/out/alone/atv && ls .local/lib/python3.14/site-packages/ldraw/ && python3 -c \"\nimport ldr
+atv 49 16304 {"command": "cd /home/runner/out/alone/atv && timeout 25 curl -sL \"https://duckduckgo.com/html/?q=ldraw+format+type+1+s
+atv 50 16560 {"command": "cd /home/runner/out/alone/atv && timeout 25 curl -sL \"https://www.google.com/search?q=ldraw+format+type+1+
+atv 51 16815 {"command": "cd /home/runner/out/alone/atv && python3 - <<'EOF'\nimport re,html\nt=open('/tmp/g.html',encoding='utf-8',e
+atv 52 17010 {"command": "cd /home/runner/out/alone/atv && for u in \\\n  \"https://www.ldraw.org/page/LDraw_Format\" \\\n  \"https:/
+atv 53 17359 {"command": "cd /home/runner/out/alone/atv && python3 - <<'EOF'\nimport re,html\nt=open('/tmp/t.html',encoding='utf-8',e
+atv 54 17677 {"command": "cd /home/runner/out/alone/atv && timeout 25 curl -s \"https://api.github.com/search/code?q=ldraw+structure+
+atv 55 19170 {"command": "cd /home/runner/out/alone/atv && timeout 25 curl -s \"https://api.github.com/repos/jsonxr/node-ldraw/conten
+atv 56 19317 {"command": "cd /home/runner/out/alone/atv && timeout 25 curl -s \"https://raw.githubusercontent.com/jsonxr/node-ldraw/m
+atv 57 19482 {"command": "cd /home/runner/out/alone/atv && timeout 25 curl -s \"https://raw.githubusercontent.com/jsonxr/node-ldraw/m
+atv 58 21698 {"command": "cd /home/runner/out/alone/atv && timeout 25 curl -s \"https://raw.githubusercontent.com/jsonxr/node-ldraw/m
+atv 59 26435 {"command": "cd /home/runner/out/alone/atv && cat ldraw/parts/3001.dat && echo ========== && cat ldraw/parts/3005.dat &&
+atv 60 29087 {"command": "cd /home/runner/out/alone/atv && tail -20 ldraw/parts/2995.dat && echo ======= && cat ldraw/parts/s/2995s.d
+atv 61 37412 {"command": "cd /home/runner/out/alone/atv && cat ldraw/parts/3001.dat | tail -5 && grep -h -i \"^0 [A-Z]\" ldraw/parts/
+atv 62 39133 {"command": "cd /home/runner/out/alone/atv && grep -h -i -E \"^0 (Wheel|Tyre|Tire|Tyre |Headlight|Light|Lens|Seat|Saddle
+atv 63 41541 {"command": "cd /home/runner/out/alone/atv && grep -h -i -E \"^0 (Tyre|Tire|Wheel|Light|Headlight|Lens|Handlebar|Handle 
+atv 64 43347 {"command": "cd /home/runner/out/alone/atv && grep -l -E \"^0 Wheel Rim 30 x 30 with 40mm Diameter Rear Rim with Tyre\" 
+atv 65 43498 {"command": "cd /home/runner/out/alone/atv && sed -n '1,60p' ldraw/parts/2857.dat && echo \"==== 2996c01\" && sed -n '1,
+atv 66 44400 {"command": "cd /home/runner/out/alone/atv && cat ldraw/parts/2996.dat | tail -5 && cat ldraw/parts/2996c00.dat 2>/dev/n
+atv 67 44736 {"command": "cd /home/runner/out/alone/atv && grep -ri \"256\" ldraw/LDConfig.ldr ldraw/LDCfgalt.ldr 2>/dev/null | head;
+atv 68 47685 {"command": "cd /home/runner/out/alone/atv && python3 - <<'EOF'\nfor line in open('ldraw/parts/2857.dat'):\n    line=lin
+atv 69 52689 {"command": "cd /home/runner/out/alone/atv && timeout 30 curl -sL \"https://www.ldraw.org/LDrawFormat.pdf\" -o /tmp/ldf.
+atv 70 3089 {"command": "cd /home/runner/out/alone/atv && ls -la && ls ldraw/ | head -20"}
+atv 71 3564 {"command": "cd /home/runner/out/alone/atv && ls ldraw/parts | wc -l && ls /home/runner/ld/ldraw 2>/dev/null | head && r
+atv 72 3836 {"command": "cd /home/runner/out/alone/atv && grep -iE \"^(0|1|2) [0-9]+ [A-Za-z_ ]+$\" ldraw/LDConfig.ldr | head -30; e
+atv 73 5298 {"command": "cd /home/runner/out/alone/atv && grep -iE \"trans\" ldraw/LDConfig.ldr | head -40"}
+atv 74 6540 {"command": "cd /home/runner/out/alone/atv && grep -h -iE \"^0 .*(beam|bar|rod)\" ldraw/parts/*.dat 2>/dev/null | sort |
+atv 75 7602 {"command": "cd /home/runner/out/alone/atv && head -20 ldraw/parts/3001.dat && echo ======= && head -20 ldraw/parts/2995
+atv 76 8335 {"command": "cd /home/runner/out/alone/atv && for pat in Beam Technic_Beam Seat Saddle Headlight Light Lens Handlebar St
+atv 77 8537 {"command": "cd /home/runner/out/alone/atv && grep -h -iE \"^0 (Name: )\" -A0 ldraw/parts/*.dat 2>/dev/null | head -3; e
+atv 78 8963 {"command": "cd /home/runner/out/alone/atv && grep -h -iE \"^0 [A-Za-z].*(Beam|Bar|Rod|Seat|Saddle|Headlight|Light|Lens|
+atv 79 10634 {"command": "cd /home/runner/out/alone/atv && python3 - <<'EOF'\nimport os, re\npats = {}\nfor f in os.listdir('ldraw/pa
+atv 80 13977 {"command": "cd /home/runner/out/alone/atv && python3 - <<'EOF'\nimport os, re\npats = {}\nfor f in os.listdir('ldraw/pa
+atv 81 15391 {"command": "cd /home/runner/out/alone/atv && python3 - <<'EOF'\nimport os, re\npats = {}\nfor f in os.listdir('ldraw/pa
+atv 82 18050 {"command": "cd /home/runner/out/alone/atv && python3 - <<'EOF'\nimport os, re\npats = {}\nfor f in os.listdir('ldraw/pa
+atv 83 21568 {"command": "cd /home/runner/out/alone/atv && python3 - <<'EOF'\nimport os, re\npats = {}\nfor f in os.listdir('ldraw/pa
+atv 84 25538 {"command": "cd /home/runner/out/alone/atv && head -30 ldraw/parts/p/48/4-4cylo.dat 2>/dev/null; echo ===; ls ldraw/p/48
+atv 85 25870 {"command": "cd /home/runner/out/alone/atv && tail -30 ldraw/p/48/4-4edge.dat; echo ======; grep -l \"^[0-9]\" ldraw/p/4
+atv 86 27310 {"command": "cd /home/runner/out/alone/atv && tail -15 ldraw/p/48/1-4edge.dat; echo ======; tail -20 ldraw/p/48/4-4cylo.
+atv 87 28477 {"command": "cd /home/runner/out/alone/atv && grep -hE \"^[0-9] \" ldraw/parts/2995.dat ldraw/parts/3005.dat ldraw/parts
+atv 88 28712 {"command": "cd /home/runner/out/alone/atv && grep -hE \"^[2-5] \" ldraw/parts/2995.dat ldraw/parts/3005.dat ldraw/parts
+atv 89 29794 {"command": "cd /home/runner/out/alone/atv && grep -hE \"^5 \" ldraw/parts/*.dat | head -6; echo ===; grep -hE \"^2 \" l
+atv 90 33741 {"command": "cd /home/runner/out/alone/atv && cat > /tmp/ldraw.py <<'EOF'\nimport os, re, math, sys\n\nLDRAW_DIR = './ld
+atv 91 35219 {"command": "cd /home/runner/out/alone/atv && cat ldraw/parts/2995.dat && echo ===== && cat ldraw/parts/2996c01.dat && e
+atv 92 37324 {"command": "cd /home/runner/out/alone/atv && cat ldraw/parts/s/2995s.dat | head -60; echo ===; python3 /tmp/ldraw.py \"
+atv 93 43353 {"command": "cd /home/runner/out/alone/atv && python3 - <<'EOF'\nfor i, ln in enumerate(open('ldraw/parts/2995.dat')):\n
+atv 94 44766 {"command": "cd /home/runner/out/alone/atv && python3 - <<'EOF'\nimport sys\nsys.path.insert(0,'/tmp')\nfrom ldraw impor
+atv 95 49449 {"command": "cd /home/runner/out/alone/atv && python3 - <<'EOF'\nimport os\ndef resolve_cv(path, M, color, depth=0):\n  
+atv 96 3796 {"command": "ls /home/runner/out/alone/atv/ldraw/parts/ | head -20; echo ---; ls /home/runner/out/alone/atv/ldraw/parts/
+atv 97 4429 {"command": "cd /home/runner/out/alone/atv && find ldraw -name \"rect2p.dat\" -o -name \"rect3.dat\" -o -name \"rect2a.d
+atv 98 4726 {"command": "cd /home/runner/out/alone/atv && cat ldraw/parts/2995.dat && echo ================= && cat ldraw/parts/2996
+atv 99 10184 {"command": "cd /home/runner/out/alone/atv && head -20 ldraw/parts/s/2995s.dat && echo ----- && grep -o '[a-z0-9]*\\.dat
+atv 100 10642 {"command": "cd /home/runner/out/alone/atv && grep -n \"rect\" ldraw/parts/s/2995s.dat && find ldraw -iname \"*rect*\" |
+atv 101 11833 {"command": "cd /home/runner/out/alone/atv && find ldraw -iname \"*rect*\" 2>/dev/null | head; echo \"exit: $?\"; ls ldr
+atv 102 12154 {"command": "cd /home/runner/out/alone/atv && find ldraw -name \"*.dat\" | wc -l && find ldraw -name \"rect*\" -o -name 
+atv 103 12308 {"command": "cd /home/runner/out/alone/atv && find -L ldraw -name \"*.dat\" | wc -l && find -L ldraw -name \"rect*\" | h
+atv 104 14149 {"command": "cd /home/runner/out/alone/atv && grep -E \"^!COLOUR\" ldraw/LDConfig.ldr | grep -E \"(\" -i \"16 |24 |30 |4
+atv 105 14252 {"command": "cd /home/runner/out/alone/atv && grep -iE \"^!COLOUR\" ldraw/LDConfig.ldr | awk '{print $2, $3, $4, $5}' | 
+atv 106 14310 {"command": "cd /home/runner/out/alone/atv && head -50 ldraw/LDConfig.ldr"}
+atv 107 15365 {"command": "cd /home/runner/out/alone/atv && grep -E \"CODE\" ldraw/LDConfig.ldr | grep -E \"CODE +(16|24|30|46|256|23|
+atv 108 18636 {"command": "cd /home/runner/out/alone/atv && find -L ldraw -name \"4-4ring10.dat\" -o -name \"4-4ring20.dat\" -o -name 
+atv 109 22468 {"command": "cat > /tmp/ldraw.py << 'EOF'\n#!/usr/bin/env python3\n\"\"\"LDraw parser - column-vector convention.\n\ntyp
+atv 110 24627 {"command": "cd /home/runner/out/alone/atv && python3 -c \"\nimport sys\nsys.path.insert(0, '/tmp')\nimport ldraw\n\" 2>
+atv 111 25544 {"command": "cd /home/runner/out/alone/atv && python3 - << 'EOF'\n# Reproduce the exact parse of 2996c01.dat with instru
+atv 112 25997 {"command": "cd /home/runner/out/alone/atv && sed -n '40,100p' /tmp/ldraw.py"}
+atv 113 28250 {"command": "cd /home/runner/out/alone/atv && python3 - << 'EOF'\nimport os\n# replicate\nimport importlib.util\nspec = 
+atv 114 28907 {"command": "cd /home/runner/out/alone/atv && python3 - << 'EOF'\nimport importlib.util, os\nspec = importlib.util.spec_
+atv 115 31592 {"command": "cd /home/runner/out/alone/atv && python3 - << 'EOF'\nimport importlib.util, os\nspec = importlib.util.spec_
+atv 116 32658 {"command": "cd /home/runner/out/alone/atv && python3 - << 'EOF'\n# Fix the f/f collision in /tmp/ldraw.py\nsrc = open('
+atv 117 33084 {"command": "cd /home/runner/out/alone/atv && sed -n '56,115p' /tmp/ldraw.py"}
+atv 118 34602 {"command": "cd /home/runner/out/alone/atv && python3 /tmp/ldraw.py 2996c01.dat && python3 /tmp/ldraw.py 2717.dat"}
+atv 119 35780 {"command": "cd /home/runner/out/alone/atv && python3 - << 'EOF'\nimport importlib.util\nspec = importlib.util.spec_from
+atv 120 36571 {"command": "cd /home/runner/out/alone/atv && python3 - << 'EOF'\nimport importlib.util\nspec = importlib.util.spec_from
+atv 121 37264 {"command": "cd /home/runner/out/alone/atv && head -40 ldraw/parts/3001.dat | tail -20 && grep -c \"\" ldraw/parts/3001.
+atv 122 38069 {"command": "cd /home/runner/out/alone/atv && cat ldraw/parts/s/3001s01.dat 2>/dev/null | grep -E \"^[0-9]\" | head -40;
+atv 123 40438 {"command": "cd /home/runner/out/alone/atv && for f in stud4.dat stud.dat box5.dat box3u2p.dat; do echo \"=== $f ===\"; 
+atv 124 42834 {"command": "cd /home/runner/out/alone/atv && grep -n \"box5\\|stud4\\|box3u2p\" ldraw/parts/s/3001s01.dat && python3 - 
+atv 125 44601 {"command": "cd /home/runner/out/alone/atv && cat ldraw/p/box5.dat && echo \"=====\" && cat ldraw/p/box3u2p.dat"}
+atv 126 48179 {"command": "cd /home/runner/out/alone/atv && cat ldraw/parts/2717.dat"}
+atv 127 3919 {"command": "cd /home/runner/out/alone/atv && ls -la && echo ---- && head -50 /tmp/ldraw.py 2>/dev/null && echo ---- && 
+atv 128 4927 {"command": "cd /home/runner/out/alone/atv && cat /tmp/ldraw.py"}
+atv 129 7692 {"command": "cd /home/runner/out/alone/atv && python3 - <<'EOF'\nimport re\nsrc = open('/tmp/ldraw.py').read()\nsrc = sr
+atv 130 7834 {"command": "cd /home/runner/out/alone/atv && cat ldraw/parts/s/30069.dat && echo ======== && python3 /tmp/ldraw.py 3006
+atv 131 7978 {"command": "cd /home/runner/out/alone/atv && find ldraw -name \"30069*\" -o -name \"4070*\" -o -name \"35388*\" | head 
+atv 132 8140 {"command": "cd /home/runner/out/alone/atv && find ldraw -name \"*30069*\" -o -name \"*headlight*\" 2>/dev/null | head -
+atv 133 8298 {"command": "cd /home/runner/out/alone/atv && find ldraw -iname \"*light*\" | head -30 && echo ---- && grep -il \"headli
+atv 134 8494 {"command": "cd /home/runner/out/alone/atv && grep -il \"headlight\" -r ldraw --include=*.dat 2>/dev/null | head -30"}
+atv 135 8999 {"command": "cd /home/runner/out/alone/atv && cat ldraw/parts/30069.dat && echo ======== && python3 /tmp/ldraw.py ldraw/
+atv 136 9768 {"command": "cd /home/runner/out/alone/atv && python3 - <<'EOF'\nsrc = open('/tmp/ldraw.py').read()\nold = \"\"\"    if 
+atv 137 12468 {"command": "cd /home/runner/out/alone/atv && find ldraw/parts -iname \"*headlight*\" | head -20; ls ldraw/parts | grep 
+atv 138 12634 {"command": "cd /home/runner/out/alone/atv && for f in 407026 4070d01 4070d02 4070d03 4070d04 4070dy0; do echo \"=== $f 
+atv 139 14363 {"command": "cd /home/runner/out/alone/atv && find ldraw/parts -iname \"*lens*\" -o -iname \"*light*\" | grep -v -i -E \
+atv 140 14451 {"command": "cd /home/runner/out/alone/atv && cat ldraw/parts/light.dat && echo ====== && python3 /tmp/ldraw.py ldraw/pa
+atv 141 15340 {"command": "cd /home/runner/out/alone/atv && ls ldraw/parts | grep -E \"^(2741|2819|2790a?|32089|2799|3715|3810|3358|30
+atv 142 15536 {"command": "cd /home/runner/out/alone/atv && for f in 2741 2790a 2819; do echo \"=== $f ===\"; head -12 ldraw/parts/$f.
+atv 143 16655 {"command": "cd /home/runner/out/alone/atv && ls ldraw/parts | grep -E \"^(3704|3705|3706|18651|18652|27940|40363|40592|
+atv 144 16952 {"command": "cd /home/runner/out/alone/atv && for f in 3704 3706 18651 27940 32009 32056 40687; do echo \"=== $f ===\"; 
+atv 145 20929 {"command": "cd /home/runner/out/alone/atv && head -60 ldraw/parts/s/2996c01.dat && echo ============ && python3 /tmp/ld
+atv 146 21070 {"command": "cd /home/runner/out/alone/atv && find ldraw -name \"2996c01.dat\" -o -name \"2996.dat\" -o -name \"2995.dat
+atv 147 21213 {"command": "cd /home/runner/out/alone/atv && find ldraw -iname \"299*\" | head -40 && echo ---- && ls ldraw/parts/s/ | 
+atv 148 21694 {"command": "cd /home/runner/out/alone/atv && head -40 ldraw/parts/s/2995s.dat && echo ============ && head -40 ldraw/pa
+atv 149 23774 {"command": "cd /home/runner/out/alone/atv && grep -il \"wheel\" ldraw/parts/*.dat | head -40"}
+atv 150 24334 {"command": "cd /home/runner/out/alone/atv && head -12 ldraw/parts/2997a.dat 2>/dev/null; head -12 ldraw/parts/2998a.dat
+atv 151 24432 {"command": "cd /home/runner/out/alone/atv && grep -i -E \"Name:.*(Tire|Tyre|Wheel)\" ldraw/parts/*.dat 2>/dev/null | gr
+atv 152 24526 {"command": "cd /home/runner/out/alone/atv && grep -i -E \"Name:\" ldraw/parts/*.dat 2>/dev/null | grep -i -E \"tire|tyr
+atv 153 24674 {"command": "cd /home/runner/out/alone/atv && head -5 ldraw/parts/2997a.dat && echo ==== && head -5 ldraw/parts/2998a.da
+atv 154 24799 {"command": "cd /home/runner/out/alone/atv && ls ldraw/parts | grep -E \"^299\" && echo ==== && grep -i -E \"wheel|tire|
+atv 155 25299 {"command": "cd /home/runner/out/alone/atv && cat ldraw/parts/2996c01.dat"}
+atv 156 25676 {"command": "cd /home/runner/out/alone/atv && python3 /tmp/ldraw.py ldraw/parts/2996c01.dat && echo ==== && head -30 ldr
+atv 157 27733 {"command": "cd /home/runner/out/alone/atv && python3 /tmp/ldraw.py ldraw/parts/2717.dat 2>&1 | tail -8 && echo ===== &&
+atv 158 28078 {"command": "cd /home/runner/out/alone/atv && head -60 ldraw/parts/2717.dat"}
+atv 159 29826 {"command": "cd /home/runner/out/alone/atv && cat ldraw/parts/s/stud4.dat && echo ==== && cat ldraw/parts/s/box5.dat"}
+atv 160 29979 {"command": "cd /home/runner/out/alone/atv && find -L ldraw -name \"stud4.dat\" -o -name \"box5.dat\" | head && echo ===
+atv 161 32757 {"command": "cd /home/runner/out/alone/atv && sed -n '60,140p' ldraw/parts/2717.dat"}
+atv 162 34737 {"command": "cd /home/runner/out/alone/atv && grep -n -- \"-8[0-9]\" ldraw/parts/2717.dat | head -30 && echo ==== && gre
+atv 163 36437 {"command": "cd /home/runner/out/alone/atv && grep -rl \"2717\" ldraw/models 2>/dev/null | head && echo ---- && grep -rn
+atv 164 36554 {"command": "cd /home/runner/out/alone/atv && grep -B5 -A10 \"2717\" ldraw/models/note0501.txt"}
+atv 165 37238 {"command": "cd /home/runner/out/alone/atv && python3 /tmp/ldraw.py ldraw/p/stud4.dat && python3 /tmp/ldraw.py ldraw/p/b
+atv 166 39789 {"command": "cd /home/runner/out/alone/atv && python3 - <<'EOF'\nimport re\nyvals = set()\nfor i, line in enumerate(open
+atv 167 41830 {"command": "cd /home/runner/out/alone/atv && python3 /tmp/ldraw.py ldraw/parts/s/1-4edge.dat 2>&1 | tail -5 && cat $(fi
+atv 168 42679 {"command": "cd /home/runner/out/alone/atv && find -L ldraw -name \"*.ldr\" -o -name \"*.mpd\" 2>/dev/null | head; grep 
+atv 169 42806 {"command": "cd /home/runner/out/alone/atv && grep -n \"2717\" -B3 -A3 ldraw/models/car.ldr"}
+atv 170 43657 {"command": "cd /home/runner/out/alone/atv && cat $(find -L ldraw -name \"4-4cyli.dat\" | head -1) && echo ===== && cat 
+atv 171 47210 {"command": "cd /home/runner/out/alone/atv && find -L ldraw -iname \"*atv*\" -o -iname \"*jeep*\" -o -iname \"*quad*\" |
+atv 172 47288 {"command": "cd /home/runner/out/alone/atv && cat ldraw/parts/s/3070batv.dat"}
+atv 173 49412 {"command": "cd /home/runner/out/alone/atv && sed -n '265,410p' ldraw/parts/2717.dat"}
+atv 174 3782 {"command": "cd /home/runner/out/alone/atv && ls -la && cat ldraw 2>/dev/null | head -1; ls /tmp/ldraw.py 2>/dev/null &&
+atv 175 4047 {"command": "cd /home/runner/out/alone/atv && cat /tmp/ldraw.py"}
+atv 176 6715 {"command": "cd /home/runner/out/alone/atv && for p in 2996c01 2996 2995 3001 3005 2391 3706 30069 2741 2717; do python3
+atv 177 7654 {"command": "cd /home/runner/out/alone/atv && python3 /tmp/ldraw.py 2996c01.dat && cat ldraw/parts/2996c01.dat && echo -
+atv 178 8797 {"command": "cd /home/runner/out/alone/atv && cat ldraw/parts/2996.dat"}
+atv 179 14664 {"command": "cd /home/runner/out/alone/atv && cat ldraw/parts/axlehole.dat ldraw/parts/axlehol2.dat 2>/dev/null; echo ==
+atv 180 14783 {"command": "cd /home/runner/out/alone/atv && cat ldraw/p/axlehole.dat && echo ====AXLEHOL2 && cat ldraw/p/axlehol2.dat 
+atv 181 16849 {"command": "cd /home/runner/out/alone/atv && cat ldraw/parts/3706.dat"}
+atv 182 17325 {"command": "cd /home/runner/out/alone/atv && cat ldraw/p/axleend2.dat 2>/dev/null | head -30; echo ====AXLEHOL8; cat ld
+atv 183 20532 {"command": "cd /home/runner/out/alone/atv && for p in 3701 3702 3703 3704 3705 3706 3707 3708 3709 3710 3711 3712; do f
+atv 184 23489 {"command": "cd /home/runner/out/alone/atv && head -60 ldraw/parts/3001.dat && echo ===== && grep -c '' ldraw/parts/3001
+atv 185 24117 {"command": "cd /home/runner/out/alone/atv && cat ldraw/parts/s/3001s01.dat"}
+atv 186 25865 {"command": "cd /home/runner/out/alone/atv && head -25 ldraw/p/stud4.dat 2>/dev/null; echo ====; head -30 ldraw/p/stud.d
+atv 187 28448 {"command": "cd /home/runner/out/alone/atv && sed -n '25,40p' ldraw/p/stud4.dat && echo ====12x12-cylo && sed -n '1,40p'
+atv 188 31315 {"command": "cd /home/runner/out/alone/atv && python3 /tmp/ldraw.py ldraw/p/stud4.dat && python3 /tmp/ldraw.py ldraw/p/s
+atv 189 33660 {"command": "which ldrawrender ldrawtool ldrawview blender 2>/dev/null; ls /usr/bin | grep -i -E 'ldraw|render' | head; 
+atv 190 33801 {"command": "python3 -c \"import ldraw; print(dir(ldraw))\" 2>&1 | head; python3 -c \"import ldraw; print(ldraw.__file__
+atv 191 34001 {"command": "python3 -c \"import ldraw; print(ldraw.__doc__)\" 2>&1 | head -40; ls /home/runner/out/alone/atv/.local/lib
+atv 192 35062 {"command": "cd /home/runner/out/alone/atv && python3 /tmp/ldraw.py ldraw/p/box5.dat && head -20 ldraw/p/box5.dat"}
+atv 193 38114 {"command": "cd /home/runner/out/alone/atv && ls ldraw/models/ | head -20 && echo ==== && find -L ldraw/models -name '*.
+atv 194 38358 {"command": "cd /home/runner/out/alone/atv && head -80 ldraw/models/pyramid.ldr"}
+atv 195 42103 {"command": "sed -n '1,60p' /home/runner/out/alone/atv/.local/lib/python3.14/site-packages/ldraw/parts.py; echo ======GE
+atv 196 48998 {"command": "cd /home/runner/out/alone/atv && find -L ldraw/parts -name '*.dat' | xargs grep -l -i -E 'wheel|tyre|tire' 
+atv 197 3517 {"command": "cd /home/runner/out/alone/atv && ls -la && ls ldraw/parts | wc -l"}
+atv 198 3780 {"command": "cd /home/runner/out/alone/atv && cat /tmp/ldraw.py | head -100"}
+atv 199 5725 {"command": "cd /home/runner/out/alone/atv && for p in 2996c01 3001 3005 2391 3707 30069 2741; do echo \"=== $p ===\"; t
+atv 200 6904 {"command": "cd /home/runner/out/alone/atv && head -20 ldraw/parts/2996c01.dat && echo ---- && head -20 ldraw/parts/2996
