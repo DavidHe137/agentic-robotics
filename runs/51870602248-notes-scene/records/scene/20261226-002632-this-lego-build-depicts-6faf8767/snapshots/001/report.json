@@ -1,0 +1,60 @@
+{
+  "ok": false,
+  "source_sha256": "415455b95c21b9c93d7e45665ee60b6bd62c9fd55481717279ebec9096110e24",
+  "build_error": null,
+  "error_type": null,
+  "checks": [
+    {
+      "name": "no_floating",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "no_collisions",
+      "passed": false,
+      "detail": "6 collisions: post_0_14 @ Position(1, 15, 0.333)  overlaps  shed_back_1 @ Position(3, 14.5, 0.333); posttop_0_14 @ Position(1, 15, 1.333)  overlaps  shed_back2_1 @ Position(3, 14.5, 1.333); post_14_14 @ Position(15, 15, 0.333)  overlaps  tree @ Position(14, 14, 0.333); posttop_14_14 @ Position(15, 15, 1.333)  overlaps  tree @ Position(14, 14, 0.333); fence_8_15 @ Position(11, 15.5, 0.333)  overlaps  tree @ Position(14, 14, 0.333); fence_15_8 @ Position(15.5, 11, 0.333)  overlaps  tree @ Position(14, 14, 0.333)"
+    },
+    {
+      "name": "connected",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "scene has at least 60 parts",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "pond present",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "shed roof present",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "tree present",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "path present",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "shed door present",
+      "passed": true,
+      "detail": null
+    }
+  ],
+  "dimensions": {
+    "width": 16.0,
+    "depth": 16.0,
+    "height": 4.5
+  },
+  "brick_count": 64,
+  "stdout": ""
+}

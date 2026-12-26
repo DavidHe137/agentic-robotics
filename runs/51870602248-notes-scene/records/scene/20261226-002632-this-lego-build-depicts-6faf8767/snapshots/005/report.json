@@ -1,0 +1,60 @@
+{
+  "ok": true,
+  "source_sha256": "5e565854eb1af7d5d35b05b2572c812515b4b12cf708e2674462890df883c138",
+  "build_error": null,
+  "error_type": null,
+  "checks": [
+    {
+      "name": "no_floating",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "no_collisions",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "connected",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "scene has at least 60 parts",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "pond present",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "shed roof present",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "tree present",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "path present",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "shed door present",
+      "passed": true,
+      "detail": null
+    }
+  ],
+  "dimensions": {
+    "width": 16.0,
+    "depth": 16.0,
+    "height": 4.5
+  },
+  "brick_count": 63,
+  "stdout": ""
+}

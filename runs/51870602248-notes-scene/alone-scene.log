@@ -1,0 +1,204 @@
+scene 1 433 {"command": "ls -la && ls ldraw | head -50"}
+scene 2 678 {"command": "ls ldraw/parts | head; ls ldraw/parts | wc -l; ls ldraw/models 2>/dev/null | head"}
+scene 3 958 {"command": "cd ldraw && grep -l \"fence\" parts/*.dat | head -30"}
+scene 4 1022 {"command": "cd ldraw && ls parts | grep -i -E \"fence|wall|window|silo|round\" | head -50"}
+scene 5 1090 {"command": "cd ldraw && ls parts | sed 's/[0-9]//g' | sort | uniq -c | sort -rn | head -30"}
+scene 6 1444 {"command": "cd ldraw && ls parts | grep -E \"^(3001|3024|3034|3035|3040|3050|3060|3070|3080|3320|4558|4640|4642)\" | he
+scene 7 1819 {"command": "cd ldraw && grep -i -E \"fence\" -r parts --include=\"*.dat\" -l 2>/dev/null | head; echo ---; grep -ri \"f
+scene 8 2406 {"command": "cd ldraw && for p in 3005 3004 3001 3022 3023 3034 3035; do echo \"== $p\"; head -3 parts/$p.dat; done"}
+scene 9 2714 {"command": "cd ldraw && grep -i -E \"baseplate\" -r parts --include=\"*.dat\" -l 2>/dev/null | head -20"}
+scene 10 2941 {"command": "cd ldraw && grep -i \"baseplate\" parts/10.dat parts/10a.dat parts/10b.dat parts/184.dat parts/210.dat | he
+scene 11 3208 {"command": "cd ldraw && grep -ri \"16 x 16\" parts --include=\"*.dat\" | head; echo ---; grep -ri \"32 x 32\" parts --i
+scene 12 3884 {"command": "cd ldraw && grep -ri \"^0 Baseplate\" parts --include=\"*.dat\" | grep -v p01 | grep -v p02 | head -40"}
+scene 13 5132 {"command": "cd ldraw && cat parts/15332.dat && echo ===== && cat parts/19121.dat | head -20"}
+scene 14 8730 {"command": "cd ldraw && head -10 parts/3005.dat && cat parts/3334.dat | head -20"}
+scene 15 9419 {"command": "cd ldraw && cat parts/3334.dat | tail -20 && head -40 parts/stug-8x8.dat"}
+scene 16 10182 {"command": "cd ldraw && grep -E \"stug|1 16\" parts/3004.dat | head -10 && find . -name \"stug*\" | head"}
+scene 17 10399 {"command": "cd ldraw && cat parts/3004.dat && echo === && cat p/stug20-8x8.dat"}
+scene 18 11621 {"command": "cd ldraw && head -30 parts/3024.dat"}
+scene 19 13351 {"command": "cd ldraw && find . -name \"stug-8x8.dat\" && cat $(find . -name \"stug-8x8.dat\" | head -1) | head -20"}
+scene 20 13978 {"command": "cd ldraw && ls models | head -20 && find . -name \"*.ldr\" | head -5"}
+scene 21 14231 {"command": "cd ldraw && head -40 models/pyramid.ldr"}
+scene 22 15006 {"command": "cd ldraw && head -60 LDConfig.ldr"}
+scene 23 16641 {"command": "cd ldraw && cat models/car.ldr | head -30"}
+scene 24 17601 {"command": "cd ldraw && cat parts/4315.dat | head -30 && echo ====== && cat parts/3024.dat | tail -5"}
+scene 25 19097 {"command": "cd ldraw && grep -l \"3334\\|10b\\|210\\|3497\\|184(\" models/*.ldr 2>/dev/null; grep -r \"baseplate\\|Base
+scene 26 19819 {"command": "cd ldraw && cat parts/3334.dat"}
+scene 27 21730 {"command": "cd ldraw && cat p/stug-4x4.dat 2>/dev/null | head -30; find . -name \"stug-4x4.dat\""}
+scene 28 22626 {"command": "cd ldraw && cat p/stug-2x2.dat && cat p/stug-1x1.dat 2>/dev/null | head -30; find . -name \"stug-*.dat\" | 
+scene 29 24521 {"command": "cd ldraw && cat p/stud.dat 2>/dev/null | head -40; find . -name \"stud.dat\" -path \"*p*\""}
+scene 30 26077 {"command": "cd ldraw && cat p/4-4cyli.dat 2>/dev/null | tail -30; find . -name \"4-4cyli.dat\""}
+scene 31 29884 {"command": "cd ldraw && head -30 LDCfgalt.ldr && echo ==== && cat LDConfig_TLG.ldr | head -20"}
+scene 32 30967 {"command": "cd ldraw && python3 -c \"\ns='1 1 -40 -24 60 1 0 0 0 1 0 0 0 1 0 0 0 1 3001.dat'\ntoks=s.split()\nprint(len
+scene 33 36127 {"command": "cd ldraw && grep -m5 -rn \"xx\\|matrix\" models/Note0801CA.txt models/Note0402.txt 2>/dev/null | head; echo
+scene 34 37459 {"command": "which ldview xv xlegrog 2>/dev/null; python3 -c \"import ldraw\" 2>&1 | head -1; pip list 2>/dev/null | gre
+scene 35 42902 {"command": "cd ldraw && python3 -c \"\ns=[l for l in open('models/pyramid.ldr') if l.startswith('1')]\nfor line in s:\n
+scene 36 45819 {"command": "cd ldraw && head -20 p/4-4cyli.dat && grep -c \"\" p/4-4edge.dat && head -10 p/4-4edge.dat"}
+scene 37 46659 {"command": "cd ldraw && cat parts/3001.dat && cat parts/s/3004s01.dat 2>/dev/null | head -40"}
+scene 38 50172 {"command": "cd ldraw && cat parts/3031.dat 2>/dev/null | head -25 && head -4 parts/3024.dat"}
+scene 39 3366 {"command": "pwd && ls -la && ls ldraw 2>/dev/null | head"}
+scene 40 3614 {"command": "cd /home/runner/out/alone/scene && ls ldraw/parts | head -50 && echo ---- && ls ldraw/parts | wc -l"}
+scene 41 3998 {"command": "cd /home/runner/out/alone/scene && grep -iE \"fence\" ldraw/parts/*.dat | grep \"^.*:0 \" | head -40"}
+scene 42 5175 {"command": "cd /home/runner/out/alone/scene && cat ldraw/models/pyramid.ldr && echo ====== && head -60 ldraw/models/car
+scene 43 7692 {"command": "cd /home/runner/out/alone/scene && cat ldraw/parts/3334.dat | head -80 && echo ====== && cat ldraw/parts/30
+scene 44 9840 {"command": "cd /home/runner/out/alone/scene && cat ldraw/parts/stug-8x8.dat 2>/dev/null || find ldraw -name \"stug*\" |
+scene 45 9915 {"command": "cd /home/runner/out/alone/scene && find ldraw -iname \"*stug*\" ; echo ===; ls ldraw/p | head -40"}
+scene 46 10441 {"command": "cd /home/runner/out/alone/scene && ls ldraw; echo ===; ls ldraw/s 2>/dev/null | head; echo ===; cat ldraw/p
+scene 47 11070 {"command": "cd /home/runner/out/alone/scene && find ldraw -name \"3004s01.dat\" -o -name \"stug*\" 2>/dev/null | head; 
+scene 48 11390 {"command": "cd /home/runner/out/alone/scene && ls ldraw/parts/s 2>&1 | head; echo ===; ls ldraw/parts/s 2>/dev/null | w
+scene 49 11574 {"command": "cd /home/runner/out/alone/scene && ls ldraw/parts/s | grep -E \"^(3004|3024|3005|3003|3001)\" | head; echo 
+scene 50 12210 {"command": "cd /home/runner/out/alone/scene && cat ldraw/parts/3004.dat; echo ====SUBFILE; cat ldraw/parts/s/3004s01.da
+scene 51 13251 {"command": "cd /home/runner/out/alone/scene && cat ldraw/parts/box5.dat; echo ====; cat ldraw/p/1-16stud4.dat; echo ===
+scene 52 14556 {"command": "cd /home/runner/out/alone/scene && cat ldraw/parts/s/box5.dat 2>/dev/null | head -100"}
+scene 53 14634 {"command": "cd /home/runner/out/alone/scene && find ldraw -iname \"*box5*\" | head; find ldraw -iname \"box*\" | head"}
+scene 54 14770 {"command": "cd /home/runner/out/alone/scene && ls ldraw/p | grep -iE \"box\" | head; echo ===; ls ldraw/p | wc -l"}
+scene 55 15014 {"command": "cd /home/runner/out/alone/scene && ls ldraw/parts/s | grep -iE \"box\" | head -20; echo ===; ls ldraw/parts
+scene 56 15274 {"command": "cd /home/runner/out/alone/scene && find . -name \"box5.dat\" 2>/dev/null; find . -name \"w-extensions\" -o 
+scene 57 15548 {"command": "cd /home/runner/out/alone/scene && cat ldraw/parts/3003.dat; echo ===; grep -oE '[a-zA-Z0-9_.-]+\\.dat' ldr
+scene 58 16080 {"command": "cd /home/runner/out/alone/scene && ls ldraw/parts/stud3.dat ldraw/parts/stud.dat ldraw/parts/box4t.dat 2>&1
+scene 59 16454 {"command": "cd /home/runner/out/alone/scene && find ldraw/p -iname \"*stud*\" | head; echo ===; find ldraw/p -iname \"*
+scene 60 21491 {"command": "cd /home/runner/out/alone/scene && python3 - <<'EOF'\nimport os, re\nfiles = os.listdir('ldraw/parts')\npar
+scene 61 25129 {"command": "cd /home/runner/out/alone/scene && python3 - <<'EOF'\nimport os\nfiles = os.listdir('ldraw/parts')\nparts =
+scene 62 28602 {"command": "cd /home/runner/out/alone/scene && python3 - <<'EOF'\nimport os\nfiles = os.listdir('ldraw/parts')\nparts =
+scene 63 32266 {"command": "cd /home/runner/out/alone/scene && python3 - <<'EOF'\nimport os\nfiles = os.listdir('ldraw/parts')\nparts =
+scene 64 34559 {"command": "cd /home/runner/out/alone/scene && python3 - <<'EOF'\nimport os, re\nnorm = lambda s: re.sub(r'\\s+',' ',s)
+scene 65 38819 {"command": "cd /home/runner/out/alone/scene && cat ldraw/parts/15332.dat; echo === 2435; head -50 ldraw/parts/2435.dat;
+scene 66 44490 {"command": "cd /home/runner/out/alone/scene && sed -n '1,60p' ldraw/parts/4315.dat; echo ======; sed -n '1,40p' ldraw/p
+scene 67 47129 {"command": "cd /home/runner/out/alone/scene && for f in 2820.dat 2821.dat 2822.dat 3438.dat 3638.dat 3008.dat 3019.dat 
+scene 68 48201 {"command": "cd /home/runner/out/alone/scene && python3 - <<'EOF'\nimport os, re\nnorm = lambda s: re.sub(r'\\s+',' ',s)
+scene 69 4952 {"command": "ls -la && ls ldraw 2>/dev/null | head"}
+scene 70 5230 {"command": "cd ldraw && cat parts/3004.dat && echo ===== && cat parts/3334.dat && echo ===== && cat parts/15332.dat | h
+scene 71 7440 {"command": "cd ldraw && cat parts/s/3004s01.dat 2>/dev/null; echo ====; ls parts/s 2>/dev/null | head -20; echo ====; c
+scene 72 9062 {"command": "cd ldraw && head -60 models/pyramid.ldr && echo ========== && head -80 models/car.ldr"}
+scene 73 11799 {"command": "cd ldraw/parts && for f in 3334.dat 3004.dat 3005.dat 3003.dat 3001.dat 3002.dat 3009.dat 3024.dat 3022.dat
+scene 74 12292 {"command": "cd ldraw/parts && for f in 3334 3001 3002 3003 3004 3005 3009 3020 3022 3024 30182 15332 2435 3742 6065 726
+scene 75 13562 {"command": "cd ldraw/parts && for f in 2435 3742 6065 7264 4589 20953 33176 3942a 6259 30151b 30182 15332 3822 33ac01 3
+scene 76 20577 {"command": "cd ldraw/parts && python3 - <<'EOF'\nimport re\nfor f in ['2435.dat','3742.dat','6065.dat','7264.dat','4589
+scene 77 21673 {"command": "cd ldraw/parts && cat 2435.dat && echo \"=====3942a=====\" && cat 3942a.dat | tail -60"}
+scene 78 27610 {"command": "cd ldraw/parts && tail -60 6065.dat && echo =====7264===== && tail -70 7264.dat"}
+scene 79 33762 {"command": "cd ldraw/parts && python3 - <<'EOF'\nimport sys\nfor f in ['30182.dat','6259.dat','30151b.dat','20953.dat',
+scene 80 34361 {"command": "cd ldraw/parts && python3 - <<'EOF'\nfor f in ['30182.dat','6259.dat','30151b.dat','20953.dat','33176.dat',
+scene 81 34921 {"command": "cd ldraw/parts && cat 30182.dat | tail -30 && echo ===6259=== && cat 6259.dat | tail -40"}
+scene 82 36719 {"command": "cd ldraw/parts && head -40 3942a.dat && echo ===121858=== && ls | grep -iE 'cone|sphere|dome|cylinder' | he
+scene 83 37842 {"command": "cd ldraw/parts && sed -n '20,45p' 3942a.dat && echo \"=== tail 20:\" && tail -20 3942a.dat && grep -cE '^[0
+scene 84 39646 {"command": "cd ldraw/parts && cat s/20953s01.dat s/20953s02.dat 2>/dev/null | tail -50 && echo ===4589 full=== && cat 4
+scene 85 43475 {"command": "cd ldraw/parts && head -30 s/20953s01.dat && echo ===main head=== && head -30 20953.dat"}
+scene 86 45320 {"command": "cd ldraw/parts && cat 15332.dat"}
+scene 87 50870 {"command": "cd ldraw/parts && ls s/ | grep -E 'stud|stug' | head -20 && echo ==== && cat s/stug3-1x3.dat 2>/dev/null &&
+scene 88 14970 {"command": "ls -la && ls ldraw/ 2>/dev/null | head -20"}
+scene 89 15298 {"command": "cd ldraw/parts && for f in 3334.dat 3001.dat 3004.dat 3005.dat 3003.dat 3020.dat 3022.dat 3035.dat 15332.da
+scene 90 19779 {"command": "cd ldraw/parts && for f in 3020.dat 3022.dat 3035.dat 3031.dat 15332.dat 4589.dat; do echo \"=== $f ===\"; 
+scene 91 25944 {"command": "cd ldraw/parts && ls | grep -E \"^(6259|1260|3037|3060|59991|3021|3029|3331|3131|1033)\" | head -40; echo -
+scene 92 26302 {"command": "cd ldraw/parts && grep -l -i \"cylinder\" *.dat 2>/dev/null | head -30; echo ===; ls 6259* 2>/dev/null; ech
+scene 93 28383 {"command": "cd ldraw/parts && cat 4589.dat | grep -v \"^0\" | head -30; echo \"=== stud2a ===\"; cat stud2a.dat 2>/dev/
+scene 94 30639 {"command": "cd ldraw/parts && cat s/6259s02.dat 2>/dev/null | grep -v \"^0\" | head -30; echo \"=== 6259 full ===\"; ca
+scene 95 31969 {"command": "cd ldraw/parts && grep -l -iE \"bush|plant|tree|flower|leaf\" *.dat 2>/dev/null | grep -v s/ | head -40"}
+scene 96 32333 {"command": "cd ldraw/parts && for f in 11202.dat 11203.dat 11245.dat 11272.dat 11271.dat 11229.dat 11230.dat; do [ -f \
+scene 97 34457 {"command": "cd ldraw/parts && grep -l -iE \"tree|bush|shrub\" *.dat | head -20; echo ===; ls | grep -E \"^(243[0-9]|606
+scene 98 34834 {"command": "cd ldraw/parts && head -40 2430.dat; echo \"=== 2431 ===\"; head -40 2431.dat"}
+scene 99 36324 {"command": "cd ldraw/parts && grep -iE \"Bush|Tree|Flower|Plant\" *.dat 2>/dev/null | grep -v \"^Binary\" | awk -F: '{p
+scene 100 36673 {"command": "cd ldraw/parts && for f in 2434.dat 2435.dat 2436.dat 2437.dat 2438.dat 2439.dat; do [ -f \"$f\" ] && head 
+scene 101 39633 {"command": "cd ldraw/parts && cat s/3001s01.dat 2>/dev/null | grep -v \"^0\" | head; echo \"=== 3004 ===\"; cat s/3004s
+scene 102 40598 {"command": "cd ldraw/parts && cat s/3003s02.dat 2>/dev/null | grep -v \"^0\" | head -5; echo \"=== 3001 states ===\"; c
+scene 103 41956 {"command": "cd ldraw/parts && cat stud4.dat 2>/dev/null | grep -v \"^0\" | head -20; echo ===stud3===; cat stud3.dat 2>
+scene 104 42036 {"command": "cd ldraw && ls p/ | head -50; echo ===; ls p/ | grep -iE \"stud|4-4\" | head -30"}
+scene 105 43664 {"command": "cd ldraw/parts && cat s/20953s01.dat | grep -v \"^0\"; echo \"=== s02 ===\"; cat s/20953s02.dat | grep -v \
+
+[1;31mGive Feedback / Get Help: https://github.com/BerriAI/litellm/issues/new[0m
+LiteLLM.Info: If you need to debug this error, use `litellm.turn_on_debug()'.
+
+no notes litellm.ContextWindowExceededError: litellm.BadRequestError: ContextWindowExceededError: OpenAIException - This model's maximum context length is 65536 tokens. However, your prompt contains 65636 input tokens, which exceeds this limit even without any output tokens. Please reduce the length of the i
+scene 107 463 {"command": "ls -la && ls ldraw | head -50"}
+scene 108 709 {"command": "ls ldraw/parts | head; echo ---; ls ldraw/models | head; echo ---; find . -name '*.ldr' | head"}
+scene 109 1700 {"command": "ls ldraw/parts | wc -l; ls ldraw/parts | grep -i fence | head -30; echo ---; ls ldraw/parts | grep -i -E 's
+scene 110 1839 {"command": "ls ldraw/parts | grep -E '^(300[0-9]|3700[0-9])' | head -20; echo ---; ls ldraw/parts | grep -iE 'base' | h
+scene 111 2045 {"command": "ls ldraw/parts | grep -E '^(32|34|36|3[0-9]{3})' | grep -vE '^300[0-9]{2}' | head -60"}
+scene 112 2555 {"command": "ls ldraw/parts | grep -E '^3[0-9]{3}\\.dat' | grep -vE '^3(00|01|02|03|05)' | sort | head -80"}
+scene 113 3391 {"command": "head -30 ldraw/parts/3024.dat 2>/dev/null; echo ===; head -20 ldraw/parts/3001.dat 2>/dev/null; echo ===; l
+scene 114 4511 {"command": "cd ldraw/parts && grep -l 'BASEPLATE\\|Baseplate' *.dat | head; echo ===; grep -l 'FENCE' *.dat | head; ech
+scene 115 4679 {"command": "cd ldraw/parts && grep -h '^0 ' 0901.dat 0902.dat 0903.dat 0904.dat 10.dat 10a.dat 10b.dat | head -30; echo
+scene 116 5552 {"command": "cd ldraw/parts && grep -E '^0 Plate' *.dat | grep -vE 's[0-9]|Brickowl' | head -60"}
+scene 117 7226 {"command": "cd ldraw/parts && grep -lE '^0 Plate  ?1 ?x ?1' *.dat | head; echo ===; grep -E '^0 (Baseplate|Plate)' 3024
+scene 118 7437 {"command": "cd ldraw/parts && grep -E '^0 (Baseplate|Base plate)' *.dat | grep -v x[0-9] | head -20; echo ===; grep -E 
+scene 119 8780 {"command": "cd ldraw/parts && grep -E '^0 Baseplate' *.dat | grep -iE '32|16|24' | head -30"}
+scene 120 9792 {"command": "cd ldraw/parts && grep -E '^0 Plate  ?[0-9]+ x [0-9]+$' *.dat | head -40"}
+scene 121 9908 {"command": "cd ldraw/parts && grep -E '^0 Plate' *.dat | grep -E 'Plate  ?[0-9]+ x' | sed 's/^0 //' | sort -u | grep -v
+scene 122 10970 {"command": "cd ldraw/parts && cat 10b.dat | head -30; echo ===; cat 210.dat | head -30"}
+scene 123 12536 {"command": "cd ldraw && ls parts/s 2>/dev/null | head; echo ===; ls | head; find . -name 'stug-8x8.dat' 2>/dev/null | h
+scene 124 13279 {"command": "cd ldraw/parts && grep -ihE '^0 .*(fence|picket|rail|wall|border|edging|hedge|garden)' *.dat | sort -u | he
+scene 125 14626 {"command": "cd ldraw/parts && grep -l '!CATEGORY Fence' *.dat | head -30"}
+scene 126 14795 {"command": "cd ldraw/parts && for f in 12602.dat 2040.dat 2214.dat 31021.dat 3186.dat 3187.dat 3358.dat 3359.dat 42448.
+scene 127 16449 {"command": "cd ldraw/parts && grep -ihE '^0 .*(picket|rail|bar|fence|gate)' *.dat | sed 's/^0 //' | grep -vE 'KEYWORD|H
+scene 128 17140 {"command": "cd ldraw/parts && grep -ihE '^0 Wall' *.dat | sed 's/^0 //' | sort -u | head -60; echo ===; grep -il 'Fence
+scene 129 17364 {"command": "cd ldraw/parts && for f in 15332.dat 19121.dat 2583.dat 30055.dat 30056.dat 30077.dat 30110.dat 3185.dat 23
+scene 130 18143 {"command": "cd ldraw/parts && cat 30055.dat; echo =====; cat 30056.dat"}
+scene 131 22040 {"command": "cd ldraw && grep -m5 '^1 ' models/*.ldr 2>/dev/null | head; echo ===; ls models | head -20"}
+scene 132 23344 {"command": "cd ldraw && grep -ri -A5 'type 1\\|type1\\|type-1' Readme.txt LDConfig_TLG.ldr 2>/dev/null | head -40; echo
+scene 133 25712 {"command": "cd ldraw && cat Readme.txt | head -100"}
+scene 134 29389 {"command": "cd ldraw/parts && head -20 4315.dat; echo ===; grep -h '^1 ' ../models/car.ldr | head -20"}
+scene 135 34039 {"command": "cd ldraw/parts && cat 3024.dat; echo =====; cat 3001.dat"}
+scene 136 38188 {"command": "cd ldraw && grep -ri -B2 -A8 'type 1\\|type1' Readme.txt LDConfig_TLG.ldr CAlicense.txt 2>/dev/null | head 
+scene 137 39395 {"command": "cd ldraw && cat models/pyramid.ldr"}
+scene 138 44373 {"command": "which ldview brickpicker ldview.exe ldraw2svg 2>/dev/null; ls ldraw/p | head -30; python3 -c \"import PIL; 
+scene 139 44824 {"command": "cd ldraw && grep -n -i -B3 -A25 'use the\\|how .*build\\|assemble' Readme.txt | head -80"}
+scene 140 44898 {"command": "cd ldraw && grep -n -i -E 'type.?1|type line|format|rotation' Readme.txt LDConfig_TLG.ldr | head -20"}
+scene 141 46162 {"command": "cd ldraw/parts && cat s\\3024s01.dat; echo =====; cat s\\3001s01.dat"}
+scene 142 46287 {"command": "cd ldraw/parts && ls s\\3024s01.dat s\\3001s01.dat 2>&1; find . -name '3024s01.dat' -o -name '3001s01.dat' 
+scene 143 46413 {"command": "cd ldraw/parts && cat s/3024s01.dat; echo =====; cat s/3001s01.dat"}
+scene 144 49666 {"command": "cd ldraw && head -50 p/box5.dat 2>/dev/null; echo =====; head -40 p/box4t.dat 2>/dev/null; echo =====; grep
+scene 145 2964 {"command": "pwd && ls -la && cat model.ldr 2>/dev/null | head -50"}
+scene 146 3161 {"command": "ls /home/runner/ld/ldraw | head; ls /home/runner/ld/ldraw/parts | head"}
+scene 147 3407 {"command": "cat /home/runner/ld/ldraw/LDConfig.ldr 2>/dev/null | head -40; echo ====; ls /home/runner/ld/ldraw/parts | 
+scene 148 4233 {"command": "grep -E '^0 !COLOUR' /home/runner/ld/ldraw/LDConfig.ldr | head -60"}
+scene 149 6287 {"command": "find /home/runner/ld/ldraw -name 'pyramid*' -o -name 'car.ldr' | head; echo ===; cat /home/runner/ld/ldraw/
+scene 150 6388 {"command": "cat /home/runner/ld/ldraw/models/pyramid.ldr"}
+scene 151 7978 {"command": "cat /home/runner/ld/ldraw/parts/3001.dat; echo ===; sed -n '1,40p' /home/runner/ld/ldraw/parts/s/3001s01.da
+scene 152 11329 {"command": "grep -n 'stud4' /home/runner/ld/ldraw/parts/s/3001s01.dat | cat -A | head; echo ===; cat -A /home/runner/ld
+scene 153 13032 {"command": "cat /home/runner/ld/ldraw/parts/stud4.dat 2>/dev/null | tail -20; echo ===; find /home/runner/ld/ldraw/part
+scene 154 13122 {"command": "grep -rl 'stud4' /home/runner/ld/ldraw/parts --include='*.dat' | head -5; echo ===; find /home/runner/ld/ld
+scene 155 13506 {"command": "grep -h 'stud4' /home/runner/ld/ldraw/parts/10040.dat | cat -A; echo ===; grep -h 'stud' /home/runner/ld/ld
+scene 156 15517 {"command": "python3 - <<'EOF'\nline = \"1 1 -40 -24 60 1 0 0 0 1 0 0 0 1 3001.dat\"\ntoks = line.split()\nprint(len(tok
+scene 157 16986 {"command": "cat /home/runner/ld/ldraw/p/box5.dat 2>/dev/null | tail -15; echo === ; cat /home/runner/ld/ldraw/parts/10b
+scene 158 18407 {"command": "grep -i 'name' /home/runner/ld/ldraw/parts/10b.dat | head -3; echo ===; cat /home/runner/ld/ldraw/parts/stu
+scene 159 18555 {"command": "grep -r 'stug' /home/runner/ld/ldraw/parts/10b.dat; find /home/runner/ld/ldraw -name 'stug*' | head; echo =
+scene 160 19157 {"command": "find /home/runner/ld/ldraw -name 'stug-16x16.dat' -o -name 'box4o8a.dat' -o -name '1-4chrd.dat' -o -name '1
+scene 161 19427 {"command": "tail -25 /home/runner/ld/ldraw/p/stug-16x16.dat; echo ====; tail -10 /home/runner/ld/ldraw/p/box4o8a.dat"}
+scene 162 20588 {"command": "grep -n . /home/runner/ld/ldraw/parts/10b.dat | cat -A | head -20"}
+scene 163 21669 {"command": "ls /home/runner/ld/ldraw; find /home/runner/ld/ldraw -maxdepth 1 -name '*.txt' -o -maxdepth 1 -name '*.doc'
+scene 164 21862 {"command": "cat /home/runner/ld/ldraw/Readme.txt"}
+scene 165 23564 {"command": "head -30 /home/runner/ld/ldraw/models/car.ldr; echo ===; head -5 /home/runner/ld/ldraw/models/pyramid.dat"}
+scene 166 24826 {"command": "cd /home/runner/ld/ldraw && grep -rl '10b.dat' models | head; echo ===; grep -F '10b.dat' -r models | head 
+scene 167 24917 {"command": "cd /home/runner/ld/ldraw && grep -rlE '10b|210[0-9]*\\.dat' models | head; echo ===; grep -rh '-24\\|-8 ' m
+scene 168 25719 {"command": "cat /home/runner/ld/ldraw/p/8/stud4.dat; echo ===; cat /home/runner/ld/ldraw/p/8/stud4f5n.dat 2>/dev/null |
+scene 169 26811 {"command": "tail -15 /home/runner/ld/ldraw/parts/3020.dat; echo ===; tail -12 /home/runner/ld/ldraw/parts/3022.dat"}
+scene 170 28346 {"command": "tail -12 /home/runner/ld/ldraw/parts/stud.dat; echo ===; tail -12 /home/runner/ld/ldraw/p/stud.dat 2>/dev/n
+scene 171 28801 {"command": "cat /home/runner/ld/ldraw/p/8/stud.dat | tail -12; echo ===; cat /home/runner/ld/ldraw/p/8/4-4disc.dat | ta
+scene 172 30909 {"command": "tail -8 /home/runner/ld/ldraw/parts/4315.dat; echo ===; tail -10 /home/runner/ld/ldraw/parts/4600.dat"}
+scene 173 32718 {"command": "cat /home/runner/ld/ldraw/parts/4600.dat"}
+scene 174 34097 {"command": "cat /home/runner/ld/ldraw/p/stug-2x2.dat; echo ===; cat /home/runner/ld/ldraw/p/8/stud4f2w.dat 2>/dev/null 
+scene 175 36818 {"command": "cat /home/runner/ld/ldraw/p/8/stud4f2w.dat; echo ===; cat /home/runner/ld/ldraw/p/stud.dat"}
+scene 176 40414 {"command": "cat /home/runner/ld/ldraw/p/box5.dat; echo ===; cat /home/runner/ld/ldraw/p/4-4cyli.dat"}
+scene 177 45952 {"command": "find /home/runner/ld/ldraw/models -type f | head -30; echo ===; grep -h '1 1 ' /home/runner/ld/ldraw/models
+scene 178 52326 {"command": "cat /home/runner/ld/ldraw/parts/4315.dat | tail -25"}
+scene 179 2829 {"command": "pwd && ls -la && ls ldraw/ 2>/dev/null | head"}
+scene 180 3074 {"command": "ls ldraw/ && ls ldraw/parts | head -50 && ls ldraw/parts | wc -l"}
+scene 181 3516 {"command": "cd ldraw/parts && ls | grep -iE 'cyl|tube|barrel|pipe' | head -60"}
+scene 182 3641 {"command": "cd ldraw && cat models/pyramid.ldr | head -60"}
+scene 183 4394 {"command": "cd ldraw && cat models/car.ldr | head -50"}
+scene 184 5673 {"command": "cd ldraw && cat parts/10b.dat && ls p/8/ | head -60"}
+scene 185 7203 {"command": "cd ldraw && ls models/ && ls s/ | wc -l && ls parts | grep -E '^(1[0-9]{3,4})\\.dat$' | wc -l"}
+scene 186 8481 {"command": "cd ldraw && grep -iE '^0 (Cylinder|Tube|Barrel|Pipe)' parts/*.dat | head -60"}
+scene 187 10737 {"command": "cd ldraw && grep -iE '^0 (Cone|Funnel|Pyramid|Pyramid Roof|Arch|Roof|Slope|Awning)' parts/*.dat | grep -vE 
+scene 188 12284 {"command": "cd ldraw && grep -iE '^0 (Cone|Funnel|Pyramid|Arch|Roof|Slope|Awning)' parts/*.dat | grep -vE 'Giant|Sticke
+scene 189 14016 {"command": "cd ldraw && grep -iE '^0 (Plant|Bush|Tree|Flower|Grass|Shrub|Leaf|Blossom|Spruce|Pine|Oak|Palm|Hill|Rock|St
+scene 190 16033 {"command": "cd ldraw && grep -iE '^0 (Bush|Hedge|Fence|Gates?|Gate|Door|Window)' parts/*.dat | grep -vE 'ps[0-9a-z]|ps2
+scene 191 17919 {"command": "cd ldraw && grep -iE '^0 (Bush|Shrub|Sphere|Ball|Round|Medieval|Hedge|Acorn|Apple|Orange|Pumpkin|Corn|Hay|S
+scene 192 18101 {"command": "cd ldraw && grep -iE '^0 ' parts/*.dat | grep -viE 'sticker|pattern|p[0-9]|part ' | grep -iE 'bus|bush|tree
+scene 193 21377 {"command": "cd ldraw && python3 - <<'EOF'\nimport os, re\nnames={}\nfor f in os.listdir('parts'):\n    if not f.endswit
+scene 194 21441 {"command": "cd ldraw && grep -iE 'fence|silo|grain' /tmp/part_names.txt"}
+scene 195 23185 {"command": "cd ldraw && grep -E '^[0-9a-z.]+\\.dat\\|(Cylinder|Barrel|Tube)' /tmp/part_names.txt | head -60"}
+scene 196 25305 {"command": "cd ldraw && grep -E '^[0-9a-z.]+\\.dat\\|Cylinder' /tmp/part_names.txt | head -100"}
+scene 197 28253 {"command": "cd ldraw && cat parts/30139.dat | head -40 && echo ================= && cat parts/30055.dat"}
+scene 198 32365 {"command": "cd ldraw && cat p/8/stud.dat && echo ================= && cat p/8/box5.dat | head -30"}
+scene 199 32892 {"command": "cd ldraw && ls p/8/ | head -80 && echo === && cat p/8/stud.dat && find . -name 'box5.dat' -not -path './p/*
+scene 200 34567 {"command": "cd ldraw && cat p/8/4-4edge.dat && echo ===== && cat p/8/4-4cyli.dat"}
