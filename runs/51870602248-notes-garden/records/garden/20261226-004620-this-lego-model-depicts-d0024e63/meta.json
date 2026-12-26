@@ -1,0 +1,106 @@
+{
+  "id": "20261226-004620-this-lego-model-depicts-d0024e63",
+  "created": "2026-12-26T00:46:20Z",
+  "status": "valid",
+  "validated_source_sha256": "96a3a1b586b9fdbcf754ff5ebad3c2e55a78450fe7b85babd6b070fb5e944f11",
+  "exported_source_sha256": "96a3a1b586b9fdbcf754ff5ebad3c2e55a78450fe7b85babd6b070fb5e944f11",
+  "finalized": true,
+  "stop_reason": "finalized",
+  "over_budget": false,
+  "prompt": "This LEGO model depicts a charming, rotating diorama of a small garden scene, featuring a pumpkin patch with a white fence on one side and a cylindrical well or shed with a ladder on the other, all built upon interconnected green baseplates.",
+  "prompt_image": null,
+  "generation": {
+    "model": "openai/inkling",
+    "effort": "high",
+    "external": false,
+    "config": {
+      "model": "openai/inkling",
+      "effort": "high",
+      "max_validations": 50,
+      "max_turns": 200,
+      "max_cost": 5.0,
+      "build_timeout": 30.0,
+      "render_timeout": 60.0,
+      "request_timeout": 1800.0,
+      "subagents_enabled": false,
+      "is_subagent": false,
+      "subagent_tiers": {
+        "openai": {
+          "smart": "openai/gpt-6-astra",
+          "balanced": "openai/gpt-6-sol",
+          "fast": "openai/gpt-6-luna"
+        },
+        "anthropic": {
+          "smart": "anthropic/claude-opus-4-8",
+          "balanced": "anthropic/claude-sonnet-5",
+          "fast": "anthropic/claude-haiku-4-5"
+        },
+        "google": {
+          "smart": "gemini/gemini-pro-latest",
+          "balanced": "gemini/gemini-flash-latest",
+          "fast": "gemini/gemini-flash-lite-latest"
+        }
+      },
+      "max_parallel_subagents": 4,
+      "subagent_max_turns": 100,
+      "subagent_max_cost": 1.0,
+      "max_critique_rounds": 0,
+      "critique_mode": "continue",
+      "critique_model": null,
+      "critique_effort": null,
+      "max_viewpoint_iterations": 6,
+      "viewpoint_model": null,
+      "viewpoint_effort": null
+    }
+  },
+  "turns": 95,
+  "validations": 4,
+  "validation_failures": {
+    "build_errors": {},
+    "failing_checks": {
+      "no_collisions": 1
+    }
+  },
+  "critique_rounds": 0,
+  "tool_calls": {
+    "explore": 73,
+    "read_build": 3,
+    "write_build": 1,
+    "multi_edit_build": 4,
+    "validate": 4,
+    "render": 8,
+    "edit_build": 1,
+    "finalize": 1
+  },
+  "timing": {
+    "total": 1354.914,
+    "llm": 1112.362,
+    "tools": {
+      "explore": 188.081,
+      "read_build": 0.0,
+      "write_build": 0.002,
+      "multi_edit_build": 0.011,
+      "validate": 10.409,
+      "render": 39.005,
+      "edit_build": 0.002,
+      "finalize": 4.528
+    },
+    "other": 0.514
+  },
+  "usage": {
+    "prompt_tokens": 3469294,
+    "completion_tokens": 148788,
+    "total_tokens": 3618082,
+    "cost_usd": 0.0,
+    "known_cost_usd": 0.0,
+    "prompt_tokens_details": {
+      "cached_tokens": 3260032
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": null,
+      "accepted_prediction_tokens": null,
+      "rejected_prediction_tokens": null
+    }
+  },
+  "forked_from": null
+}

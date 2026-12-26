@@ -1,0 +1,70 @@
+{
+  "ok": true,
+  "source_sha256": "4dc825679b5e432973ecff63f71832745695288ec07e7b3d77a7e48bfdd7a84b",
+  "build_error": null,
+  "error_type": null,
+  "checks": [
+    {
+      "name": "no_floating",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "no_collisions",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "connected",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rotating hub joint present",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "hub sweeps +-180 degrees",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "2 pumpkins",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "3 well rounds",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "white fence present",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ladder present",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "4x2 dirt patch",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "scene spans at least 6x6 studs",
+      "passed": true,
+      "detail": null
+    }
+  ],
+  "dimensions": {
+    "width": 10.0,
+    "depth": 6.4,
+    "height": 5.500000000000001
+  },
+  "brick_count": 19,
+  "stdout": ""
+}

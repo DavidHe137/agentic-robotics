@@ -1,0 +1,200 @@
+garden 1 450 {"command": "ls && ls ldraw | head -50"}
+garden 2 609 {"command": "ls ldraw/parts | head -30; echo ---; ls ldraw/parts | wc -l"}
+garden 3 1201 {"command": "cd ldraw/parts && for f in 3004.dat 3022.dat 3023.dat 3026.dat 3027.dat 3029.dat 3028.dat; do echo \"== $f\
+garden 4 1416 {"command": "cd ldraw/parts && head -5 3004.dat; echo ===; head -5 3027.dat"}
+garden 5 1657 {"command": "cd ldraw/parts && grep -i -l \"pumpkin\" *.dat | head; echo ===; grep -i -l \"fence\" *.dat | head -30"}
+garden 6 2026 {"command": "cd ldraw/parts && for f in 20693.dat 20694.dat 20695.dat 51270.dat 19729p01.dat 14769pb4.dat; do echo \"== 
+garden 7 2442 {"command": "cd ldraw/parts && cat 51270.dat"}
+garden 8 3684 {"command": "cd ldraw/parts && ls s/ | head; ls s/ | wc -l"}
+garden 9 3831 {"command": "cd ldraw/parts && ls s/ | grep 51270; echo ===; cat s/51270s01.dat 2>/dev/null | head -20"}
+garden 10 5198 {"command": "cd ldraw/parts && for f in 3004.dat 3022.dat 3023.dat 3024.dat 3025.dat 3026.dat 3027.dat 3028.dat 3029.dat
+garden 11 5476 {"command": "cd ldraw/parts && for f in 3022.dat 3034.dat 3035.dat 3033.dat 3029.dat; do echo \"== $f\"; head -3 $f; don
+garden 12 5784 {"command": "cd ldraw/parts && grep -i -l \"Fence\" *.dat | xargs grep -h \"^0 [A-Za-z]\" | sort | head -40"}
+garden 13 6329 {"command": "cd ldraw/parts && for f in $(grep -i -l \"^0 Fence\" *.dat); do echo \"$f: $(grep -m1 '^0 Fence' $f)\"; don
+garden 14 6921 {"command": "cd ldraw/parts && cat 30077.dat && echo ========== && cat 30056.dat"}
+garden 15 10756 {"command": "cd ldraw/parts && grep -i -l \"Well\" *.dat | head; echo ===; grep -i -l \"Shed\" *.dat | head"}
+garden 16 10963 {"command": "cd ldraw/parts && for f in 004490a.dat 30029.dat 30274.dat 3068bpf3.dat 3070bpf0.dat 4506.dat 65486.dat; do
+garden 17 11361 {"command": "cd ldraw/parts && grep -i -l \"^0 Column\" *.dat | head -20; echo ===; grep -i -l \"^0 .*Cylinder\" *.dat |
+garden 18 11514 {"command": "cd ldraw/parts && grep -i -l \"round\" *.dat | xargs grep -h \"^0 \" | grep -i \"column\\|cylinder\\|tube\"
+garden 19 12207 {"command": "cd ldraw/parts && ls | grep -E \"^40[0-9]{2}|^41[0-9]{2}\" | head -30"}
+garden 20 12484 {"command": "cd ldraw/parts && grep -i \"Column\" *.dat | grep \"^0\\|^0  C\" | head -40"}
+garden 21 12579 {"command": "cd ldraw/parts && for f in *.dat; do v=$(grep -m1 \"^0 Column\" $f); [ -n \"$v\" ] && echo \"$f: $v\"; done
+garden 22 12682 {"command": "cd ldraw/parts && for f in *.dat; do v=$(grep -m1 -i \"column\" $f); [ -n \"$v\" ] && echo \"$f: $v\"; done
+garden 23 13356 {"command": "cd ldraw/parts && for f in *.dat; do v=$(grep -m1 \"^0 \" $f); [ -n \"$v\" ] && echo \"$f|$v\"; done | grep
+garden 24 14602 {"command": "cd ldraw/parts && for f in *.dat; do v=$(grep -m1 \"^0 \" $f); [ -n \"$v\" ] && echo \"$f|$v\"; done | grep
+garden 25 14857 {"command": "cd ldraw/parts && for f in *.dat; do v=$(grep -m1 \"^0 \" $f); [ -n \"$v\" ] && echo \"$f|$v\"; done | grep
+garden 26 16419 {"command": "cd ldraw/parts && for f in *.dat; do v=$(grep -m1 \"^0 \" $f); [ -n \"$v\" ] && echo \"$f|$v\"; done | grep
+garden 27 18116 {"command": "cd ldraw/parts && for f in *.dat; do v=$(grep -m1 \"^0 \" $f); [ -n \"$v\" ] && echo \"$f|$v\"; done | grep
+garden 28 19108 {"command": "cd ldraw/parts && cat 19789.dat"}
+garden 29 20078 {"command": "cd ldraw/parts && for f in *.dat; do v=$(grep -m1 \"^0 \" $f); [ -n \"$v\" ] && echo \"$f|$v\"; done | grep
+garden 30 21293 {"command": "cd ldraw/parts && grep -i -l \"Round Baseplate\\|Baseplate.*Round\" *.dat | head; echo ===; for f in *.dat;
+garden 31 22727 {"command": "cd ldraw/parts && for f in *.dat; do v=$(grep -m1 \"^0 Baseplate\" $f); [ -n \"$v\" ] && echo \"$f|$v\"; do
+garden 32 24267 {"command": "cd ldraw/parts && for f in *.dat; do v=$(grep -m1 \"^0 Baseplate\" $f); [ -n \"$v\" ] && echo \"$f|$v\"; do
+garden 33 30731 {"command": "cd ldraw/parts && head -40 3867.dat && echo ... && wc -l 3867.dat"}
+garden 34 32290 {"command": "cd ldraw/parts && find . -name \"stug8.dat\" -o -name \"1-4edge.dat\" | head; echo ===; grep -m3 \"\" stug8
+garden 35 32496 {"command": "cd ldraw/parts && ls | grep -iE \"^stud|^brick|^plate\" | head -20; echo ===; find / -name \"stug8.dat\" 2>
+garden 36 32691 {"command": "cd ldraw && ls p | head -5; echo ===; find / -name \"stug8.dat\" 2>/dev/null; echo ===; ls -la | head; pwd"
+garden 37 33264 {"command": "cd ldraw && ls p | wc -l; echo ===; ls parts | wc -l; echo ===; ls; echo ===; ls parts | grep -iE \"basepla
+garden 38 33889 {"command": "cd ldraw && ls p | grep -E \"^3867|^30077|^51270|^30056\" ; echo ===; ls parts | grep -E \"^3867|^30077|^51
+garden 39 34270 {"command": "cd ldraw && cat Readme.txt; echo ======; cat CAlicense.txt | head -20"}
+garden 40 36357 {"command": "cd ldraw && ls p | grep -E \"1-4edge|4-4cylo|stud2a\" ; echo ===; ls parts | grep -E \"1-4edge|4-4cylo|stud
+garden 41 37628 {"command": "cd ldraw/parts && head -30 3865.dat && grep -c \"\" 3865.dat"}
+garden 42 38495 {"command": "cd ldraw && cat p/stug-8x8.dat 2>/dev/null | head -20; echo ===; cat p/stug8.dat 2>/dev/null | head -30"}
+garden 43 40086 {"command": "cd ldraw && head -20 p/stug-2x2.dat && head -20 p/stug-4x4.dat"}
+garden 44 41731 {"command": "cd ldraw && cat p/stud.dat 2>/dev/null; ls p | grep -E \"^stud\" | head"}
+garden 45 43092 {"command": "cd ldraw && cat p/4-4edge.dat p/4-4ring3.dat | head -40"}
+garden 46 44855 {"command": "cd ldraw && cat p/stud4.dat 2>/dev/null; echo ===; cat p/stud2a.dat 2>/dev/null; echo ===; ls p | grep -E \
+garden 47 48258 {"command": "cd ldraw && cat p/4-4cylo.dat; echo =====; head -30 p/4-4cyli.dat"}
+garden 48 2360 {"command": "cd /home/runner/out/alone/garden && ls && ls ldraw | head"}
+garden 49 2505 {"command": "cd /home/runner/out/alone/garden && ls -la && cat model.ldr 2>/dev/null | head -50"}
+garden 50 2700 {"command": "cd /home/runner/out/alone/garden && ls ldraw/parts | head -20 && ls ldraw/parts | wc -l && ls ldraw | head"
+garden 51 2963 {"command": "cd /home/runner/out/alone/garden && head -60 ldraw/parts/3867.dat && echo ===== && head -40 ldraw/parts/300
+garden 52 4850 {"command": "cd /home/runner/out/alone/garden && cat ldraw/parts/s/3004s01.dat && echo ===== && cat ldraw/parts/s/stug8.
+garden 53 5859 {"command": "cd /home/runner/out/alone/garden && cat ldraw/parts/stud3.dat && echo ==== && cat ldraw/parts/stud.dat 2>/d
+garden 54 5965 {"command": "cd /home/runner/out/alone/garden && find ldraw -name \"stud3.dat\" -o -name \"stud.dat\" | head && ls ldraw
+garden 55 6029 {"command": "cd /home/runner/out/alone/garden && find ldraw -iname \"*stud*\" | head -30"}
+garden 56 6142 {"command": "cd /home/runner/out/alone/garden && ls ldraw/parts | wc -l && find ldraw -name \"*.dat\" | wc -l && find ld
+garden 57 6252 {"command": "cd /home/runner/out/alone/garden && ls -la ldraw && ls -la ldraw/parts | head -5"}
+garden 58 6484 {"command": "cd /home/runner/out/alone/garden && find -L ldraw -name \"*.dat\" | wc -l && find -L ldraw -name \"stud*\" 
+garden 59 6770 {"command": "cd /home/runner/out/alone/garden && cat ldraw/p/stud.dat && echo ===== && cat ldraw/p/stud3.dat && echo ===
+garden 60 7791 {"command": "cd /home/runner/out/alone/garden && cat ldraw/p/4-4edge.dat && echo ===== && cat ldraw/p/4-4cyli.dat && ech
+garden 61 12952 {"command": "cd /home/runner/out/alone/garden && cat ldraw/p/box5.dat | tail -20 && echo ======= && python3 -c \"\nfor n
+garden 62 15889 {"command": "cd /home/runner/out/alone/garden && cat ldraw/p/box5.dat"}
+garden 63 17559 {"command": "cd /home/runner/out/alone/garden && cat ldraw/p/box4t.dat && echo ==== && head -30 ldraw/parts/s/3004s01.da
+garden 64 22455 {"command": "cd /home/runner/out/alone/garden && grep -il \"ladder\" ldraw/parts/*.dat | head -20"}
+garden 65 22785 {"command": "cd /home/runner/out/alone/garden && for f in 11299.dat 13358.dat 15118.dat 2424.dat 3008d12.dat 31593.dat 3
+garden 66 23752 {"command": "cd /home/runner/out/alone/garden && head -30 ldraw/parts/15118.dat && echo ===== && head -30 ldraw/parts/40
+garden 67 28126 {"command": "mkdir -p /home/runner/out/alone/garden/work && cat > /home/runner/out/alone/garden/work/ldraw.py << 'EOF'\n
+garden 68 29057 {"command": "cd /home/runner/out/alone/garden && python3 - << 'EOF'\nimport re\nsrc = open('work/ldraw.py').read()\nsrc 
+garden 69 29707 {"command": "cd /home/runner/out/alone/garden && sed -n '138,175p' work/ldraw.py"}
+garden 70 33021 {"command": "cd /home/runner/out/alone/garden && python3 - << 'EOF'\nsrc = open('work/ldraw.py').read()\n# Skip type-5 l
+garden 71 33856 {"command": "cd /home/runner/out/alone/garden && python3 - << 'EOF'\nsrc = open('work/ldraw.py').read()\nsrc = src.repla
+garden 72 35970 {"command": "cd /home/runner/out/alone/garden && python3 - << 'EOF'\nsrc = open('work/ldraw.py').read()\nsrc = src.repla
+garden 73 38057 {"command": "cd /home/runner/out/alone/garden && grep -l \"Ladder\" ldraw/parts/*.dat | head -40 && echo === && head -60
+garden 74 38720 {"command": "cd /home/runner/out/alone/garden && cat ldraw/parts/s/15118s05.dat && echo ======= && cat ldraw/parts/s/151
+garden 75 44286 {"command": "cd /home/runner/out/alone/garden && sed -n '1,120p' ldraw/parts/4000.dat"}
+garden 76 47594 {"command": "cd /home/runner/out/alone/garden && cat ldraw/parts/s/15118s02.dat | head -80"}
+garden 77 51106 {"command": "cd /home/runner/out/alone/garden && for f in 420.dat 31593.dat 3999.dat 4175.dat 11299.dat 850.dat 851.dat 
+garden 78 4550 {"command": "ls && cat work/ldraw.py 2>/dev/null | head -50"}
+garden 79 5314 {"command": "cat ldraw/parts/3867.dat"}
+garden 80 7653 {"command": "cat ldraw/p/stug8.dat; echo ---; cat ldraw/p/4-4edge.dat; echo ---; cat ldraw/p/1-4disc.dat"}
+garden 81 9026 {"command": "cat ldraw/p/stug-8x8.dat"}
+garden 82 9471 {"command": "cat ldraw/p/stug-4x4.dat; echo =====; cat ldraw/p/stud4.dat"}
+garden 83 10940 {"command": "cat ldraw/p/stug-2x2.dat; echo ====; cat ldraw/p/stug-4x4.dat | tail -10"}
+garden 84 11580 {"command": "cat ldraw/p/stud.dat; echo ===; cat ldraw/p/stud1.dat 2>/dev/null | tail -20"}
+garden 85 12586 {"command": "cat ldraw/parts/3004.dat"}
+garden 86 12966 {"command": "cat ldraw/parts/s/3004s01.dat"}
+garden 87 13878 {"command": "cat ldraw/p/stud3.dat 2>/dev/null; ls ldraw/p/ | grep -i stud"}
+garden 88 17833 {"command": "cat ldraw/p/stud3.dat; echo =====; cat ldraw/p/stud4.dat 2>/dev/null | tail -30"}
+garden 89 19345 {"command": "cat ldraw/parts/3681.dat 2>/dev/null; ls ldraw/parts | grep -E '^3[0-9]{3}\\.dat$' | grep -i plate | head -
+garden 90 19399 {"command": "ls ldraw/parts | grep -iE 'plateau|plate' | head -40"}
+garden 91 19470 {"command": "ls ldraw/parts | grep -iE '386|plate' | head -40; echo ===; ls ldraw/parts | grep -E '^386' "}
+garden 92 19863 {"command": "cat ldraw/parts/3861.dat"}
+garden 93 20056 {"command": "cat ldraw/parts/3861c.dat"}
+garden 94 23225 {"command": "cat work/ldraw.py"}
+garden 95 26684 {"command": "which ldraw2ada ldrawiterating bake4.py magick convert inkscape 2>/dev/null; python3 -c \"import PIL; print
+garden 96 27566 {"command": "for p in 3001.dat 3009.dat 3014.dat 3005.dat 3003.dat; do echo \"=== $p ===\"; cat ldraw/parts/$p 2>/dev/nu
+garden 97 27970 {"command": "cat ldraw/parts/s/3001s01.dat; echo ===3005; cat ldraw/parts/s/3005s01.dat 2>/dev/null"}
+garden 98 30896 {"command": "cat ldraw/p/box5.dat; echo =====; cat ldraw/p/box3-7a.dat | head -30"}
+garden 99 32604 {"command": "cd /home/runner/out/alone/garden && python3 work/ldraw.py 3004.dat 3001.dat 3005.dat 3009.dat"}
+garden 100 36124 {"command": "find -L /home/runner/ld/ldraw -name \"*.ldr\" 2>/dev/null | head -5; find -L /home/runner/ld/ldraw -name \"
+garden 101 36804 {"command": "head -30 /home/runner/ld/ldraw/models/pyramid.ldr; echo ====CAR; grep -E '386|^1 16' /home/runner/ld/ldraw/
+garden 102 38776 {"command": "grep -E '0 |^1 |^2 |^3 |^4 |^5 ' /home/runner/ld/ldraw/LDConfig_TLG.ldr | head -30; echo ===; head -60 /hom
+garden 103 53055 {"command": "cd /home/runner/out/alone/garden && grep -v '^0' ldraw/parts/51270.dat | head -60; echo =====; python3 work
+garden 104 5301 {"command": "pwd && ls -la && cat notes 2>/dev/null | head -5; ls work/ 2>/dev/null"}
+garden 105 5501 {"command": "ls -la work/ && cat work/ldraw.py"}
+garden 106 8488 {"command": "cd /home/runner/out/alone/garden && cat ldraw/parts/30077.dat"}
+garden 107 15644 {"command": "cd /home/runner/out/alone/garden && cat ldraw/parts/s/stud.dat ldraw/parts/s/stud3.dat ldraw/parts/student 
+garden 108 15722 {"command": "cd /home/runner/out/alone/garden && find -L ldraw -name \"stud*.dat\" | head; find -L ldraw -name \"stud.da
+garden 109 15954 {"command": "cd /home/runner/out/alone/garden && cat ldraw/p/stud.dat && echo ===== && cat ldraw/p/stud3.dat && echo ===
+garden 110 17314 {"command": "cd /home/runner/out/alone/garden && python3 work/ldraw.py 30077.dat 19789.dat 30151b.dat 51270.dat 4175.dat
+garden 111 17866 {"command": "cd /home/runner/out/alone/garden && cat ldraw/parts/19789.dat"}
+garden 112 18482 {"command": "cd /home/runner/out/alone/garden && cat ldraw/parts/s/19789s01.dat && echo \"=====3940s01=====\" && cat ldr
+garden 113 20700 {"command": "cd /home/runner/out/alone/garden && cat ldraw/parts/30151b.dat"}
+garden 114 21112 {"command": "cd /home/runner/out/alone/garden && cat ldraw/parts/s/30151s02.dat"}
+garden 115 28756 {"command": "cd /home/runner/out/alone/garden && cat ldraw/parts/s/box5.dat 2>/dev/null | head -30; ls ldraw/parts/s | g
+garden 116 28833 {"command": "cd /home/runner/out/alone/garden && ls ldraw/parts/s | grep -iE \"box5|box4|rect3|rect\" | head -20"}
+garden 117 28972 {"command": "cd /home/runner/out/alone/garden && find -L ldraw -name \"box5.dat\" -o -name \"box4-7a.dat\" -o -name \"bo
+garden 118 29255 {"command": "cd /home/runner/out/alone/garden && cat ldraw/p/box4-7a.dat && echo ===== && cat ldraw/p/box2-5.dat"}
+garden 119 30985 {"command": "cd /home/runner/out/alone/garden && cat ldraw/p/box5.dat"}
+garden 120 34974 {"command": "cd /home/runner/out/alone/garden && grep -liE \"fence\" ldraw/parts/*.dat | head -40 && echo ----- && grep 
+garden 121 35688 {"command": "cd /home/runner/out/alone/garden && cat ldraw/parts/3185.dat && echo ========== && cat ldraw/parts/30055.da
+garden 122 41555 {"command": "cd /home/runner/out/alone/garden && grep -hE \"^0 Name: Fence\" ldraw/parts/*.dat | sort | head -40"}
+garden 123 41626 {"command": "cd /home/runner/out/alone/garden && grep -h \"Name: Fence\" ldraw/parts/*.dat | sort | head -60"}
+garden 124 41710 {"command": "cd /home/runner/out/alone/garden && grep -h \"Fence\" ldraw/parts/*.dat | grep -v HISTORY | grep \"0 Name\"
+garden 125 41806 {"command": "cd /home/runner/out/alone/garden && grep -E \"^0 \" ldraw/parts/3185.dat | head -20; echo ======; grep -E \
+garden 126 42506 {"command": "cd /home/runner/out/alone/garden && python3 work/ldraw.py 3185.dat 30055.dat 3186.dat 30056.dat 2040.dat 33
+garden 127 43714 {"command": "cd /home/runner/out/alone/garden && sed -n '25,80p' ldraw/parts/30055.dat"}
+garden 128 49204 {"command": "cd /home/runner/out/alone/garden && head -60 ldraw/parts/4175.dat"}
+garden 129 15874 {"command": "ls -la /home/runner/out/alone/garden/ 2>/dev/null && echo === && ls /home/runner/out/alone/garden/work/ 2>/
+garden 130 16109 {"command": "cd /home/runner/out/alone/garden && cat work/ldraw.py && ls ldraw/parts | head -20 && ls ldraw/parts | wc -
+garden 131 19158 {"command": "cd /home/runner/out/alone/garden && ls ldraw/parts | grep -E \"^386[0-9a-z]\" | head -40"}
+garden 132 19362 {"command": "cd /home/runner/out/alone/garden && head -5 ldraw/parts/3861.dat ldraw/parts/3865.dat ldraw/parts/3863.dat 
+garden 133 19909 {"command": "cd /home/runner/out/alone/garden && grep -l \"^0 Plate\" ldraw/parts/*.dat | head -30 && echo === && grep -
+garden 134 20342 {"command": "cd /home/runner/out/alone/garden && grep -l \"^0 Plate 1 x 4\" ldraw/parts/*.dat | head && grep -l \"^0 Pla
+garden 135 20439 {"command": "cd /home/runner/out/alone/garden && grep -h -A1 \"^0 Plate\" ldraw/parts/*.dat 2>/dev/null | grep \"^0 Plat
+garden 136 21739 {"command": "cd /home/runner/out/alone/garden && grep -l \"^0 Plate  1 x  2\" ldraw/parts/*.dat | head && echo === && gr
+garden 137 22722 {"command": "cd /home/runner/out/alone/garden && grep -l -E \"^0 Plate 2 x 2$|^0 Plate 1 x 4$|^0 Plate 1 x 2$|^0 Plate 1
+garden 138 22858 {"command": "cd /home/runner/out/alone/garden && grep -h \"^0 Plate\" ldraw/parts/11458.dat ldraw/parts/11476.dat ldraw/
+garden 139 23367 {"command": "cd /home/runner/out/alone/garden && grep -E \"^0 Plate 1 x 2[^A-Za-z]|^0 Plate 1 x 2$|^0 Plate 1 x 1[^0-9]\
+garden 140 23543 {"command": "cd /home/runner/out/alone/garden && grep -rE \"^0 Plate 1 x 1$|^0 Plate 2 x 2$|^0 Plate 1 x 2$|^0 Plate 2 x
+garden 141 24001 {"command": "cd /home/runner/out/alone/garden && head -3 ldraw/parts/3866.dat ldraw/parts/3864.dat ldraw/parts/3860.dat 
+garden 142 24424 {"command": "cd /home/runner/out/alone/garden && head -8 ldraw/parts/389.dat ldraw/parts/3890.dat ldraw/parts/3894.dat l
+garden 143 24946 {"command": "cd /home/runner/out/alone/garden && head -10 ldraw/parts/3861c.dat && echo ==== && grep -h -B1 \"Plate 2 x 
+garden 144 25249 {"command": "cd /home/runner/out/alone/garden && grep -hE \"^0 Plate [0-9]\" ldraw/parts/*.dat | grep -vE \"with|without
+garden 145 25391 {"command": "cd /home/runner/out/alone/garden && grep -E \"^0 Plate\" ldraw/parts/*.dat | grep -vE \"with|without\" | he
+garden 146 27145 {"command": "cd /home/runner/out/alone/garden && head -40 ldraw/parts/3023b.dat && echo ===== && python3 work/ldraw.py 3
+garden 147 28009 {"command": "cd /home/runner/out/alone/garden && cat ldraw/parts/s/3023bs01.dat"}
+garden 148 28659 {"command": "cd /home/runner/out/alone/garden && cat ldraw/parts/s/stug-1x2.dat 2>/dev/null | head -30"}
+garden 149 28756 {"command": "cd /home/runner/out/alone/garden && find /home/runner/ld/ldraw -name \"stug-1x2.dat\" | head && find /home/
+garden 150 29244 {"command": "cd /home/runner/out/alone/garden && cat /home/runner/ld/ldraw/p/stug-1x2.dat"}
+garden 151 32087 {"command": "cd /home/runner/out/alone/garden && head -30 ldraw/parts/3865.dat && echo === && ls ldraw/parts/s/ | grep -
+garden 152 32785 {"command": "cd /home/runner/out/alone/garden && sed -n '30,80p' ldraw/parts/3865.dat && python3 work/ldraw.py 3865.dat"
+garden 153 33987 {"command": "cd /home/runner/out/alone/garden && cat /home/runner/ld/ldraw/p/stug-8x8.dat | tail -20"}
+garden 154 35051 {"command": "cd /home/runner/out/alone/garden && cat /home/runner/ld/ldraw/p/1-4cyli.dat | tail -30"}
+garden 155 36149 {"command": "cd /home/runner/out/alone/garden && cat /home/runner/ld/ldraw/p/stug-4x4.dat && cat /home/runner/ld/ldraw/p
+garden 156 37193 {"command": "cd /home/runner/out/alone/garden && cat /home/runner/ld/ldraw/p/stug-2x2.dat && echo === && cat /home/runne
+garden 157 37881 {"command": "cd /home/runner/out/alone/garden && cat /home/runner/ld/ldraw/p/1-4disc.dat | tail -20 && echo ==== && cat 
+garden 158 39052 {"command": "cd /home/runner/out/alone/garden && python3 work/ldraw.py 3004.dat 3005.dat 3865.dat 3866.dat 2>&1 | head -
+garden 159 39762 {"command": "cd /home/runner/out/alone/garden && grep -vE \"^0\" ldraw/parts/3004.dat | head -20"}
+garden 160 39922 {"command": "cd /home/runner/out/alone/garden && grep -vE \"^0\" ldraw/parts/s/3004s01.dat | head -20 && cat /home/runne
+garden 161 41273 {"command": "cd /home/runner/out/alone/garden && cat /home/runner/ld/ldraw/p/stud3.dat && echo === && cat /home/runner/l
+garden 162 44099 {"command": "cd /home/runner/out/alone/garden && grep -A3 \"^0\" ldraw/parts/s/box5.dat | tail -15 && echo === && cat /h
+garden 163 45586 {"command": "cd /home/runner/out/alone/garden && grep -rl \"brick\" ldraw/ --include=\"*.ldr\" 2>/dev/null | head -5; ls
+garden 164 45760 {"command": "cd /home/runner/out/alone/garden && ls /home/runner/ld/ldraw/models/ | head && grep -rl \"3004.dat\" /home/
+garden 165 45959 {"command": "cd /home/runner/out/alone/garden && grep -A2 -B2 \"3004.dat\" /home/runner/ld/ldraw/models/car.ldr | head -
+garden 166 46690 {"command": "cd /home/runner/out/alone/garden && cat ldraw/parts/s/3004s01.dat && echo ======== && cat ldraw/parts/3004.
+garden 167 48297 {"command": "cd /home/runner/out/alone/garden && cat /home/runner/ld/ldraw/p/box4t.dat | tail -20 && echo === && cat /ho
+garden 168 7292 {"command": "cd /home/runner/out/alone/garden && ls -la && cat work/ldraw.py | head -50"}
+garden 169 8244 {"command": "cd /home/runner/out/alone/garden && cat ldraw/parts/3865.dat && echo ===== && cat ldraw/parts/3005.dat"}
+garden 170 10221 {"command": "cd /home/runner/out/alone/garden && cat ldraw/parts/stug-8x8.dat && echo ===== && head -30 ldraw/parts/s/st
+garden 171 10302 {"command": "cd /home/runner/out/alone/garden && find ldraw -name 'stug*' | head -20"}
+garden 172 10381 {"command": "cd /home/runner/out/alone/garden && find ldraw -iname '*stug*' -o -iname '*stud*' | head -30 && echo === &&
+garden 173 10547 {"command": "cd /home/runner/out/alone/garden && find ldraw -iname '*stug*' 2>/dev/null; find ldraw -iname '*stud*' 2>/d
+garden 174 10764 {"command": "cd /home/runner/out/alone/garden && ls ldraw/parts | head; echo ===; ls ldraw/parts | wc -l; echo ===; find
+garden 175 10909 {"command": "cd /home/runner/out/alone/garden && find ldraw -iname '*8x8*' | head; echo ===; find ldraw -path '*stug*' |
+garden 176 11022 {"command": "cd /home/runner/out/alone/garden && cat work/ldraw.py"}
+garden 177 13976 {"command": "cd /home/runner/out/alone/garden && python3 work/ldraw.py 3865.dat 2>&1 | tail -20; echo ====; python3 work
+garden 178 14300 {"command": "cd /home/runner/out/alone/garden && ls ldraw/parts/s/ 2>/dev/null | head; echo ===; find ldraw -name 'stug-
+garden 179 14628 {"command": "cd /home/runner/out/alone/garden && ls ldraw/parts | grep -i -E 'stu|stud|s[0-9]' | head -20; echo ===; gre
+garden 180 15426 {"command": "cd /home/runner/out/alone/garden && find /home/runner/ld -name 'stug*' 2>/dev/null | head; echo ===; ls -la
+garden 181 16001 {"command": "cd /home/runner/out/alone/garden && ls /home/runner/ld/ldraw/p/ | grep -E 'stug-8x8|stug-1x2-' ; echo ===; 
+garden 182 16134 {"command": "cd /home/runner/out/alone/garden && cat /home/runner/ld/ldraw/p/stug-8x8.dat && echo ===== && cat /home/run
+garden 183 16746 {"command": "cd /home/runner/out/alone/garden && cat /home/runner/ld/ldraw/p/stud.dat"}
+garden 184 17276 {"command": "cd /home/runner/out/alone/garden && python3 work/ldraw.py stud.dat 4-4edge.dat 4-4cyli.dat 2>&1 | tail -30"
+garden 185 17657 {"command": "cd /home/runner/out/alone/garden && python3 -c \"\nimport work.ldraw as L\nmn, mx = L.bbox_of('p/stud.dat')
+garden 186 18226 {"command": "cd /home/runner/out/alone/garden && python3 -c \"\nimport work.ldraw as L\nimport os\nos.environ['LDRAW_LIB
+garden 187 18906 {"command": "cd /home/runner/out/alone/garden && cat ldraw/parts/3004.dat | grep -v '^0'"}
+garden 188 19047 {"command": "cd /home/runner/out/alone/garden && cat /home/runner/ld/ldraw/parts/s/3004s01.dat | grep -v '^0'"}
+garden 189 20087 {"command": "cd /home/runner/out/alone/garden && grep -n '3004' /home/runner/ld/ldraw/models/*.ldr | head -20; ls /home/
+garden 190 20343 {"command": "cd /home/runner/out/alone/garden && sed -n '40,80p' /home/runner/ld/ldraw/models/car.ldr"}
+garden 191 21808 {"command": "cd /home/runner/out/alone/garden && cat ldraw/parts/3024.dat | grep -v '^0'; echo ===; cat ldraw/parts/s/30
+garden 192 24263 {"command": "cd /home/runner/out/alone/garden && cat ldraw/parts/3023.dat | grep -v '^0'"}
+garden 193 24397 {"command": "cd /home/runner/out/alone/garden && cat ldraw/parts/3023b.dat | grep -v '^0'; echo ===; cat ldraw/parts/s/3
+garden 194 26151 {"command": "cd /home/runner/out/alone/garden && cat /home/runner/ld/ldraw/parts/s/box5.dat | grep -v '^0'; echo ===; ca
+garden 195 26283 {"command": "cd /home/runner/out/alone/garden && find /home/runner/ld -name 'box5.dat' -o -name 'box4t.dat' | head"}
+garden 196 26421 {"command": "cd /home/runner/out/alone/garden && cat /home/runner/ld/ldraw/p/box5.dat | grep -v '^0' && echo ===== && ca
+garden 197 28641 {"command": "cd /home/runner/out/alone/garden && cat ldraw/parts/3788.dat | grep -v '^0'; echo ===; python3 work/ldraw.p
+garden 198 30934 {"command": "cd /home/runner/out/alone/garden && tail -30 /home/runner/ld/ldraw/models/car.ldr && grep -c '' /home/runne
+garden 199 31744 {"command": "cd /home/runner/out/alone/garden && cat /home/runner/ld/ldraw/models/car.ldr | sed -n '1,40p'"}
+garden 200 33769 {"command": "cd /home/runner/out/alone/garden && find /home/runner/ld -name 'stud3.dat' | xargs cat | grep -v '^0'"}

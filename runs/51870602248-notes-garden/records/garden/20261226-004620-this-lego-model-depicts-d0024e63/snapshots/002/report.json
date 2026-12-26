@@ -1,0 +1,70 @@
+{
+  "ok": false,
+  "source_sha256": "c02526682d9f1ee921c8d93e683900d380a0e6e98628a49ac7e564dc4f2eaeed",
+  "build_error": null,
+  "error_type": null,
+  "checks": [
+    {
+      "name": "no_floating",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "no_collisions",
+      "passed": false,
+      "detail": "5 collisions: ped0 @ Position(0, 0, 0.333)  overlaps  ladder @ Position(-2, 2.5, 2); ped1 @ Position(0, 0, 0.667)  overlaps  ladder @ Position(-2, 2.5, 2); ped2 @ Position(0, 0, 1)  overlaps  ladder @ Position(-2, 2.5, 2); ped3 @ Position(0, 0, 1.333)  overlaps  ladder @ Position(-2, 2.5, 2); bed @ Position(0, 0, 1.667)  overlaps  ladder @ Position(-2, 2.5, 2)"
+    },
+    {
+      "name": "connected",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rotating hub joint present",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "hub sweeps +-180 degrees",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "2 pumpkins",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "3 well rounds",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "white fence present",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ladder present",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "4x2 dirt patch",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "scene spans at least 6x6 studs",
+      "passed": true,
+      "detail": null
+    }
+  ],
+  "dimensions": {
+    "width": 10.0,
+    "depth": 6.0,
+    "height": 5.500000000000001
+  },
+  "brick_count": 19,
+  "stdout": ""
+}
