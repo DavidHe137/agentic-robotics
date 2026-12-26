@@ -1,0 +1,200 @@
+copter 1 428 {"command": "ls -la && ls ldraw | head -50"}
+copter 2 677 {"command": "ls ldraw/parts | head -30 && echo --- && ls ldraw/parts | wc -l && ls ldraw/models 2>/dev/null | head"}
+copter 3 1159 {"command": "ls ldraw/parts | grep -iE \"fan|rotor|blade|propeller\" | head -40"}
+copter 4 1253 {"command": "grep -il \"helicopter\\|cockpit\\|skid\" -r ldraw/parts 2>/dev/null | head; echo ---; grep -il \"fan\" -r l
+copter 5 1865 {"command": "grep -il \"fan\" ldraw/parts/*.dat 2>/dev/null | head -30; echo ===; grep -il \"blades\\|helicopter\" ldraw
+copter 6 2393 {"command": "head -20 ldraw/parts/1936.dat; echo ====; head -20 ldraw/parts/1937.dat"}
+copter 7 3165 {"command": "grep -il \"helicopter\" ldraw/parts/*.dat 2>/dev/null"}
+copter 8 4359 {"command": "for f in 2483 3480 3481 4751a 4751b 4751c 4578235a 4111899a 3008d07 3008d08 2906 2908; do echo \"=== $f ===
+copter 9 6267 {"command": "for f in 2483 3480 3481 4751a 2906 2908 1936 1938 11293 11295 11297; do echo \"===== $f =====\"; cat ldraw/
+copter 10 11039 {"command": "ls ldraw/parts/s | head -5; ls ldraw/parts/s | wc -l; ls ldraw/parts/s | grep -E \"2483|3480|3481|4751|2906
+copter 11 11630 {"command": "grep -il \"cockpit\" ldraw/parts/*.dat 2>/dev/null | head -30"}
+copter 12 12089 {"command": "for f in 30200 30299 27167 27168 30619 2876 2618 3068bdc0 3068bdc1 164525f 164525g 10312ps0; do echo \"=== 
+copter 13 14526 {"command": "cat ldraw/parts/4751a.dat; echo ============; cat ldraw/parts/2906.dat | head -60"}
+copter 14 20332 {"command": "grep -l \"Technic.*1 x 6\\|Technic Bar\" ldraw/parts/*.dat | head -20; echo ===; grep -l \"Technic.*1 x 8\\
+copter 15 20422 {"command": "grep -E \"^0 \" ldraw/parts/*.dat | grep -i \"technic\" | grep -iE \"1 x (6|8|10|12|16)\\b\" | head -20"}
+copter 16 20731 {"command": "grep -E \"^0 \" ldraw/parts/*.dat | grep -iE \"bar\" | grep -iE \"1 x (4|6|8)\\b\" | head -20"}
+copter 17 20799 {"command": "grep -E \"^0 \" ldraw/parts/*.dat | grep -iE \"1 x 6\" | head -30"}
+copter 18 22396 {"command": "head -40 ldraw/parts/3004.dat; echo ===; head -20 ldraw/parts/3001.dat"}
+copter 19 23199 {"command": "head -30 ldraw/parts/s/3004s01.dat; echo ===; head -50 ldraw/parts/3001s01.dat"}
+copter 20 24537 {"command": "grep -E \"^0 \" ldraw/parts/4*.dat ldraw/parts/2*.dat 2>/dev/null | grep -i \"Technic\" | grep -E \"1 x (4|
+copter 21 24661 {"command": "grep -E \"^0 \" ldraw/parts/*.dat | grep -iE \"Technic (Beam|Bar|Girder|Plate)\" | head -30"}
+copter 22 25787 {"command": "cat ldraw/parts/18654.dat; echo =====; cat ldraw/parts/17141.dat"}
+copter 23 26340 {"command": "grep -E \"^0 Technic Beam [0-9]\" ldraw/parts/*.dat | head -40"}
+copter 24 27172 {"command": "for n in 1846 1848 3264 3265 3266 3267 3268 3269 4143 4145 4146 4147 4297; do echo \"== $n ==\"; head -3 ld
+copter 25 27515 {"command": "grep -E \"^0 Technic Beam [0-9]+$\" ldraw/parts/*.dat"}
+copter 26 27621 {"command": "grep -E \"^0 Technic\" ldraw/parts/*.dat | grep -vE \"Plate|Gear|Base|Liftarm|Window|Panel|Structure|Tree|T
+copter 27 29912 {"command": "cat ldraw/parts/18654.dat ldraw/parts/18654.dat >/dev/null; echo ---; cat ldraw/parts/17141.dat; echo ===; 
+copter 28 30429 {"command": "head -40 ldraw/parts/s/32523s01.dat; echo =====; cat ldraw/parts/120.dat | head -40"}
+copter 29 31296 {"command": "head -30 ldraw/parts/40490.dat; echo ===; grep -E \"^0 Technic Beam [0-9]+ *$\" ldraw/parts/*.dat"}
+copter 30 32481 {"command": "cat ldraw/parts/40490.dat; echo ======; grep -E \"^0 Technic Beam [0-9]+\" ldraw/parts/*.dat | head"}
+copter 31 34294 {"command": "grep -E \"^0 Technic Beam\" ldraw/parts/*.dat | grep -vE \"Pi|Plate|with|Base|Liftarm|Arch|Half|Beam 1[0-9]
+copter 32 34919 {"command": "cat ldraw/parts/43857.dat; echo ====; cat ldraw/parts/32316.dat | head -50"}
+copter 33 37707 {"command": "python3 --version; pip list 2>/dev/null | head -30; which freecad openscad blender 2>/dev/null; ls /home/ru
+copter 34 38137 {"command": "pip list 2>/dev/null | grep -iE \"ldraw|geometry|math|numpy|matplotlib|trimesh|PIL|pillow\" "}
+copter 35 38233 {"command": "pip list 2>/dev/null | wc -l; pip list 2>/dev/null | tail -40; ls /home/runner/ld 2>/dev/null | head; ls /h
+copter 36 39393 {"command": "grep -E \"^0 Technic Brick\" ldraw/parts/*.dat | grep -vE \"Sub|Half|Corner|Clip|End|Railing|Plate\" | head
+copter 37 40501 {"command": "for n in 3001 3002 3003 3004 3005 3006 3007 3008 3009 3010 3011 3034 3035 3030 3038 3039 3040 3041 3042 304
+copter 38 41257 {"command": "grep -E \"^0 (Cylinder|Round|Circle|Dome|Ball|Cone|Sphere)\" ldraw/parts/*.dat | head -40"}
+copter 39 42886 {"command": "grep -E \"^0 Round|^0 Cylinder  1|^0 Cylinder  2|^0 Technic Round\" ldraw/parts/*.dat | head -30; echo ===;
+copter 40 44554 {"command": "grep -E \"^0 Brick Round\" ldraw/parts/*.dat | grep -vE \"Curved|Sphere|Dome|Plate|1.4\" | head -20; echo =
+copter 41 44817 {"command": "for n in 4212 4214 4213 4215 4209 4216 4217 4218; do echo \"== $n: $(head -1 ldraw/parts/$n.dat 2>/dev/null
+copter 42 45049 {"command": "grep -iE \"^0 Brick Round\" ldraw/parts/*.dat | grep -vE \"p0|Curved|Sphere|Dome|1.4|Plate\" | head -20"}
+copter 43 45224 {"command": "for n in 4212b 4215b 4209a 4209b 4218a 4219b 4219c 4224 4225 4222; do echo \"== $n: $(head -1 ldraw/parts/$
+copter 44 45683 {"command": "grep -iE \"^0 (Brick Round|Cylinder|Round)\" ldraw/parts/*.dat | grep -vE \"p0[0-9]|Plate|Curved|Sphere|Dom
+copter 45 50271 {"command": "head -30 ldraw/parts/s/3005s01.dat; echo ===; head -20 ldraw/parts/s/3001s01.dat 2>/dev/null; ls ldraw/part
+copter 46 3044 {"command": "ls -la && cat notes* 2>/dev/null; ls *.ldr *.md 2>/dev/null"}
+copter 47 3245 {"command": "cd /home/runner/ld/ldraw 2>/dev/null && ls parts | head -5 && ls parts/s | wc -l && ls parts | wc -l"}
+copter 48 3386 {"command": "cd /home/runner/ld/ldraw && cat parts/2483.dat parts/3480.dat parts/3481.dat parts/4751a.dat parts/2906.dat
+copter 49 6454 {"command": "cd /home/runner/ld/ldraw && for f in 2483 3480 3481 4751a 2906 2908 11295 11297 30619 2876 3001 3007 3009 3
+copter 50 9351 {"command": "cd /home/runner/ld/ldraw && ls && find . -maxdepth 2 -name \"*.ldr\" | head && ls parts/s | grep -i \"^2483
+copter 51 9687 {"command": "cd /home/runner/ld/ldraw && ls p | head -20 && echo --- && for f in 3480 3481 2908 2876 11295 11297 30619 2
+copter 52 15422 {"command": "cd /home/runner/ld/ldraw && cat p/4-4cylo.dat && echo ---- && cat p/rect2p.dat | head -20 && echo ---- && c
+copter 53 17805 {"command": "cd /home/runner/ld/ldraw && ls p | wc -l && ls p | grep -E \"rect2p|rect1|stud4|stug|4-4cylo|4-4edge|4-4cyl
+copter 54 18604 {"command": "mkdir -p /home/user/ws 2>/dev/null; pwd"}
+copter 55 26186 {"command": "cat > /home/runner/out/alone/copter/render.py << 'EOF'\n#!/usr/bin/env python3\nimport sys, os, math, pathl
+copter 56 31723 {"command": "cat > /home/runner/out/alone/copter/render.py << 'EOF'\n#!/usr/bin/env python3\nimport sys, os, math\n\nLIB
+copter 57 33864 {"command": "cd /home/runner/out/alone/copter && cat > bbox.py << 'EOF'\n#!/usr/bin/env python3\nimport sys, os, math\ns
+copter 58 35648 {"command": "cd /home/runner/out/alone/copter && python3 - << 'EOF'\nimport re\nsrc = open('render.py').read()\nsrc = sr
+copter 59 36315 {"command": "cd /home/runner/out/alone/copter && python3 - << 'EOF'\nsrc = open('render.py').read()\nsrc = src.replace('
+copter 60 37978 {"command": "cd /home/runner/out/alone/copter && python3 - << 'EOF'\nfrom render import Parser, find_part\nimport os\np 
+copter 61 39073 {"command": "cd /home/runner/out/alone/copter && python3 - << 'EOF'\nimport os, sys\nfrom render import find_part\nlib =
+copter 62 39746 {"command": "cd /home/runner/out/alone/copter && ls ldraw/parts | grep -E \"^48\" | head && ls ldraw/parts/48 2>/dev/nul
+copter 63 40140 {"command": "cd /home/runner/out/alone/copter && grep -n \"1-4cylo\\|48\" ldraw/parts/s/11295s01.dat | head -5 && grep -
+copter 64 40519 {"command": "cd /home/runner/out/alone/copter && ls ldraw/p | grep -i \"1-4\" | head && ls ldraw/p | wc -l && ls ldraw/p
+copter 65 40847 {"command": "cd /home/runner/out/alone/copter && ls ldraw/p/48/ && ls ldraw/p/48 | wc -l"}
+copter 66 46484 {"command": "cd /home/runner/out/alone/copter && grep -E \"^1|^2|^3|^4|^5\" ldraw/parts/32525.dat | head -20 && echo ---
+copter 67 47871 {"command": "cd /home/runner/out/alone/copter && python3 - << 'EOF'\nfrom render import Parser, find_part\nimport os, sy
+copter 68 48608 {"command": "cd /home/runner/out/alone/copter && cat ldraw/p/4-4cyli.dat && echo ===== && cat ldraw/p/stud4.dat"}
+copter 69 4986 {"command": "cd /home/runner/out/alone/copter && ls -la && cat render.py"}
+copter 70 8571 {"command": "cd /home/runner/out/alone/copter && sed -n '1,120p' render.py && echo ===== && cat bbox.py"}
+copter 71 11336 {"command": "cd /home/runner/out/alone/copter && sed -n '120,200p' render.py && echo ==== && cat ldraw/p/4-4cyli.dat 2>/
+copter 72 18066 {"command": "cd /home/runner/out/alone/copter && grep -rn \"5 \" ldraw/p/4-4ring4.dat | head -5; echo ====; grep -rn \"^
+copter 73 19349 {"command": "cd /home/runner/out/alone/copter && find /home/runner/ld/ldraw -maxdepth 1 -type f | head -40; echo ===; fi
+copter 74 20964 {"command": "cd /home/runner/out/alone/copter && python3 -c \"\nfor line in ['5 24 1 0 0 1 1 0 0.9239 0 0.3827 0.9239 0 
+copter 75 24146 {"command": "cd /home/runner/out/alone/copter && cat ldraw/Readme.txt 2>/dev/null | head -50; echo =====; grep -rniE \"p
+copter 76 24889 {"command": "cd /home/runner/out/alone/copter && grep -rn \"type 5\\|type-5\\|Type 5\" ldraw/ 2>/dev/null | head; echo =
+copter 77 28349 {"command": "cd /home/runner/out/alone/copter && grep -n \"^5 \" ldraw/p/1-16con1.dat; echo ====; python3 -c \"\nlines =
+copter 78 30048 {"command": "cd /home/runner/out/alone/copter && sed -n '1,25p' ldraw/parts/22385p130.dat && grep -rn \"0x\" ldraw/parts
+copter 79 33611 {"command": "cd /home/runner/out/alone/copter && ls ldraw/ && ls ldraw/parts | head -5 && ls ldraw/parts/s | head -5 && 
+copter 80 34066 {"command": "cd /home/runner/out/alone/copter && ls ldraw/p/rect2p.dat ldraw/p/4-4cyli.dat ldraw/p/stud4.dat ldraw/p/4-4
+copter 81 40225 {"command": "cd /home/runner/out/alone/copter && cat > render.py << 'EOF'\n#!/usr/bin/env python3\n\"\"\"LDraw parser/re
+copter 82 41687 {"command": "cd /home/runner/out/alone/copter && python3 bbox.py 3480 3481 2906 2908 4751a 30619 2876 2483 11295 11297 3
+copter 83 44083 {"command": "cd /home/runner/out/alone/copter && cat ldraw/parts/3480.dat && echo ================== && cat ldraw/parts/
+copter 84 54340 {"command": "cd /home/runner/out/alone/copter && cat ldraw/p/4-4cylo.dat && echo ===== && cat ldraw/p/4-4edge.dat"}
+copter 85 10766 {"command": "pwd && ls -la"}
+copter 86 11010 {"command": "cat render.py"}
+copter 87 14546 {"command": "sed -n '60,140p' render.py && echo ====== && cat bbox.py"}
+copter 88 16537 {"command": "sed -n '140,180p' render.py"}
+copter 89 17970 {"command": "python3 - <<'EOF'\nimport re\nsrc = open('render.py').read()\n\nold1 = \"\"\"                        for (x
+copter 90 18081 {"command": "grep -n \"transform_poly\" render.py; grep -rn \"transform_poly\" . --include=*.py"}
+copter 91 18556 {"command": "python3 - <<'EOF'\nsrc = open('render.py').read()\nold = \"\"\"            newpts.append((mat[0][0]*x + mat
+copter 92 18762 {"command": "python3 bbox.py 3001 3009 3034 3035 3460 32523 43857 32525 3039 3007 3008 3005 3030 2>&1"}
+copter 93 21449 {"command": "find ldraw -name '3001*.dat' | head; echo ---; head -40 ldraw/parts/3001.dat"}
+copter 94 22086 {"command": "head -30 ldraw/parts/3009.dat; echo ====; head -30 ldraw/parts/3039.dat"}
+copter 95 22750 {"command": "cat ldraw/parts/32523.dat | head -60"}
+copter 96 23001 {"command": "cat ldraw/parts/s/32523s01.dat | head -80"}
+copter 97 24581 {"command": "cat ldraw/parts/3480.dat 2>/dev/null || find ldraw -name '3480*' | head"}
+copter 98 27689 {"command": "find ldraw -name '2-4cylc.dat' | head -2; echo ---; cat ldraw/parts/s/2-4cylc.dat 2>/dev/null | head -50 ||
+copter 99 27780 {"command": "find ldraw -name '2-4cylc*'; echo ===; find ldraw -name '4-4cylo*' -o -name '4-4edge*' -o -name '2-4disc*' 
+copter 100 27997 {"command": "find ldraw -iname '*4cylo*' -o -iname '*cylc*' -o -iname '*4ring4*' -o -iname '*4disc*' -o -iname '*4edge*'
+copter 101 28305 {"command": "find ldraw/parts -name 's' -type d | head; echo ===; find ldraw -name '*.dat' | wc -l; echo ===; find ldraw
+copter 102 28442 {"command": "ls -la ldraw; echo ===; ls ldraw/parts | head; echo ===; ls ldraw/p | head"}
+copter 103 28737 {"command": "ls /home/runner/ld/ldraw/parts | wc -l; ls /home/runner/ld/ldraw/p | wc -l; ls /home/runner/ld/ldraw/parts/
+copter 104 29155 {"command": "find ldraw/parts/s -iname '*cylo*' -o -iname '*cylc*' | head -20; echo ===; find ldraw -iname '*4ring*' | h
+copter 105 29314 {"command": "ls /home/runner/ld/ldraw/parts/s | grep -i '4cylo\\|4ring\\|4disc\\|4edge\\|cylc' | head -20; echo ===; ls 
+copter 106 29394 {"command": "ls /home/runner/ld/ldraw/parts/s | head -40; echo ===; ls /home/runner/ld/ldraw/parts/s | tail -20"}
+copter 107 30110 {"command": "find -L ldraw -iname '*4cylo*' 2>/dev/null | head; echo ===; find -L ldraw -iname '*4ring4*' 2>/dev/null | 
+copter 108 31660 {"command": "cat 'ldraw/p/2-4cylc.dat' | head -60; echo =====; cat 'ldraw/p/4-4cylo.dat' | head -40"}
+copter 109 32248 {"command": "cat 'ldraw/p/2-4edge.dat'; echo =====; cat 'ldraw/p/2-4disc.dat'; echo =====; cat 'ldraw/p/2-4cyli.dat'"}
+copter 110 34258 {"command": "cat 'ldraw/p/2-4cylo.dat'; echo =====; cat 'ldraw/p/4-4edge.dat'; echo ====; cat 'ldraw/p/2-4cylc.dat' > /d
+copter 111 37114 {"command": "cd ldraw/parts && grep -h '^1 ' *.dat 2>/dev/null | grep -v '1 16 0 0 0 1 0 0 0 1 0 0 0 1' | head -20"}
+copter 112 38132 {"command": "cd ldraw/parts && grep -h '^1 ' *.dat 2>/dev/null | grep -E ' [0-9]*\\.[0-9]' | grep -vE '^(1 [0-9]+ 0 0 0 
+copter 113 39195 {"command": "cd ldraw/parts && grep -h '^1 ' *.dat | awk '{ for(i=5;i<=13;i++) if ($i ~ /[0-9]\\.[0-9]/) print }' | head
+copter 114 40761 {"command": "ls -la /home/runner/ld/ldraw/; find /home/runner/ld -maxdepth 2 -name '*.txt' -o -maxdepth 2 -name '*.md' |
+copter 115 41470 {"command": "grep -h '^1 ' /home/runner/ld/ldraw/LDConfig.ldr | awk '{ for(i=5;i<=13;i++) if ($i ~ /[0-9]\\.[0-9]/ && $i
+copter 116 41530 {"command": "grep -h '^1 ' /home/runner/ld/ldraw/LDConfig.ldr | head -15"}
+copter 117 41621 {"command": "grep -h '^1' /home/runner/ld/ldraw/LDConfig.ldr | head -20; echo ====; grep -h '^1 ' /home/runner/ld/ldraw/
+copter 118 41698 {"command": "head -50 /home/runner/ld/ldraw/LDConfig.ldr; echo =====; head -30 /home/runner/ld/ldraw/LDCfgalt.ldr"}
+copter 119 43321 {"command": "find /home/runner/ld/ldraw/models -name '*.ldr' | head; echo ===; grep -h '^1 ' /home/runner/ld/ldraw/model
+copter 120 43415 {"command": "grep -h '^1 ' /home/runner/ld/ldraw/models/*.ldr | head -20"}
+copter 121 45105 {"command": "head -40 /home/runner/ld/ldraw/parts/3623.dat; echo ====; head -40 /home/runner/ld/ldraw/parts/3020.dat"}
+copter 122 47121 {"command": "cat /home/runner/ld/ldraw/parts/s/3039s01.dat; echo ====; cat /home/runner/ld/ldraw/parts/3038.dat | tail -
+copter 123 50158 {"command": "cd /home/runner/ld/ldraw && grep -h '^1 ' parts/*.dat parts/s/*.dat 2>/dev/null | grep -E '^(1 [0-9]+ -?[0-
+copter 124 472 {"command": "ls -la && cat notes* 2>/dev/null; ls ldraw | head"}
+copter 125 794 {"command": "cat bbox.py render.py"}
+copter 126 4535 {"command": "sed -n '1,200p' render.py"}
+copter 127 8326 {"command": "ls ldraw/parts | head -50; echo ---; ls ldraw/parts | wc -l; echo ---; ls ldraw/parts/s 2>/dev/null | wc -l
+copter 128 8788 {"command": "ls ldraw/parts | grep -iE 'rot|prop|helicopter|hel' | head -40; echo ---; ls ldraw/parts | grep -iE 'canopy
+copter 129 8847 {"command": "ls ldraw; echo ---; find ldraw -maxdepth 2 -type d | head -30"}
+copter 130 9008 {"command": "ls ldraw/parts | wc -l; echo ---; ls ldraw/p | head -20; echo ---; ls ldraw/p | wc -l; echo ---; ls ldraw/m
+copter 131 9581 {"command": "head -20 \"ldraw/p/1-16cylc.dat\"; echo =====; find ldraw/parts -name \"*.dat\" | head -5; echo =====; head
+copter 132 10855 {"command": "ls ldraw/parts; echo ===; find ldraw/parts -name \"*.dat\" | sed 's/.*\\.//' | sort | uniq -c | head"}
+copter 133 15628 {"command": "grep -ril \"rotor\" ldraw/parts --include=\"*.dat\" | head -20; echo ===; grep -ril \"helicopter\" ldraw/pa
+copter 134 16169 {"command": "for f in 1936.dat 1937.dat 1938.dat 11293.dat 11295.dat 11297.dat 2483.dat; do echo \"===== $f\"; grep -E \
+copter 135 16492 {"command": "for f in 1936.dat 1937.dat 1938.dat 11293.dat 11295.dat 11297.dat 2483.dat; do echo \"===== $f\"; head -30 
+copter 136 20518 {"command": "grep -rli \"helicopter\" ldraw/parts --include=\"*.dat\" | grep -v \"c0\\|p0\" | head -50"}
+copter 137 21306 {"command": "for f in 164525a.dat 193445a.dat 195385a.dat 195645b.dat 196705c.dat 196825a.dat 196825b.dat 2440d01.dat 28
+copter 138 22677 {"command": "for f in 2906.dat 2908.dat 3480.dat 3481.dat 3462.dat 30248.dat 30251.dat 2483d01.dat 2483p50.dat; do echo 
+copter 139 26827 {"command": "grep -rliE \"chopper|copter|sky\" ldraw/parts --include=\"*.dat\" | head -30; echo ===; grep -rli \"ski pil
+copter 140 27398 {"command": "grep -E \"^0 (Name|!KEYWORDS)\" ldraw/parts/11403.dat ldraw/parts/11407.dat ldraw/parts/11408.dat ldraw/par
+copter 141 28326 {"command": "grep -E \"^0 (Name|!KEYWORDS)\" ldraw/parts/11403.dat ldraw/parts/11407.dat ldraw/parts/11408.dat ldraw/par
+copter 142 29158 {"command": "python3 bbox.py 2906 3480 30248 30251 2483 3481 2908 3462 11293 11295 11297 2>&1 | head -80"}
+copter 143 30898 {"command": "printf '0 test\\n1 16 0 0 0 1 0 0 0 1 0 0 0 1 /home/runner/ld/ldraw/parts/30248.dat\\n' > test.ldr && pytho
+copter 144 31438 {"command": "grep -rli \"cockpit\" ldraw/parts --include=\"*.dat\" | head -40; echo ===; grep -rli \"open\" ldraw/parts 
+copter 145 32253 {"command": "for f in 2618.dat 27167.dat 27168.dat 2876.dat 30299.dat 30619.dat 3960p08.dat; do echo \"===== $f\"; grep 
+copter 146 32584 {"command": "python3 bbox.py 2618 30299 30619 3960p08 2876 2>&1"}
+copter 147 33934 {"command": "ls ldraw/parts | grep -E \"^10\\.dat|^29\\.dat|^1\\.dat|^[0-9]+\\.dat\" | grep -vE \"^[0-9]{4,}\" | head; e
+copter 148 34143 {"command": "cat ldraw/parts/50.dat | head -20; echo =====; python3 bbox.py 50 2>&1"}
+copter 149 34557 {"command": "grep -lE \"Brick 1 x 2\" ldraw/parts/*.dat 2>/dev/null | head -5; grep -lE \"Brick 2 x 2\" ldraw/parts/*.da
+copter 150 34779 {"command": "grep -B2 -A4 \"Brick 1 x 2\" ldraw/parts/2454dq0.dat | head; echo =====; grep -B2 -A4 \"Brick 2 x 2\" ldraw
+copter 151 35007 {"command": "grep -lE \"Brick 1 x 2$\" ldraw/parts/*.dat | head; echo ===; grep -lE \"^0 Brick 2 x 2 \" ldraw/parts/*.da
+copter 152 35508 {"command": "for f in 10314.dat 1750.dat 15071.dat 16968.dat 17485.dat 11211.dat; do echo \"=== $f\"; grep -E \"^0 [A-Z]
+copter 153 36007 {"command": "grep -lE \"^0 Brick  1 x  2 x  1.333\" ldraw/parts/*.dat; echo ===; grep -lE \"^0 Brick 1 x 2 x 1\" ldraw/p
+copter 154 36472 {"command": "grep -lE \"^0 Brick .* Smooth\" ldraw/parts/*.dat | head -20; echo ===; grep -lE \"^0 Brick\" ldraw/parts/1
+copter 155 36792 {"command": "grep -E \"^0 (Name|!KEYWORDS)\" ldraw/parts/3001.dat ldraw/parts/30000.dat ldraw/parts/30014.dat; echo ===;
+copter 156 37046 {"command": "grep -E \"^0 (Brick|Plate|Tile|Technic)\" ldraw/parts/3001.dat | head; echo ===; head -30 ldraw/parts/3001.
+copter 157 37620 {"command": "grep -lE \"^0 Brick  1 x  1\" ldraw/parts/*.dat; echo ===; grep -lE \"^0 Brick  1 x  2\" ldraw/parts/*.dat 
+copter 158 41228 {"command": "for f in 3005 3006 3001 3010 3002 3003 3004; do echo \"=== $f\"; head -1 \"ldraw/parts/$f.dat\"; done"}
+copter 159 41580 {"command": "grep -lE \"^0 Plate\" ldraw/parts/302[0-9]*.dat | grep -vE \"d0|p0|c01\" | head; echo ===; grep -lE \"^0 Te
+copter 160 42004 {"command": "for f in 3020 3021 3022 3023 3024 3700 3701 3702 3703 32531a 32532a; do echo \"=== $f\"; head -1 \"ldraw/pa
+copter 161 42670 {"command": "cat ldraw/parts/2906.dat"}
+copter 162 48584 {"command": "cat ldraw/parts/3480.dat"}
+copter 163 3926 {"command": "ls -la && cat notes.md 2>/dev/null; ls ldraw 2>/dev/null | head"}
+copter 164 4299 {"command": "cat render.py"}
+copter 165 7864 {"command": "python3 bbox.py 2906.dat 3480.dat 30248.dat 2483.dat 3481.dat 2908.dat 3462.dat 2>&1 | tail -30"}
+copter 166 8086 {"command": "cat bbox.py; ls ldraw/parts | head"}
+copter 167 8858 {"command": "python3 bbox.py 2906 3480 30248 2483 3481 2908 3462 2>&1"}
+copter 168 9584 {"command": "for p in 2906 3480 30248 2483 3481 2908 3462; do cat > /tmp/t_$p.ldr <<EOF\n0 test\n1 24 0 0 0 1 0 0 0 1 0 
+copter 169 9766 {"command": "for p in 2906 3480 30248 2483 3481 2908 3462; do cp /tmp/t_$p.ldr ./t_$p.ldr; python3 render.py t_$p.ldr t_
+copter 170 10054 {"command": "python3 -c \"import PIL; print(PIL.__version__)\" 2>&1"}
+copter 171 10675 {"command": "cat > ascii_art.py <<'EOF'\nimport sys\ndef read_ppm(path):\n    with open(path,'rb') as f:\n        data =
+copter 172 12863 {"command": "sed -i \"s/chars = ' .:-=+*#%@'/chars = '@#%*+=-:. '/\" ascii_art.py && python3 ascii_art.py t_30248.ppm 13
+copter 173 14719 {"command": "sed -n 60,130p render.py"}
+copter 174 15845 {"command": "grep -n \"canvas\\|background\\|fill\" render.py | head -20"}
+copter 175 16236 {"command": "grep -n \"chars\" ascii_art.py"}
+copter 176 16404 {"command": "sed -i \"s/chars = ' .:-=+*#%@'/chars = ' @#%*+=-:.'/\" ascii_art.py && grep -n \"chars\" ascii_art.py && p
+copter 177 18383 {"command": "head -60 ldraw/parts/30248.dat && echo ===== && wc -l ldraw/parts/30248.dat"}
+copter 178 20019 {"command": "cat ldraw/parts/s/30248s01.dat 2>/dev/null | head -80; echo ====; head -20 ldraw/parts/rect.dat"}
+copter 179 22951 {"command": "cat > ascii_art.py <<'EOF'\nimport sys\ndef read_ppm(path):\n    with open(path,'rb') as f:\n        data =
+copter 180 24869 {"command": "cat ldraw/parts/2908.dat"}
+copter 181 30977 {"command": "cat > studloc.py <<'EOF'\nimport sys, os, re\nsys.path.insert(0, os.path.dirname(os.path.abspath(__file__))
+copter 182 32602 {"command": "ls ldraw/parts | grep -E \"^302[0-9]\" | head; echo ---; for f in 3020 3021 3022 3023 3024 3026 3027 3028 3
+copter 183 32879 {"command": "ls ldraw/parts | grep -E \"^301[0-9]\"; echo ---; grep -m1 \"^0 \" ldraw/parts/3010.dat ldraw/parts/3011.da
+copter 184 36029 {"command": "cat > ascii_art.py <<'EOF'\nimport sys\n\ndef read_ppm(path):\n    with open(path,'rb') as f:\n        data
+copter 185 38735 {"command": "grep -m1 \"^0 \" ldraw/parts/30226.dat ldraw/parts/30227.dat ldraw/parts/3028.dat ldraw/parts/3027.dat ldra
+copter 186 39102 {"command": "ls ldraw/parts | grep -E \"^301[0-9][0-9]?.dat$\" | while read f; do t=$(grep -m1 \"^0 \" ldraw/parts/$f); 
+copter 187 40215 {"command": "python3 studloc.py 2483.dat ldraw/parts 2>/dev/null; echo ===3480; python3 studloc.py 3480.dat ldraw/parts 
+copter 188 44105 {"command": "python3 - <<'EOF'\nimport re\nsrc = open('studloc.py').read()\nsrc = src.replace(\"def load_raw(self, fname
+copter 189 47513 {"command": "find ldraw -name \"4-4edge.dat\" -o -name \"stud.dat\" -o -name \"stud2.dat\" -o -name \"stud3.dat\" -o -na
+copter 190 47800 {"command": "find /home/runner/ld -name \"4-4edge.dat\" 2>/dev/null | head; find / -name \"4-4edge.dat\" 2>/dev/null | h
+copter 191 49404 {"command": "cat > studloc.py <<'EOF'\nimport sys, os, re\nsys.path.insert(0, os.path.dirname(os.path.abspath(__file__))
+copter 192 15195 {"command": "ls /workspace /home/user 2>/dev/null; pwd; ls"}
+copter 193 15494 {"command": "ls /home/runner/out/alone/copter; echo ---; ls /home/runner/out/alone/copter/ldraw | head; echo ---; python
+copter 194 16010 {"command": "cd /home/runner/out/alone/copter && head -100 bbox.py && echo ===== && head -100 studloc.py"}
+copter 195 17929 {"command": "cd /home/runner/out/alone/copter && python3 studloc.py 3001 ldraw/parts 2>&1 | head -30; echo ====; sed -n 
+copter 196 19221 {"command": "cd /home/runner/out/alone/copter && head -40 ldraw/parts/3001.dat && grep -c \"\" ldraw/parts/3001.dat && g
+copter 197 19697 {"command": "cd /home/runner/out/alone/copter && cat ldraw/parts/s/3001s01.dat 2>/dev/null || ls ldraw/parts/s | head -3
+copter 198 21409 {"command": "cd /home/runner/out/alone/copter && sed -n 60,200p render.py"}
+copter 199 24822 {"command": "cd /home/runner/out/alone/copter && ls ldraw/parts | grep -E \"29[0-9]|34[0-9]|35[0-9]|36[0-9]\" | head -50
+copter 200 25219 {"command": "cd /home/runner/out/alone/copter && grep -li \"helicopter\" ldraw/parts/3*.dat | head -30"}

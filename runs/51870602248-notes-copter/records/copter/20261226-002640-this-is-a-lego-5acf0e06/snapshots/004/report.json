@@ -1,0 +1,70 @@
+{
+  "ok": true,
+  "source_sha256": "41237f0dd139f2c2ecf327d7d2e2dbdf0f3a53c625e8bcf45696dc4b342be84b",
+  "build_error": null,
+  "error_type": null,
+  "checks": [
+    {
+      "name": "no_floating",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "no_collisions",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "connected",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "main rotor (1x 3461)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "tail rotor (1x 2711)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "tail fin (1x 73230)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "skid pair (2x 91988)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rotor height >= 6.5 bricks",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rotor diameter >= 5 studs",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "fuselage length >= 12 studs",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "over 35 parts",
+      "passed": true,
+      "detail": null
+    }
+  ],
+  "dimensions": {
+    "width": 6.0,
+    "depth": 14.0,
+    "height": 7.166666666666668
+  },
+  "brick_count": 35,
+  "stdout": ""
+}

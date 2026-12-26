@@ -1,0 +1,104 @@
+{
+  "id": "20261226-002640-this-is-a-lego-5acf0e06",
+  "created": "2026-12-26T00:26:40Z",
+  "status": "valid",
+  "validated_source_sha256": "41237f0dd139f2c2ecf327d7d2e2dbdf0f3a53c625e8bcf45696dc4b342be84b",
+  "exported_source_sha256": "41237f0dd139f2c2ecf327d7d2e2dbdf0f3a53c625e8bcf45696dc4b342be84b",
+  "finalized": true,
+  "stop_reason": "finalized",
+  "over_budget": false,
+  "prompt": "This is a LEGO build of a blue and white utility helicopter, featuring an open cockpit, black landing skids, and a tail rotor.",
+  "prompt_image": null,
+  "generation": {
+    "model": "openai/inkling",
+    "effort": "high",
+    "external": false,
+    "config": {
+      "model": "openai/inkling",
+      "effort": "high",
+      "max_validations": 50,
+      "max_turns": 200,
+      "max_cost": 5.0,
+      "build_timeout": 30.0,
+      "render_timeout": 60.0,
+      "request_timeout": 1800.0,
+      "subagents_enabled": false,
+      "is_subagent": false,
+      "subagent_tiers": {
+        "openai": {
+          "smart": "openai/gpt-6-astra",
+          "balanced": "openai/gpt-6-sol",
+          "fast": "openai/gpt-6-luna"
+        },
+        "anthropic": {
+          "smart": "anthropic/claude-opus-4-8",
+          "balanced": "anthropic/claude-sonnet-5",
+          "fast": "anthropic/claude-haiku-4-5"
+        },
+        "google": {
+          "smart": "gemini/gemini-pro-latest",
+          "balanced": "gemini/gemini-flash-latest",
+          "fast": "gemini/gemini-flash-lite-latest"
+        }
+      },
+      "max_parallel_subagents": 4,
+      "subagent_max_turns": 100,
+      "subagent_max_cost": 1.0,
+      "max_critique_rounds": 0,
+      "critique_mode": "continue",
+      "critique_model": null,
+      "critique_effort": null,
+      "max_viewpoint_iterations": 6,
+      "viewpoint_model": null,
+      "viewpoint_effort": null
+    }
+  },
+  "turns": 100,
+  "validations": 3,
+  "validation_failures": {
+    "build_errors": {},
+    "failing_checks": {
+      "no_collisions": 1
+    }
+  },
+  "critique_rounds": 0,
+  "tool_calls": {
+    "explore": 84,
+    "read_build": 5,
+    "write_build": 1,
+    "validate": 3,
+    "edit_build": 1,
+    "render": 10,
+    "finalize": 1
+  },
+  "timing": {
+    "total": 2052.767,
+    "llm": 1754.471,
+    "tools": {
+      "explore": 231.014,
+      "read_build": 0.0,
+      "write_build": 0.001,
+      "validate": 8.302,
+      "edit_build": 0.001,
+      "render": 53.29,
+      "finalize": 5.132
+    },
+    "other": 0.556
+  },
+  "usage": {
+    "prompt_tokens": 3719266,
+    "completion_tokens": 210464,
+    "total_tokens": 3929730,
+    "cost_usd": 0.0,
+    "known_cost_usd": 0.0,
+    "prompt_tokens_details": {
+      "cached_tokens": 3436288
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": null,
+      "accepted_prediction_tokens": null,
+      "rejected_prediction_tokens": null
+    }
+  },
+  "forked_from": null
+}

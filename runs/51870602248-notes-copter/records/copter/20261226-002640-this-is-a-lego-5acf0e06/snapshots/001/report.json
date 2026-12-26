@@ -1,0 +1,70 @@
+{
+  "ok": false,
+  "source_sha256": "d553335da88f20406002b728776f83e2ed87a6e6d96c3337b5ae983307474646",
+  "build_error": null,
+  "error_type": null,
+  "checks": [
+    {
+      "name": "no_floating",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "no_collisions",
+      "passed": false,
+      "detail": "2 collisions: Brick  1 x  2 @ Position(-2.5, 9, 2.333)  overlaps  back_wall @ Position(0, 9, 2.333); Brick  1 x  2 @ Position(2.5, 9, 2.333)  overlaps  back_wall @ Position(0, 9, 2.333)"
+    },
+    {
+      "name": "connected",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "main rotor (1x 3461)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "tail rotor (1x 2711)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "tail fin (1x 73230)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "skid pair (2x 91988)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rotor height >= 6.5 bricks",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rotor diameter >= 5 studs",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "fuselage length >= 12 studs",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "over 35 parts",
+      "passed": true,
+      "detail": null
+    }
+  ],
+  "dimensions": {
+    "width": 6.0,
+    "depth": 14.0,
+    "height": 7.166666666666668
+  },
+  "brick_count": 37,
+  "stdout": ""
+}
