@@ -22,6 +22,7 @@ MAX_TOKENS = 8192
 CONTEXT = 65536
 WORKERS = 8
 IMAGE_SIZE = 1024
+JPEG_QUALITY = 95
 
 
 @functools.cache
@@ -36,9 +37,9 @@ def system_message(system):
 def user_message(images, text):
     content = []
     for image in images:
-        png = io.BytesIO()
-        image.save(png, "PNG")
-        content.append({"type": "image_url", "image_url": {"url": "data:image/png;base64," + base64.b64encode(png.getvalue()).decode()}})
+        jpeg = io.BytesIO()
+        image.save(jpeg, "JPEG", quality=JPEG_QUALITY)
+        content.append({"type": "image_url", "image_url": {"url": "data:image/jpeg;base64," + base64.b64encode(jpeg.getvalue()).decode()}})
     content.append({"type": "text", "text": text})
     return MessageList.from_openai_chat_dicts([{"role": "user", "content": content}]).messages
 
@@ -59,7 +60,7 @@ def parse_action(text):
 def transcript(record):
     lines = [record["system"]]
     for number, turn in enumerate(record["turns"], 1):
-        lines += [f"## {turn['observation']}", f"![]({number}_front.png) ![]({number}_wrist.png)", turn["thinking"]]
+        lines += [f"## {turn['observation']}", f"![]({number}_front.jpg) ![]({number}_wrist.jpg)", turn["thinking"]]
         lines.append(f"**{turn['answer'] or 'No answer'}**")
         if "error" in turn:
             lines.append(f"No valid action: {turn['error']}")
@@ -79,7 +80,7 @@ def episode(seed, system, out):
         images, observation = env.images(IMAGE_SIZE), describe(env, number)
         messages += user_message(images, observation)
         for name, image in zip(["front", "wrist"], images):
-            image.save(out / f"{number}_{name}.png")
+            image.save(out / f"{number}_{name}.jpg", quality=JPEG_QUALITY)
 
         spans, parser = renderer.render_for_completion(messages)
         prompt = token_spans_to_tinker_model_input(spans)
