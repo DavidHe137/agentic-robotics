@@ -1,0 +1,70 @@
+{
+  "ok": true,
+  "source_sha256": "213104a08178c737b91eb1f6a3002c051cb2acb1977a62d86e085210efdd6548",
+  "build_error": null,
+  "error_type": null,
+  "checks": [
+    {
+      "name": "no_floating",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "no_collisions",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "connected",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "chassis: six black 6x6 plates",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "four translucent-free black wheels",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "14 black 1x1 racing stripes",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "yellow accents (nose + rear)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "two translucent orange headlights",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "red body shell (nose + 6 fenders + deck + wall)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "two technic axles",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "over 40 parts",
+      "passed": true,
+      "detail": null
+    }
+  ],
+  "dimensions": {
+    "width": 7.95,
+    "depth": 12.0,
+    "height": 3.28
+  },
+  "brick_count": 47,
+  "stdout": ""
+}

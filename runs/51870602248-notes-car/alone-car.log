@@ -1,0 +1,200 @@
+car 1 435 {"command": "ls; ls ldraw | head; ls ldraw/parts | head"}
+car 2 667 {"command": "ls ldraw | wc -l; ls ldraw | grep -v '\\.dat$' | head -30; ls ldraw/parts 2>/dev/null | head"}
+car 3 887 {"command": "ls ldraw/models | head -20; echo ---; ls ldraw/p | head -5; echo ---; ls ldraw/parts | wc -l; ls ldraw/mode
+car 4 1230 {"command": "ls ldraw/models | head -40; echo ---; find ldraw -iname '*car*' | head -20"}
+car 5 1618 {"command": "ls ldraw/models; echo ===; ls ldraw/p | wc -l"}
+car 6 2846 {"command": "cat ldraw/models/car.ldr; echo ===; head -50 ldraw/models/car.dat"}
+car 7 5644 {"command": "ls ldraw/parts | grep -E '^30[0-9]{2}\\.dat' | head -30; echo ===; find ldraw -name '*.idx' -o -name '*inde
+car 8 5958 {"command": "for p in 3001 3002 3003 3004 3005 3006 3007 3008 3009 3010 3011 3013 3020 3021 3022 3023 3024 3026 3027 302
+car 9 7102 {"command": "sed -n '1,40p' ldraw/parts/3004.dat"}
+car 10 7544 {"command": "ls ldraw/parts | grep -c 's0'; ls ldraw/parts/s 2>/dev/null | head; ls ldraw/parts | grep 's01' | head"}
+car 11 7740 {"command": "find ldraw -iname '3004s01*'; find ldraw -iname '*.dat' -path '*s*' | head -5; find ldraw -type d"}
+car 12 7849 {"command": "cat ldraw/parts/3001.dat; echo ====; cat ldraw/parts/3002.dat"}
+car 13 9431 {"command": "find ldraw -name '3004s01.dat' -o -name '3001s01.dat'; echo ---; grep -l 's\\\\' ldraw/parts/*.dat | head -
+car 14 9922 {"command": "head -30 ldraw/parts/3034.dat; echo =====; head -20 ldraw/p/1-16chrd.dat 2>/dev/null; echo =====; ls ldraw/
+car 15 11026 {"command": "ls ldraw/parts | grep -E '^(stud|box|wheel|tyre)' | head -40; echo ===; ls ldraw/parts | grep -E '^[0-9]{3}
+car 16 11302 {"command": "find ldraw -name 'stud.dat' -o -name 'stud4.dat' -o -name 'box5.dat' | head; echo ===; find ldraw -name '*.
+car 17 11526 {"command": "ls ldraw/parts | grep -iE '(wheel|tire|tyre|stud|neop|cone)' | head -50"}
+car 18 11607 {"command": "ls ldraw/parts | grep -iE '(wheel|tyre|tire|fan|blade|light|lamp|head)' | head -50; echo ===; ls ldraw/part
+car 19 11711 {"command": "grep -ril 'wheel' ldraw/parts --include='*.dat' -m1 2>/dev/null | head; echo ===; grep -i 'wheel' ldraw/par
+car 20 12165 {"command": "grep -iE '^(0|1) ' ldraw/parts/10715.dat | grep -vE 'HISTORY|LICENSE|UPDATE|CATEGORY|KEYWORD|Author|Name|CE
+car 21 12620 {"command": "for p in 3020 3021 3023 3024 3623 3710 3788 3821 3822 3823 3829c01 3937 3938 4070 4079 4213 4214 3004 3005 
+car 22 13046 {"command": "for p in 3020 3021 3023 3024 3623 3710 3788 3821 3822 3823 3829c01 3937 3938 4070 4079 4213 4214 3004 3005 
+car 23 13640 {"command": "grep -hiE '^0 (Tire|Wheel|Tyre|Headlight|Lamp|Cockpit|Engine|Hood|Canopy|Windscreen|Windshield|Seat|Fin|Win
+car 24 14490 {"command": "grep -ihE '^0 ' ldraw/parts/*.dat 2>/dev/null | grep -iE 'wheel|tire|tyre|headlight|lamp|cockpit|hood|canop
+car 25 15888 {"command": "grep -ihE '^0 (Tire|Tyre|Wheel|Headlight|Lamp|Cockpit|Seat|Spoiler|Fender|Mudguard)' ldraw/parts/*.dat 2>/d
+car 26 17298 {"command": "grep -ihl '^0 Tyre' ldraw/parts/*.dat | head -50"}
+car 27 17883 {"command": "grep -ihE '^0 (Tyre|Wheel)' ldraw/parts/*.dat 2>/dev/null | sort -u | grep -iE 'wheel|tyre' | head -60"}
+car 28 19188 {"command": "grep -nE 'wheel|tyre|tire|32514|32528|36642|3839|3822|3633' ldraw/models/car.ldr"}
+car 29 19613 {"command": "for p in $(ls ldraw/parts | sed 's/\\.dat//'); do name=$(grep -m1 '^0 ' ldraw/parts/$p.dat 2>/dev/null | se
+car 30 19807 {"command": "grep -E '^30[0-9]{2}( |::)' /tmp/partlist.txt | grep -iE 'Plate' | head -50"}
+car 31 20063 {"command": "grep -E '^(3[0-9]{2})::' /tmp/partlist.txt | awk '{print $1, $2, $3, $4}' | head -80"}
+car 32 20147 {"command": "grep -iE ':: Plate' /tmp/partlist.txt | grep -E '^30(0[0-9]|1[0-9]|2[0-9])' | head -60"}
+car 33 21040 {"command": "grep -iE ':: Plate' /tmp/partlist.txt | grep -E '1 x [0-9]|1\\.5' | sed 's/:.*::/ ::/' | grep -E '^3[0-9]{2
+car 34 21106 {"command": "grep -iE ':: Plate' /tmp/partlist.txt | grep -E ':: Plate  1 x' | head -50"}
+car 35 22257 {"command": "grep -iE ':: .*(Stripe|Strip|Race|Chevron)' /tmp/partlist.txt | head -30"}
+car 36 25124 {"command": "cat ldraw/parts/3001.dat"}
+car 37 25768 {"command": "cat ldraw/LDConfig.ldr; echo =====; cat ldraw/LDConfig_TLG.ldr 2>/dev/null | head -40"}
+car 38 29019 {"command": "cat ldraw/parts/3641.dat; echo =====2470; cat ldraw/parts/2470.dat"}
+car 39 34087 {"command": "grep -hiE '^0 ' /tmp/partlist.txt | grep -iE 'racer|sport|fighter|car|automobile|race' | head -30"}
+car 40 34158 {"command": "grep -iE 'racer|sport|car' /tmp/partlist.txt | grep -vE 'Sticker|Minifig' | head -40"}
+car 41 35436 {"command": "cat ldraw/parts/11650.dat"}
+car 42 36518 {"command": "cat ldraw/parts/12622.dat"}
+car 43 36968 {"command": "grep -m2 '^0 ' ldraw/parts/6157.dat; echo ===; grep -m2 '^0 ' ldraw/parts/18923.dat; echo ===; head -30 ldr
+car 44 40162 {"command": "for p in 3634 3633 3624 3625 3626 3225 32523 32514 32528; do printf '%s: ' $p; grep -m1 '^0 ' ldraw/parts/$
+car 45 40381 {"command": "grep -iE ':: Wheel' /tmp/partlist.txt | head -40"}
+car 46 41981 {"command": "grep -oE '(W|S|C)[a-z]+[0-9]+\\.dat|[0-9]{3,5}\\.dat' ldraw/models/car.ldr | sort | uniq -c | sort -rn"}
+car 47 42379 {"command": "for p in 4624 4315 4600 4070 6141 3031 3005 3004 3021; do printf '%s: ' $p; grep -m1 '^0 ' ldraw/parts/$p.d
+car 48 43329 {"command": "grep -n '4600\\|4624\\|3641' ldraw/models/car.ldr"}
+car 49 43810 {"command": "cat ldraw/parts/4600.dat; echo ====; cat ldraw/parts/4624.dat | tail -20"}
+car 50 46831 {"command": "cat ldraw/parts/4624.dat"}
+car 51 49915 {"command": "ls ldraw/parts | grep -E '^(4-4|box|rect|wpin|stude|stud4|stud|stug|4-4cylo|4-4con4|4-4ndis|4-4edge)' | hea
+car 52 3443 {"command": "ls -la && ls ldraw/ 2>/dev/null | head -20"}
+car 53 3708 {"command": "cat model.ldr 2>/dev/null | head -50; echo ---; grep -iE \"yellow|orange\" ldraw/LDConfig.ldr | head -40"}
+car 54 4709 {"command": "grep -iE \"trans\" ldraw/LDConfig.ldr | head -60"}
+car 55 6609 {"command": "grep -E \"COLOUR\\s+(Yellow|Bright_Yellow|Bright_Light_Yellow|Bright_Orange|Red|Black|Light_Grey)\" ldraw/L
+car 56 7149 {"command": "cat ldraw/models/car.ldr | head -120"}
+car 57 9708 {"command": "for f in 4315 4600 4624 3641 4070 3823 3822 3821 3829c01 3937 3938 6141 3788 3031 3710 3623; do echo \"=== 
+car 58 13484 {"command": "for f in 3029 3023b 3024 3004 3005 3006 3007 3008 3034 3020 3021 3821 3822 4079 3068b 3937 3938 3028 3026 3
+car 59 14621 {"command": "for f in 3004 3005 3003 3002 3001 3008 3009 3006 3007 3020 3021 3023b 3024 3030 3032 3075; do echo \"=== $f
+car 60 15939 {"command": "cat ldraw/parts/3020.dat; echo ====; cat ldraw/parts/3004.dat; echo ====; cat ldraw/parts/3024.dat"}
+car 61 21013 {"command": "ls ldraw/parts/ | grep -E \"^30(0[0-9]|1[0-9]|2[0-9])\" | sort | head -60; echo ---; ls ldraw/parts/ | grep
+car 62 21659 {"command": "for f in 3001 3002 3003 3004 3005 3006 3007 3008 3009 3020 3021 3022 3023 3023b 3024 3026 3027 3028 3029 30
+car 63 22194 {"command": "for f in 3001 3002 3003 3006 3007 3032 3033 3034 3035 3036 3037 3039 3747 3022 3023 3026 3027 3028; do echo
+car 64 23162 {"command": "cat ldraw/parts/s/3004s01.dat 2>/dev/null | grep -E \"^[0-9]\" | tail -20; echo ====; cat ldraw/parts/s/302
+car 65 25275 {"command": "grep -E \"^(1|4)\" ldraw/parts/s/3005s01.dat | tail -10; echo === 3024s01 ===; grep -E \"^(1|4)\" ldraw/par
+car 66 31843 {"command": "grep -E \"^(1|4)\" ldraw/parts/3031.dat | head -20; echo === 3024 stud positions ===; grep -E \"^1 \" ldraw
+car 67 35593 {"command": "ls ldraw/p/ | head -50; echo ---; cat ldraw/p/box5.dat 2>/dev/null; echo ---; cat ldraw/p/stud.dat 2>/dev/n
+car 68 38261 {"command": "cat ldraw/p/stud.dat; echo ====; ls ldraw/p/ | grep -E \"stud|con1|cylinder|4-4\" | head -30"}
+car 69 39457 {"command": "cat ldraw/parts/3005.dat"}
+car 70 40259 {"command": "cat ldraw/parts/s/3005s01.dat"}
+car 71 44660 {"command": "cat ldraw/parts/4079.dat; echo === 3020studs ===; grep -E \"^1 \" ldraw/parts/3020.dat | tail -8"}
+car 72 48591 {"command": "cat ldraw/parts/4600.dat"}
+car 73 16204 {"command": "ls; echo ---; ls ldraw | head; echo ---; cat ldraw/LDConfig.ldr 2>/dev/null | grep -E \"^1 \" | grep -iE \"
+car 74 16371 {"command": "grep -E \"^[0-9]\" ldraw/LDConfig.ldr | head -50; echo ===; wc -l ldraw/LDConfig.ldr"}
+car 75 17480 {"command": "grep -E \"CODE +14 |CODE +16 |CODE +57 |CODE +46 |CODE +57\" ldraw/LDConfig.ldr; echo ===; head -50 ldraw/p
+car 76 18579 {"command": "sed -n 30,200p ldraw/parts/4070.dat"}
+car 77 20294 {"command": "grep -n \"4070\\|4061\\|4073\\|4683\\|4072\" ldraw/models/car.ldr | head; echo ===; cat ldraw/models/car.ld
+car 78 22959 {"command": "cat ldraw/parts/3031.dat; echo ====4600; cat ldraw/parts/4600.dat"}
+car 79 26897 {"command": "grep -n \"4-4cyli\\|4-4ndis\\|4-4edge\\|4-4cyli\\|4-4ndis\\|headlight\\|cyli\" ldraw/parts/4070.dat; echo =
+car 80 28309 {"command": "cat ldraw/models/car.ldr"}
+car 81 32502 {"command": "grep -vE \"^0|^0 Name\" ldraw/parts/3641.dat | head -20; echo ===rim4624; grep -vE \"^0\" ldraw/parts/4624.
+car 82 36603 {"command": "for f in 3020 3021 3022 3023b 3024 3003 3004 3005 3001; do echo \"=== $f\"; grep -vE \"^0\" ldraw/parts/$f.
+car 83 37615 {"command": "grep -vE \"^0\" ldraw/parts/3020.dat; echo \"=== 3021\"; grep -vE \"^0\" ldraw/parts/3021.dat"}
+car 84 38911 {"command": "grep -vE \"^0\" ldraw/parts/3023b.dat; echo \"=== 3009\"; grep -vE \"^0\" ldraw/parts/3009.dat | head"}
+car 85 45886 {"command": "grep -rl \"Plate  4 x\" ldraw/parts/ | sort | head -20; echo ===; for f in $(ls ldraw/parts/30*.dat); do t=
+car 86 47405 {"command": "head -2 ldraw/parts/3029.dat ldraw/parts/3030.dat ldraw/parts/3032.dat ldraw/parts/3035.dat ldraw/parts/302
+car 87 48017 {"command": "grep -oE \"1 16 -?[0-9]+ 4 (-?[0-9]+)\" ldraw/parts/3032.dat; echo ===3030; grep -oE \"1 16 -?[0-9]+ 4 (-?[
+car 88 6191 {"command": "ls; echo ---; ls ldraw 2>/dev/null | head; echo ---; cat ldraw/parts/3032.dat 2>/dev/null"}
+car 89 10420 {"command": "cd ldraw/parts && head -60 3032.dat && echo \"=== box5 ===\" && cat box5.dat 2>/dev/null | head -50 && echo
+car 90 12070 {"command": "cd ldraw && find . -name \"box5.dat\" -o -name \"stud4.dat\" -o -name \"stud.dat\" | head; echo ---; ls p |
+car 91 16219 {"command": "cd ldraw && cat p/stud4.dat && echo \"=== stud.dat ===\" && cat p/stud.dat && echo \"=== box5 ===\" && cat 
+car 92 21031 {"command": "cd ldraw/models && cat car.ldr"}
+car 93 23995 {"command": "cd ldraw/parts && cat 4070.dat | grep -v \"^0\" && echo \"=== 4600 ===\" && cat 4600.dat | grep -v \"^0\""}
+car 94 27274 {"command": "cd ldraw/parts && grep -E \"stud\" 3020.dat | grep -v \"^0\" | head -20 && echo \"=== 3021 studs ===\" && g
+car 95 28129 {"command": "cd ldraw/parts && cat 3024.dat | grep -v \"^0\" && echo \"=== 3004 ===\" && cat 3004.dat | grep -v \"^0\" &
+car 96 28571 {"command": "cd ldraw/parts && head -3 3004.dat && head -3 3003.dat && head -3 3021.dat && head -3 3020.dat && head -3 3
+car 97 34939 {"command": "cd ldraw/parts && cat 3020.dat | grep -v \"^0\" && echo \"=== 3032 polygons ===\" && head -40 3032.dat | ta
+car 98 37426 {"command": "cd ldraw/parts && cat wpin2.dat 2>/dev/null | grep -v \"^0\"; ls ../p/wpin2.dat 2>/dev/null && cat ../p/wpi
+car 99 40667 {"command": "cd ldraw/parts && grep -E \"stud\" 3004.dat && echo \"=== 3003 studs ===\" && grep -E \"stud\" 3003.dat && 
+car 100 40826 {"command": "cd ldraw/parts && cat s/3004s01.dat && echo \"=== 3003s01 ===\" && cat s/3003s01.dat && echo \"=== 3023s01?
+car 101 42635 {"command": "cd ldraw && grep -v \"^0\" parts/stud2a.dat 2>/dev/null || find . -name stud2a.dat -exec cat {} \\;"}
+car 102 46982 {"command": "cd ldraw/parts && grep -E \"^(1|4|2)\" 3641.dat | grep -v stud | head -30 && echo \"=== 4624 ===\" && grep 
+car 103 54622 {"command": "cd ldraw/parts && cat 4-4edge.dat | grep -v \"^0\" && echo \"=== 4-4cyli ===\" && cat 4-4cyli.dat | grep -v
+car 104 532 {"command": "ls -la; echo ---; cat notes.txt 2>/dev/null; ls *.txt 2>/dev/null"}
+car 105 825 {"command": "ls /home/runner/ld/ldraw | head; echo ---; ls /home/runner/ld/ldraw | wc -l; echo ---; ls /home/runner/ld/l
+car 106 1049 {"command": "ls /home/runner/ld/ldraw | tail -5; echo ---; ls /home/runner/ld/ldraw/parts | wc -l; echo ---; ls /home/ru
+car 107 1266 {"command": "cd /home/runner/ld/ldraw/parts && ls | grep -i -E \"car|chassis|wheel|tire|tyre\" | head -50"}
+car 108 1354 {"command": "cd /home/runner/ld/ldraw/parts && ls | grep -i -E \"wheel|tire|tyre|hub\" | head -50; echo ---; ls | grep -
+car 109 1521 {"command": "cd /home/runner/ld/ldraw/parts && head -20 3662.dat 2>/dev/null; echo ===; ls | grep -E \"^[0-9]\" | head -
+car 110 1879 {"command": "cd /home/runner/ld/ldraw/parts && head -30 3005.dat; echo ===; head -30 3014.dat"}
+car 111 2313 {"command": "cd /home/runner/ld/ldraw/parts && ls | grep -E \"^40\" | head -40; echo ===; ls | grep -E \"^3\" | wc -l"}
+car 112 2709 {"command": "cd /home/runner/ld/ldraw/parts && grep -l -i \"wheel\" *.dat | head -30"}
+car 113 3012 {"command": "cd /home/runner/ld/ldraw/parts && for f in 32011.dat 32012.dat 3659.dat 3660.dat 32016.dat; do echo \"== $f
+car 114 4119 {"command": "cd /home/runner/ld/ldraw/parts && grep -l -i \"tire\\|tyre\" *.dat | head -20; echo ===; grep -l -i \"rim\\
+car 115 4460 {"command": "cd /home/runner/ld/ldraw/parts && for f in 105162.dat 105645.dat 110100.dat 11767.dat; do echo \"== $f\"; s
+car 116 4613 {"command": "cd /home/runner/ld/ldraw/parts && for f in 105162.dat 105645.dat 110100.dat 11767.dat; do echo \"== $f\"; h
+car 117 5592 {"command": "cd /home/runner/ld/ldraw/parts && grep -l \"Technic Tyre\\|Tyre 2\\|Technic Tire\" *.dat | head -20; echo =
+car 118 5950 {"command": "cd /home/runner/ld/ldraw/parts && for f in 2857.dat 4266c01.dat 4267.dat 32078.dat 4266c02.dat; do echo \"=
+car 119 11765 {"command": "cd /home/runner/ld/ldraw/parts && grep -l \"Technic Tyre\\|Technic Wheel\\|Technic.*Wheel\" *.dat | head -4
+car 120 12126 {"command": "cd /home/runner/ld/ldraw/parts && for f in 2741.dat 2819.dat 2999.dat 3465a.dat 4192.dat 4142.dat; do echo 
+car 121 13119 {"command": "cd /home/runner/ld/ldraw/parts && grep -l \"Technic Wheel\" *.dat | head -30"}
+car 122 13235 {"command": "cd /home/runner/ld/ldraw/parts && for f in 2405.dat 6615.dat 32494.dat; do echo \"== $f\"; head -20 $f; don
+car 123 14338 {"command": "cd /home/runner/ld/ldraw/parts && grep -l \"Tyre\\b\" *.dat | head -40; echo ===; grep -l \"Tyre \" *.dat |
+car 124 14679 {"command": "cd /home/runner/ld/ldraw/parts && grep -l \"Tyre\" *.dat | xargs grep -h \"^0 \" | grep -v \"~\" | sort | h
+car 125 15689 {"command": "cd /home/runner/ld/ldraw/parts && for f in $(grep -l \"Tyre\" *.dat); do n=$(head -1 $f); case \"$n\" in *O
+car 126 17589 {"command": "cd /home/runner/ld/ldraw/parts && head -20 24314p01.dat"}
+car 127 18054 {"command": "cd /home/runner/ld/ldraw/parts && grep -h \"^0 \" *.dat | grep -i \"tyre\\|tire\" | grep -v \"~\" | grep -i
+car 128 19305 {"command": "cd /home/runner/ld/ldraw/parts && grep -h \"^0 \" *.dat | grep -iv \"obsolete\\|~\" | grep -iE \"technic wh
+car 129 20419 {"command": "cd /home/runner/ld/ldraw/parts && grep -l \"Wheel Rim  6.4 x 11 with  5 Spokes with Tyre\\|Wheel Rim 6.4 x 
+car 130 20487 {"command": "cd /home/runner/ld/ldraw/parts && grep -l \"6.4 x 11\" *.dat | head -20"}
+car 131 20658 {"command": "cd /home/runner/ld/ldraw/parts && head -18 50944.dat; echo ====; head -18 50944p01.dat"}
+car 132 21497 {"command": "cd /home/runner/ld/ldraw/parts && head -12 4267c01.dat 2>/dev/null; grep -h \"^0 \" 4[23]*.dat 2>/dev/null 
+car 133 22182 {"command": "cd /home/runner/ld/ldraw/parts && grep -h \"^0 Technic Tyre\\|^0 Technic Tire\" *.dat | sort -u; echo ===; 
+car 134 22264 {"command": "cd /home/runner/ld/ldraw/parts && grep -h \"^0 Technic\" *.dat | grep -iE \"wheel\" | sort -u | head -40"}
+car 135 23155 {"command": "ls /home/runner/ld/ldraw/models | head -30; echo ---; ls /home/runner/ld/ldraw/models | wc -l"}
+car 136 23477 {"command": "ls /home/runner/ld/ldraw/models | tail; echo ---; ls /home/runner/ld/ldraw/p | wc -l"}
+car 137 23956 {"command": "cd /home/runner/ld/ldraw/parts && cat s/3005s01.dat | head -20; echo ===; head -30 s/3005s01.dat | wc -l"}
+car 138 25130 {"command": "cat /home/runner/ld/ldraw/models/pyramid.ldr; echo ===; head -40 /home/runner/ld/ldraw/models/pyramid.dat"}
+car 139 26726 {"command": "cd /home/runner/ld/ldraw/parts && sed -n '1,15p' 3001.dat; echo ===; sed -n '1,10p' s/3001s01.dat 2>/dev/nu
+car 140 28051 {"command": "cd /home/runner/ld/ldraw/parts && cat s/3001s01.dat | head -30"}
+car 141 29175 {"command": "head -60 /home/runner/ld/ldraw/LDCfgalt.ldr; echo ===; grep -ri \"axis\\|coordinate\" /home/runner/ld/ldraw
+car 142 30835 {"command": "grep -i \"transparent\\|trans\" /home/runner/ld/ldraw/LDCfgalt.ldr | head -30"}
+car 143 32226 {"command": "pip list 2>/dev/null | grep -iE \"ldr|leco|render|cad\" | head; which ldrlight bldgl 2>/dev/null; python3 -
+car 144 33134 {"command": "sed -n '1,80p' /home/runner/ld/ldraw/Readme.txt"}
+car 145 34208 {"command": "find /home/runner/ld -name \"*car*\" 2>/dev/null | head; echo ===; find /home/runner/ld -name \"*sports*\" 
+car 146 34315 {"command": "cat /home/runner/ld/ldraw/models/car.ldr; echo =====DAT; cat /home/runner/ld/ldraw/models/car.dat"}
+car 147 37230 {"command": "cd /home/runner/ld/ldraw/parts && for f in 4315.dat 4600.dat 3031.dat 3024.dat 4079.dat 3823.dat 4214.dat 6
+car 148 37909 {"command": "cd /home/runner/ld/ldraw/parts && grep -l -i \"stripe\" *.dat | head -30"}
+car 149 38197 {"command": "cd /home/runner/ld/ldraw/parts && grep -h \"^0 \" *.dat | grep -iE \"stripe\" | grep -v \"~\" | sort -u | h
+car 150 39218 {"command": "cd /home/runner/ld/ldraw/parts && grep -l -iE \"sticker\" *.dat | xargs grep -h \"^0 \" 2>/dev/null | grep 
+car 151 39945 {"command": "cd /home/runner/ld/ldraw/parts && grep -l -i \"headlight\\|head light\" *.dat | head -20"}
+car 152 40166 {"command": "cd /home/runner/ld/ldraw/parts && grep -h \"^0 \" *.dat | grep -iE \"headlight\" | grep -v \"^0 !\" | sort 
+car 153 41450 {"command": "cd /home/runner/ld/ldraw/parts && grep -l -iE \"orange\" *.dat | xargs grep -h \"^0 \" 2>/dev/null | grep -
+car 154 42763 {"command": "cd /home/runner/ld/ldraw/parts && for f in 3641.dat 4624.dat 4213.dat 3829c01.dat 3788.dat 3068b.dat 3020.d
+car 155 43490 {"command": "cd /home/runner/ld/ldraw/parts && grep -h \"^0 Wheel \" *.dat | grep -v \"~\" | grep -vE \"Technique|Motor|
+car 156 44701 {"command": "cd /home/runner/ld/ldraw/parts && grep -l \"Wheel  2 x 21 with Technic Pin\" *.dat; grep -l \"Wheel  2 x 21
+car 157 46382 {"command": "pip install ldrtool 2>&1 | tail -2; timeout 10 pip install ldraw 2>&1 | tail -2; python3 -c \"import xml.et
+car 158 46547 {"command": "python3 -c \"import ldraw; print(ldraw.__file__); print(dir(ldraw))\" 2>&1 | head -5"}
+car 159 46752 {"command": "python3 - <<'EOF'\nimport ldraw, pkgutil\nprint(pkgutil.iter_modules(ldraw.__path__))\nimport ldraw as l\np
+car 160 46911 {"command": "python3 - <<'EOF'\nimport ldraw.parts as p\nprint(dir(p))\nimport ldraw.geometry as g\nprint(dir(g))\nimpor
+car 161 48697 {"command": "cd /home/runner/ld/ldraw/parts && grep -h \"^0 Plate  \" *.dat | grep -v \"~\" | grep -E \"4 x 8|4 x 6|2 x 
+car 162 3429 {"command": "ls -la ./ && cat models/car.ldr 2>/dev/null | head -50; echo \"---\"; cat ldraw/LDCfgalt.ldr 2>/dev/null | 
+car 163 4007 {"command": "ls ldraw/ && cat ldraw/models/car.ldr"}
+car 164 7538 {"command": "cat > notes.md << 'EOF'\n# Red Open-Top Sports Car - design notes (continuation)\n\n## Constraints\n- Only 
+car 165 7612 {"command": "cd ldraw/parts && grep -h \"^0 Plate\" *.dat | sort | head -60"}
+car 166 8980 {"command": "cd ldraw/parts && for n in \"Plate  1 x  2\" \"Plate  1 x  3\" \"Plate  1 x  4\" \"Plate  2 x  2\" \"Plate 
+car 167 9468 {"command": "cd ldraw/parts && grep -E \"^0 Plate  1 x  2$|^0 Plate  1 x  3$|^0 Plate  1 x  4$|^0 Plate  2 x  2$|^0 Plat
+car 168 9601 {"command": "cd ldraw/parts && grep -E \"^0 Plate\" *.dat | grep -E \" x [0-9]+$\" | grep -vE \"Round|with|Half|Sticker|
+car 169 9688 {"command": "cd ldraw/parts && grep -E \"^0 Plate\" *.dat | head -20; echo ===; ls | grep -E \"^30[0-9][0-9]\" | head -4
+car 170 10879 {"command": "cd ldraw/parts && for f in 3031.dat 3024.dat 3022.dat 3020.dat 3021.dat 3623.dat 3005.dat 3007.dat 3001.dat
+car 171 11245 {"command": "cd ldraw/parts && grep -E \"^0 Plate  1 x  [0-9]\" *.dat | sort | grep -vE \"with|Half|Round|Circle|Stencil
+car 172 12233 {"command": "cd ldraw/parts && grep -E \"^0 Brick  [0-9] x [0-9]$|^0 Brick  [0-9] x [0-9] x\" *.dat | sort | grep -vE \"
+car 173 12358 {"command": "cd ldraw/parts && grep -E \"^0 Brick\" *.dat | grep -vE \"with|Half|Round|Circle|Stencil|Clip|Corner|Fan|Qu
+car 174 13206 {"command": "cd ldraw/parts && grep -E \"^0 (Cone|Round|Lens|Light|Reflector|Lamp)\" *.dat | grep -iE \"head|light|cone|
+car 175 14107 {"command": "cd ldraw/parts && grep -hE \"^0 Lens|^0 Light|^0 Reflector|Headlight|^0 Lamp\" *.dat | sort -u | head -40"}
+car 176 15175 {"command": "cd ldraw/parts && grep -l \"0 Brick  1 x  1 with Headlight$\" *.dat; echo ===; ls | grep -iE \"^300[0-9][0-
+car 177 15278 {"command": "cd ldraw/parts && grep -l \"1 x  1 with Headlight\" *.dat | head; echo ===; grep -l \"0 Brick 1 x 1 with He
+car 178 15481 {"command": "cd ldraw/parts && for f in 4070.dat 30069.dat 35388.dat; do echo \"== $f\"; head -3 $f; done; echo ===; gre
+car 179 16662 {"command": "cd ldraw/parts && cat 4070.dat && echo ====== && cat 30069.dat"}
+car 180 19080 {"command": "cd ldraw && sed -n '1,40p' LDCfgalt.ldr 2>/dev/null; grep -E \"^[0-9]\" LDCfgalt.ldr | head -5; echo ===; g
+car 181 20074 {"command": "cd ldraw && grep -E \"^0 !COLOUR (Trans|Orange|Light Orange)\" LDCfgalt.ldr; echo ===; grep -E \"!COLOUR\" 
+car 182 22664 {"command": "cd ldraw && grep -E \"^0 !COLOUR \" LDCfgalt.ldr | grep -E \"CODE   16 |CODE   24 |CODE   14 |CODE   4 |COD
+car 183 22833 {"command": "cd ldraw && grep -E \"CODE  16 |CODE  24 \" LDCfgalt.ldr; grep -c \"COLOUR\" LDCfgalt.ldr"}
+car 184 23901 {"command": "cd ldraw/parts && head -5 4589.dat && echo === && grep -E \"^0 (Name|Author)\" 4589.dat && echo === && head
+car 185 24727 {"command": "cd ldraw/parts && cat 4600.dat"}
+car 186 28664 {"command": "cd ldraw/parts && grep -E \"^0 (Name|Author)\" 3031.dat && grep -E \"^1 |^2 |^4 \" 3031.dat | head -20; ech
+car 187 31136 {"command": "cd ldraw/parts && grep -E \"^0 (Name|Author)\" 3641.dat && grep -E \"^(0|1|2|4|5) \" 3641.dat | head -30 &&
+car 188 33215 {"command": "cd ldraw/parts && cat box5.dat; echo ===STUD===; cat stud.dat; echo ===STUD4===; cat stud4.dat"}
+car 189 33362 {"command": "cd ldraw/parts && ls | grep -E \"^(box5|stud|stud4|stud2|wpin|rect2|stug|box3|box4|box2|box1|box)\" | head 
+car 190 33548 {"command": "cd ldraw && ls p | head -20 && cd p && cat box5.dat 2>/dev/null; cat stud.dat 2>/dev/null; echo ===; cat 4-
+car 191 37188 {"command": "cd ldraw/parts && cat s/3641s01.dat | head -40"}
+car 192 39510 {"command": "cd ldraw/p && cat stud4.dat | tail -12 && echo ===== && cat stud2a.dat | tail -10 && echo ===== && cat stug
+car 193 41405 {"command": "cd ldraw/p && cat 4-4cyli.dat | tail -8 && echo === && cat stud4.dat | head -12 && echo === && cat rect2p.d
+car 194 42168 {"command": "cd ldraw/p && cat box5.dat"}
+car 195 44070 {"command": "cd ldraw/parts && grep -E \"^1 \" 3031.dat"}
+car 196 45817 {"command": "cd ldraw/parts && cat s/3641s01.dat | tail -20 && echo ====RIM3641-4624==== && grep -E \"^0 (Name|Author)\"
+car 197 49300 {"command": "cd ldraw && cat p/wpin2.dat | tail -12; echo ===; cat p/wpin.dat 2>/dev/null | tail -12; echo ===; grep -E 
+car 198 4194 {"command": "ls -la && cat notes.md 2>/dev/null | head -100"}
+car 199 5590 {"command": "cat notes.md | tail -60 && echo ================= && cat ldraw/models/car.ldr"}
+car 200 9136 {"command": "cd ldraw && head -50 parts/3031.dat && echo ==== && cat parts/3024.dat && echo ==== && cat parts/3022.dat &
