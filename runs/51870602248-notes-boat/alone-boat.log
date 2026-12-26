@@ -1,0 +1,199 @@
+boat 1 439 {"command": "ls -la && ls ldraw | head"}
+boat 2 692 {"command": "ls ldraw/parts | head -50; echo ---; ls ldraw/parts | wc -l; ls ldraw/p | wc -l 2>/dev/null"}
+boat 3 1058 {"command": "ls ldraw/p | head -30; echo ---; ls ldraw/p | wc -l"}
+boat 4 1515 {"command": "grep -i -l \"hull\\|ship\\|boat\\|tug\" ldraw/parts/*.dat | head -20"}
+boat 5 1817 {"command": "grep -i -l \"boat\\|ship\\|hull\" ldraw/p/*.dat ldraw/parts/*.dat 2>/dev/null | head -30; echo ===; ls ldra
+boat 6 2416 {"command": "grep -i -l \"window\" ldraw/parts/*.dat | head -20; echo ===; ls ldraw/parts | grep -i \"crane\\|tow\\|hook
+boat 7 2707 {"command": "cat ldraw/parts/164.dat; echo ====; cat ldraw/parts/164c01.dat | head -40"}
+boat 8 7678 {"command": "grep -i -l \"boat\" ldraw/parts/*.dat; echo ===; grep -i \"boat\" ldraw/parts/*.dat | grep \"^ldraw/parts/[
+boat 9 11518 {"command": "grep -i \"boat\" ldraw/parts/*.dat | grep -E \":0 [~ ]\" | head -60"}
+boat 10 13117 {"command": "ls ldraw/models; echo ===; grep -i -l \"997\\|998\\|185\\|186\\|164\\|181\" ldraw/models/* 2>/dev/null | he
+boat 11 14488 {"command": "for p in 997 998 185 186 164 181 125 126; do echo \"=== $p ===\"; head -12 ldraw/parts/$p.dat; done"}
+boat 12 15901 {"command": "which ldview l3d ldraw-render blender 2>/dev/null; python3 -c \"import numpy\" 2>&1 | head -1; ls /home/run
+boat 13 15983 {"command": "pip list 2>/dev/null | grep -i -E \"l3d|ldraw|numpy|pillow\" ; python3 --version"}
+boat 14 16113 {"command": "sed -n '1,60p' ldraw/parts/997.dat"}
+boat 15 18185 {"command": "cat ldraw/parts/185.dat; echo \"=========== 186\"; cat ldraw/parts/186.dat"}
+boat 16 22056 {"command": "head -30 ldraw/parts/3005.dat; echo =====; cat ldraw/p/stug-1x7.dat 2>/dev/null | head -30; echo ====; ls l
+boat 17 23824 {"command": "head -25 ldraw/p/stug4-1x7.dat; echo ====; head -20 ldraw/p/stug-2x1.dat"}
+boat 18 25311 {"command": "cat ldraw/p/stud4.dat | head -40"}
+boat 19 26361 {"command": "grep -rn \"997.dat\\|998.dat\\|185.dat\\|186.dat\\|164.dat\\|181.dat\\|182.dat\\|183.dat\" ldraw --include=
+boat 20 26449 {"command": "cat ldraw/models/Note1301CA.txt"}
+boat 21 30148 {"command": "cat ldraw/p/rect.dat; echo ====; cat ldraw/p/rect2p.dat; echo ====; cat ldraw/p/rect1.dat | head -20; echo 
+boat 22 33937 {"command": "mkdir -p work && cat > work/bbox.py << 'EOF'\nimport sys, math\n\ndef parse_file(path, seen=None):\n    if 
+boat 23 37723 {"command": "python3 work/bbox.py 3005.dat 3004.dat 3009.dat 3024.dat 3011.dat 3058.dat"}
+boat 24 38853 {"command": "python3 - << 'EOF'\nimport re\nsrc = open('work/bbox.py').read()\nsrc = src.replace(\"            fname = t
+boat 25 42224 {"command": "head -30 ldraw/models/pyramid.ldr; echo ====; head -25 ldraw/models/car.ldr"}
+boat 26 46188 {"command": "for p in 3001 3004 3005 3006 3010 3011 3024 30521 37051 36953 60117; do d=$(grep -h -m1 \"^0 \" ldraw/parts
+boat 27 46691 {"command": "for p in 31000 31001 31012 31021 31022 31023 31043 32000 32007 32016 32019 32023 32024 32039 32051 32052 32
+boat 28 47192 {"command": "grep -h \"^0 \" ldraw/parts/*.dat | grep -i \"^0 Plate\" | sort | head -40; echo ===; grep -h \"^0 \" ldraw
+boat 29 49230 {"command": "grep -h -E \"^0 Plate\" ldraw/parts/*.dat | grep -E \"Plate  [0-9x]+x[0-9]+\" | grep -v Pattern | sort | he
+boat 30 1833 {"command": "ls -la && ls work/ && ls ldraw/ | head && cat work/bbox.py"}
+boat 31 3736 {"command": "cd /home/runner/ld 2>/dev/null; pwd; ls /home/runner/ld/ldraw/parts 2>/dev/null | head -5; which python3; p
+boat 32 3859 {"command": "ls ldraw/ && cat ldraw/LDConfig.ldr 2>/dev/null | head -50; ls ldraw/p/ | head -20"}
+boat 33 5119 {"command": "grep -E \"^0 !COLOUR\" ldraw/LDConfig.ldr | head -60"}
+boat 34 7292 {"command": "cat ldraw/parts/3005.dat && echo ---- && grep -l \"White\" ldraw/parts/*.dat | head -5 && echo ---- && grep
+boat 35 10140 {"command": "cat ldraw/parts/s/3005s01.dat 2>/dev/null; find ldraw -name \"3005s01.dat\" | head"}
+boat 36 11060 {"command": "ls ldraw/models/ && find ldraw/models -name \"*.ldr\" | head"}
+boat 37 12238 {"command": "head -40 ldraw/models/car.ldr && echo ===== && head -20 ldraw/models/pyramid.ldr"}
+boat 38 13676 {"command": "grep -E \"CODE\\s+(4|7|15|16|25|46)\\s\" ldraw/LDConfig.ldr; echo ----; grep -rn \"Orange\\|Orange light\" 
+boat 39 14357 {"command": "for f in 3001 3004 3005 3010 3020 3022 3023 3024 3021 3025 3006 3002 3003 3007 3008 3009 3011 3012; do echo
+boat 40 14878 {"command": "grep -h \"^0 Plate\" ldraw/parts/*.dat | sort | head -60; echo ====; ls ldraw/parts | grep -E \"^30(1|2|3|4
+boat 41 16945 {"command": "grep -E \"^0 Plate  [0-9]+ x  [0-9]+$\" ldraw/parts/*.dat | sort | grep -E \"Plate  [0-9]+ x [0-9]+$\" | he
+boat 42 17081 {"command": "grep -E \"^0 Plate \" ldraw/parts/*.dat | grep -vE \"Round|Handle|with|Top|Clip|Pattern|Square|Claws|Bar|Sp
+boat 43 18040 {"command": "python3 work/bbox.py 3026.dat 3020.dat 3024.dat 3005.dat 3010.dat 3001.dat 3004.dat 3006.dat 2>&1"}
+boat 44 19253 {"command": "grep -E \"^0 \" ldraw/parts/*.dat | grep -iE \"slope\" | grep -vE \"round|cone|curve|quarter\" | sort | hea
+boat 45 20784 {"command": "grep -E \"^0 =?Slope Brick 45  [0-9]\" ldraw/parts/*.dat | sed 's/ldraw\\/parts\\///' | sort | head -30"}
+boat 46 21970 {"command": "grep -E \"^0 =?Slope Brick 45  1 x\" ldraw/parts/*.dat | sed 's/ldraw\\/parts\\///' | grep -vE \"Sticker|Pa
+boat 47 22720 {"command": "grep -E \"^0 \" ldraw/parts/*.dat | grep -iE \"technic\" | grep -vE \"Sticker|Plate|Lift|Pin 1x6|Wheel|Axle
+boat 48 23772 {"command": "grep -E \"^0 =?Technic (Beam|Pin|Liftarm|Plate|Ring|Hook|Bar|Joint|Cone|Upright|Hinge|Nut) \" ldraw/parts/*
+boat 49 25473 {"command": "grep -E \"^0 =?Technic Beam  6|^0 =?Technic Beam  8\" ldraw/parts/*.dat | sed 's/ldraw\\/parts\\///'; echo 
+boat 50 27978 {"command": "grep -E \"^0 \" ldraw/parts/*.dat | grep -iE \"crane|post|base|mast|engine\" | grep -vE \"Sticker|Pattern|H
+boat 51 29545 {"command": "cat ldraw/parts/32524.dat; echo ======; cat ldraw/parts/3037.dat | head -20"}
+boat 52 31064 {"command": "grep -E \"^0 \" ldraw/parts/*.dat | grep -iE \"technic.{0,12}(post|pillar|column|mast|vertical|stand|crane|
+boat 53 31880 {"command": "head -30 ldraw/parts/30.dat; echo =====; python3 work/bbox.py 30.dat 3673.dat 32002.dat 11953.dat 32523.dat
+boat 54 32672 {"command": "cat ldraw/parts/3673.dat; echo =====; cat ldraw/parts/32002.dat; echo ==== ; head -40 ldraw/parts/70644.dat
+boat 55 34388 {"command": "python3 work/bbox.py 3709b.dat 32001.dat 2719.dat 3738.dat 2>&1; head -25 ldraw/parts/3709b.dat"}
+boat 56 36117 {"command": "head -40 ldraw/parts/3250.dat; echo ====; python3 work/bbox.py 3250.dat 2>&1; echo ====; cat ldraw/parts/11
+boat 57 37838 {"command": "sed -n '25,80p' ldraw/parts/70644.dat"}
+boat 58 40048 {"command": "grep -E \"^0 \" ldraw/parts/*.dat | grep -iE \"grab|tow|hook|eyelet|chain\" | sed 's/ldraw\\/parts\\///' | 
+boat 59 41249 {"command": "sed -n '1,60p' ldraw/parts/s/11953s01.dat 2>/dev/null || find ldraw -name \"11953s01.dat\" -exec cat {} \\;
+boat 60 43772 {"command": "cat ldraw/parts/s/peghole.dat 2>/dev/null || find ldraw -name \"peghole.dat\" -exec cat {} \\;"}
+boat 61 43849 {"command": "find ldraw -name \"peghole.dat\" | head; find ldraw -name \"connect.dat\" -o -name \"beamhole.dat\" | head"
+boat 62 43935 {"command": "find ldraw -iname \"*peghole*\" -o -iname \"*connect*\" | head; ls ldraw/p/ | grep -iE \"peg|conn|stud\" | 
+boat 63 44316 {"command": "ls ldraw/parts/s/ 2>/dev/null | head -5; find ldraw -name \"11953s01.dat\" 2>/dev/null; find ldraw -name \"
+boat 64 44595 {"command": "ls ldraw/parts/s/11953s01.dat; sed -n '1,5p' ldraw/parts/s/11953s01.dat; echo ---; grep -n \"peghole\\|conn
+boat 65 45543 {"command": "sed -n '60,120p' ldraw/parts/70644.dat; echo ====; ls ldraw/parts/s/70644* 2>/dev/null; cat ldraw/parts/706
+boat 66 48579 {"command": "grep -rE \"^0 \" ldraw/parts/ | grep -iE \"hook\" | sed 's/ldraw\\/parts\\///' | grep -vE \"Sticker|Pattern
+boat 67 16530 {"command": "ls -la; ls -la work/ 2>/dev/null; cat notes*.md 2>/dev/null | head -100"}
+boat 68 16802 {"command": "cat work/bbox.py; echo ====; ls ldraw | head"}
+boat 69 18633 {"command": "python3 work/bbox.py 3127.dat 3127a.dat 3127b.dat 3136.dat 2650.dat 2651.dat 30175.dat 2>&1 | head -50"}
+boat 70 19220 {"command": "head -60 ldraw/parts/3127.dat; echo =====3136; head -80 ldraw/parts/3136.dat"}
+boat 71 22049 {"command": "cat ldraw/parts/3127a.dat; echo =====3127b; head -40 ldraw/parts/3127b.dat"}
+boat 72 27894 {"command": "cd ldraw/parts && grep -l -i \"hook\" *.dat | head -40"}
+boat 73 28274 {"command": "cd ldraw/parts && for f in 2312.dat 2531.dat 30175.dat 30276.dat 30395.dat 32551.dat 3176c01-f1.dat 3997.da
+boat 74 28646 {"command": "python3 work/bbox.py 3997.dat 32551.dat 30395.dat 2312.dat 2531.dat 2>&1"}
+boat 75 29777 {"command": "cd ldraw/parts && head -80 3997.dat; echo ===== total lines:; wc -l 3997.dat"}
+boat 76 32308 {"command": "python3 work/bbox.py 3001.dat 3005.dat 3004.dat 3010.dat 3026.dat 3027.dat 3028.dat 3020.dat 3023.dat 3023b
+boat 77 33395 {"command": "grep -E \"^0 Name|^0 ~\" ldraw/parts/3001.dat; echo ===; head -30 ldraw/parts/3001.dat"}
+boat 78 33848 {"command": "cd ldraw && sed -n '15,40p' parts/3001.dat; echo \"=== subfile:\"; head -60 parts/s/3001s01.dat 2>/dev/null
+boat 79 35571 {"command": "cd ldraw/parts && cat box5.dat | head -20; echo =====; head -10 s/3001s01.dat | tail -5; grep -E \"box5\" s
+boat 80 35743 {"command": "cd ldraw && find . -name \"box5.dat\" | head; echo ====; head -30 $(find . -name \"box5.dat\" | head -1)"}
+boat 81 38757 {"command": "cd ldraw/parts && cat stud4.dat | head -30; echo =====; cat stud.dat | head -20"}
+boat 82 38897 {"command": "cd ldraw && find . -name \"stud4.dat\" -o -name \"stud.dat\" -o -name \"stud2.dat\" -o -name \"box5.dat\" |
+boat 83 39265 {"command": "cd ldraw/parts && head -30 p/stud4.dat; echo ==== stud:; head -20 p/stud.dat"}
+boat 84 39372 {"command": "cd ldraw && head -25 p/stud4.dat; echo ===== stud; head -25 p/stud.dat"}
+boat 85 41069 {"command": "python3 work/bbox.py s/3001s01.dat 2>&1; echo ====; python3 -c \"\nimport sys; sys.path.insert(0,'work')\ni
+boat 86 42797 {"command": "cd ldraw && python3 -c \"\nimport sys; sys.path.insert(0,'work')\nimport bbox\ntris = bbox.parse_file('ldra
+boat 87 43003 {"command": "cd ldraw && python3 -c \"\nimport sys; sys.path.insert(0,'../work')\nimport bbox\ntris = bbox.parse_file('p
+boat 88 43129 {"command": "pwd; ls; echo ===; ls work"}
+boat 89 43310 {"command": "cd /home/runner/out/alone/boat && python3 -c \"\nimport sys; sys.path.insert(0,'work')\nimport bbox\ntris =
+boat 90 44142 {"command": "cd ldraw && cat parts/s/3001s01.dat | sed -n '18,40p'"}
+boat 91 44884 {"command": "cd ldraw && head -40 parts/box3u2p.dat 2>/dev/null || find . -name \"box3u2p.dat\""}
+boat 92 44945 {"command": "cd ldraw && cat p/box3u2p.dat"}
+boat 93 46588 {"command": "cd ldraw && python3 -c \"\nline = open('parts/s/3001s01.dat').read().splitlines()\nfor ln in line:\n    if 
+boat 94 47392 {"command": "cd ldraw && cat p/box5.dat | tail -20"}
+boat 95 51613 {"command": "python3 work/bbox.py 3037.dat 23949.dat 30183.dat 30283.dat 3039.dat 2>&1"}
+boat 96 11663 {"command": "ls -la && ls work/ 2>/dev/null && cat work/bbox.py 2>/dev/null | head -100"}
+boat 97 13492 {"command": "grep -i \"trans\" ldraw/LDConfig.ldr | head -20; echo ---; ls ldraw/parts/ | grep -i window | head -20"}
+boat 98 14135 {"command": "grep -i \"trans\" ldraw/LDConfig.ldr | grep -E \"CODE    (4[0-9]|5[0-9])\" | head -30; echo ---; ls ldraw/p
+boat 99 14678 {"command": "ls ldraw/parts/ | wc -l; ls ldraw/parts/ | grep -iE \"wind|glass|window\" | head; echo ---; ls ldraw/parts/
+boat 100 25494 {"command": "ls ldraw/parts/ | grep -iE \"Plate 4x\" | head -20; echo ---; ls ldraw/parts/ | grep -iE \"^302[0-9]\" | he
+boat 101 29305 {"command": "head -30 ldraw/parts/3020.dat ldraw/parts/3021.dat; echo ===; grep -ril \"4x\" ldraw/parts/ | head"}
+boat 102 30591 {"command": "grep -il \"Plate  4 x\" ldraw/parts/*.dat | head; echo ---; grep -ih \"Plate\" ldraw/parts/*.dat | grep -iE
+boat 103 31161 {"command": "grep -lE \"^0 Plate  4 x \" ldraw/parts/*.dat | head -20; echo ===; grep -hE \"^0 Plate  4 x \" ldraw/parts
+boat 104 33509 {"command": "for r in \"Plate  4 x 12\" \"Plate  4 x 10\" \"Plate  4 x 8\" \"Plate  4 x 6\" \"Plate  4 x 4\"; do echo \"
+boat 105 33676 {"command": "grep -lF \"Plate  4 x  8\" ldraw/parts/*.dat; grep -lF \"Plate  4 x  4\" ldraw/parts/3031.dat"}
+boat 106 34101 {"command": "python3 work/bbox.py 3029.dat 3020.dat 3005.dat 3004.dat 3010.dat 3009.dat 3005.dat 3709b.dat 32524.dat 367
+boat 107 35840 {"command": "cat ldraw/parts/3673.dat; echo ======; head -80 ldraw/parts/32524.dat"}
+boat 108 39145 {"command": "cat ldraw/p/rect2p.dat 2>/dev/null || find ldraw -name rect2p.dat"}
+boat 109 39593 {"command": "python3 -c \"\nfor ln in open('ldraw/parts/32524.dat').read().splitlines():\n    ln=ln.strip()\n    if not 
+boat 110 41682 {"command": "python3 -c \"\nfor ln in open('ldraw/parts/3020.dat').read().splitlines():\n    if ln.strip().startswith('1
+boat 111 42497 {"command": "cat ldraw/p/stud4.dat; echo ===; python3 -c \"\nimport math\n# check 3037 slope geometry carefully in local
+boat 112 43910 {"command": "cat ldraw/p/4-4edge.dat; echo ====; cat ldraw/p/4-4cyli.dat; echo ====; cat ldraw/p/beamhole.dat"}
+boat 113 51917 {"command": "cat ldraw/p/2-4edge.dat"}
+boat 114 13654 {"command": "ls /home/agent/model* 2>/dev/null; pwd; ls; cat model.ldr 2>/dev/null | head -100"}
+boat 115 13777 {"command": "ls -la; find . -maxdepth 3 | head -50; cat work/*.md 2>/dev/null | head -20"}
+boat 116 14206 {"command": "ls ldraw | head; ls ldraw/parts 2>/dev/null | head; ls ldraw/p 2>/dev/null | head; ls ldraw/models 2>/dev/n
+boat 117 14536 {"command": "ls ldraw | wc -l; ls ldraw | grep -E '^(30|32|36|37|38|40|42|44|46|48|50|55|60|80)' | head -80"}
+boat 118 14707 {"command": "ls ldraw; echo ---; ls ldraw/parts 2>&1 | head -5; echo ---; ls ldraw/p 2>&1 | head -5"}
+boat 119 15019 {"command": "cat work/bbox.py"}
+boat 120 16967 {"command": "cd /home/runner/out/alone/boat && ls ldraw/parts | wc -l && ls ldraw/parts | grep -E '^(302[0-9]|303[0-9]|3
+boat 121 21874 {"command": "cd /home/runner/out/alone/boat && python3 work/bbox.py 3005.dat 3004.dat 3009.dat 3010.dat 3020.dat 3026.da
+boat 122 22649 {"command": "cd /home/runner/out/alone/boat && ls ldraw/parts | grep -iE 'win|glass|window' | head -30"}
+boat 123 22785 {"command": "cd /home/runner/out/alone/boat && ls ldraw/parts/ | grep -E '^(14412|14189|30328|30328|31015|4192|4211|4212
+boat 124 23613 {"command": "cd /home/runner/out/alone/boat && python3 work/bbox.py 4192.dat 4211.dat 4212.dat 4213.dat 4214.dat 4215.da
+boat 125 24180 {"command": "cd /home/runner/out/alone/boat && ls ldraw/p | grep -iE 'win|glass' "}
+boat 126 24249 {"command": "cd /home/runner/out/alone/boat && ls ldraw/p | head -60 && echo ---- && ls ldraw/p | wc -l"}
+boat 127 25219 {"command": "cd /home/runner/out/alone/boat && ls ldraw/models; ls ldraw/models/* 2>/dev/null | head"}
+boat 128 26794 {"command": "cd /home/runner/out/alone/boat && cat ldraw/parts/32524.dat"}
+boat 129 29050 {"command": "cd /home/runner/out/alone/boat && cat ldraw/p/rect2p.dat; echo =====; cat ldraw/p/2-4cyl.dat 2>/dev/null; l
+boat 130 34882 {"command": "cd /home/runner/out/alone/boat && cat ldraw/p/beamhole.dat; echo ===== 2-4cyl; cat ldraw/p/2-4cyli.dat"}
+boat 131 38235 {"command": "cd /home/runner/out/alone/boat && cat ldraw/p/2-4edge.dat && echo ====4-4ring8 && cat ldraw/p/4-4ring8.dat 
+boat 132 45959 {"command": "cd /home/runner/out/alone/boat && cat > work/beam_check.py << 'EOF'\nimport sys\n# manual vertex bbox for 3
+boat 133 48181 {"command": "cd /home/runner/out/alone/boat && cat ldraw/p/npeghol7a.dat && echo ==== peghole && cat ldraw/p/peghole.dat
+boat 134 3343 {"command": "cd /home/runner/out/alone/boat && ls ldraw/models/ && grep -h -o '1 [0-9]*' ldraw/models/pyramid.ldr | head
+boat 135 6338 {"command": "cd /home/runner/out/alone/boat && find ldraw -maxdepth 1 -type d | head -30 && find ldraw -iname \"*color*\
+boat 136 13419 {"command": "cd /home/runner/out/alone/boat && cat ldraw/models/pyramid.ldr | head -80"}
+boat 137 14268 {"command": "cd /home/runner/out/alone/boat && find ldraw -name \"stud.dat\" -o -name \"stud4a.dat\" | head; find ldraw 
+boat 138 14425 {"command": "cd /home/runner/out/alone/boat && ls ldraw/parts | grep -i -E \"stud|3037\" | head -20; ls ldraw/p | grep -
+boat 139 14891 {"command": "cd /home/runner/out/alone/boat && find ldraw -name \"*.dat\" | grep -iE \"stud\" | head -30; echo ---; ls l
+boat 140 15269 {"command": "cd /home/runner/out/alone/boat && find -L ldraw -name \"stud.dat\" -o -name \"stud4a.dat\" | head; echo ---
+boat 141 15517 {"command": "cd /home/runner/out/alone/boat && cat ldraw/p/stud.dat ldraw/p/stud4a.dat && cat work/bbox.py"}
+boat 142 19060 {"command": "cd /home/runner/out/alone/boat && python3 work/bbox.py 3037.dat && cat ldraw/p/4-4edge.dat | tail -30"}
+boat 143 25822 {"command": "cd /home/runner/out/alone/boat && python3 - <<'EOF'\nimport math\ndef faces(fname):\n    lines = open(fname
+boat 144 27500 {"command": "cd /home/runner/out/alone/boat && python3 - <<'EOF'\nimport math\ndef faces(fname):\n    lines = open(fname
+boat 145 33897 {"command": "cd /home/runner/out/alone/boat && python3 - <<'EOF'\nimport sys\nsys.path.insert(0, 'work')\nfrom bbox impo
+boat 146 36724 {"command": "cd /home/runner/out/alone/boat && python3 - <<'EOF'\nimport sys\nsys.path.insert(0, 'work')\nfrom bbox impo
+boat 147 39082 {"command": "cd /home/runner/out/alone/boat && python3 - <<'EOF'\nimport sys\nsys.path.insert(0, 'work')\nfrom bbox impo
+boat 148 40540 {"command": "cd /home/runner/out/alone/boat && python3 - <<'EOF'\nimport sys, math\nsys.path.insert(0, 'work')\nfrom bbo
+boat 149 41567 {"command": "cd /home/runner/out/alone/boat && grep -rl \"3037\\.dat\" -r ldraw/parts/s ldraw/parts --include=*.dat | he
+boat 150 42920 {"command": "cd /home/runner/out/alone/boat && ls ldraw/parts | grep -E \"^(30[0-9][0-9]|37[0-9]{2})\\.dat\" | xargs -I{
+boat 151 43711 {"command": "cd /home/runner/out/alone/boat && python3 work/bbox.py 3039.dat 3038.dat 3045.dat && head -8 ldraw/parts/30
+boat 152 44562 {"command": "cd /home/runner/out/alone/boat && python3 work/bbox.py 3010.dat 3009.dat 3011.dat 3023.dat 3029.dat 3026.da
+boat 153 46760 {"command": "cd /home/runner/out/alone/boat && tail -20 ldraw/parts/3005.dat && echo ===== && tail -20 ldraw/parts/3004.
+boat 154 47575 {"command": "cd /home/runner/out/alone/boat && tail -30 \"ldraw/parts/s/3004s01.dat\" && echo ===3005=== && tail -30 \"l
+boat 155 50475 {"command": "cd /home/runner/out/alone/boat && cat ldraw/parts/3026.dat && echo ====== && ls ldraw/parts/s/ | grep -E \"
+boat 156 9749 {"command": "ls -la && ls -la work 2>/dev/null; ls -ld ldraw 2>/dev/null; find . -maxdepth 2 -type f | head -50"}
+boat 157 10142 {"command": "cat work/bbox.py; echo ====; cat work/beam_check.py"}
+boat 158 13779 {"command": "ls ldraw; ls ldraw/parts 2>/dev/null | head; ls ldraw/p 2>/dev/null | head; cat ldraw/models/pyramid.ldr 2>
+boat 159 15040 {"command": "find ldraw -iname \"*color*\" -o -iname \"*col*\" | head; echo ----; grep -ri \"color\" ldraw --include=*.t
+boat 160 15238 {"command": "cat ldraw/models/car.ldr 2>/dev/null | head -60; echo -------; cat ldraw/models/note0101.txt 2>/dev/null | 
+boat 161 17412 {"command": "cat ldraw/LDCfgalt.ldr; echo ====; ls ldraw/parts | wc -l; ls ldraw/p | wc -l"}
+boat 162 21298 {"command": "for f in 3005.dat 3004.dat 3009.dat 3010.dat 3020.dat 3023.dat 3026.dat 3029.dat 3037.dat 3709b.dat 32524.d
+boat 163 22265 {"command": "cat ldraw/parts/3023.dat; echo ====; ls ldraw/parts/3023*; echo ====; cat ldraw/parts/3023b.dat 2>/dev/null
+boat 164 23720 {"command": "cd /home/runner/out/alone/boat && python3 work/bbox.py 3023b.dat 3004.dat 3009.dat 3010.dat 3020.dat 3026.d
+boat 165 36778 {"command": "sed -n 1,60p ldraw/parts/3001.dat"}
+boat 166 37273 {"command": "cat \"ldraw/parts/s/3001s01.dat\" 2>/dev/null || find ldraw/parts -name \"3001s01.dat\" -exec cat {} \\;"}
+boat 167 38424 {"command": "cat ldraw/parts/stud4.dat; echo =====BOX5; cat ldraw/parts/box5.dat; echo =====BOX4T; cat ldraw/parts/box4t
+boat 168 38588 {"command": "find ldraw -name \"stud4.dat\" -o -name \"box5.dat\" -o -name \"box4t.dat\" | head; echo ---; find ldraw/p 
+boat 169 38874 {"command": "cat ldraw/p/stud.dat; echo ====; ls ldraw/p/ | head -40"}
+boat 170 44149 {"command": "sed -n 1,80p ldraw/parts/32524.dat"}
+boat 171 45358 {"command": "cat ldraw/p/2-4edge.dat 2>/dev/null || find ldraw -name \"2-4edge.dat\" -exec cat {} \\; ; echo ====RECT; c
+boat 172 45799 {"command": "find ldraw -name \"rect2p.dat\" | head; echo ===; sed -n 1,80p $(find ldraw -name \"rect2p.dat\" | head -1)
+boat 173 45977 {"command": "find ldraw -iname \"rect2p*\"; echo ===; find ldraw -iname \"beamhole*\"; echo ===; find ldraw -iname \"peg
+boat 174 46304 {"command": "find ldraw -name \"*beam*\"; echo ===; ls ldraw/parts/s | head -30; echo ===; ls ldraw/p | wc -l; ls ldraw/
+boat 175 46940 {"command": "cd /home/runner/out/alone/boat && for f in 32511 32512 32513 32514 32515 32516 32517 32518 32519 32521 3252
+boat 176 47071 {"command": "cd /home/runner/out/alone/boat && for f in 32523 32525 32530 32531 32532; do echo === $f; head -20 ldraw/pa
+boat 177 48447 {"command": "cd /home/runner/out/alone/boat && python3 work/bbox.py 32523.dat s/32523s01.dat; echo ===; cat \"ldraw/part
+boat 178 4109 {"command": "cd /home/runner/out/alone/boat && ls -la && ls work/ 2>/dev/null && cat work/bbox.py 2>/dev/null | head -80
+boat 179 5687 {"command": "cd /home/runner/out/alone/boat && sed -n '80,200p' work/bbox.py"}
+boat 180 6069 {"command": "cd /home/runner/out/alone/boat && python3 work/bbox.py 3709b.dat 3673.dat 3005.dat 3010.dat 3024.dat 3020.d
+boat 181 9312 {"command": "cd /home/runner/out/alone/boat && cat ldraw/parts/3673.dat"}
+boat 182 9598 {"command": "cd /home/runner/out/alone/boat && cat ldraw/parts/connect.dat 2>/dev/null || ls ldraw/parts/ | grep -i conn
+boat 183 9751 {"command": "cd /home/runner/out/alone/boat && find ldraw -name 'connect.dat' 2>/dev/null; find ldraw -name '*.dat' | gr
+boat 184 10527 {"command": "cd /home/runner/out/alone/boat && python3 -c \"\nfrom work.bbox import parse_file\nimport os\nos.chdir('.')
+boat 185 10837 {"command": "cd /home/runner/out/alone/boat && find ldraw -name 'connect.dat' -o -name 'connect*' 2>/dev/null; echo ---;
+boat 186 11088 {"command": "cd /home/runner/out/alone/boat && ls -la ldraw/parts/connect.dat ldraw/parts/s/connect.dat ldraw/p/connect.
+boat 187 11685 {"command": "cd /home/runner/out/alone/boat && for p in 3709b.dat 3709a.dat 3705.dat 3705b.dat 3679.dat 3664.dat 3669.da
+boat 188 12561 {"command": "cd /home/runner/out/alone/boat && for p in 3579.dat 3661.dat 3709a.dat 3664.dat; do echo \"== $p\"; head -1
+boat 189 15009 {"command": "cd /home/runner/out/alone/boat && head -60 ldraw/p/connect.dat"}
+boat 190 22281 {"command": "cd /home/runner/out/alone/boat && sed -n '1,100p' ldraw/p/connect.dat && echo ====== && sed -n '100,200p' l
+boat 191 50406 {"command": "cd /home/runner/out/alone/boat && grep -E '^(0 Name|0 Brick|0 Plate)' ldraw/parts/3010.dat ldraw/parts/3020
+boat 193 45214 {"command": "pwd && ls -la && ls work/ 2>/dev/null && head -50 work/bbox.py 2>/dev/null"}
+boat 194 46294 {"command": "sed -n 50,120p work/bbox.py && echo ===== && cat ldraw/parts/3010.dat 2>/dev/null | head -30 && echo ===== 
+boat 195 48025 {"command": "cd /home/runner/out/alone/boat && python3 work/bbox.py 3003.dat 3004.dat 3005.dat 3006.dat 3009.dat 3010.da
+boat 196 4649 {"command": "cd /home/runner/out/alone/boat && ls -la && ls -la ldraw/parts 2>/dev/null | head -5"}
+boat 197 4982 {"command": "cd /home/runner/out/alone/boat && cat ldraw/parts/3003.dat && echo ---- && cat ldraw/parts/s/3003.dat 2>/de
+boat 198 5376 {"command": "cd /home/runner/out/alone/boat && cat ldraw/parts/s/3003s01.dat"}
+boat 199 5650 {"command": "cd /home/runner/out/alone/boat && cat ldraw/parts/s/3003s02.dat"}
+boat 200 7518 {"command": "cd /home/runner/out/alone/boat && python3 - <<'EOF'\nline = open('ldraw/parts/s/3003s02.dat').read().strip(

@@ -1,0 +1,70 @@
+{
+  "ok": true,
+  "source_sha256": "53997337b672ca98b83015fe05f9fa4f915a283ba0f762b8827cddb0d60d900c",
+  "build_error": null,
+  "error_type": null,
+  "checks": [
+    {
+      "name": "no_floating",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "no_collisions",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "connected",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "red hull elements",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "grey deck plates",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "orange band+roof bricks",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "white cabin wall/lintel bricks",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "blue glass panes",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "black crane parts",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "height >= 8 bricks",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "over 35 parts",
+      "passed": true,
+      "detail": null
+    }
+  ],
+  "dimensions": {
+    "width": 6.199999999999999,
+    "depth": 16.0,
+    "height": 8.625174721200825
+  },
+  "brick_count": 53,
+  "stdout": ""
+}
