@@ -1,0 +1,200 @@
+station 1 422 {"command": "ls && ls ldraw | head"}
+station 2 563 {"command": "ls ldraw && ls ldraw/parts | head -50"}
+station 3 1084 {"command": "ls ldraw/parts | wc -l && ls ldraw/models 2>/dev/null | head"}
+station 4 1236 {"command": "ls ldraw/parts | grep -iE \"light|lamp|bulb\" | head -40"}
+station 5 1299 {"command": "cat ldraw/parts/light.dat; ls ldraw/p 2>/dev/null | head"}
+station 6 1926 {"command": "grep -ril lamp ldraw --include=*.dat | head; grep -ril \"light\" ldraw/parts/*.dat | head -20"}
+station 7 2346 {"command": "head -20 ldraw/parts/11013.dat; echo ====; head -30 ldraw/parts/11477d06.dat"}
+station 8 2858 {"command": "ls ldraw/parts | grep -iE \"lens\" | head -20"}
+station 9 2937 {"command": "grep -ril \"lens\" ldraw/parts | head -20; echo ===; grep -ril \"headlight\\|taillamp\\|lamp\" ldraw/parts 
+station 10 3583 {"command": "head -25 ldraw/parts/11062.dat; echo =====; head -25 ldraw/parts/004760b.dat"}
+station 11 4719 {"command": "grep -ril \"trans\" ldraw/parts | xargs grep -li \"yellow\" | head -20"}
+station 12 5031 {"command": "for f in 003437b 003829a 004488a 004747b 18394p01; do echo \"=== $f\"; head -12 ldraw/parts/$f.dat; done"}
+station 13 5860 {"command": "grep -l \"Trans Yellow\" ldraw/parts/*.dat | head -40"}
+station 14 6030 {"command": "for f in 3005744 4570662 49656p04 85959p01 85959p02; do echo \"=== $f\"; head -12 ldraw/parts/$f.dat; done"
+station 15 6948 {"command": "grep -l \"Round Window\" ldraw/parts/*.dat | head -20"}
+station 16 7044 {"command": "head -12 ldraw/parts/7276.dat"}
+station 17 7386 {"command": "head -14 ldraw/parts/10830.dat; echo =====; head -14 ldraw/parts/10830p01.dat; echo =====; head -14 ldraw/p
+station 18 8003 {"command": "cat ldraw/parts/1942.dat"}
+station 19 10359 {"command": "grep -l \"Door\" ldraw/parts/*.dat | head -20; echo ===; grep -l \"Console\\|Control\" ldraw/parts/*.dat | 
+station 20 10875 {"command": "for f in 15582 164795a 18816 11345; do echo \"=== $f\"; head -10 ldraw/parts/$f.dat; done"}
+station 21 11454 {"command": "grep -l -i \"door\" ldraw/parts/*.dat | xargs grep -i -h \"^0 \" | grep -viE \"duplo|sticker|duplo\" | head
+station 22 12032 {"command": "ls ldraw/parts | grep -E \"^(37|188|32582|4378)\" | head -30"}
+station 23 12318 {"command": "grep -i \"Door\" ldraw/parts/*.dat -h | grep \"^0 \" | sort -u | grep -viE \"duplo|sticker|slope|frame|outl
+station 24 13169 {"command": "grep -l \"Door 1 x 6 x 6\\|Door 1x6\" ldraw/parts/*.dat; grep -i \"Door \" ldraw/parts/*.dat -h | grep -E \
+station 25 13831 {"command": "head -8 ldraw/parts/600.dat; grep -i \"Door 1 x 6\" ldraw/parts/*.dat -h | head; ls ldraw/parts | grep -E \
+station 26 14064 {"command": "grep -i \"^0 Door\" ldraw/parts/*.dat -h | sort -u | head -40"}
+station 27 15202 {"command": "head -8 ldraw/parts/6234.dat 2>/dev/null; grep -l \"Door  1 x 6 x 6\" ldraw/parts/*.dat"}
+station 28 15442 {"command": "grep -l \"Door  1 x 2 x 3 Left with Open Stud with Hole (Complete)\" ldraw/parts/*.dat; grep -l \"Door  1 x
+station 29 15541 {"command": "grep -rn -i \"Door  1 x 2 x 3\" ldraw/parts/*.dat | head -5; grep -rn -i \"Door  1 x 6 x 6 Freestyle\" ldra
+station 30 15669 {"command": "grep -l -i \"^0 Door\" ldraw/parts/*.dat | head -40"}
+station 31 16204 {"command": "for f in 2400 2554 2596 2657 2874 3188 3190 3191 3192a; do echo \"=== $f\"; head -4 ldraw/parts/$f.dat | he
+station 32 17266 {"command": "head -30 ldraw/parts/1x1.dat 2>/dev/null || ls ldraw/parts | grep -E \"^[0-9]+\\.dat\" | head -5"}
+station 33 17355 {"command": "cat ldraw/parts/1.dat | head -30; echo =====; head -20 ldraw/parts/3701.dat"}
+station 34 19757 {"command": "grep -l \"Slope  \" ldraw/parts/*.dat | xargs grep \"^0 Slope\" | sort -u | head -40"}
+station 35 19866 {"command": "grep -l -i \"slope\" ldraw/parts/*.dat | xargs grep \"^0 [Ss]lope\" | sort -u | head -50"}
+station 36 21974 {"command": "grep -L -i \"sticker\\|pattern\\|with\" <(grep -l -i \"slope\" ldraw/parts/*.dat) | head; echo ===; grep -l
+station 37 22150 {"command": "for f in 30601 30603 50948; do echo \"=== $f\"; head -3 ldraw/parts/$f.dat; done; grep -i \"^0 Slope\" ldra
+station 38 23010 {"command": "for n in \"18  4 x 2\" \"18  4 x 1\" \"31  1 x 4 x 0.667\" \"31  1 x 2 x 0.667\" \"18  4 x 4 Corner\"; do e
+station 39 23166 {"command": "grep -r \"Slope Brick 18  4 x 2\" ldraw/parts/*.dat | head -3; grep -r \"Slope Brick 18  4 x 1\" ldraw/part
+station 40 23266 {"command": "grep -rh -A0 \"Slope Brick 18\" ldraw/parts/*.dat | sort -u | head -20; echo ====; grep -rh -A0 \"Slope Bri
+station 41 24498 {"command": "grep -l \"^0 Slope Brick 18  4 x 1$\" ldraw/parts/*.dat; grep -l \"^0 Slope Brick 18  4 x 2$\" ldraw/parts/
+station 42 24613 {"command": "grep -l \"^0 Slope Brick 18\" ldraw/parts/*.dat | head; echo ---; for f in $(grep -l \"^0 Slope Brick 18\" 
+station 43 25301 {"command": "for f in 30363 43708 5404 60477 61409b; do echo \"== $f: $(head -1 ldraw/parts/$f.dat)\"; done"}
+station 44 25586 {"command": "grep -i -h \"^0 \" ldraw/parts/*.dat | grep -iE \"lamp|spotlight|floodlight|headlamp|light\" | grep -v -i s
+station 45 26767 {"command": "grep -i -h \"^0 \" ldraw/parts/*.dat | grep -iE \"^0 (Lamp|Spotlight|Floodlight|Headlamp|Light|Ceiling)\" |
+station 46 26874 {"command": "grep -l -i \"lamppost\" ldraw/parts/*.dat; echo ---; grep -i -h -E \"^0 .*(Spot|Flood|Head Lamp|Torch|Lante
+station 47 27844 {"command": "for f in 723 2039 4781 11062; do echo \"=== $f: $(head -1 ldraw/parts/$f.dat)\"; done; grep -l -i \"spot\" 
+station 48 28207 {"command": "grep -l -i \"spotlight\\|spot light\" ldraw/parts/*.dat; head -12 ldraw/parts/723.dat"}
+station 49 28362 {"command": "head -60 ldraw/parts/30256.dat"}
+station 50 29143 {"command": "grep -i -h \"^0 \" ldraw/parts/*.dat | grep -iE \"ball joint|ballhead|ball\" | sort -u | head -40"}
+station 51 30194 {"command": "grep -l -i \"cone head\\|ball head\\|balljoint\\|ball joint\" ldraw/parts/*.dat | head -20; echo ===; grep 
+station 52 31353 {"command": "grep -l -i \"cone head\" ldraw/parts/*.dat; echo ===; grep -i -h \"^0 \" ldraw/parts/*.dat | grep -iE \"(Tu
+station 53 32196 {"command": "for f in 11949 14417 15460 15926 17114 1938 22484 22890 27168 3170 32170 32173 32186 32474 32476; do echo \
+station 54 32846 {"command": "cat ldraw/parts/22890.dat; echo =====3170; cat ldraw/parts/3170.dat; echo =====14417; cat ldraw/parts/14417
+station 55 34393 {"command": "which povray vcgenshi blender view3d ldraw2png replot 2>/dev/null; ls /usr/bin | grep -iE \"view|render|ldr
+station 56 34511 {"command": "pip list 2>/dev/null | grep -iE \"trimesh|pillow|lxml|numpy\" ; ls /usr/lib/python3*/dist-packages 2>/dev/n
+station 57 34761 {"command": "python3 -c \"import numpy; print('numpy ok')\" 2>&1 | head -2; python3 -c \"import matplotlib; print('mpl o
+station 58 34978 {"command": "timeout 8 python3 -c \"\nimport urllib.request\ntry:\n    print(urllib.request.urlopen('https://pypi.org', 
+station 59 35581 {"command": "for p in 3001 3002 3003 3004 3030 3040 3060 6055 6061 6060 6067 6069 6070 6071 6093 5093; do echo \"== $p: 
+station 60 35995 {"command": "for p in 3004 3005 3006 3007 3025 3034 3035 3940 3966 4000 4001 4003 4006; do echo \"== $p: $(sed -n '1p' l
+station 61 36343 {"command": "grep -l \"^0 Plate  1 x 2\" ldraw/parts/*.dat | head -5; echo ---; grep -l \"^0 Plate  2 x  2\" ldraw/parts
+station 62 36509 {"command": "grep -i -h -E \"^0 Plate  \" ldraw/parts/*.dat | sort -u | grep -E \"(1 x 2|1x2|2 x 2|2x2|2 x 4|4 x 4|1 x 1
+station 63 36768 {"command": "grep -i -h -E \"^0 Plate  1 x  2$|^0 Plate  1x2$\" ldraw/parts/*.dat | sort -u; echo ---; grep -i -h -E \"^
+station 64 36832 {"command": "grep -h \"^0 Plate\" ldraw/parts/*.dat | sort -u | head -60"}
+station 65 38056 {"command": "grep -l \"^0 Plate  1 x  2$\" ldraw/parts/*.dat; grep -l \"^0 Plate  1 x  1$\" ldraw/parts/*.dat; grep -l \
+station 66 38151 {"command": "grep -lF \"0 Plate  1 x  2\" ldraw/parts/*.dat | head -10; echo ---; grep -lF \"0 Plate  2 x  2\" ldraw/par
+station 67 38522 {"command": "ls ldraw/parts | grep -E \"^(3[0-9]{3}|1[0-9]+)\\.dat\" | xargs -I{} sh -c 'first=$(head -1 \"ldraw/parts/{
+station 68 38642 {"command": "grep -rn -E \"^0 Plate  (1 x  2|2 x  2|4 x  4|6 x  6|4 x  2|1 x  4|4 x  1|3 x  3|2 x  3)[^0-9]\" ldraw/part
+station 69 39462 {"command": "grep -rh -E \"^0 Plate  [0-9] x  [0-9]$\" ldraw/parts/*.dat | sort -u"}
+station 70 39551 {"command": "grep -rh \"^0 Plate\" ldraw/parts/*.dat | grep -vE \"with|Round|Half|Corners|Cutout|Design|Gradient|Pattern
+station 71 40013 {"command": "for n in \"Plate  1 x  2\" \"Plate  2 x  2\" \"Plate  4 x  4\" \"Plate  1 x  1\" \"Plate  2 x  4\" \"Plate 
+station 72 40957 {"command": "for n in \"1 x  1\" \"1 x  2\" \"2 x  2\" \"2 x  4\" \"3 x  3\" \"4 x  4\" \"4 x  2\"; do echo \"== $n\"; g
+station 73 41099 {"command": "grep -rh \"^0 Plate\" ldraw/parts/*.dat | grep -E \"Plate\\s+[0-9]+ x +[0-9]+\\s*$\" | sort -u"}
+station 74 41623 {"command": "for n in \"1 x  1\" \"1 x  2\" \"2 x  2\" \"2 x  4\" \"3 x  3\" \"4 x  4\" \"4 x  6\" \"6 x  6\"; do echo \
+station 75 41860 {"command": "grep -rl -E \"^0 Plate\" ldraw/parts/*.dat | head -3; head -1 $(grep -rl -E \"^0 Plate  1 x  1$\" ldraw/par
+station 76 42018 {"command": "sed -n '1p' ldraw/parts/11212.dat | cat -A | head -2; grep -l -E \"^0 Plate\\s+2 x\\s+2$\" ldraw/parts/*.da
+station 77 42237 {"command": "for n in \"1 x  1\" \"1 x  2\" \"2 x  2\" \"2 x  4\" \"3 x  3\" \"4 x  4\" \"6 x  6\" \"4 x  2\" \"2 x  6\"
+station 78 42630 {"command": "head -40 ldraw/parts/3022.dat; echo =====; head -30 ldraw/parts/3031.dat"}
+station 79 46319 {"command": "cat ldraw/LDConfig.ldr 2>/dev/null | head -30; find ldraw -iname \"LDConfig*\" | head"}
+station 80 46856 {"command": "sed -n '30,60p' ldraw/LDConfig.ldr | head -50"}
+station 81 47625 {"command": "grep -E \"Yellow|White|Trans\" ldraw/LDConfig.ldr | grep \"!COLOUR\" | head -40"}
+station 82 49252 {"command": "grep -rh -E \"^0 .*(Switch|Knob|Button|Lever)\" ldraw/parts/*.dat | grep -v sticker | grep -vE \"wheel|gril
+station 83 460 {"command": "ls -la && ls ./ldraw | head -50"}
+station 84 731 {"command": "cat messages.jsonl | head -100"}
+station 85 4030 {"command": "ls -la; wc -l messages.jsonl; tail -5 messages.jsonl | cut -c1-2000"}
+station 86 5614 {"command": "tail -3 messages.jsonl | cut -c1-3000"}
+station 87 7314 {"command": "python3 - <<'EOF'\nimport json\nmsgs=[json.loads(l) for l in open('messages.jsonl')]\nfor m in msgs:\n    i
+station 88 11575 {"command": "head -12 ldraw/parts/30256.dat; echo ====; head -14 ldraw/parts/3005744.dat 2>/dev/null; echo ====; head -1
+station 89 12184 {"command": "grep -h \"^0 \" ldraw/parts/*.dat | sort -u > /tmp/partnames.txt; wc -l /tmp/partnames.txt\ngrep -iE \"tran
+station 90 12467 {"command": "grep -iE \"Trans Yellow|TransOrange|Trans Flame\" /tmp/partnames.txt | grep -v Obsolete | grep -vE \"Patter
+station 91 12992 {"command": "for f in 49656p04 85959p01 85959p02; do echo \"=== $f\"; head -4 ldraw/parts/$f.dat; done"}
+station 92 13345 {"command": "grep -iE \"yellow\" /tmp/partnames.txt | grep -viE \"Obsolete|Pattern|stripe|gradient|texture\" | head -60"
+station 93 14337 {"command": "grep -h \"^0 \" ldraw/parts/*.dat | grep -iE \"lens|light|lamp|lantern|headlight\" | grep -v Obsolete | sor
+station 94 15599 {"command": "grep -h \"^0 \" ldraw/parts/*.dat | grep -E \"^0 .*(Lamp|Lamppost|Spot)\" | grep -v Obsolete | sort -u | he
+station 95 16439 {"command": "grep -h \"^0 \" ldraw/parts/*.dat | grep -E \"^0 .*(Lamp|Headlight|Spot|Light)[^0-9]\" | grep -vE \"Obsolet
+station 96 17350 {"command": "grep -h \"^0 \" ldraw/parts/*.dat | grep -iE \"headlight|spot light|beam|torchlight|lamp\" | grep -v Obsole
+station 97 18649 {"command": "grep -iE \"Trans Yellow|Trans Bright Yellow|Trans Bright Light Yellow\" ldraw/LDConfig.ldr | head; echo ===
+station 98 20704 {"command": "grep -h \"^0 \" ldraw/parts/*.dat | grep -iE \"^0 .*(Trans|Transparent|Clear)\" | grep -v Obsolete | grep -
+station 99 22226 {"command": "grep -iE \"trans\" ldraw/LDConfig.ldr | head -30; echo ====; grep \"COLOUR\" ldraw/LDConfig.ldr | wc -l; gr
+station 100 24374 {"command": "grep -iE \"Trans_Bright_Yellow|Trans_Light_Yellow|TransYellow\" ldraw/LDConfig.ldr; echo ===; grep -iE \"Ye
+station 101 25122 {"command": "grep -h \"lens\" ldraw/parts/*.dat -i --include=*.dat | grep \"!KEYWORDS\" | sort -u | head -20"}
+station 102 25288 {"command": "grep -l -i \"lens\" ldraw/parts/*.dat | head -30; echo ===; grep -l -i \"optical\\|telescope\" ldraw/parts/
+station 103 25697 {"command": "grep -h \"^0 \" ldraw/parts/10830.dat ldraw/parts/10830p01.dat ldraw/parts/1942.dat ldraw/parts/23321.dat l
+station 104 27043 {"command": "grep -h \"^0 \" ldraw/parts/*.dat | grep -E \"^0 Door|^0 1x1 Door|^0 1 x 2 Door|^0 2 x 2 Door\" | grep -v O
+station 105 28239 {"command": "grep -l \"Door  1 x  2 x  3 Left with Solid Stud with Hole (Complete)\" ldraw/parts/*.dat; grep -l \"Door  
+station 106 28381 {"command": "grep -h \"^0 Door\" ldraw/parts/*.dat | grep -E \"1 x  2 x  3\" | sort -u; echo ===; grep -l \"Door  1 x  2
+station 107 30931 {"command": "for f in 32a 32ac01 32b 32bc01 32c 32cc01 33a 33b 33ac01 33bc01; do echo \"$f: $(grep -m1 '^0 Door\\|^0 Mur
+station 108 31162 {"command": "head -30 ldraw/parts/32ac01.dat; echo =====; head -30 ldraw/parts/33ac01.dat"}
+station 109 32110 {"command": "for p in 3001 3002 3003 3004 3005 3006 3007 3008 3009 3010 3011 3012 3013 3014 3022 3023 3024 3025 3030 303
+station 110 32989 {"command": "grep -l -E \"^0 Plate  1 x  2$\" ldraw/parts/*.dat; grep -l -E \"^0 Plate  2 x  4$\" ldraw/parts/*.dat; gre
+station 111 33083 {"command": "grep -rh \"^0 Plate\" ldraw/parts/*.dat | grep -vE \"with|Round|Half|Corners|Cutout|Minifig|Sticker|Outline
+station 112 33790 {"command": "for n in \"1 x  1$\" \"1 x  2$\" \"2 x  2$\" \"2 x  4$\" \"4 x  4$\" \"4 x  6$\" \"2 x  6$\" \"1 x  6$\" \"
+station 113 33954 {"command": "head -1 ldraw/parts/3024.dat | xxd | head -3"}
+station 114 34194 {"command": "for n in \"1 x  1\" \"1 x  2\" \"2 x  2\" \"2 x  4\" \"4 x  4\" \"4 x  6\" \"2 x  6\" \"1 x  6\" \"3 x  3\"
+station 115 34973 {"command": "python3 - <<'EOF'\nimport os, re\nnames = [\"1 x  1\",\"1 x  2\",\"2 x  2\",\"2 x  4\",\"4 x  4\",\"4 x  6\
+station 116 36855 {"command": "python3 - <<'EOF'\nimport os, re\ntargets = [\n \"Brick 1 x 1\",\"Brick 1 x 2\",\"Brick 1 x 4\",\"Brick 1 x
+station 117 37392 {"command": "python3 - <<'EOF'\nimport os, re\ndef firstline(fn):\n    try:\n        with open('ldraw/parts/'+fn,'rb') a
+station 118 37806 {"command": "cat > /tmp/build.py <<'EOF'\nimport os, re, sys\nIDS = {}\nfor fn in sorted(os.listdir('ldraw/parts')):\n  
+station 119 38612 {"command": "python3 /tmp/build.py \"^(Technic (Beam|Plate|Liftarm|Pin|Axle|Rod|Coupling|Nut|Engine|Brick|Column|Funnel|
+station 120 38685 {"command": "python3 /tmp/build.py \"^Technic\" | grep -vE \"Pattern|Outline|Sticker|with\" | sort | head -80"}
+station 121 40302 {"command": "python3 /tmp/build.py \"^Technic (Beam|Plate|Liftarm|Pin|Axle|Chain|Shear|Beam 1|Ring|Rod|T$|J)\" | grep -E
+station 122 40370 {"command": "python3 /tmp/build.py \"^Technic (Beam|Plate|Liftarm|Pin|Axle|Rod)\" | head -100"}
+station 123 42813 {"command": "python3 /tmp/build.py \"^Technic Beam [0-9]+$\"; echo ====; python3 /tmp/build.py \"^Technic Plate [0-9]+ x
+station 124 44664 {"command": "python3 /tmp/build.py \"^(Tile|Slope|Cone|Wedge|Cylinder|Round|Plate)\" | grep -viE \"sticker|pattern|with|
+station 125 45824 {"command": "python3 /tmp/build.py \"^(Slope|Cone|Wedge|Cylinder|Plate|Tile|Brick) 18\" | grep -vE \"Sticker|Pattern\" |
+station 126 45971 {"command": "python3 /tmp/build.py \"Slope Brick 18\" | grep -vE \"Sticker|Pattern|Curved|Triple|Quarter|I \" | head -30
+station 127 46700 {"command": "python3 /tmp/build.py \"^(Switch|Button|Knob|Lever|Dial|Screen|Display|Light|Bulb|Buzzer|Sewer|Telephone|Ra
+station 128 46784 {"command": "python3 /tmp/build.py \"^(Switch|Button|Knob|Lever|Dial|Screen|Display|Light|Bulb|Buzzer|Radio|Television|L
+station 129 46910 {"command": "grep -h \"^0 \" ldraw/parts/*.dat | grep -viE \"obsolete|sticker\" | grep -iE \"switch|button|knob|lever|sc
+station 130 47917 {"command": "grep -h \"^0 \" ldraw/parts/*.dat | grep -viE \"obsolete\" | grep -iE \"^0 (Small|Large) (Switch|Button|Roc
+station 131 49402 {"command": "python3 /tmp/build.py \"^(1x1|1 x 1)\" | grep -iE \"button|knob|switch|light|lamp|indicator|dial|wheel\" | 
+station 132 449 {"command": "ls -la; ls ldraw | head"}
+station 133 769 {"command": "cat messages.jsonl | python3 -c \"\nimport json,sys\nfor line in sys.stdin:\n    try:\n        d=json.loads
+station 134 4206 {"command": "cat messages.jsonl | python3 -c \"\nimport json,sys\nfor line in sys.stdin:\n    try:\n        d=json.loads
+station 135 6822 {"command": "ls; cat messages.jsonl | python3 -c \"\nimport json,sys\nfor line in sys.stdin:\n    try:\n        d=json.l
+station 136 6925 {"command": "grep -n \"^=== A\" /tmp/log.txt | sed -n '1,200p' | awk '{print NR\": \"$0}' | cut -c1-300 | tail -120"}
+station 137 10019 {"command": "grep -E \"^--- T\" /tmp/log.txt | grep -oE \"[0-9a-zA-Z._-]+\\.dat\" | sort | uniq -c | sort -rn | head -60
+station 138 10759 {"command": "grep -E \"^--- T\" /tmp/log.txt | grep -oE \"[0-9a-zA-Z._-]+\\.dat\" | sort | uniq -c | sort -rn | tail -80
+station 139 12047 {"command": "ls ldraw/parts | wc -l; ls ldraw/p 2>/dev/null | wc -l"}
+station 140 12336 {"command": "mkdir -p /tmp/idx && python3 << 'EOF'\nimport os, re\nidx = {}\nfor f in os.listdir('ldraw/parts'):\n    if
+station 141 12647 {"command": "python3 << 'EOF'\nimport re\ndef search(pat, limit=25):\n    pat = pat.lower()\n    out = []\n    for line 
+station 142 12923 {"command": "head -5 ldraw/parts/3022.dat | cat -A | head -5; echo ====; head -8 ldraw/parts/3001.dat"}
+station 143 13311 {"command": "python3 << 'EOF'\nimport re\ndef search(pat, limit=30):\n    pat = pat.lower()\n    out = []\n    for line 
+station 144 13912 {"command": "python3 << 'EOF'\nimport re\ndef search(pat, limit=30):\n    pat = ' '.join(pat.lower().split())\n    out =
+station 145 17556 {"command": "python3 << 'EOF'\nimport re\ndef names(pat):\n    pat = ' '.join(pat.lower().split())\n    out = []\n    fo
+station 146 20784 {"command": "python3 << 'EOF'\ndef names(pat, n=15):\n    pat = ' '.join(pat.lower().split())\n    out = []\n    for lin
+station 147 22273 {"command": "python3 << 'EOF'\ndef names(pat, n=15):\n    pat = ' '.join(pat.lower().split())\n    out = []\n    for lin
+station 148 23772 {"command": "python3 << 'EOF'\ndef names(pat, n=20):\n    pat = ' '.join(pat.lower().split())\n    out = []\n    for lin
+station 149 25709 {"command": "python3 << 'EOF'\ndef names(pat, n=25, exact_only=False):\n    pat = ' '.join(pat.lower().split())\n    out
+station 150 28099 {"command": "python3 << 'EOF'\ndef names(pat, n=25):\n    pat = ' '.join(pat.lower().split())\n    out = []\n    for lin
+station 151 31646 {"command": "python3 << 'EOF'\ndef names(pat, n=25):\n    pat = ' '.join(pat.lower().split())\n    out = []\n    for lin
+station 152 34474 {"command": "python3 << 'EOF'\ndef names(pat, n=30):\n    pat = ' '.join(pat.lower().split())\n    out = []\n    for lin
+station 153 36558 {"command": "python3 << 'EOF'\ndef exact(pat):\n    pat = ' '.join(pat.lower().split())\n    out = []\n    for line in o
+station 154 37518 {"command": "python3 << 'EOF'\ndef names(pat, n=30):\n    pat = ' '.join(pat.lower().split())\n    out = []\n    for lin
+station 155 39634 {"command": "which ldraw-render ldmirror ldcap3D blender python3 2>&1; pip list 2>/dev/null | grep -i -E \"ldraw|render\
+station 156 39760 {"command": "ls /home/runner/ld 2>/dev/null | head; find /home/runner/ld -maxdepth 2 2>/dev/null | head -20; ls /home/ru
+station 157 40276 {"command": "tail -30 /home/runner/out/alone-station.log 2>/dev/null; echo =====; tail -20 /home/runner/out/bw-station.l
+station 158 42509 {"command": "ls /home/runner/out/records /home/runner/out/alone /home/runner/out/final 2>/dev/null; head -50 /home/runne
+station 159 43332 {"command": "grep -E '\"name\": \"station\"' /home/runner/out/results.jsonl | tail -5; echo ====; ls /home/runner/out/al
+station 160 43466 {"command": "find /home/runner/out/records/station -type f | head -20; echo ===; find /home/runner/out/records/station -
+station 161 43715 {"command": "cat /home/runner/out/records/station/20261225-233736-this-lego-model-is-35cde467/meta.json; echo ====; head
+station 162 44913 {"command": "cat /home/runner/work/agentic-robotics/agentic-robotics/brickwright-inkling/score.py"}
+station 163 46274 {"command": "pwd; ls -la; cat /home/runner/out/alone/station/messages.jsonl 2>/dev/null | head -3 | cut -c1-300"}
+station 164 46893 {"command": "ls /home/runner/bw/packages/bricklayer/src/bricklayer/; sed -n 1,120p /home/runner/bw/packages/bricklayer/s
+station 165 48751 {"command": "sed -n 120,260p /home/runner/bw/packages/bricklayer/src/bricklayer/io/reader.py"}
+station 166 463 {"command": "ls -la && ls ldraw 2>/dev/null | head"}
+station 167 779 {"command": "tail -c 20000 messages.jsonl"}
+station 168 4293 {"command": "find /home/runner -name \"score.py\" -o -name \"bricklayer*\" -maxdepth 6 2>/dev/null | grep -v node_module
+station 169 4557 {"command": "cat /home/runner/work/agentic-robotics/agentic-robotics/brickwright-inkling/score.py"}
+station 170 5740 {"command": "ls /home/runner/bw/packages/bricklayer/src/bricklayer; echo ---; find /home/runner/bw/packages/bricklayer -
+station 171 6530 {"command": "find /home/runner/bw/packages/bricklayer -name \"*.py\" | grep -v tests | xargs wc -l | sort -n | tail -20"
+station 172 7102 {"command": "cat /home/runner/bw/packages/bricklayer/src/bricklayer/io/reader.py"}
+station 173 9707 {"command": "find /home/runner/bw -name \"*.py\" -path \"*brickwright*\" | grep -v __pycache__ | head; echo ---; grep -r
+station 174 10129 {"command": "sed -n 1,120p /home/runner/bw/packages/brickwright/src/brickwright/tools/testing.py"}
+station 175 11574 {"command": "sed -n 1,120p /home/runner/bw/packages/bricklayer/src/bricklayer/modeling/build.py"}
+station 176 12801 {"command": "grep -n \"floating_placements\\|colliding_placements\\|num_connected_components\" /home/runner/bw/packages/
+station 177 12953 {"command": "sed -n 520,660p /home/runner/bw/packages/bricklayer/src/bricklayer/modeling/build.py"}
+station 178 14878 {"command": "cat /home/runner/bw/packages/bricklayer/src/bricklayer/ldraw/connectivity.py"}
+station 179 17872 {"command": "grep -o '\"content\": \"[^\"]\\{0,300\\}' messages.jsonl | tail -40"}
+station 180 19766 {"command": "sed -n 1,80p /home/runner/bw/packages/bricklayer/src/bricklayer/__init__.py"}
+station 181 20396 {"command": "which python python3; python3 -c \"import bricklayer; print(bricklayer.__file__)\" 2>&1 | head -3; ls /home
+station 182 20571 {"command": "/home/runner/bw/.venv/bin/python -c \"import bricklayer; print(bricklayer.__file__)\" 2>&1 | tail -2"}
+station 183 21087 {"command": "sed -n 1,120p /home/runner/bw/packages/bricklayer/src/bricklayer/modeling/placement.py"}
+station 184 22529 {"command": "grep -n \"def add\\|def stack\\|def connect\\|def grid_placement\\|def place\" /home/runner/bw/packages/bri
+station 185 22996 {"command": "sed -n 147,300p /home/runner/bw/packages/bricklayer/src/bricklayer/modeling/build.py"}
+station 186 24994 {"command": "cat /home/runner/bw/packages/bricklayer/src/bricklayer/construction/__init__.py; echo =====; sed -n 1,60p /
+station 187 26678 {"command": "sed -n 1,80p /home/runner/bw/packages/bricklayer/src/bricklayer/parts/search.py"}
+station 188 28067 {"command": "cd /home/runner/out/alone/station && /home/runner/bw/.venv/bin/python - <<'EOF'\nimport bricklayer as bl\nf
+station 189 28404 {"command": "cd /home/runner/out/alone/station && /home/runner/bw/.venv/bin/python - <<'EOF'\nimport bricklayer as bl\nr
+station 190 28560 {"command": "cd /home/runner/out/alone/station && /home/runner/bw/.venv/bin/python - <<'EOF'\nimport bricklayer as bl\nf
+station 191 28790 {"command": "cd /home/runner/out/alone/station && /home/runner/bw/.venv/bin/python - <<'EOF'\nimport bricklayer as bl\nr
+station 192 29332 {"command": "cd /home/runner/out/alone/station && /home/runner/bw/.venv/bin/python - <<'EOF'\nimport bricklayer as bl\nf
+station 193 31274 {"command": "sed -n 1,80p /home/runner/bw/packages/bricklayer/src/bricklayer/geometry/spatial.py"}
+station 194 32704 {"command": "cd /home/runner/out/alone/station && /home/runner/bw/.venv/bin/python - <<'EOF'\nimport bricklayer as bl\nr
+station 195 33484 {"command": "cd /home/runner/out/alone/station && /home/runner/bw/.venv/bin/python - <<'EOF'\nimport bricklayer as bl\nf
+station 196 33730 {"command": "cd /home/runner/out/alone/station && /home/runner/bw/.venv/bin/python - <<'EOF'\nimport bricklayer as bl\nf
+station 197 34283 {"command": "ls /home/runner/bw/packages/bricklayer/src/bricklayer/docs/; sed -n 1,60p /home/runner/bw/packages/bricklay
+station 198 34428 {"command": "/home/runner/bw/.venv/bin/python - <<'EOF'\nimport bricklayer as bl\nref = bl.api_reference()\nprint(ref[:6
+station 199 36240 {"command": "sed -n 60,180p /home/runner/bw/packages/bricklayer/src/bricklayer/construction/architecture.py"}
+station 200 37991 {"command": "sed -n 1,120p /home/runner/bw/packages/bricklayer/src/bricklayer/io/writer.py"}

@@ -1,0 +1,200 @@
+scene 1 429 {"command": "ls && ls ldraw | head"}
+scene 2 575 {"command": "ls ldraw | wc -l; ls ldraw | head -50; du -sh ldraw"}
+scene 3 738 {"command": "ls ldraw/parts | wc -l; ls ldraw/parts | grep -i \"^part-\" | head -20; ls ldraw/models 2>/dev/null"}
+scene 4 2062 {"command": "ls ldraw/parts | grep -i fence | head -20; echo ---; ls ldraw/parts | grep -i cone | head -20; echo ---; ls
+scene 5 2133 {"command": "ls ldraw/parts | head -50; echo ...; ls ldraw/parts | grep -v \"^Note\" | head -80"}
+scene 6 3133 {"command": "ls ldraw/parts | grep -E \"^30(0[0-9]|1[0-9]|2[0-9]|3[0-9])\" | head -30; echo ---; ls ldraw/parts | grep -
+scene 7 3549 {"command": "for f in 3005.dat 3004.dat 30035.dat 30036.dat 30012.dat 30013.dat; do echo \"== $f\"; head -20 ldraw/parts
+scene 8 4936 {"command": "grep -l -i \"fence\" ldraw/parts/*.dat | head -20; echo ---; grep -l -i \"cone\" ldraw/parts/*.dat | head -
+scene 9 5446 {"command": "for f in 30055.dat 30056.dat 30110.dat 12894.dat 20.dat; do echo \"== $f\"; grep -E \"^0 [A-Z]\" ldraw/part
+scene 10 5776 {"command": "for f in 30077.dat 3185.dat 3186.dat; do echo \"== $f\"; grep -E \"^0 [A-Za-z]\" ldraw/parts/$f | head -3; 
+scene 11 6099 {"command": "grep -l -i \"silo\\|tank\\|cylinder\" ldraw/parts/*.dat | head -30"}
+scene 12 6601 {"command": "grep -h -E \"^0 [A-Z]\" ldraw/parts/15361.dat ldraw/parts/13793.dat ldraw/parts/100662.dat ldraw/parts/127.
+scene 13 7437 {"command": "grep -l -i \"dome\" ldraw/parts/*.dat | head -10; echo ===; grep -l -i \"cylind\" ldraw/parts/*.dat | grep 
+scene 14 7886 {"command": "grep -h -E \"^0 [A-Z]\" ldraw/parts/1744.dat ldraw/parts/1871.dat ldraw/parts/20952.dat ldraw/parts/127c01.
+scene 15 8318 {"command": "grep -h -E \"^0 Cylinder\" ldraw/parts/*.dat | sort -u | head -40"}
+scene 16 9465 {"command": "grep -h -E \"^0 Cylinder  2 x  2 x\" ldraw/parts/*.dat | grep -v -i \"robot\\|R2\\|R4\\|pattern\\|logo\\|st
+scene 17 9778 {"command": "grep -h -E \"^0 Cylinder\" ldraw/parts/*.dat | grep -v -i \"robot\\|R2\\|R4\\|pattern\\|logo\\|star\\|space
+scene 18 10861 {"command": "grep -l \"0 Cylinder  2 x  4 x  4$\" ldraw/parts/*.dat; echo ---; grep -l \"0 Cylinder 3 x 3 with Dome Top 
+scene 19 10962 {"command": "grep -l \"2 x  4 x  4\" ldraw/parts/*.dat | head; echo ---; grep -l \"Cylinder 3 x 3\" ldraw/parts/*.dat | 
+scene 20 11201 {"command": "grep -E \"^0 \" ldraw/parts/20430.dat | head -5; echo ---; grep -E \"^0 \" ldraw/parts/1.dat | head -5; ech
+scene 21 11631 {"command": "grep -l \"3 x  3 with Dome Top\" ldraw/parts/*.dat; echo ---; grep -l \"Hemisphere  2 x  2\" ldraw/parts/*.
+scene 22 11805 {"command": "grep -E \"^[0-9]\" ldraw/parts/49308.dat | head -20; echo ====; grep -E \"^[0-9]\" ldraw/parts/61287.dat | 
+scene 23 13018 {"command": "grep -h -E \"^0 Plate\" ldraw/parts/*.dat | sort -u | head -40"}
+scene 24 13839 {"command": "grep -l \"Plate  32 x 32\" ldraw/parts/*.dat; echo ---; grep -l \"Plate  16 x 16\" ldraw/parts/*.dat; echo 
+scene 25 13936 {"command": "grep -h -E \"^0 (Plate|Tile)\" ldraw/parts/*.dat | sort -u | grep -E \"^0 (Plate|Tile)  (2|4|8|16|32)\" | h
+scene 26 14880 {"command": "grep -h -E \"^0 Plate  1[0-9]\" ldraw/parts/*.dat | sort -u | head; echo ---; grep -h -E \"^0 Tile  1[0-9]|
+scene 27 14969 {"command": "grep -h -E \"^0 Plate\" ldraw/parts/*.dat | sort -u | awk '{print $2, $3, $4}' | sort | uniq -c | sort -rn 
+scene 28 15217 {"command": "grep -l -E \"^0 Plate  (8 x 8|8 x 16|16 x 16|16 x 32|8 x 32|4 x 16)\" ldraw/parts/*.dat"}
+scene 29 15390 {"command": "for f in 18922.dat 2629.dat 4607.dat 71772.dat 74166.dat 92438.dat; do echo \"== $f\"; grep -E \"^0 \" ldra
+scene 30 15838 {"command": "grep -l \"^0 Plate  1 x  1$\" ldraw/parts/*.dat; echo ---; grep -l \"^0 Plate  2 x  2$\" ldraw/parts/*.dat;
+scene 31 16020 {"command": "grep -h -E \"^0 Plate  1 x  1\" ldraw/parts/*.dat | sort -u | head -20; echo ---; grep -h -E \"^0 Plate  2 
+scene 32 16508 {"command": "grep -l \"^0 Plate  1 x  1$\" ldraw/parts/3*.dat ldraw/parts/4*.dat ldraw/parts/5*.dat 2>/dev/null; grep -l
+scene 33 16603 {"command": "grep -lE \"^0 Plate  1 x  1$\" ldraw/parts/*.dat | head; echo ---; grep -lE \"^0 Plate  2 x  2$\" ldraw/par
+scene 34 16742 {"command": "grep -lE \"^0 Plate +1 x +1\\s*$\" ldraw/parts/*.dat | head; echo ---; grep -lE \"^0 Plate +2 x +2\\s*$\" l
+scene 35 16860 {"command": "grep -E \"^0 |^A |^1|^2|^3\" ldraw/parts/3024.dat | head -20; echo ====; grep -E \"^0 \" ldraw/parts/3022.d
+scene 36 17373 {"command": "grep -lE \"^0 Plate +4 x +4\\s*$\" ldraw/parts/*.dat; echo ---; grep -lE \"^0 Plate +8 x +8\\s*$\" ldraw/pa
+scene 37 17518 {"command": "grep -E \"^0 \" ldraw/parts/41539.dat | head -3; echo ---; grep -lE \"^0 Tile +1 x +1\\s*$\" ldraw/parts/*.
+scene 38 17611 {"command": "grep -h -E \"^0 Tile\" ldraw/parts/*.dat | sort -u | head -25"}
+scene 39 18341 {"command": "grep -h -E \"^0 Tile +(2 x 2|4 x 4|2 x 4)\\s\" ldraw/parts/*.dat | sort -u | grep -v -i \"with\\|corner\\|r
+scene 40 18448 {"command": "grep -h -E \"^0 Tile +2 x +2\" ldraw/parts/*.dat | sort -u | head -20; echo ===; grep -h -E \"^0 Tile +8 x 
+scene 41 19163 {"command": "grep -E \"^0 \" ldraw/parts/3035.dat | head -2; echo ---; grep -E \"^0 \" ldraw/parts/3034.dat | head -2; e
+scene 42 19375 {"command": "sed -n '1,30p' ldraw/parts/3023b.dat 2>/dev/null; echo ===; grep -l \"Tile  1 x  1 \" ldraw/parts/*.dat | h
+scene 43 20025 {"command": "for f in 10238.dat 12825.dat 15712.dat 20482.dat 24246.dat; do echo \"== $f\"; grep -E \"^0 \" ldraw/parts/
+scene 44 20290 {"command": "grep -lE \"^0 Tile\\s+1 x\\s+1\\s*$\" ldraw/parts/*.dat | head; echo ===; grep -lE \"^0 Tile\\s+2 x\\s+2\\s
+scene 45 20555 {"command": "ls ldraw/p | head; ls ldraw/p | wc -l; grep -i -E \"^4 |^27 |^44 \" ldraw/p/color.dat 2>/dev/null | head; f
+scene 46 20732 {"command": "find ldraw -name \"*.ldr\" -o -name \"*.cfg\" | head; echo ---; ls ldraw; echo ---; find ldraw/p -maxdepth 
+scene 47 20884 {"command": "grep -iE \"color\" ldraw/LDConfig.ldr | head; echo ===; head -50 ldraw/LDConfig.ldr"}
+scene 48 21876 {"command": "grep -E \"COLOUR\" ldraw/LDConfig.ldr | head -60"}
+scene 49 23920 {"command": "grep -E \"COLOUR\" ldraw/LDConfig.ldr | sed -n '60,120p'"}
+scene 50 26129 {"command": "grep -E \"^0 |^A |^4 |^5 |^1 |^2 \" ldraw/parts/30077.dat | head -30"}
+scene 51 28158 {"command": "grep -E \"^0 |^A \" ldraw/parts/92438.dat | head; echo ===; grep -E \"^0 |^A \" ldraw/parts/41539.dat | hea
+scene 52 29375 {"command": "for f in 3006.dat 3004.dat 3020.dat 3022.dat; do echo \"== $f\"; grep -E \"^0 \" ldraw/parts/$f 2>/dev/null
+scene 53 29665 {"command": "for f in 3005.dat 3004.dat 3002.dat 3001.dat 3003.dat 3008.dat 3009.dat 30010.dat 30014.dat 30015.dat 30016
+scene 54 30159 {"command": "grep -h -E \"^0 Slope\" ldraw/parts/*.dat | sort -u | head -30"}
+scene 55 31001 {"command": "grep -h -E \"^0 Slope (Brick)?  (2 x 4|2 x 6|4 x 4|2 x 2|2 x 1|4 x 2)\" ldraw/parts/*.dat | sort -u; echo =
+scene 56 31104 {"command": "grep -h -E \"^0 Slope\\b\" ldraw/parts/*.dat | sort -u | grep -E \"^0 Slope +[0-9]+ x +[0-9]+ x [0-9.]+$\" 
+scene 57 31185 {"command": "grep -h -E \"^0 Slope\" ldraw/parts/*.dat | grep -E \"^0 Slope +[0-9]\" | sort -u | head -40"}
+scene 58 31438 {"command": "grep -h -E \"^0 Slope Brick\" ldraw/parts/*.dat | grep -v -E \"Sticker|Pattern|Logo|Club|Racing|Car|Space|S
+scene 59 32569 {"command": "grep -h -E \"^0 Slope Brick\" ldraw/parts/*.dat | grep -E \"^0 Slope Brick +(33|45|16|18|33/45) +(2|3|4|5|6
+scene 60 32977 {"command": "grep -lE \"^0 Slope Brick +45 +2 x +4 \" ldraw/parts/*.dat; echo ---; grep -lE \"^0 Slope Brick +45 +2 x +4
+scene 61 33337 {"command": "grep -E \"^0 |^A |^1 |^2 \" ldraw/parts/3037.dat | head -30"}
+scene 62 33886 {"command": "ls ldraw/models/; find ldraw/models -name \"*.ldr\" | head"}
+scene 63 35046 {"command": "cat ldraw/models/pyramid.ldr"}
+scene 64 36696 {"command": "grep -E \"^0 |^1 |^2 |^4 |^0\" ldraw/parts/s/3001s01.dat 2>/dev/null | head -30; echo ===; ls ldraw/parts/s
+scene 65 38776 {"command": "grep -E \"^0 |^A |^1 |^4 \" ldraw/parts/s/stud4.dat | head -20; echo ===; grep -E \"^0 |^A |^1 |^4 \" ldraw
+scene 66 38874 {"command": "ls ldraw/parts/s | wc -l; find ldraw -name \"stud4.dat\" -o -name \"box5.dat\" | head"}
+scene 67 38938 {"command": "ls ldraw/parts/s/ | grep -E \"^(stud|box)\" | head -30"}
+scene 68 39007 {"command": "ls ldraw/parts/s | head -30; ls ldraw/parts/s/1-12cyli.dat 2>/dev/null"}
+scene 69 39402 {"command": "find ldraw -name \"stud4*\" | head; echo ---; ls ldraw/parts/s | grep -i \"^stud\"; echo ---; ls ldraw/part
+scene 70 39709 {"command": "ls ldraw/parts/s/3024s01.dat ldraw/parts/s/3022s01.dat ldraw/parts/s/3037s01.dat ldraw/parts/s/3001s01.dat 
+scene 71 39893 {"command": "grep -E \"^[0-9]\" ldraw/parts/3022.dat | head; echo ===; grep -E \"^[0-9]\" ldraw/parts/3024.dat"}
+scene 72 40445 {"command": "grep -nE \"^[0-9]\" ldraw/parts/3022.dat; echo ===; ls ldraw/parts/s | grep -E \"^3022|^3031|^30077\""}
+scene 73 41738 {"command": "cd ldraw && python3 -c \"\nimport re,os\nmissing_sub = {}\nfor root, dirs, files in os.walk('parts'):\n    
+scene 74 42344 {"command": "find ldraw -name \"stud4.dat\" -o -name \"box5.dat\" -o -name \"box3u2p.dat\" -o -name \"stud3.dat\" -o -na
+scene 75 42498 {"command": "cat ldraw/parts/s/3024s01.dat"}
+scene 76 43026 {"command": "cat ldraw/parts/s/3037s01.dat"}
+scene 77 46369 {"command": "cd ldraw && python3 -c \"\nimport re,os\nmissing = {}\nfor f in os.listdir('parts'):\n    p = os.path.join(
+scene 78 47423 {"command": "cd ldraw && python3 -c \"\nimport re,os\nok=[]; bad=[]\nfor f in os.listdir('parts'):\n    p = os.path.join
+scene 79 47980 {"command": "cd ldraw && python3 -c \"\nimport re,os\nok=[]\nfor f in os.listdir('parts'):\n    p = os.path.join('parts'
+scene 80 48943 {"command": "cd ldraw && python3 -c \"\nimport re,os\nok=[]\nfor f in os.listdir('parts'):\n    p = os.path.join('parts'
+scene 81 459 {"command": "ls -la; ls ldraw | head -50"}
+scene 82 790 {"command": "ls ldraw/parts | head; echo ---; ls ldraw/models 2>/dev/null | head; echo ---; find . -name \"*.ldr\" -not 
+scene 83 1053 {"command": "head -c 3000 messages.jsonl; echo; wc -l messages.jsonl"}
+scene 84 2425 {"command": "python3 - <<'EOF'\nimport json\nmsgs=[]\nfor line in open('messages.jsonl'):\n    try: msgs.append(json.loa
+scene 85 4102 {"command": "cd ldraw/parts && ls | wc -l && ls | grep -iE \"fence|1x2x6|slop|cone|silo|barrel\" | head -50"}
+scene 86 4197 {"command": "cd ldraw/parts && ls | grep -i fence | head -30; echo ===; ls | grep -iE \"slop\" | head -20"}
+scene 87 4299 {"command": "cd ldraw/parts && ls | head -20; echo ===; find . -name \"*.dat\" | wc -l; find . -name \"*.mpd\" | wc -l"}
+scene 88 4896 {"command": "cd ldraw && ls p | head; ls p | wc -l; ls models | head -30"}
+scene 89 5322 {"command": "cd ldraw/p && ls | head -50; echo ===; ls | wc -l"}
+scene 90 5878 {"command": "cd ldraw/p && ls | grep -iE \"fence|fence\" ; echo ===; ls | grep -iE \"brick\" | head -30; echo ===; ls | 
+scene 91 6096 {"command": "cd ldraw/parts && head -20 3005.dat 2>/dev/null; echo ====; ls 3005* 3024* 3014* 3022* 2>/dev/null"}
+scene 92 8161 {"command": "cd ldraw/parts && python3 - <<'EOF'\nimport os\nkeywords = ['fence','silo','tank','barrel','garden','plant'
+scene 93 11673 {"command": "cd ldraw/parts && python3 - <<'EOF'\nimport os, re\ndef title(f):\n    try:\n        with open(f,'r',errors
+scene 94 15630 {"command": "cd ldraw/parts && python3 - <<'EOF'\nimport os\ndef title(f):\n    try:\n        with open(f,'r',errors='ig
+scene 95 18262 {"command": "cd ldraw/parts && for f in 3014.dat 3015.dat 3024.dat 3019.dat 3005.dat 3006.dat 3022.dat 3023.dat 3063.dat
+scene 96 19572 {"command": "cd ldraw/parts && for f in 3014 3015 3024 3019 3005 3006 3022 3023 3063 3064 3065 3066 3007 3025 3026 3027 
+scene 97 21128 {"command": "cd ldraw/parts && python3 - <<'EOF'\nimport os, re\ndef title(f):\n    try:\n        with open(f,'r',errors
+scene 98 25265 {"command": "cd ldraw/parts && python3 - <<'EOF'\nimport os\ndef title(f):\n    try:\n        with open(f,'r',errors='ig
+scene 99 29498 {"command": "cd ldraw/parts && for f in 3011 3012 3020 3021 3023 3026 3030 3032 3034 3040 3050 3051 3052 3053 3060 3065 
+scene 100 30219 {"command": "cd ldraw/parts && python3 - <<'EOF'\nimport os, re\ndef title(f):\n    try:\n        with open(f,'r',errors
+scene 101 32257 {"command": "cd ldraw/parts && python3 - <<'EOF'\nimport os, re\ndef title(f):\n    try:\n        with open(f,'r',errors
+scene 102 33710 {"command": "cd ldraw/parts && python3 - <<'EOF'\nimport os, re\ndef title(f):\n    try:\n        with open(f,'r',errors
+scene 103 37473 {"command": "cd ldraw/parts && python3 - <<'EOF'\nimport os, re\ndef title(f):\n    try:\n        with open(f,'r',errors
+scene 104 42683 {"command": "cd ldraw/parts && cat 6079.dat | head -40; echo ============; cat 30055.dat | head -40"}
+scene 105 44634 {"command": "cd ldraw/parts && grep -n \"stud\\|rect\\|box\\|cylinder\\|disc\" 6079.dat | head -30; echo ====; sed -n '4
+scene 106 47232 {"command": "cd ldraw/parts && cat stud2a.dat 2>/dev/null | tail -5; echo ===; cat box4.dat 2>/dev/null | tail -5; echo 
+scene 107 47825 {"command": "cd ldraw && find . -name \"stud2a.dat\" -o -name \"box4.dat\" -o -name \"stud2.dat\" | head; echo ===; ls p
+scene 108 48319 {"command": "cd ldraw && ls parts/stud2.dat parts/stud2a.dat 2>&1 | head; ls parts/s | wc -l; ls parts/s | head -5"}
+scene 109 459 {"command": "ls -la && ls ./ldraw | head"}
+scene 110 710 {"command": "wc -l messages.jsonl; head -c 3000 messages.jsonl"}
+scene 111 1987 {"command": "ls -la; find . -name \"*.ldr\" -not -path \"./ldraw/*\" | head; find . -name \"*.py\" -not -path \"./ldraw/
+scene 112 2317 {"command": "python3 -c \"\nimport json\nlines=open('messages.jsonl').read().splitlines()\nprint('total', len(lines))\nf
+scene 113 3279 {"command": "python3 -c \"\nimport json\nlines=open('messages.jsonl').read().splitlines()\nfor m in map(json.loads, line
+scene 114 6572 {"command": "cd /home/runner/ld/ldraw 2>/dev/null; ls /home/runner/ld/ldraw; ls /home/runner/ld/ldraw/parts | wc -l; ls 
+scene 115 7004 {"command": "head -40 /home/runner/ld/ldraw/parts/3001.dat; echo ====; head -20 /home/runner/ld/ldraw/parts/3005.dat"}
+scene 116 7817 {"command": "ls /home/runner/ld/ldraw/models | head; find /home/runner/ld/ldraw/models -name \"*.ldr\" | head -5"}
+scene 117 8011 {"command": "cat /home/runner/ld/ldraw/models/car.ldr | head -30; echo ===; cat /home/runner/ld/ldraw/models/pyramid.ldr
+scene 118 9804 {"command": "cd /home/runner/ld/ldraw/parts && grep -h \"^0 \" *.dat 2>/dev/null | head -2; echo ===; grep -l \"^0 Fence
+scene 119 10021 {"command": "cd /home/runner/ld/ldraw/parts && for f in 6079 6079d02 30077 3185 30056 30055 21229 15332 19121 5103 30110
+scene 120 10495 {"command": "cd /home/runner/ld/ldraw/parts && grep -h \"^0 Cone\" *.dat | sort | head -30; echo ====CYL; grep -h \"^0 C
+scene 121 12354 {"command": "cd /home/runner/ld/ldraw/parts && grep -h \"^0 Cone  1 x  1$\" *.dat; grep -l \"^0 Cone  1 x  1$\" *.dat; e
+scene 122 12491 {"command": "cd /home/runner/ld/ldraw/parts && grep -h \"^0 Cone  1 x  1\\b\" *.dat; echo ---; grep -lE \"^0 Cone  1 x  
+scene 123 12903 {"command": "cd /home/runner/ld/ldraw/parts && for f in *.dat; do t=$(head -1 $f); case \"$t\" in \"0 Cone  1 x  1\") ec
+scene 124 13624 {"command": "mkdir -p /home/runner/work && cat > /home/runner/work/search.py << 'EOF'\nimport os, re, sys\nparts_dir = '
+scene 125 13745 {"command": "cd /home/runner/work && python3 search.py \"^0 Cylinder  2 x  2 x [0-9]\" 40"}
+scene 126 13889 {"command": "cd /home/runner/work && python3 search.py \"Cylinder\" 5000 | grep -vE \"Robot|R2|Astromech|Pattern|Knight|
+scene 127 15914 {"command": "cd /home/runner/work && python3 search.py \"Cylinder\" 5000 | grep -E \"^[0-9a-z._-]+:: 0 Cylinder  [0-9x ]
+scene 128 16051 {"command": "cd /home/runner/work && python3 -c \"\nimport re\nfrom search import search\nimport fnmatch\nfor f,t in sea
+scene 129 16521 {"command": "cd /home/runner/work && cat > index.py << 'EOF'\nimport os, json, re\nparts_dir='/home/runner/ld/ldraw/part
+scene 130 16759 {"command": "cd /home/runner/work && cat > srch.py << 'EOF'\nimport json, re, sys\nidx=json.load(open('index.json'))\npa
+scene 131 18148 {"command": "cd /home/runner/work && python3 srch.py \"^0 Slope Brick 45\" 80"}
+scene 132 21655 {"command": "cd /home/runner/work && grep -E \"^0 Tile  \" index.json | python3 -c \"\nimport json,sys\nidx=json.load(op
+scene 133 22402 {"command": "cd /home/runner/work && python3 srch.py \"Tile  1 x  1\" 20"}
+scene 134 25596 {"command": "cd /home/runner/ld/ldraw/parts && head -1 3070.dat; head -1 3022.dat; head -1 3020.dat; head -1 3021.dat; h
+scene 135 25862 {"command": "cd /home/runner/ld/ldraw/parts && head -40 3070a.dat 2>/dev/null; ls 3070*.dat | head"}
+scene 136 26414 {"command": "cd /home/runner/ld/ldraw/parts && head -12 03070.dat; echo === 3070b; head -12 3070b.dat"}
+scene 137 26661 {"command": "cd /home/runner/ld/ldraw/parts && ls | grep \"^03070\"; ls | grep \"^3070\" | head; cat 03070.dat 2>/dev/nu
+scene 138 26799 {"command": "cd /home/runner/ld/ldraw/parts && cat 3070.dat && head -6 3070b.dat && head -6 3070a.dat"}
+scene 139 27406 {"command": "cd /home/runner/work && python3 srch.py \"Cylinder  2 x  2\" 100 | grep -E \":: 0 (=|~)?Cylinder  2 x  2 x\
+scene 140 30801 {"command": "cd /home/runner/work && python3 srch.py \"^0 Baseplate  [0-9]+ x [0-9]+$\" 30; echo ===; python3 srch.py \"
+scene 141 30998 {"command": "cd /home/runner/work && python3 srch.py \"Baseplate\" 200 | grep -E \":: 0 Baseplate  (8 x 8|10 x 10|12 x 1
+scene 142 31158 {"command": "cd /home/runner/work && python3 -c \"\nimport json\nidx=json.load(open('index.json'))\nfor f,t in idx.items
+scene 143 31406 {"command": "cd /home/runner/ld/ldraw/parts && head -1 3867.dat; head -1 3865.dat; head -1 819.dat; head -1 3497.dat; he
+scene 144 35059 {"command": "cd /home/runner/work && python3 -c \"\nimport json, re\nidx=json.load(open('index.json'))\nfor f,t in idx.i
+scene 145 37069 {"command": "cd /home/runner/work && python3 -c \"\nimport json, re\nidx=json.load(open('index.json'))\nfor f,t in idx.i
+scene 146 37271 {"command": "cd /home/runner/work && python3 -c \"\nimport json, re\nidx=json.load(open('index.json'))\nfor f,t in idx.i
+scene 147 37526 {"command": "cd /home/runner/ld/ldraw/parts && ls | grep -E \"^(64058|64057|64063|6407[0-9])\" | head; grep -l \"Cylinde
+scene 148 37670 {"command": "cd /home/runner/ld/ldraw/parts && head -1 263.dat; head -1 25214.dat; ls | grep -E \"^6[0-9]{2}\" | wc -l; 
+scene 149 38664 {"command": "cd /home/runner/work && python3 srch.py \"Silo\" 10; echo ==; python3 srch.py \"Barrel\" 20; echo ==; pytho
+scene 150 39145 {"command": "cd /home/runner/work && python3 -c \"\nimport json, re\nidx=json.load(open('index.json'))\nfor f,t in idx.i
+scene 151 39735 {"command": "cd /home/runner/work && python3 srch.py \"Cylinder  2 x  2 (with|x|Full|$)\" 30"}
+scene 152 42400 {"command": "cd /home/runner/ld/ldraw/parts && sed -n '1,60p' 20430.dat"}
+scene 153 42597 {"command": "cd /home/runner/ld/ldraw/parts && cat 6259.dat"}
+scene 154 43158 {"command": "cd /home/runner/ld/ldraw/parts && cat 2489.dat | head -40"}
+scene 155 44460 {"command": "cd /home/runner/work && python3 -c \"\nimport json, re\nidx=json.load(open('index.json'))\nfor f,t in idx.i
+scene 156 44731 {"command": "cd /home/runner/ld/ldraw && grep -ri \"silo\" p parts --include=*.dat -l | head; ls p | head -40"}
+scene 157 45467 {"command": "cd /home/runner/work && python3 srch.py \"^0 Cone  2 x  2 Truncated$\"; python3 srch.py \"Cone  4 x  4 x  2
+scene 158 45565 {"command": "cd /home/runner/ld/ldraw/parts && cat 98100.dat"}
+scene 159 46294 {"command": "cd /home/runner/work && python3 srch.py \"Cone  2 x  2 x  2 with Solid Stud\"; python3 srch.py \"Cone  2 x 
+scene 160 46422 {"command": "cd /home/runner/ld/ldraw/parts && cat 3942a.dat | head -50; echo ====; cat 30167.dat 2>/dev/null | head; cd
+scene 161 50123 {"command": "cd /home/runner/ld/ldraw/p && ls | grep -iE \"cyl|bar|silo|tin|tank\" | head -30"}
+scene 162 464 {"command": "ls -la && ls ldraw | head -50"}
+scene 163 746 {"command": "cat messages.jsonl | head -100; ls models p 2>/dev/null | head -50"}
+scene 164 3929 {"command": "ls -la; python3 -c \"\nimport json\nfor line in open('messages.jsonl'):\n    msg=json.loads(line)\n    role
+scene 165 4749 {"command": "python3 -c \"\nimport json\nmsgs=[json.loads(l) for l in open('messages.jsonl')]\nfor m in msgs[-14:]:\n   
+scene 166 8097 {"command": "cd /home/runner/ld 2>/dev/null; ls /home/runner/ld/ldraw/p | wc -l; ls /home/runner/ld/ldraw/p | head -5"}
+scene 167 8244 {"command": "cd /home/runner/ld/ldraw/p && grep -l -i \"baseplate\" -r . | head -30; echo ---; grep -i \"Baseplate\" /ho
+scene 168 8470 {"command": "ls /home/runner/ld/ldraw/p | grep -E \"^plate|^brick\" | head -60"}
+scene 169 8539 {"command": "ls /home/runner/ld/ldraw/p | head; echo ...; ls /home/runner/ld/ldraw/p | wc -l"}
+scene 170 8730 {"command": "ls /home/runner/ld/ldraw/parts | head -30; echo ---; ls /home/runner/ld/ldraw/parts | wc -l; echo ---; ls /
+scene 171 9034 {"command": "ls /home/runner/ld/ldraw/parts | sed -n '1,5p'; ls /home/runner/ld/ldraw/parts | grep -iE \"^part-[0-9]\" |
+scene 172 9194 {"command": "head -20 /home/runner/ld/ldraw/parts/003238a.dat; echo ===; grep -ri \"brick\" /home/runner/ld/ldraw/parts 
+scene 173 9808 {"command": "grep -ri \"Brick\" /home/runner/ld/ldraw/parts --include=*.dat -l | head -5; echo ---; head -30 /home/runne
+scene 174 11211 {"command": "ls /home/runner/ld/ldraw/parts | grep -E \"^3702\" ; ls /home/runner/ld/ldraw/parts | grep -cE \"^[0-9]\"; 
+scene 175 11336 {"command": "head -20 /home/runner/ld/ldraw/parts/3702.dat; echo ===; grep -ri \"Baseplate\\|baseplate\" /home/runner/ld
+scene 176 12023 {"command": "grep -ri \"plate\" /home/runner/ld/ldraw/parts/10.dat | head -3; head -8 /home/runner/ld/ldraw/parts/10.dat
+scene 177 12439 {"command": "grep -ri \"fence\" /home/runner/ld/ldraw/parts --include=*.dat -l | head -30"}
+scene 178 13052 {"command": "for f in 2040 2214 2583 3185 3358 3359 3633 31021; do echo \"== $f\"; head -2 /home/runner/ld/ldraw/parts/$
+scene 179 13482 {"command": "for f in 3185 3633 3186 3187 2040; do echo \"== $f\"; head -2 /home/runner/ld/ldraw/parts/$f.dat; head -50 
+scene 180 16692 {"command": "cd /home/runner/ld/ldraw/parts && grep -ri -l -E \"silo|shed|barn|farm\" --include=*.dat . | head -20"}
+scene 181 16936 {"command": "cd /home/runner/ld/ldraw/parts && grep -ri -l -E \"tree|bush|plant|flower|leaf\" --include=*.dat . | head -
+scene 182 17277 {"command": "cd /home/runner/ld/ldraw/parts && for f in 1411.dat 11272.dat 15457.dat 15515.dat 1566.dat; do echo \"== $f
+scene 183 17551 {"command": "cd /home/runner/ld/ldraw/parts && grep -ri -l -E \"^0 (xTree|Tree)\" --include=*.dat . | head; echo ---; gr
+scene 184 17811 {"command": "cd /home/runner/ld/ldraw/parts && for f in 30131.dat 2606.dat 3109.dat 3110.dat 3111.dat 3112.dat; do echo 
+scene 185 18175 {"command": "cd /home/runner/ld/ldraw/parts && grep -ri \"Tree\" --include=*.dat -l . | xargs -I{} sh -c 'head -1 {}' | 
+scene 186 19085 {"command": "cd /home/runner/ld/ldraw/parts && grep -ri \"Plant Tree\\|Plant Flat\\|Plant Bush\\|Plant Round\\|Plant Lea
+scene 187 19577 {"command": "cd /home/runner/ld/ldraw/parts && for f in 2297.dat 2298.dat 2435.dat 2518.dat 2536.dat 2563.dat 2566.dat 3
+scene 188 20102 {"command": "cd /home/runner/ld/ldraw/parts && grep -ri -l \"bush\" --include=*.dat . | xargs -I{} sh -c 'head -1 {}' | 
+scene 189 20837 {"command": "cd /home/runner/ld/ldraw/parts && grep -ri -l \"Plant\" --include=*.dat . | xargs -I{} sh -c 'head -1 {}' |
+scene 190 21554 {"command": "cd /home/runner/ld/ldraw/parts && grep -ri -l \"Plant\" --include=*.dat . | xargs -I{} sh -c 'echo {}' | xa
+scene 191 25271 {"command": "cd /home/runner/ld/ldraw/parts && grep -ri -l -E \"water|pond|lake\" --include=*.dat . | xargs -I{} sh -c '
+scene 192 26169 {"command": "cd /home/runner/ld/ldraw/parts && grep -ri -l -E \"^0 Tile  2 x  2 Round|^0 Tile 1 x 1 Round|^0 Tile  2 x 2
+scene 193 26467 {"command": "cd /home/runner/ld/ldraw/parts && grep -ri -l -E \"^0 Tile\" --include=*.dat . | xargs -I{} sh -c 'head -1 
+scene 194 27468 {"command": "cd /home/runner/ld/ldraw/parts && grep -ri -l -E \"^0 Tile 1 x 1 Round$|^0 Tile 2 x 2 Round$|^0 Tile 1 x 1 
+scene 195 27610 {"command": "cd /home/runner/ld/ldraw/parts && grep -ri -l -E \"Round 1 x 1|Round 2 x 2\" --include=*.dat . | head -20; 
+scene 196 28574 {"command": "cd /home/runner/ld/ldraw/parts && grep -ri -l -E \"^0 Plate 2 x 2$|^0 Plate 4 x 4$|^0 Plate 2 x 2 Hollow\" 
+scene 197 29469 {"command": "cd /home/runner/ld/ldraw/parts && grep -ri -l -E \"^0 Brick 1 x 1$|^0 Brick 2 x 2$|^0 Brick 4 x 4$|^0 Brick
+scene 198 29590 {"command": "cd /home/runner/ld/ldraw/parts && head -1 3005.dat | cat -A | head -2; head -1 3005.dat"}
+scene 199 29803 {"command": "cd /home/runner/ld/ldraw/parts && for f in 10a 10b 10c 10d 10 10p01; do echo \"== $f\"; head -1 $f.dat; don
+scene 200 30009 {"command": "cd /home/runner/ld/ldraw/parts && grep -ri -l -E \"Baseplate 16|Baseplate 8|Baseplate 12\" --include=*.dat 

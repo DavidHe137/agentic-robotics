@@ -1,0 +1,199 @@
+crab 1 404 {"command": "ls && ls ldraw | head"}
+crab 2 575 {"command": "ls ldraw/*.dat 2>/dev/null | head; echo ---; ls ldraw | head -50; echo ---; find ldraw -maxdepth 2 -type d 
+crab 3 714 {"command": "ls ldraw/parts | head -30; echo ---; ls ldraw/models | head -30"}
+crab 4 1252 {"command": "cd ldraw/parts && ls | wc -l && ls | grep -i -E \"claw|arm|ball|hinge|\u00e9je|eje\" | head -50"}
+crab 5 1335 {"command": "cd ldraw/parts && head -5 00000.dat 2>/dev/null; ls | grep -iE \"ball|hinge|claw|claw|hand\" | head -30"}
+crab 6 1394 {"command": "cd ldraw/parts && ls | head -5; echo ===; ls | grep 0 | head -20"}
+crab 7 1640 {"command": "cd ldraw/parts && grep -l -i \"claw\" *.dat | head; echo ===; grep -l -i \"arm\" *.dat | head; echo ===; gr
+crab 8 1874 {"command": "cd ldraw/parts && cat 10187.dat && echo ====== && cat 10128.dat"}
+crab 9 6547 {"command": "cd ldraw/parts && for f in 10187.dat 11089.dat 11437.dat 11953.dat 15208.dat 15362.dat; do echo \"== $f\"; 
+crab 10 6786 {"command": "cd ldraw/parts && head -40 11437.dat; echo =====; head -40 15208.dat; echo =====; head -40 11953.dat"}
+crab 11 8422 {"command": "cd ldraw/parts && grep -l -i \"crab\\|shell\\|spider\\|scorpion\\|insect\\|lobster\\|prawn\\|shrimp\" *.dat
+crab 12 8743 {"command": "cd ldraw/parts && grep -E \"^0 Name\" 003605a.dat 004318a.dat 004401a.dat 004416a.dat 004462d.dat 004655a.d
+crab 13 9056 {"command": "cd ldraw/parts && head -20 004655a.dat; echo =====; head -20 11025.dat"}
+crab 14 9967 {"command": "cd ldraw/parts && grep -E \"^0 Name\" *.dat 2>/dev/null | grep -i -E \"hull|ellipse|oval|dome|round\" | gre
+crab 15 10039 {"command": "cd ldraw/parts && head -30 10187.dat | tail -5; grep -l \"dome\\|sphere\" *.dat | head -20"}
+crab 16 10673 {"command": "cd ldraw/parts && grep -E \"^0 Name.*[Rr]ound\" *.dat | grep -v \"\\.s\" | head -40"}
+crab 17 10752 {"command": "cd ldraw/parts && grep -E \"^0 Name\" *.dat | head -20; echo ===; grep -E \"^0 Name\" *.dat | wc -l"}
+crab 18 11220 {"command": "cd ldraw/parts && grep -E \"^0 !KEYWORDS\" *.dat 2>/dev/null | head -5; echo ===; grep -E \"^0 !KEYWORDS.*[
+crab 19 12310 {"command": "cd ldraw/parts && cat 30083.dat"}
+crab 20 13009 {"command": "cd ldraw/parts && cat 30083.dat; echo =====; ls s/ | grep 30083"}
+crab 21 13650 {"command": "cd ldraw/parts && grep -E \"^0 Name\" *.dat | grep -iE \"hemispher|dome|bubble\" | head -30"}
+crab 22 13729 {"command": "cd ldraw/parts && grep -E \"^0 !KEYWORDS\" *.dat | grep -iE \"dome|hemispher|bubble|canopy\" | head -30"}
+crab 23 14747 {"command": "cd ldraw/parts && cat 4412.dat | head -30; echo =====; head -30 86500.dat"}
+crab 24 15838 {"command": "cd ldraw/parts && head -30 32523.dat; echo =====; grep -E \"^0 Name\" *.dat | grep -iE \"beam\" | head -20"
+crab 25 16142 {"command": "cd ldraw/parts && grep -E \"^0 !KEYWORDS\" *.dat | grep -iE \"hinge|pin|swivel|ball.joint|connector\" | gre
+crab 26 17314 {"command": "cd ldraw/parts && head -30 2502.dat; echo =====; head -30 2458.dat"}
+crab 27 18665 {"command": "ls ldraw/parts/colors* 2>/dev/null; find ldraw -name \"*color*\" | head"}
+crab 28 18736 {"command": "find ldraw -name \"*.dat\" | grep -iE \"color|material\" | head; ls ldraw/parts | head -3"}
+crab 29 19338 {"command": "cd ldraw/parts && grep -oE \"^1 [0-9]+ \" *.dat | awk '{print $2}' | sort | uniq -c | sort -rn | head -20"}
+crab 30 19619 {"command": "cd ldraw/parts && cat 3001.dat; echo =====; cat 3004.dat | head -40"}
+crab 31 20735 {"command": "cd ldraw/parts && cat s/3004s01.dat; echo ===; cat s/3001s01.dat | head"}
+crab 32 21635 {"command": "cd ldraw && grep -rhoE \"^1 [0-9]+ 0 0 0\" models | head -20; echo ===; grep -rE \"4 16|1 4 \" parts/ s/*.d
+crab 33 22394 {"command": "cd ldraw/parts && grep -E \"^0 !KEYWORDS.*black\" *.dat | head -10; echo ===; grep -E \"^0 !KEYWORDS.*orang
+crab 34 23406 {"command": "cd ldraw/parts && grep -hE \"^4 [0-9]+ [0-9-]\" *.dat | awk '{print $2}' | sort | uniq -c | sort -rn | head
+crab 35 23974 {"command": "cd ldraw/parts && cat s/stud3.dat; echo ====; cat s/stud.dat | head -20"}
+crab 36 24083 {"command": "cd ldraw/parts && find . -name \"stud*\" | head; find . -path \"*stud*\" -name \"*.dat\" | head -10"}
+crab 37 24183 {"command": "cd ldraw/parts && ls | grep -iE \"^stud\" | head; ls s 2>/dev/null | head; ls -d */ | head"}
+crab 38 24315 {"command": "cd ldraw/parts && ls s | head -20; ls s | wc -l"}
+crab 39 24953 {"command": "cd ldraw/parts && grep -E \"^0 Name\" 2529.dat 15068pb0.dat 20455.dat 24130.dat 24132.dat 290.dat 29111.dat
+crab 40 25843 {"command": "find ldraw -iname \"*color*\" -o -iname \"*colour*\" | head; find ldraw -iname \"*.inc\" -o -iname \"*.inf\
+crab 41 25939 {"command": "cd ldraw/parts && grep -E \"^4 44 |^4 14 |^4 5 |^4 1 |^4 2\" -r . 2>/dev/null | grep -v \" 16 \" | head -20
+crab 42 27215 {"command": "cd ldraw/parts && grep -E \"^4 14 \" -r . 2>/dev/null | grep -v \" 16 \" | head -5; echo ===; grep -E \"^4 
+crab 43 28403 {"command": "cd ldraw/parts && grep -lE \"^0 (Light )?Blue\" *.dat | head; grep -E \"^0 \" 10187.dat | head -3"}
+crab 44 28547 {"command": "cd ldraw/parts && grep -E \"^0 !KEYWORDS.*[Ss]kull\" *.dat | head -5"}
+crab 45 28706 {"command": "cd ldraw/parts && cat 2335p30.dat | head -50"}
+crab 46 29401 {"command": "cd ldraw/parts && grep -E \"^0 !KEYWORDS.*[Hh]ead \" *.dat | head -5; grep -E \"^0 !KEYWORDS.*[Mm]inifig\" 
+crab 47 30160 {"command": "cd ldraw/parts && grep -E \"^0 !KEYWORDS\" *.dat | grep -i minifig | awk -F: '{print $1}' | xargs grep -hE 
+crab 48 31867 {"command": "cd ldraw/parts && grep -E \"^0 !KEYWORDS\" *.dat | grep -iE \"window\" | head -5; echo ===; cat 11454.dat 2
+crab 49 32123 {"command": "cd ldraw/parts && grep -B2 -A8 \"!KEYWORDS.*[Wn]ine\" *.dat | grep -E \"^(.*):(0|1|2|3|4|5) [0-9]+ \" | gre
+crab 50 32217 {"command": "cd ldraw/parts && cat 24410.dat 2>/dev/null | head -60; echo ====; ls s | grep 24410"}
+crab 51 32299 {"command": "cd ldraw/parts && cat 24411.dat 2>/dev/null | head -40; echo ====; cat 10032.dat 2>/dev/null | head -30"}
+crab 52 32649 {"command": "cd /home/user 2>/dev/null; cd /workspace 2>/dev/null; cd - >/dev/null 2>&1; find . -path ./ldraw -prune -o 
+crab 53 32736 {"command": "grep -rhoE \"^1 [0-9]{1,3} 0 0 0\" ldraw/models | sort | uniq -c | sort -rn | head -20"}
+crab 54 33018 {"command": "cd ldraw && head -40 LDConfig.ldr; echo =====; head -40 LDConfig_TLG.ldr; echo =====; head -40 LDCfgalt.ldr
+crab 55 34756 {"command": "grep -E \"^0 !COLOUR\" ldraw/LDConfig.ldr | sed -E 's/^0 !COLOUR +([A-Za-z_]+) +CODE +([0-9]+) +VALUE +(#[0
+crab 56 35578 {"command": "grep -E \"^0 !COLOUR\" ldraw/LDConfig.ldr | grep -vE \"Pearl|Transparent|Clear|Chrome|Milky|Glitter|Fluores
+crab 57 38309 {"command": "cd ldraw/parts && cat 86500.dat; echo =====; cat s/86500s02.dat"}
+crab 58 39391 {"command": "cd ldraw/parts && cat s/86500s01.dat"}
+crab 59 40327 {"command": "cd ldraw/parts && grep -E \"^0 !KEYWORDS.*[Tt]echnic\" *.dat | head -30"}
+crab 60 41138 {"command": "cd ldraw/parts && grep -E \"^0 Name\" *.dat | grep -iE \"Tech\" | head -40"}
+crab 61 41232 {"command": "cd ldraw/parts && grep -lE \"Tech\" *.dat | head -30 | head -30; echo ===; grep -E \"^0 Name\" *.dat | grep
+crab 63 432 {"command": "ls -la && ls ldraw | head"}
+crab 64 699 {"command": "ls -la; cat model.ldr 2>/dev/null | head -50; wc -l model.ldr 2>/dev/null"}
+crab 65 979 {"command": "python3 -c \"\nimport json\nwith open('messages.jsonl') as f:\n    lines = f.readlines()\nprint(len(lines))
+crab 66 1909 {"command": "python3 -c \"\nimport json\nwith open('messages.jsonl') as f:\n    lines = f.readlines()\nfor i, line in en
+crab 67 3018 {"command": "python3 -c \"\nimport json\nwith open('messages.jsonl') as f:\n    lines = f.readlines()\nfor i, line in en
+crab 68 3076 {"command": "sed -n '1,100p' /tmp/transcript.txt"}
+crab 69 4160 {"command": "sed -n '700,837p' /tmp/transcript.txt"}
+crab 70 7349 {"command": "cd ldraw/parts && ls | grep -E \"^(30|31|32|33|34|35|36|37|38|39|40)\" | head -60"}
+crab 71 7824 {"command": "cd ldraw/parts && grep -E \"^0 Name\" *.dat 2>/dev/null | grep -iE \"claw|pincer|pincher\" | head -30"}
+crab 72 7996 {"command": "cd ldraw/parts && grep -E \"^0 (Name|!KEYWORDS)\" *.dat 2>/dev/null | grep -iE \"claw|spider|scorpion|crab|
+crab 73 9326 {"command": "cd ldraw/parts && cat 11437.dat; echo ==========; cat 11437.dat | head -50; echo ======; cat 15208.dat | he
+crab 74 11219 {"command": "cd ldraw/parts && ls | grep -E \"^3[0-9]\" | head -80"}
+crab 75 11820 {"command": "cd ldraw/parts && grep -E \"^0 Name\" *.dat 2>/dev/null | grep -iE \"technic\" | head -50"}
+crab 76 11901 {"command": "cd ldraw/parts && grep -E \"^0 (Name|!KEYWORDS)\" *.dat 2>/dev/null | grep -E \"Technic\" | head -50"}
+crab 77 13379 {"command": "cd ldraw/parts && grep -E \"^0 (Name|!KEYWORDS)\" *.dat 2>/dev/null | grep -iE \"beam\" | head -40"}
+crab 78 13965 {"command": "cd ldraw/parts && ls | grep -E \"^3(03|04|05|06|07|08|09)\" | head; echo ===; ls | grep -E \"24|25|26|27|28
+crab 79 14424 {"command": "cd ldraw/parts && ls | grep -E \"^(3035|3039|2458|3946|408|3660|3014|3024|3022|3814|3034|3039|3104)\" | hea
+crab 80 14651 {"command": "cd ldraw/parts && cat 2458.dat; echo =====; cat 30140.dat | head -60"}
+crab 81 16729 {"command": "cd ldraw/parts && grep -E \"^0 (Name|!KEYWORDS)\" *.dat 2>/dev/null | grep -iE \"hinge\" | head -30"}
+crab 82 17579 {"command": "cd ldraw/parts && grep -E \"^0 (Name|!KEYWORDS)\" *.dat 2>/dev/null | grep -iE \"dome|round\" | grep -viE \
+crab 83 18518 {"command": "cd ldraw/parts && ls | grep -E \"^8[0-9]{4}\" | head -40; echo ===; ls | grep -E \"^96[0-9]{3}\" | head"}
+crab 84 19159 {"command": "cd ldraw/parts && grep -E \"^0 Name\" 8650*.dat 2>/dev/null; echo ===; grep -E \"^0 Name\" 865*.dat 2>/dev/
+crab 85 19395 {"command": "cd ldraw/parts && grep -hE \"^0 Volume|^0 (Name|!KEYWORDS)|^0 !CATEGORY\" 86500.dat 86500p01.dat 86500p02.d
+crab 86 19652 {"command": "cd ldraw/parts && cat 86500.dat | tail -20; echo ===; cat 86500p02.dat | tail -20"}
+crab 87 22013 {"command": "cd ldraw/parts && grep -E \"^0 Name\" *.dat | grep -iE \"round\" | head -40"}
+crab 88 22104 {"command": "cd ldraw/parts && grep -E \"^0 Name\" *.dat | wc -l; grep -E \"^0 Name\" *.dat | grep -iE \"dome|sphere|cur
+crab 89 22175 {"command": "cd ldraw/parts && grep -E \"^0 Name\" *.dat | grep -iE \"Dome\" | head -40"}
+crab 90 22390 {"command": "cd ldraw/parts && grep -hE \"^0 [A-Z]\" *.dat | sort | uniq -c | sort -rn | head -5; echo ===; grep -hE \"^
+crab 91 23065 {"command": "cd ldraw/parts && grep -lE \"Animal Spider with Elongated Abdomen\" *.dat; grep -lE \"Cylinder  3 x  3 x  3
+crab 92 23140 {"command": "cd ldraw/parts && cat 29111.dat | head -60; echo ===175==; head -40 1744.dat"}
+crab 93 25574 {"command": "cd ldraw/parts && grep -hE \"^0 \" *.dat | grep -iE \"cylinder\" | grep -iE \"dome|round\" | head -30"}
+crab 94 26540 {"command": "cd ldraw/parts && grep -hE \"^0 \" *.dat | grep -iE \"dome\" | head -40"}
+crab 95 27525 {"command": "cd ldraw/parts && grep -lE \"Plate  6 x  6 x 0.667 Cross with Dome\" *.dat"}
+crab 96 27581 {"command": "cd ldraw/parts && grep -lE \"Cross with Dome\" *.dat"}
+crab 97 27640 {"command": "cd ldraw/parts && cat 30303.dat"}
+crab 98 30656 {"command": "cd ldraw/parts && grep -hE \"^0 \" *.dat | grep -iE \"Curved|rounded|arch\" | head -30"}
+crab 99 31609 {"command": "cd ldraw/parts && for f in 3005.dat 3004.dat 3001.dat 3020.dat 3022.dat 3024.dat 3002.dat 3001.dat; do echo
+crab 100 31875 {"command": "cd ldraw/parts && for f in 3000.dat 3001a.dat 3026.dat 3025.dat 3027.dat 3028.dat 3034.dat 3035.dat 3036.da
+crab 101 32669 {"command": "cd ldraw/parts && for f in 3946.dat 3947.dat 3948.dat 3949.dat 3952.dat 3953.dat 3954.dat 3051.dat 3052.dat
+crab 102 32879 {"command": "cd ldraw/parts && grep -hE \"^0 \" *.dat | grep -iE \"^0 (Pin|Axle|Club|Cylinder|Cone|Tube|Ring|Cap)\" | gr
+crab 103 33978 {"command": "cd ldraw/parts && grep -hE \"^0 \" *.dat | grep -iE \"^0 (Pin|Axle)\" | grep -vE \"Pattern|Sticker|with\" |
+crab 104 34137 {"command": "cd ldraw/parts && grep -lE \"^0 Name: .*Pin\" *.dat | head; echo ===; grep -lE \"Connector[, ]|Connect\" *.
+crab 105 34349 {"command": "cd ldraw/parts && for f in 2458.dat 2459.dat 2460.dat 2461.dat 2462.dat 2463.dat 2464.dat 2465.dat 2466.dat
+crab 106 34887 {"command": "cd ldraw/parts && grep -E \"^0 !KEYWORDS\" *.dat | grep -iE \"tech\" | grep -viE \"Power|Set 5|Set 7|Set 8\
+crab 107 36691 {"command": "cd ldraw/parts && cat 30554a.dat"}
+crab 108 38155 {"command": "cd ldraw/parts && cat 3001.dat | head -30; echo ===; head -20 3024.dat"}
+crab 109 39514 {"command": "cd ldraw/parts && head -40 3001s01.dat"}
+crab 110 39629 {"command": "cd ldraw/parts && ls s | grep -E \"3001|3005|3024|3022|3035|3020\" | head; echo ===; cat s/3001s01.dat 2>/d
+crab 111 41321 {"command": "cd ldraw/parts && head -50 3020.dat"}
+crab 112 42927 {"command": "cd ldraw/parts && grep -hE \"^0 Plate\" *.dat | sort | uniq | head -60"}
+crab 113 44096 {"command": "cd ldraw/parts && grep -hE \"^0 Plate  [0-9]\" *.dat | grep -vE \"Pattern|Notch|-\" | sort | uniq | tail -6
+crab 114 45318 {"command": "cd ldraw/parts && grep -lE \"^0 Plate  6 x  6$\" *.dat; echo ===; grep -lE \"^0 Plate  6 x  6 Round with Ho
+crab 115 45529 {"command": "cd ldraw/parts && head -1 $(grep -lE \"^0 Plate  6 x  6\" *.dat | head -3) 2>/dev/null; echo ===; head -1 1
+crab 116 45948 {"command": "cd ldraw/parts && grep -lE \"^0 Plate\\s+6 x\\s+6\\s*$\" *.dat"}
+crab 117 47181 {"command": "cd ldraw/parts && cat 2458.dat"}
+crab 118 48045 {"command": "cd ldraw/parts && grep -hE \"^0 \" *.dat | grep -iE \"axle\" | grep -vE \"Pattern|Sticker|NO ax\" | sort | 
+crab 119 441 {"command": "ls -la; ls ./ldraw | head -50"}
+crab 120 734 {"command": "ls -la ./ldraw/parts | head; ls ./ldraw/models | head; tail -20 messages.jsonl"}
+crab 121 4287 {"command": "ls -la; find . -name \"*.ldr\" -not -path \"./ldraw/*\" 2>/dev/null; find . -name \"*.py\" -not -path \"./l
+crab 122 4622 {"command": "python3 -c \"\nimport json\nfor line in open('messages.jsonl'):\n    try:\n        d = json.loads(line)\n  
+crab 123 7403 {"command": "python3 -c \"\nimport json\nlines = open('messages.jsonl').readlines()\nprint('total lines:', len(lines))\n
+crab 124 10728 {"command": "cd /home/runner/ld/ldraw 2>/dev/null; ls; echo ---; cat /home/runner/ld/ldraw/parts/86500.dat 2>/dev/null; 
+crab 125 11568 {"command": "cd /home/runner/ld/ldraw/parts && cat s/3001s01.dat | tail -30; echo ====; ls ../parts | wc -l; ls s | wc -
+crab 126 12672 {"command": "cd /home/runner/ld/ldraw/parts && cat s/86500s02.dat; echo ===; ls | grep -i sphe | head; echo ===; cat 300
+crab 127 14107 {"command": "cd /home/runner/ld/ldraw/parts && for f in $(ls | grep -E '^[0-9a-z]+\\.dat$'); do k=$(grep -iE '^0 !KEYWOR
+crab 128 14451 {"command": "cd /home/runner/ld/ldraw/parts && cat 30082.dat | head -60; echo ======; cat 11437.dat | head -80"}
+crab 129 16659 {"command": "cd /home/runner/ld/ldraw/parts && for f in $(ls *.dat); do k=$(grep -iE '^0 !KEYWORDS' $f | tr '\\n' ' '); 
+crab 130 17266 {"command": "cd /home/runner/ld/ldraw/parts && for f in $(ls *.dat); do k=$(grep -iE '^0 !KEYWORDS' $f | tr '\\n' ' '); 
+crab 131 17434 {"command": "cd /home/runner/ld/ldraw/parts && cat 4869.dat; echo =====; cat 2484.dat | head -40"}
+crab 132 22861 {"command": "cd /home/runner/ld/ldraw/parts && for f in $(ls *.dat); do k=$(grep -iE '^0 !KEYWORDS' $f | tr '\\n' ' '); 
+crab 133 24240 {"command": "cd /home/runner/ld/ldraw/parts && for f in $(ls *.dat); do cat $f | grep -qE '^0 !CATEGORY Axle' && echo \"
+crab 134 24501 {"command": "cd /home/runner/ld/ldraw/parts && grep -lE '^0 !CATEGORY Axle' *.dat 2>/dev/null | head -20; echo ===PIN; g
+crab 135 24617 {"command": "cd /home/runner/ld/ldraw/parts && grep -l 'CATEGORY.*axle\\|CATEGORY.*pin\\|CATEGORY.*rod' *.dat 2>/dev/nul
+crab 136 24844 {"command": "cd /home/runner/ld/ldraw/parts && grep -i 'Axle' *.dat 2>/dev/null | grep -E '^[0-9a-z.]+.*0 [A-Z]' | head 
+crab 137 25857 {"command": "cd /home/runner/ld/ldraw/parts && cat 15362.dat; echo ======15107; cat 15107.dat"}
+crab 138 30715 {"command": "cd /home/runner/ld/ldraw/parts && grep -E '^0 (Technic|Technic Axle|Axle)' *.dat 2>/dev/null | head -20; ec
+crab 139 31337 {"command": "cd /home/runner/ld/ldraw/parts && cat 11953.dat | head -80"}
+crab 140 32091 {"command": "cd /home/runner/ld/ldraw/parts && grep -E '^0 Plate' *.dat 2>/dev/null | grep -E '^[0-9a-z]+\\.dat:0 Plate'
+crab 141 33058 {"command": "cd /home/runner/ld/ldraw/parts && grep -E '^0 Plate  (2|4|6|8|2|1) x  ' *.dat 2>/dev/null | grep -vE 'Round
+crab 142 34160 {"command": "cd /home/runner/ld/ldraw/parts && grep -hE '^0 Plate  ' *.dat 2>/dev/null | grep -oE 'Plate  [0-9]+ x  [0-9
+crab 143 34772 {"command": "cd /home/runner/ld/ldraw/parts && grep -lE '^0 Plate  (2 x 2|1 x 2|1 x 1|4 x 6|6 x 6|4 x 4|1 x 4|1 x 3|1 x 
+crab 144 34969 {"command": "cd /home/runner/ld/ldraw/parts && grep -E '^0 Plate  2 x 2' *.dat | grep -vE 'Round|Hook|Hole|Arranged|Corn
+crab 145 35163 {"command": "cd /home/runner/ld/ldraw/parts && grep -hE '^0 Plate  (2 x 2|2 x 4|4 x 4|6 x 6|4 x 6|1 x 2|2 x 6|3 x 3)[ ,]
+crab 146 35302 {"command": "cd /home/runner/ld/ldraw/parts && head -30 3022.dat; echo ===; head -30 3020.dat; echo ===; head -40 30444.
+crab 147 36495 {"command": "cd /home/runner/ld/ldraw/parts && grep -E '^0 Plate' *.dat | grep -vE 'the|Round|Bar|Hole|Corner|Wheel|Clip
+crab 148 37652 {"command": "cd /home/runner/ld/ldraw/parts && for size in \"1 x 1\" \"1 x 2\" \"1 x 3\" \"1 x 4\" \"2 x 2\" \"2 x 4\" \
+crab 149 38072 {"command": "cd /home/runner/ld/ldraw/parts && for n in 3021 3023 3024 3025 3026 3027 3028 3029 3030; do if [ -f $n.dat 
+crab 150 38394 {"command": "cd /home/runner/ld/ldraw/parts && grep -E '^0 Plate  (4 x 4|6 x 6|4 x 6|6 x 4|8 x 8|4 x 8|1 x 4|1 x 3|1 x 5
+crab 151 38641 {"command": "cd /home/runner/ld/ldraw/parts && grep -hE '^0 Plate' *.dat | sed -E 's/^0 Plate\\s+//; s/\\s+/ /g' | grep 
+crab 152 38756 {"command": "cd /home/runner/ld/ldraw/parts && grep -hE '^0 Plate' *.dat | cat -A | head -5; echo ===; grep -hE '^0 Plat
+crab 153 39484 {"command": "cd /home/runner/ld/ldraw/parts && grep -hE '^0 Plate' *.dat | sed -E 's/\\r//; s/^0 Plate *//; s/ *$//' | g
+crab 154 39598 {"command": "cd /home/runner/ld/ldraw/parts && grep -hE '^0 Plate' *.dat | sed -E 's/\\r//; s/^0 Plate *//; s/ *\\.* *$/
+crab 155 40225 {"command": "cd /home/runner/ld/ldraw/parts && for f in *.dat; do head -c 200 $f | grep -qE '^0 Plate' && title=$(sed -E
+crab 156 40467 {"command": "cd /home/runner/ld/ldraw/parts && for size in \"1 x 1\" \"1 x 2\" \"1 x 3\" \"1 x 4\" \"2 x 2\" \"2 x 3\" \
+crab 157 41101 {"command": "cd /home/runner/ld/ldraw/parts && python3 << 'EOF'\nimport re, os\ntarget = [\"1 x 1\",\"1 x 2\",\"1 x 3\",
+crab 158 41430 {"command": "cd /home/runner/ld/ldraw/parts && python3 << 'EOF'\nimport re, os\nfound = []\nfor f in os.listdir('.'):\n 
+crab 159 45312 {"command": "cd /home/runner/ld/ldraw/parts && python3 << 'EOF'\nimport os\nfor size in [\"1 x 2\", \"1 x 3\", \"1 x 4\"
+crab 160 45738 {"command": "cd /home/runner/ld/ldraw/parts && python3 << 'EOF'\nimport os, re\ndef norm(s): return re.sub(r'\\s+',' ', 
+crab 161 46483 {"command": "cd /home/runner/ld/ldraw/parts && python3 << 'EOF'\nimport os, re\ndef norm(s): return re.sub(r'\\s+',' ', 
+crab 162 47081 {"command": "cd /home/runner/ld/ldraw/parts && python3 << 'EOF'\nimport os, re\ndef norm(s): return re.sub(r'\\s+',' ', 
+crab 163 50401 {"command": "cd /home/runner/ld/ldraw/parts && python3 << 'EOF'\nimport os, re\ndef norm(s): return re.sub(r'\\s+',' ', 
+crab 164 432 {"command": "ls -la; ls ldraw | head"}
+crab 165 762 {"command": "tail -c 4000 messages.jsonl"}
+crab 166 2544 {"command": "ls -la; find . -name \"*.ldr\" -not -path \"./ldraw/*\" 2>/dev/null; find . -name \"*.py\" -not -path \"./l
+crab 167 2904 {"command": "ls ldraw; ls ldraw/p | head; ls ldraw/parts | wc -l; ls ldraw/models 2>/dev/null | head"}
+crab 168 3310 {"command": "unzip -l ldraw/mklist-c.zip | head; unzip -l ldraw/mklist1_4.zip | head"}
+crab 169 4124 {"command": "head -50 ldraw/parts/3701.dat; echo ====; head -30 ldraw/parts/3700.dat"}
+crab 170 6357 {"command": "cd /home/runner 2>/dev/null; cd \"$(pwd)\"; python3 - <<'EOF'\nimport os, re\nroot='ldraw/parts'\nrows=[]\n
+crab 171 6463 {"command": "pwd; ls"}
+crab 172 6857 {"command": "python3 - <<'EOF'\nimport os, re\nroot='ldraw/parts'\nrows=[]\nfor f in os.listdir(root):\n    if not f.end
+crab 173 7302 {"command": "grep -iE \"eye\" /tmp/parts_index.txt | head -40"}
+crab 174 9720 {"command": "head -20 ldraw/parts/11953.dat; echo =====; head -20 ldraw/parts/2502.dat; echo =====; head -20 ldraw/parts
+crab 175 11238 {"command": "grep -iE \"crab|spider|lobster|shrimp|barnacle\" /tmp/parts_index.txt; echo ===; grep -iE \"ball\" /tmp/par
+crab 176 13790 {"command": "grep -iE \"dome|hull|ellipse|oval|round\" /tmp/parts_index.txt | grep -viE \"tile|sticker|pattern|minifig|w
+crab 177 15029 {"command": "grep -iE \"hinge|pin |pin-|pin\\b|connector same\" /tmp/parts_index.txt | grep -viE \"minifig|sticker|patte
+crab 178 16551 {"command": "grep -iE \"technic brick  4 x  6|technic brick 4 x 6|technic plate 4 x|technic plate 2 x|technic brick 2 x 
+crab 179 18520 {"command": "grep -iE \"technic (hinge pin|pin 1/2|pin 3/4|axle 1|axle)\" /tmp/parts_index.txt | head -30"}
+crab 180 19136 {"command": "grep -iE \"hinge pin\" /tmp/parts_index.txt | head -30; echo ====; grep -iE \"beam 1 x|technic beam\" /tmp/
+crab 181 20119 {"command": "grep -iE \"2355|hinge\" /tmp/parts_index.txt | grep -viE \"minifig|garage|bucket|sign|door|axle|ytelse|hing
+crab 182 21287 {"command": "grep -iE \"hinge pin|pin/hinge|hinge/pin\" /tmp/parts_index.txt | head; echo ===; grep -iE \"technic pin\" 
+crab 183 22175 {"command": "grep -E \"^2355|^2356|^2357|^2358|^2359\" /tmp/parts_index.txt; grep -iE \"hinge\" /tmp/parts_index.txt | g
+crab 184 23189 {"command": "grep -iE \"^[0-9a-z.]+\\.dat\\s+Technic Hinge|Hinge Pin|Hinge Stud|Hinge Axle\" /tmp/parts_index.txt | head
+crab 185 23800 {"command": "ls ldraw/parts | grep -E \"^(2355|2356|2357|2358|2359|2356a|2355|6096|6097|6098|6099|2354|2352|2353)\" ; ec
+crab 186 24035 {"command": "head -5 ldraw/parts/2352.dat; echo ===; head -5 ldraw/parts/6098.dat; echo ===; head -5 ldraw/parts/6099.da
+crab 187 24784 {"command": "grep -iE \"eye|stalk\" /tmp/parts_index.txt | grep -viE \"tile|sticker|pattern|minifig|window|glass|light|d
+crab 188 25023 {"command": "grep -iE \"eyeball|eyeball|eyeball\" /tmp/parts_index.txt | head; echo ===; grep -iE \"animal.*(head|head|s
+crab 189 25730 {"command": "grep -iE \"ball\" /tmp/parts_index.txt | grep -viE \"minifig|tire|wheel|gear|light|tile|sticker|glass|brick
+crab 190 26664 {"command": "grep -iE \"eye socket|eyes socket|eyeball|eye.?socket\" /tmp/parts_index.txt | head -20; echo ===; grep -iE
+crab 191 27336 {"command": "head -30 ldraw/parts/33176.dat"}
+crab 192 28447 {"command": "head -20 ldraw/models/Note0901CA.txt 2>/dev/null; echo ===; find ldraw/models -name \"*.ldr\" | head -5; ec
+crab 193 28723 {"command": "head -30 ldraw/models/car.ldr; echo ===; head -20 ldraw/models/pyramid.ldr"}
+crab 194 30013 {"command": "grep -E \"^16 |^10 |^12 |^14 |^46 |^4 |^7 |^1 |^2 |^1 \" ldraw/LDConfig.ldr | head; echo ===; grep -iE \"^0
+crab 195 30060 {"command": "head -80 ldraw/LDConfig.ldr"}
+crab 196 32241 {"command": "grep -iE \"ball 4mm|ball 3mm|ball 2mm|ball 6mm|ball 8mm\" /tmp/parts_index.txt | head; echo ===; grep -iE \
+crab 197 33078 {"command": "grep -iE \"eye|eyeball|eyeballs\" /tmp/parts_index.txt | grep -viE \"tile|sticker|pattern|minifig|window|gl
+crab 198 33368 {"command": "ls ldraw/parts | grep -E \"^30367\"; head -30 ldraw/parts/30367p01.dat 2>/dev/null; head -30 ldraw/parts/30
+crab 199 33722 {"command": "head -30 ldraw/parts/30367a.dat; echo =====; head -20 ldraw/parts/30367b.dat"}
+crab 200 34811 {"command": "grep -iE \"decoration ball|ball [0-9]|small ball\" /tmp/parts_index.txt | head -20; echo ===; grep -iE \"^4

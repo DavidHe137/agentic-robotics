@@ -1,0 +1,9 @@
+0 FILE main.ldr
+0 main
+0 Name: main
+1 16 40 0 10 1 0 0 0 1 0 0 0 1 submodel.ldr
+0 FILE submodel.ldr
+0 submodel
+0 Name: submodel
+1 15 0 -144 0 -1 0 0 0 1 0 0 0 -1 60596.dat
+1 14 -32 -144 -5 1 0 0 0 1 0 0 0 1 60616a.dat
