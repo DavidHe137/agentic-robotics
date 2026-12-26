@@ -1,0 +1,65 @@
+{
+  "ok": false,
+  "source_sha256": "514d3e07fa14d119d624e06e57e3722d7308b82bdcb06fdcdfda491ad3c1b1ea",
+  "build_error": null,
+  "error_type": null,
+  "checks": [
+    {
+      "name": "no_floating",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "no_collisions",
+      "passed": false,
+      "detail": "5 collisions: tail_1 @ Position(3, 5, 0.333)  overlaps  haunch_front @ Position(5, 3, 0.333); tail_1 @ Position(3, 5, 0.333)  overlaps  haunch_back @ Position(5, 5, 0.333); tail_2 @ Position(3, 5, 0.667)  overlaps  haunch_front @ Position(5, 3, 0.333); tail_2 @ Position(3, 5, 0.667)  overlaps  haunch_back @ Position(5, 5, 0.333); tail_tip @ Position(3, 3, 1)  overlaps  haunch_front @ Position(5, 3, 0.333)"
+    },
+    {
+      "name": "connected",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "orange body-dominant build",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "white chest, snout, and tail tip",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "black paws, eyes, and nose",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "two orange slope ears",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "tan ground base",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "single connected sitting fox",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "19-part build",
+      "passed": true,
+      "detail": null
+    }
+  ],
+  "dimensions": {
+    "width": 8.0,
+    "depth": 8.0,
+    "height": 5.499999999999999
+  },
+  "brick_count": 19,
+  "stdout": ""
+}

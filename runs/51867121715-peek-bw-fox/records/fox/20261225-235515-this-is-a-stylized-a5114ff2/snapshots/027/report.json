@@ -1,0 +1,10 @@
+{
+  "ok": false,
+  "source_sha256": "90d93abf6c9fc194ad1fbd96df79ae433892591afa46cc4a264c0a72aaeabf2a",
+  "build_error": "Traceback (most recent call last):\n  File \"/home/runner/bw/packages/brickwright/src/brickwright/tools/validation.py\", line 151, in build_and_validate\n    build = create()\n  File \"/home/runner/out/records/fox/20261225-235515-this-is-a-stylized-a5114ff2/build.py\", line 9, in create_build\n    build.add(bl.plate(10, 8, color=bl.Color.TAN), (0, 0, 0), name=\"base\")\n              ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/bw/packages/bricklayer/src/bricklayer/construction/basic.py\", line 129, in plate\n    return _PLATES.element(Footprint(width, depth), color)\n           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/bw/packages/bricklayer/src/bricklayer/construction/_factories.py\", line 74, in element\n    return Element(self.find(shape, variant).ldraw_id, color)\n                   ~~~~~~~~~^^^^^^^^^^^^^^^^\n  File \"/home/runner/bw/packages/bricklayer/src/bricklayer/construction/_factories.py\", line 95, in find\n    raise InvalidPartError(\n    ...<2 lines>...\n    )\nbricklayer.parts.catalog.InvalidPartError: 10x8 is not a real Plate; closest available dimensions: 8x8, 10x6, 8x6, 12x6, 10x4\n",
+  "error_type": "InvalidPartError",
+  "checks": [],
+  "dimensions": null,
+  "brick_count": null,
+  "stdout": ""
+}

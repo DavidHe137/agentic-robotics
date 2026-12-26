@@ -1,0 +1,65 @@
+{
+  "ok": false,
+  "source_sha256": "2d186f981d75395d6fee5a568a206f5d0531fe7072df35b5c2254cc3be82dc81",
+  "build_error": null,
+  "error_type": null,
+  "checks": [
+    {
+      "name": "no_floating",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "no_collisions",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "connected",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "orange body-dominant build",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "white chest, snout, and tail tip",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "black paws, eyes, and nose",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "two orange slope ears",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "tan ground base",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "single connected sitting fox",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "22-part build",
+      "passed": false,
+      "detail": "21 parts"
+    }
+  ],
+  "dimensions": {
+    "width": 8.0,
+    "depth": 8.0,
+    "height": 6.499999999999999
+  },
+  "brick_count": 21,
+  "stdout": ""
+}

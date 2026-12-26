@@ -1,0 +1,65 @@
+{
+  "ok": false,
+  "source_sha256": "f7af6b85f9da491ae66b8045cfd47ad1f91eaf54a57278b9bce513ded9f898e9",
+  "build_error": null,
+  "error_type": null,
+  "checks": [
+    {
+      "name": "no_floating",
+      "passed": false,
+      "detail": "2 floating: muzzle @ Position(5, 0.5, 3.333); nose @ Position(5.5, 0.5, 4.333)"
+    },
+    {
+      "name": "no_collisions",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "connected",
+      "passed": false,
+      "detail": "Expected 1 connected component(s), found 2"
+    },
+    {
+      "name": "orange body-dominant build",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "white chest and snout",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "black paws and nose",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "two orange slope ears",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "tan ground base",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "single connected sitting fox",
+      "passed": false,
+      "detail": "2 components"
+    },
+    {
+      "name": "chunky 20+ part build",
+      "passed": true,
+      "detail": null
+    }
+  ],
+  "dimensions": {
+    "width": 12.0,
+    "depth": 6.0,
+    "height": 6.499999999999999
+  },
+  "brick_count": 21,
+  "stdout": ""
+}

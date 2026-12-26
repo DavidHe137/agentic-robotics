@@ -1,0 +1,117 @@
+{
+  "id": "20261225-235515-this-is-a-stylized-a5114ff2",
+  "created": "2026-12-25T23:55:15Z",
+  "status": "valid",
+  "validated_source_sha256": "7b8ac0da8179975669828f3bd6f13493d4cdd675e1b19c50eec627a3fce2f8c5",
+  "exported_source_sha256": null,
+  "finalized": false,
+  "stop_reason": "max_turns",
+  "over_budget": false,
+  "prompt": "This is a stylized, geometric LEGO build of a sitting fox, constructed primarily from orange bricks with white accents on the chest and snout, black pieces for the paws and nose, and small orange slopes for ears.",
+  "prompt_image": null,
+  "generation": {
+    "model": "openai/inkling",
+    "effort": "high",
+    "external": false,
+    "config": {
+      "model": "openai/inkling",
+      "effort": "high",
+      "max_validations": 50,
+      "max_turns": 200,
+      "max_cost": 5.0,
+      "build_timeout": 30.0,
+      "render_timeout": 60.0,
+      "request_timeout": 1800.0,
+      "subagents_enabled": false,
+      "is_subagent": false,
+      "subagent_tiers": {
+        "openai": {
+          "smart": "openai/gpt-6-astra",
+          "balanced": "openai/gpt-6-sol",
+          "fast": "openai/gpt-6-luna"
+        },
+        "anthropic": {
+          "smart": "anthropic/claude-opus-4-8",
+          "balanced": "anthropic/claude-sonnet-5",
+          "fast": "anthropic/claude-haiku-4-5"
+        },
+        "google": {
+          "smart": "gemini/gemini-pro-latest",
+          "balanced": "gemini/gemini-flash-latest",
+          "fast": "gemini/gemini-flash-lite-latest"
+        }
+      },
+      "max_parallel_subagents": 4,
+      "subagent_max_turns": 100,
+      "subagent_max_cost": 1.0,
+      "max_critique_rounds": 0,
+      "critique_mode": "continue",
+      "critique_model": null,
+      "critique_effort": null,
+      "max_viewpoint_iterations": 6,
+      "viewpoint_model": null,
+      "viewpoint_effort": null
+    }
+  },
+  "turns": 200,
+  "validations": 36,
+  "validation_failures": {
+    "build_errors": {
+      "InvalidPartError": 4
+    },
+    "failing_checks": {
+      "no_floating": 3,
+      "connected": 3,
+      "total 17-part build": 1,
+      "no_collisions": 2,
+      "22-part build": 2,
+      "20-part build": 1,
+      "single connected sitting fox": 2,
+      "orange body-dominant build": 3,
+      "white chest and snout": 1,
+      "chunky 20+ part build": 2
+    }
+  },
+  "critique_rounds": 0,
+  "tool_calls": {
+    "explore": 53,
+    "write_build": 25,
+    "validate": 36,
+    "render": 66,
+    "multi_edit_build": 10,
+    "read_build": 5,
+    "bash": 1,
+    "edit_build": 6
+  },
+  "timing": {
+    "total": 4375.562,
+    "llm": 3835.214,
+    "tools": {
+      "explore": 138.475,
+      "write_build": 0.087,
+      "validate": 93.612,
+      "render": 307.163,
+      "multi_edit_build": 0.033,
+      "read_build": 0.001,
+      "bash": 0.0,
+      "edit_build": 0.016
+    },
+    "other": 0.961
+  },
+  "usage": {
+    "prompt_tokens": 6998961,
+    "completion_tokens": 668492,
+    "total_tokens": 7667453,
+    "cost_usd": 0.0,
+    "known_cost_usd": 0.0,
+    "prompt_tokens_details": {
+      "cached_tokens": 6408704
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": null,
+      "accepted_prediction_tokens": null,
+      "rejected_prediction_tokens": null
+    }
+  },
+  "forked_from": null
+}

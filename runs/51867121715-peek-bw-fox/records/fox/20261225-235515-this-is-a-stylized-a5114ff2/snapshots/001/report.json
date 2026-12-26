@@ -1,0 +1,55 @@
+{
+  "ok": false,
+  "source_sha256": "a3b16662248b50346fd63d56517be4a7f585189d25bf8fd78d553552db3f4af6",
+  "build_error": null,
+  "error_type": null,
+  "checks": [
+    {
+      "name": "no_floating",
+      "passed": false,
+      "detail": "16 floating: body_front @ Position(3, 2, 1); body_back @ Position(3, 4, 1); body2_front @ Position(3, 2, 4); body2_back @ Position(3, 4, 4); chest @ Position(3, 2, 7); back1 @ Position(3, 4, 7); back2 @ Position(3, 4, 10); snout @ Position(3, 2, 10); head @ Position(3, 4, 13); nose @ Position(3, 1.5, 13); ear_left @ Position(1.5, 4, 16); ear_right @ Position(4.5, 4, 16); paw_left @ Position(2, 0.5, 1); paw_right @ Position(4, 0.5, 1); paw_left2 @ Position(2, 0.5, 4); paw_right2 @ Position(4, 0.5, 4)"
+    },
+    {
+      "name": "no_collisions",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "connected",
+      "passed": false,
+      "detail": "Expected 1 connected component(s), found 17"
+    },
+    {
+      "name": "orange body-dominant build",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "white chest and snout",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "black paws and nose",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "two orange slope ears",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "17-part fox",
+      "passed": true,
+      "detail": null
+    }
+  ],
+  "dimensions": {
+    "width": 6.0,
+    "depth": 6.0,
+    "height": 17.166666666666664
+  },
+  "brick_count": 17,
+  "stdout": ""
+}

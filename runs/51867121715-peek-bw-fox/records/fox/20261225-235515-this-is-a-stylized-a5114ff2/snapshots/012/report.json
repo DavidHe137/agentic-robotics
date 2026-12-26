@@ -1,0 +1,10 @@
+{
+  "ok": false,
+  "source_sha256": "4374b469ab34c766a9f48fbeba3c84b7cb3dcb3df065dfc4313da18d33076661",
+  "build_error": "Traceback (most recent call last):\n  File \"/home/runner/bw/packages/brickwright/src/brickwright/tools/validation.py\", line 151, in build_and_validate\n    build = create()\n  File \"/home/runner/out/records/fox/20261225-235515-this-is-a-stylized-a5114ff2/build.py\", line 22, in create_build\n    build.add(bl.brick(6, 3, color=bl.Color.ORANGE), (2, 2, 1 / 3), name=\"back_low\")\n              ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/bw/packages/bricklayer/src/bricklayer/construction/basic.py\", line 113, in brick\n    return _BRICKS.element(Box(width, depth, height), color)\n           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/bw/packages/bricklayer/src/bricklayer/construction/_factories.py\", line 74, in element\n    return Element(self.find(shape, variant).ldraw_id, color)\n                   ~~~~~~~~~^^^^^^^^^^^^^^^^\n  File \"/home/runner/bw/packages/bricklayer/src/bricklayer/construction/_factories.py\", line 95, in find\n    raise InvalidPartError(\n    ...<2 lines>...\n    )\nbricklayer.parts.catalog.InvalidPartError: 6x3x1 is not a real Brick; closest available dimensions: 6x2x1, 6x1x1, 4x2x1, 8x2x1, 4x1x1\n",
+  "error_type": "InvalidPartError",
+  "checks": [],
+  "dimensions": null,
+  "brick_count": null,
+  "stdout": ""
+}

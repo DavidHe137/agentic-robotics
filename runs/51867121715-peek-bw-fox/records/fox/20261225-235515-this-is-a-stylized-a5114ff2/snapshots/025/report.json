@@ -1,0 +1,10 @@
+{
+  "ok": false,
+  "source_sha256": "f64b59499d44a26a5cae2b0324adc55d29c98e020d575b8ba805cdb6a1cd1c2a",
+  "build_error": "Traceback (most recent call last):\n  File \"/home/runner/bw/packages/brickwright/src/brickwright/tools/validation.py\", line 151, in build_and_validate\n    build = create()\n  File \"/home/runner/out/records/fox/20261225-235515-this-is-a-stylized-a5114ff2/build.py\", line 14, in create_build\n    build.add(bl.plate(2, 3, color=bl.Color.ORANGE), (6, 0, z), name=f\"tail_back_{z}\")\n              ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/bw/packages/bricklayer/src/bricklayer/construction/basic.py\", line 129, in plate\n    return _PLATES.element(Footprint(width, depth), color)\n           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/bw/packages/bricklayer/src/bricklayer/construction/_factories.py\", line 74, in element\n    return Element(self.find(shape, variant).ldraw_id, color)\n                   ~~~~~~~~~^^^^^^^^^^^^^^^^\n  File \"/home/runner/bw/packages/bricklayer/src/bricklayer/construction/_factories.py\", line 95, in find\n    raise InvalidPartError(\n    ...<2 lines>...\n    )\nbricklayer.parts.catalog.InvalidPartError: 2x3 is not a real Plate -- did you mean 3x2? (dims are width-first; rotate parts if needed); closest available dimensions: 3x2, 2x2, 3x1, 3x3, 4x2\n",
+  "error_type": "InvalidPartError",
+  "checks": [],
+  "dimensions": null,
+  "brick_count": null,
+  "stdout": ""
+}
