@@ -10,7 +10,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        prompt: [minimal, axes]
+        prompt: [not_done]
     runs-on: ubuntu-latest
     timeout-minutes: 300
     env:
