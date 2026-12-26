@@ -85,6 +85,7 @@ def episode(seed, system, out):
         prompt = token_spans_to_tinker_model_input(spans)
         if prompt.length + MAX_TOKENS > CONTEXT:
             break
+        print(f"seed {seed}, action {number}: waiting for the model, context {prompt.length:,}/{CONTEXT:,} tokens", flush=True)
         start = time.time()
         reply = sampler.sample(prompt, 1, params).result().sequences[0].tokens
         turn = {
@@ -99,7 +100,9 @@ def episode(seed, system, out):
             delta, gripper = parse_action(turn["answer"])
         except (ValueError, KeyError, TypeError) as error:
             turn["error"] = repr(error)
+            print(f"seed {seed}, action {number}: no valid action after {len(reply):,} tokens in {turn['seconds']:.0f} s", flush=True)
             break
+        print(f"seed {seed}, action {number}: {turn['answer'].strip().rpartition(chr(10))[2]} after {len(reply):,} tokens in {turn['seconds']:.0f} s", flush=True)
         messages += parsed
         env.move(delta)
         env.set_gripper(gripper)
