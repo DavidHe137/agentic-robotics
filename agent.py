@@ -34,7 +34,7 @@ The episode ends when the task is done, or after {MAX_ACTIONS} actions."""
 
 @functools.cache
 def model():
-    return tinker.ServiceClient().create_sampling_client(base_model=MODEL)
+    return tinker.ServiceClient().create_sampling_client(base_model=MODEL).result()
 
 
 def system_message():
