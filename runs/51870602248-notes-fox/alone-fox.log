@@ -1,0 +1,198 @@
+fox 1 453 {"command": "ls; echo ---; ls ldraw | head; echo ---; ls ldraw | wc -l"}
+fox 2 601 {"command": "find ldraw -maxdepth 3 | head -50; echo ---; du -sh ldraw"}
+fox 3 706 {"command": "ls -la ldraw; find . -iname '*.dat' | head; find / -maxdepth 4 -iname 'ldraw*' 2>/dev/null | head"}
+fox 4 812 {"command": "ls -la /home/runner/ld/ldraw; find /home/runner/ld -maxdepth 2 | head -50"}
+fox 5 1590 {"command": "ls /home/runner/ld/ldraw/parts; echo ---; ls /home/runner/ld/ldraw/p | head"}
+fox 6 6968 {"command": "cd /home/runner/ld/ldraw && ls parts | grep -E '^(3[0-9]{3}|4[0-9]{3})\\.dat' | grep -v -E 'c0[0-9]|bc0[0-9
+fox 7 7465 {"command": "cd /home/runner/ld/ldraw && head -20 parts/3001.dat && echo ===== && head -20 parts/3010.dat && echo ===== 
+fox 8 8812 {"command": "cd /home/runner/ld/ldraw && for f in 3001 3002 3003 3004 3005 3006 3007 3008 3009 3010 3011 3012 3013 3014 
+fox 9 9391 {"command": "cd /home/runner/ld/ldraw && grep -h '^0 Bla\\|^0 Wedge\\|^0 Slope\\|^0 Slope Brick' parts/*.dat | sort | he
+fox 10 11087 {"command": "cd /home/runner/ld/ldraw && grep -l 'Slope Brick 31  1 x  1 x  0.667$' parts/*.dat"}
+fox 11 11156 {"command": "cd /home/runner/ld/ldraw && grep -l 'Slope Brick 31.*1 x  1' parts/*.dat | head"}
+fox 12 11335 {"command": "cd /home/runner/ld/ldraw && for f in parts/18862.dat parts/33847.dat parts/35338.dat parts/50746.dat parts/
+fox 13 11810 {"command": "cd /home/runner/ld/ldraw && grep -h '^0 Plate' parts/*.dat | grep -E '1 x|2 x' | grep -v -E 'Double|Curved|
+fox 14 12231 {"command": "cd /home/runner/ld/ldraw && for n in \"Plate  1 x  2\" \"Plate  1 x  3\" \"Plate  1 x  1 Round\" \"Plate  2
+fox 15 12399 {"command": "cd /home/runner/ld/ldraw && grep -h '^0 Plate  1 x  2' parts/*.dat | head; echo ---; grep -l -E '^0 Plate  
+fox 16 12896 {"command": "cd /home/runner/ld/ldraw && grep -lE '^0 Plate\\s+1 x\\s+2[^0-9]' parts/*.dat | head"}
+fox 17 13091 {"command": "cd /home/runner/ld/ldraw && grep -E '^0 Plate\\s+1 x\\s+2[^0-9]' parts/11458.dat parts/11476.dat parts/1441
+fox 18 13584 {"command": "cd /home/runner/ld/ldraw && grep -E '^0 Plate\\s+1 x\\s+2$' parts/*.dat"}
+fox 19 13666 {"command": "cd /home/runner/ld/ldraw && grep -hE '^0 Plate' parts/*.dat | sed 's/0 Plate//' | sort | uniq -c | sort -rn
+fox 20 14778 {"command": "cd /home/runner/ld/ldraw && for f in parts/3023.dat parts/3025.dat parts/3019.dat parts/3018.dat parts/3016
+fox 21 15452 {"command": "cd /home/runner/ld/ldraw && awk '/^0 Plate/{print FILENAME\": \"$0}' parts/*.dat | sed 's|parts/||' | grep 
+fox 22 15524 {"command": "cd /home/runner/ld/ldraw && grep -E 'Plate' parts/3020.dat parts/3022.dat parts/3021.dat | head"}
+fox 23 15785 {"command": "cd /home/runner/ld/ldraw && ls parts | grep -E '^30(2|3)[0-9]\\.' ; echo ---; grep -E '^0 Plate' parts/3030
+fox 24 16225 {"command": "cd /home/runner/ld/ldraw && for i in 3001 3002 3003 3004 3005 3006 3007 3008 3009 3010 3020 3021 3022 3024 
+fox 25 16999 {"command": "cd /home/runner/ld/ldraw && grep -E '^0 Plate\\s+1 x\\s+2\\s*$' parts/*.dat; echo ===; grep -E '^0 Plate\\s
+fox 26 17220 {"command": "cd /home/runner/ld/ldraw && cat parts/3023b.dat | head -20; echo =====; ls parts | grep -E '^301[0-9]\\.dat
+fox 27 17845 {"command": "cd /home/runner/ld/ldraw && for f in 18862 33847 35338 50746 54200; do echo \"== $f\"; head -25 parts/$f.da
+fox 28 19447 {"command": "cd /home/runner/ld/ldraw && head -50 s/54200s01.dat 2>/dev/null || find . -name '54200s01.dat' | head"}
+fox 29 19519 {"command": "cd /home/runner/ld/ldraw && head -60 parts/s/54200s01.dat"}
+fox 30 21534 {"command": "cd /home/runner/ld/ldraw && head -30 parts/3005.dat && echo ===== && grep -m5 '2 ' parts/s/3005s01.dat 2>/d
+fox 31 22008 {"command": "cd /home/runner/ld/ldraw && head -20 parts/s/3005s01.dat"}
+fox 32 22674 {"command": "cd /home/runner/ld/ldraw && ls models | head; echo ---; find . -name '*.ldr' | head"}
+fox 33 22867 {"command": "cd /home/runner/ld/ldraw && head -60 models/pyramid.ldr; echo ======; head -40 models/car.ldr"}
+fox 34 25255 {"command": "cd /home/runner/ld/ldraw && head -100 LDConfig.ldr"}
+fox 35 28221 {"command": "cd /home/runner/ld/ldraw && python3 - <<'EOF'\nline = \"1 1 -40 -24 60 1 0 0 0 1 0 0 0 1 0 0 0 1 3001.dat\"
+fox 36 29225 {"command": "cd /home/runner/ld/ldraw && sed -n '100,220p' LDConfig.ldr"}
+fox 37 32007 {"command": "cd /home/runner/ld/ldraw && python3 - <<'EOF'\nimport re\nfor line in open('models/pyramid.ldr'):\n    line
+fox 38 33679 {"command": "which ldraw llview LDView l3d render 2>/dev/null; pip list 2>/dev/null | grep -i -E 'ldraw|l3d|lviewer' ; l
+fox 39 33960 {"command": "cd /home/runner/ld/ldraw && ls parts/s | grep -E '^3003|^3004|^3005|^3022|^3024|^3023b|^54200|^3001|^3002|^
+fox 40 35724 {"command": "cd /home/runner/ld/ldraw && ls parts/s | grep -E '(box|rect|stud)\\.dat' | head; find . -name 'box4t.dat' -
+fox 41 35829 {"command": "cd /home/runner/ld/ldraw && cat p/box4t.dat | head -30; echo ====; cat p/stud.dat | head -30"}
+fox 42 38713 {"command": "cd /home/runner/ld/ldraw && grep -ri 'stud\\|pitch\\|units' Readme.txt LDCfgalt.ldr LDConfig.ldr LDCfgalt.l
+fox 43 38800 {"command": "cd /home/runner/ld/ldraw && head -80 Readme.txt"}
+fox 44 40710 {"command": "cd /home/runner/ld/ldraw && cat p/4-4edge.dat 2>/dev/null || find . -name '4-4edge.dat' | head; echo ===; c
+fox 45 43756 {"command": "cd /home/runner/ld/ldraw && cat p/stud.dat | tail -30"}
+fox 46 45998 {"command": "cd /home/runner/ld/ldraw && head -40 parts/s/3001s01.dat"}
+fox 47 47692 {"command": "cd /home/runner/ld/ldraw && cat p/stud4.dat"}
+fox 48 49531 {"command": "cd /home/runner/ld/ldraw && cat p/box5.dat | tail -20; echo ===; cat p/box3u2p.dat | tail -30"}
+fox 49 2420 {"command": "pwd && ls -la && ls ldraw 2>/dev/null | head"}
+fox 50 2750 {"command": "cd /home/runner/out/alone/fox && ls ldraw/parts | head -20 && echo --- && for f in 3001 3002 3003 3004 3005
+fox 51 3239 {"command": "cd /home/runner/out/alone/fox && cat ldraw/parts/3005.dat && echo ===== && head -30 ldraw/parts/3003.dat"}
+fox 52 4860 {"command": "cd /home/runner/out/alone/fox && head -40 ldraw/models/pyramid.ldr 2>/dev/null; echo ====; head -40 ldraw/m
+fox 53 6599 {"command": "cd /home/runner/out/alone/fox && cat ldraw/parts/s/3005s01.dat && echo ===== && head -5 ldraw/parts/s/3003s
+fox 54 8802 {"command": "cd /home/runner/out/alone/fox && cat ldraw/p/stud.dat && echo ===== && cat ldraw/parts/s/3001s01.dat | tail
+fox 55 10577 {"command": "cd /home/runner/out/alone/fox && cat ldraw/parts/s/3003s02.dat"}
+fox 56 11291 {"command": "cd /home/runner/out/alone/fox && cat ldraw/p/stug-2x2.dat && echo === && head -30 ldraw/p/4-4edge.dat"}
+fox 57 13037 {"command": "cd /home/runner/out/alone/fox && head -30 ldraw/p/4-4cyli.dat && echo === && grep -n -A8 \"3001s01\" ldraw/
+fox 58 15888 {"command": "cd /home/runner/out/alone/fox && head -20 ldraw/p/box4t.dat && echo ===== && head -20 ldraw/p/box5.dat && e
+fox 59 23885 {"command": "cd /home/runner/out/alone/fox && echo \"=== 3004 1x2\" && cat ldraw/parts/3004.dat | tail -5 && echo \"=== 
+fox 60 25115 {"command": "cd /home/runner/out/alone/fox && for f in 3020 3022 3031 54200 3039 3010 3002 3001; do echo \"=== $f\"; cat
+fox 61 27149 {"command": "cd /home/runner/out/alone/fox && cat ldraw/parts/s/54200s01.dat"}
+fox 62 31378 {"command": "cd /home/runner/out/alone/fox && grep -l \"^6 \" ldraw/parts/s/*.dat ldraw/parts/*.dat ldraw/p/*.dat 2>/dev
+fox 63 34025 {"command": "cd /home/runner/out/alone/fox && mkdir -p tools && cat > tools/ldr_aabb.py << 'EOF'\nimport re, os, sys, ma
+fox 64 34929 {"command": "cd /home/runner/out/alone/fox && python3 - << 'EOF'\nimport re\nsrc = open('tools/ldr_aabb.py').read()\nsrc
+fox 65 35634 {"command": "cd /home/runner/out/alone/fox && python3 - << 'EOF'\nsrc = open('tools/ldr_aabb.py').read()\nsrc = src.repl
+fox 66 38479 {"command": "cd /home/runner/out/alone/fox && python3 - << 'EOF'\nimport sys\nsys.path.insert(0, 'tools')\nfrom ldr_aabb
+fox 67 39422 {"command": "cd /home/runner/out/alone/fox && python3 - << 'EOF'\nsrc = open('tools/ldr_aabb.py').read()\nsrc = src.repl
+fox 68 41698 {"command": "cd /home/runner/out/alone/fox && python3 - << 'EOF'\nimport sys\nsys.path.insert(0, 'tools')\nimport ldr_aa
+fox 69 43609 {"command": "cd /home/runner/out/alone/fox && python3 - << 'EOF'\nimport sys\nsys.path.insert(0, 'tools')\nfrom ldr_aabb
+fox 70 46532 {"command": "cd /home/runner/out/alone/fox && cat ldraw/p/4-4cyli.dat | grep -E \"^(4|5|2)\" | head -20 && echo \"=== st
+fox 71 51731 {"command": "cd /home/runner/out/alone/fox && grep -r \"54200\" ldraw/models/ ldraw/examples/ 2>/dev/null | head; echo =
+fox 72 11918 {"command": "cd /home/runner/out/alone/fox && ls -la && cat notes.md 2>/dev/null; ls tools 2>/dev/null; ls ldraw 2>/dev/
+fox 73 12195 {"command": "cd /home/runner/out/alone/fox && cat tools/ldr_aabb.py && ls tools/__pycache__"}
+fox 74 14537 {"command": "cd /home/runner/out/alone/fox && ls ldraw/parts/ | grep -E '^(3005|3003|3004|3001|3010|3031|3020|3022|3023b
+fox 75 15230 {"command": "cd /home/runner/out/alone/fox && cat ldraw/parts/s/54200s01.dat"}
+fox 76 18119 {"command": "cd /home/runner/out/alone/fox && cat ldraw/parts/s/box4.dat 2>/dev/null; ls ldraw/parts/s/ | grep -E 'rect|
+fox 77 18240 {"command": "cd /home/runner/out/alone/fox && ls ldraw/p/ | grep -E 'box|rect' && cat ldraw/p/box4.dat && cat ldraw/p/re
+fox 78 22457 {"command": "cd /home/runner/out/alone/fox && cat ldraw/p/rect3.dat && grep -rn \"54200\" ldraw/models --include=*.ldr -
+fox 79 31271 {"command": "cd /home/runner/out/alone/fox && cat > /tmp/face_profile.py << 'EOF'\nimport sys, math\nsys.path.insert(0, 
+fox 80 36480 {"command": "cd /home/runner/out/alone/fox && cat > /tmp/profile.py << 'EOF'\nimport sys\nsys.path.insert(0, 'tools')\nf
+fox 81 37129 {"command": "cd /home/runner/out/alone/fox && cat > /tmp/profile2.py << 'EOF'\nimport sys\nsys.path.insert(0, 'tools')\n
+fox 82 38191 {"command": "cd /home/runner/out/alone/fox && cat > /tmp/profile3.py << 'EOF'\nimport sys\nsys.path.insert(0, 'tools')\n
+fox 83 41508 {"command": "cd /home/runner/out/alone/fox && cat > /tmp/fac3039.py << 'EOF'\nimport sys\nsys.path.insert(0, 'tools')\nf
+fox 84 49374 {"command": "cd /home/runner/out/alone/fox && grep -rln \"54200\" ldraw/models/ 2>/dev/null | head; echo ---; grep -rln 
+fox 85 20041 {"command": "ls -la; echo ---; ls ldraw 2>/dev/null | head; echo ---; find . -maxdepth 2 -name \"*.dat\" 2>/dev/null | h
+fox 86 20310 {"command": "find . -maxdepth 3 | head -50; echo ---; ls ldraw | wc -l; echo ---; ls ldraw | head -30"}
+fox 87 20520 {"command": "cat tools/ldr_aabb.py; echo ======; ls ldraw/parts | wc -l; ls ldraw/parts | head -20; ls ldraw/models | he
+fox 88 23202 {"command": "cd /home/runner 2>/dev/null; python3 tools/ldr_aabb.py ldraw/parts 3003.dat 3004.dat 3005.dat 3022.dat 3020
+fox 89 23374 {"command": "pwd; ls; python3 tools/ldr_aabb.py ldraw/parts 3003.dat 3004.dat 3005.dat 3022.dat 3020.dat 3023b.dat 3024.
+fox 90 24444 {"command": "cat ldraw/parts/3003.dat; echo =====; cat ldraw/parts/54200.dat | head -40; echo =====; ls ldraw/p | grep -
+fox 91 26925 {"command": "cat ldraw/parts/s/3003s01.dat; echo =====; cat ldraw/parts/s/54200s01.dat 2>/dev/null | head -50"}
+fox 92 31972 {"command": "cat ldraw/p/rect.dat; echo ====; head -20 ldraw/parts/s/54200s01.dat; echo ====; sed -n '50,150p' ldraw/par
+fox 93 37655 {"command": "cat ldraw/parts/s/3003s02.dat; echo ====; grep -rn \"name\" ldraw/parts/s/3003s01.dat ldraw/parts/s/3003s02
+fox 94 39555 {"command": "head -30 ldraw/parts/stud4.dat; echo ====; ls ldraw/parts | grep -E \"^(box5|box3u2p|stug-2x2|rect3|rect|bo
+fox 95 39821 {"command": "ls ldraw/p | grep -E \"^(stud|stug|box5|box3u2p)\" | head -20; echo ====; head -25 ldraw/p/box5.dat 2>/dev/
+fox 96 41005 {"command": "find ldraw -name \"stud4.dat\" -o -name \"box5.dat\" -o -name \"stug-2x2.dat\" -o -name \"box3u2p.dat\" | h
+fox 97 41201 {"command": "find ldraw -iname \"*stud4*\" -o -iname \"*stug*\" | head; echo ====; grep -l \"stud4\" ldraw/p/*.dat | hea
+fox 98 41631 {"command": "ls ldraw/p | grep -E \"^(stud4|box5|box3u2p|stug)\" | head -20; echo ===; grep -n \"stud4.dat\\|stug-2x2\\|
+fox 99 42075 {"command": "ls ldraw/p | grep -i stug; echo ===; ls ldraw/p | wc -l; find ldraw -name \"stug-2x2.dat\""}
+fox 100 44232 {"command": "head -30 ldraw/p/stud4.dat; echo ====; head -40 ldraw/p/stug-2x2.dat; echo ====; grep -c . ldraw/p/box5.dat
+fox 101 45673 {"command": "cd /home/runner/out/alone/fox && python3 - <<'EOF'\nimport sys\nsys.path.insert(0, 'tools')\nfrom ldr_aabb 
+fox 102 46176 {"command": "cd /home/runner/out/alone/fox && python3 tools/ldr_aabb.py ldraw/parts 3003.dat 3004.dat 3005.dat 3022.dat 
+fox 103 47077 {"command": "rm -rf tools/__pycache__ && python3 tools/ldr_aabb.py ldraw/parts 3003.dat 54200.dat 2>&1; echo ==== ; pyth
+fox 104 49694 {"command": "cd /home/runner/out/alone/fox && python3 - <<'EOF'\nimport sys\nsys.path.insert(0, 'tools')\nfrom ldr_aabb 
+fox 105 15647 {"command": "ls"}
+fox 106 15710 {"command": "cat tools/ldr_aabb.py"}
+fox 107 17989 {"command": "ls ldraw; ls ldraw/parts 2>/dev/null | head; ls ldraw/parts/s 2>/dev/null | head -5; ls ldraw/p 2>/dev/null
+fox 108 18504 {"command": "python3 tools/ldr_aabb.py ldraw/parts 3003.dat 3004.dat 3005.dat 3001.dat 3022.dat 3023b.dat 54200.dat 3003
+fox 109 19404 {"command": "cat ldraw/parts/3003.dat; echo ---; cat ldraw/parts/s/3003s01.dat"}
+fox 110 20810 {"command": "python3 -c \"\nimport sys\nsys.path.insert(0, 'tools')\nimport ldr_aabb\nmn, mx = ldr_aabb.aabb_of_file('30
+fox 111 21520 {"command": "python3 -c \"\nimport sys\nsys.path.insert(0, 'tools')\nimport ldr_aabb\n# emulate the __main__ exactly\nim
+fox 112 22339 {"command": "python3 -c \"\nimport sys\nsys.path.insert(0, 'tools')\nimport ldr_aabb\nprint(repr(ldr_aabb.parse_file('ld
+fox 113 22864 {"command": "python3 tools/ldr_aabb.py ldraw/parts 3003.dat; echo ---; python3 tools/ldr_aabb.py ldraw/parts 3003.dat 30
+fox 114 23988 {"command": "python3 -c \"\nimport sys\nsys.path.insert(0, 'tools')\nimport ldr_aabb\norig_resolve = ldr_aabb.resolve_pa
+fox 115 24844 {"command": "python3 -c \"\nimport sys\nsys.path.insert(0, 'tools')\nimport ldr_aabb\nmn, mx = ldr_aabb.aabb_of_file('30
+fox 116 25424 {"command": "python3 -c \"\nimport sys, runpy\nsys.argv = ['ldr_aabb.py','ldraw/parts','3003.dat']\nrunpy.run_path('tool
+fox 117 26371 {"command": "cp tools/ldr_aabb.py /tmp/dbg.py\npython3 - <<'EOF'\nimport re\nsrc = open('/tmp/dbg.py').read()\nsrc = src
+fox 118 27634 {"command": "python3 - <<'EOF'\nsrc = open('/tmp/dbg.py').read()\nsrc = src.replace(\n    \"    _cache[relpath] = (minp,
+fox 119 31498 {"command": "python3 - <<'EOF'\nsrc = open('/tmp/dbg.py').read()\nsrc = src.replace(\n    \"        try:\\n            m
+fox 120 32227 {"command": "python3 -c \"print(repr(f'{-20.0:8.2f}')); print(repr(f'{20.0:8.2f}')); print(repr(f'[{-20.0:8.2f},{20.0:8.
+fox 121 32507 {"command": "grep -n \"AABB\" tools/ldr_aabb.py; sed -n '95,110p' tools/ldr_aabb.py"}
+fox 122 33346 {"command": "cat > /tmp/dbg2.py <<'EOF'\nimport sys\ndef aabb_of_file(relpath, parts_dir, _cache={}):\n    print('called
+fox 123 34098 {"command": "sed -n '106,125p' tools/ldr_aabb.py"}
+fox 124 34860 {"command": "python3 - <<'EOF'\nline = open('tools/ldr_aabb.py','rb').read().split(b'\\n')\nfor i, l in enumerate(line):
+fox 125 35873 {"command": "python3 -c \"\nimport sys, runpy\nsys.argv = ['dbg.py','ldraw/parts','3003.dat']\nrunpy.run_path('/tmp/dbg.
+fox 126 37047 {"command": "python3 - <<'EOF'\nsrc = open('/tmp/dbg.py').read()\nsrc = src.replace(\n    \"            print('  MAIN pr
+fox 127 38029 {"command": "python3 - <<'EOF'\nimport sys, runpy\nsys.argv = ['x']\n# craft the exact print from the file\nimport re\ns
+fox 128 38376 {"command": "cat > /tmp/dbg3.py <<'EOF'\nfn = '3003.dat'\nmn = [-20.0, -4.0, -20.0]\nmx = [20.0, 24.0, 20.0]\nprint(f\"{
+fox 129 39051 {"command": "python3 - <<'EOF'\nsrc = open('/tmp/dbg.py').read()\nsrc = src.replace(\n    \"            print(f\\\"{fn:1
+fox 130 39396 {"command": "grep -n \"REAL pre\" /tmp/dbg.py; echo ===; python3 -c \"\nimport sys, runpy\nsys.argv = ['dbg.py','ldraw/p
+fox 131 39959 {"command": "grep -n \"AABB\" /tmp/dbg.py"}
+fox 132 40451 {"command": "sed -n '110,130p' /tmp/dbg.py"}
+fox 133 41589 {"command": "cat > /tmp/dbg_check.py <<'EOF'\nsrc = open('/tmp/dbg.py').read()\nsrc = src.replace(\n    '            pri
+fox 134 41967 {"command": "sed -n '117,130p' /tmp/dbg.py"}
+fox 135 43157 {"command": "python3 - <<'EOF'\nsrc = open('/tmp/dbg.py').read()\nold = '            print(f\"{fn:12s} AABB  x[{mn[0]:8.
+fox 136 43735 {"command": "grep -n \"AABB\" /tmp/dbg.py | cat -A"}
+fox 137 44762 {"command": "python3 - <<'EOF'\nimport re\nsrc = open('/tmp/dbg.py').read()\n# match the print line robustly\nm = re.sea
+fox 138 46395 {"command": "cat > /tmp/exact.py <<'EOF'\nimport sys\ndef aabb_of_file(relpath, parts_dir, _cache={}):\n    return [-20.
+fox 139 47967 {"command": "cp tools/ldr_aabb.py /tmp/realdbg.py\npython3 - <<'EOF'\nimport re\nsrc = open('/tmp/realdbg.py').read()\nm
+fox 140 49190 {"command": "python3 tools/ldr_aabb.py ldraw/parts 3003.dat 2>&1 | cat -A"}
+fox 141 4122 {"command": "cd /home/runner/out/alone/fox && ls -la && cat tools/ldr_aabb.py | head -100"}
+fox 142 5879 {"command": "cd /home/runner/out/alone/fox && sed -n '100,200p' tools/ldr_aabb.py && echo ---- && ls ldraw/models/ 2>/de
+fox 143 6775 {"command": "cd /home/runner/out/alone/fox && ls ldraw/models/ | grep -iv note | head -30 && echo ---- && find ldraw/mod
+fox 144 6869 {"command": "cd /home/runner/out/alone/fox && head -80 ldraw/models/pyramid.ldr"}
+fox 145 8471 {"command": "cd /home/runner/out/alone/fox && python3 -c \"\nimport sys; sys.path.insert(0,'tools')\nimport ldr_aabb\nfo
+fox 146 8962 {"command": "cd /home/runner/out/alone/fox && cat ldraw/parts/54200.dat && echo ---- && ls ldraw/parts/s/ | grep 54200 ;
+fox 147 9807 {"command": "cd /home/runner/out/alone/fox && cat ldraw/parts/s/54200s01.dat"}
+fox 148 16159 {"command": "cd /home/runner/out/alone/fox && python3 -c \"\nimport sys; sys.path.insert(0,'tools')\nimport ldr_aabb\nfr
+fox 149 17777 {"command": "cd /home/runner/out/alone/fox && python3 -c \"\nimport sys; sys.path.insert(0,'tools')\nimport ldr_aabb\nfr
+fox 150 18135 {"command": "cd /home/runner/out/alone/fox && python3 -c \"\nimport sys; sys.path.insert(0,'tools')\nimport ldr_aabb\nfr
+fox 151 18787 {"command": "cd /home/runner/out/alone/fox && python3 -c \"\nimport sys; sys.path.insert(0,'tools')\nimport ldr_aabb\nfr
+fox 152 19109 {"command": "cd /home/runner/out/alone/fox && python3 -c \"\nimport sys; sys.path.insert(0,'tools')\nimport ldr_aabb\nfr
+fox 153 20494 {"command": "cd /home/runner/out/alone/fox && python3 -c \"\nimport sys; sys.path.insert(0,'tools')\nimport ldr_aabb\nfr
+fox 154 21197 {"command": "cd /home/runner/out/alone/fox && python3 << 'EOF'\nimport sys; sys.path.insert(0,'tools')\nimport ldr_aabb\
+fox 155 22284 {"command": "cd /home/runner/out/alone/fox && python3 << 'EOF'\nimport sys; sys.path.insert(0,'tools')\nimport ldr_aabb\
+fox 156 22825 {"command": "cd /home/runner/out/alone/fox && grep -E '^(4|3) ' ldraw/p/rect3.dat ldraw/p/rect.dat ldraw/p/box4.dat 2>/d
+fox 157 23803 {"command": "cd /home/runner/out/alone/fox && python3 << 'EOF'\nimport sys; sys.path.insert(0,'tools')\nimport ldr_aabb\
+fox 158 25502 {"command": "cd /home/runner/out/alone/fox && python3 << 'EOF'\nimport sys; sys.path.insert(0,'tools')\nimport ldr_aabb\
+fox 159 27117 {"command": "cd /home/runner/out/alone/fox && python3 << 'EOF'\nimport sys; sys.path.insert(0,'tools')\nimport ldr_aabb\
+fox 161 8210 {"command": "ls -la /home/runner/out/alone/fox/ 2>&1 | head -50; echo ---; cat /home/runner/out/alone/fox/model.ldr 2>&1
+fox 162 8442 {"command": "find tools -type f | head; echo ---; ls ldraw/parts | head; echo ---; python3 -c \"import sys; print(sys.ve
+fox 163 8664 {"command": "ls ldraw/parts | grep -i slope | head -40; echo ---; ls ldraw/parts | grep '^542' | head -40; echo ---; cat
+fox 164 11202 {"command": "ls ldraw/parts | grep -iE '^542|slope' ; echo ---; ls ldraw/parts/s | grep -i 542 | head -30"}
+fox 165 11818 {"command": "head -40 ldraw/parts/54200.dat; echo =====; head -40 ldraw/parts/5427.dat; echo =====; head -40 ldraw/parts
+fox 166 19133 {"command": "cat tools/ldr_aabb.py | tail -5; echo ===; python3 - <<'EOF'\nimport sys\nsys.path.insert(0, 'tools')\nfrom
+fox 167 20254 {"command": "grep -E '^[1-5] ' ldraw/parts/3001.dat | head -20; echo ===; grep -E '^[1-5] ' ldraw/parts/54200.dat | head
+fox 168 20642 {"command": "head -40 ldraw/parts/s/3001s01.dat; echo ====; head -60 ldraw/parts/s/54200s01.dat"}
+fox 169 24073 {"command": "ls ldraw/; find ldraw -maxdepth 3 -name 'pyramid*' | head"}
+fox 170 24223 {"command": "find ldraw/models -name '*.ldr' | head; echo ===; zcat ldraw/models/*.ldr 2>/dev/null | head -5"}
+fox 171 24287 {"command": "cat ldraw/models/pyramid.ldr"}
+fox 172 25796 {"command": "cat ldraw/p/stud.dat 2>/dev/null; echo ===; ls ldraw/p | head -30; echo ===; head -20 ldraw/p/box3u2p.dat 2
+fox 173 27798 {"command": "cat ldraw/p/4-4disc.dat; echo ====; head -30 ldraw/p/4-4cyli.dat; echo ====; head -60 ldraw/p/box3u2p.dat"}
+fox 174 33386 {"command": "python3 - <<'EOF'\nimport sys\nsys.path.insert(0,'tools')\nfrom ldr_aabb import aabb_of_file, part_aabb_wor
+fox 175 38836 {"command": "cat ldraw/parts/3022.dat | grep -vE '^0 ' | head -30; echo ====; grep -E '^[0-9]' ldraw/parts/s/3022s01.dat
+fox 176 43453 {"command": "grep -E '^[0-9]' ldraw/p/stud4.dat; echo ===; grep -E '^[0-9]' ldraw/parts/s/54200s01.dat | tail -30; echo 
+fox 177 50261 {"command": "ls ldraw/parts | grep -E '^30[0-9]' ; echo ===; ls ldraw/parts | grep -E '^25[0-9]' | head -30; echo ===; l
+fox 178 3969 {"command": "ls -la && ls tools/ 2>/dev/null && ls ldraw 2>/dev/null | head"}
+fox 179 4280 {"command": "ls ldraw/parts/ | grep -E '^(3001|3003|3004|3005|3022|54200)\\.dat'"}
+fox 180 6605 {"command": "head -30 ldraw/models/pyramid.ldr && echo ---- && cat ldraw/parts/54200.dat"}
+fox 182 37929 {"command": "ls ldraw/parts/ | grep -E '^(30[0-9]{2}|31[0-9]{2})\\.dat' | head -80"}
+fox 183 38490 {"command": "grep -m2 -iE 'name|title' ldraw/parts/3034.dat ldraw/parts/3036.dat ldraw/parts/3033.dat ldraw/parts/3028.d
+fox 184 38735 {"command": "grep -iE '^0\\b.*(Tile|Plate|Brick)' ldraw/parts/3034.dat ldraw/parts/3036.dat ldraw/parts/3033.dat ldraw/p
+fox 185 39251 {"command": "python3 -c \"\nimport sys; sys.path.insert(0,'tools')\nfrom ldr_aabb import aabb_of_file\nfor fn in ['3003.
+fox 186 44856 {"command": "grep -iE '^0\\s*Slope' ldraw/parts/*.dat | sed 's/ldraw\\/parts\\///'"}
+fox 187 47950 {"command": "grep -iE '^0\\s*Slope' ldraw/parts/542*.dat ldraw/parts/543*.dat | sed 's/ldraw\\/parts\\///' | grep -vE 'd
+fox 188 48967 {"command": "grep -iE '^0\\s*Slope' ldraw/parts/543*.dat | sed 's/ldraw\\/parts\\///' | grep -vEi 'd[0-9a-z]{2}\\.dat|p[
+fox 189 3058 {"command": "cd /home/runner/out/alone/fox && ls -la && ls tools/ 2>/dev/null && cat model.ldr 2>/dev/null | head -50"}
+fox 190 3250 {"command": "cd /home/runner/out/alone/fox && cat tools/ldr_aabb.py"}
+fox 191 5495 {"command": "cd /home/runner/out/alone/fox && python3 tools/ldr_aabb.py 2>&1 | head -30 && ls ldraw/parts/ | head -5"}
+fox 192 6763 {"command": "cd /home/runner/out/alone/fox && cat ldraw/parts/3005.dat && echo ====== && cat ldraw/parts/3022.dat && ech
+fox 193 8453 {"command": "cd /home/runner/out/alone/fox && python3 -c \"\nimport sys; sys.path.insert(0, 'tools')\nfrom ldr_aabb impo
+fox 194 27465 {"command": "cd /home/runner/out/alone/fox && cat ldraw/parts/54200.dat && echo ===== && head -30 ldraw/p/stud.dat 2>/de
+fox 195 28792 {"command": "cd /home/runner/out/alone/fox && cat ldraw/parts/s/54200s01.dat"}
+fox 196 32730 {"command": "cd /home/runner/out/alone/fox && ls ldraw/parts/ | grep -E \"^302[0-9]\" && python3 -c \"\nimport sys; sys.
+fox 197 40173 {"command": "cd /home/runner/out/alone/fox && cat ldraw/parts/3004.dat && ls ldraw/parts/s/3004s01.dat && cat ldraw/part
+fox 198 41496 {"command": "cd /home/runner/out/alone/fox && cat ldraw/parts/3023.dat && echo === && python3 -c \"\nimport sys; sys.pat
+fox 199 42168 {"command": "cd /home/runner/out/alone/fox && cat ldraw/parts/3023b.dat"}
+fox 200 42629 {"command": "cd /home/runner/out/alone/fox && cat ldraw/parts/s/3023bs01.dat"}

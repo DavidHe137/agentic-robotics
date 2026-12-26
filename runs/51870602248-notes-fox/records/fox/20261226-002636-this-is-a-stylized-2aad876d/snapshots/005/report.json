@@ -1,0 +1,50 @@
+{
+  "ok": true,
+  "source_sha256": "3ffc9120751388abfae81764098d31ce58ab2ffad47815803b714bfe3ba1d9d3",
+  "build_error": null,
+  "error_type": null,
+  "checks": [
+    {
+      "name": "no_floating",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "no_collisions",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "connected",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "orange is dominant color",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "has black paws and nose",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "has two orange slope ears",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "has white chest + snout",
+      "passed": true,
+      "detail": null
+    }
+  ],
+  "dimensions": {
+    "width": 6.0,
+    "depth": 3.0,
+    "height": 6.166666666666666
+  },
+  "brick_count": 13,
+  "stdout": ""
+}

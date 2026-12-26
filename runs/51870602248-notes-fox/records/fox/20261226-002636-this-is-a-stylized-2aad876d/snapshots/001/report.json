@@ -1,0 +1,50 @@
+{
+  "ok": false,
+  "source_sha256": "e11f2ed03be1c14d13b2ecc4e04ff3c1e172d08fb9e7cd75c0f2768b11132294",
+  "build_error": null,
+  "error_type": null,
+  "checks": [
+    {
+      "name": "no_floating",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "no_collisions",
+      "passed": false,
+      "detail": "2 collisions: butt_a @ Position(3, 2, 0)  overlaps  paw_left @ Position(2, 1, 0); butt_a @ Position(3, 2, 0)  overlaps  paw_right @ Position(4, 1, 0)"
+    },
+    {
+      "name": "connected",
+      "passed": false,
+      "detail": "Expected 1 connected component(s), found 2"
+    },
+    {
+      "name": "orange is dominant color",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "has black paws and nose",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "has two orange slope ears",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "has white chest + snout",
+      "passed": true,
+      "detail": null
+    }
+  ],
+  "dimensions": {
+    "width": 6.0,
+    "depth": 4.0,
+    "height": 6.166666666666666
+  },
+  "brick_count": 14,
+  "stdout": ""
+}

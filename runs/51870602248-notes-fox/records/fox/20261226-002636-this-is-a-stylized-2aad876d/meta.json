@@ -1,0 +1,107 @@
+{
+  "id": "20261226-002636-this-is-a-stylized-2aad876d",
+  "created": "2026-12-26T00:26:36Z",
+  "status": "valid",
+  "validated_source_sha256": "3ffc9120751388abfae81764098d31ce58ab2ffad47815803b714bfe3ba1d9d3",
+  "exported_source_sha256": "3ffc9120751388abfae81764098d31ce58ab2ffad47815803b714bfe3ba1d9d3",
+  "finalized": true,
+  "stop_reason": "finalized",
+  "over_budget": false,
+  "prompt": "This is a stylized, geometric LEGO build of a sitting fox, constructed primarily from orange bricks with white accents on the chest and snout, black pieces for the paws and nose, and small orange slopes for ears.",
+  "prompt_image": null,
+  "generation": {
+    "model": "openai/inkling",
+    "effort": "high",
+    "external": false,
+    "config": {
+      "model": "openai/inkling",
+      "effort": "high",
+      "max_validations": 50,
+      "max_turns": 200,
+      "max_cost": 5.0,
+      "build_timeout": 30.0,
+      "render_timeout": 60.0,
+      "request_timeout": 1800.0,
+      "subagents_enabled": false,
+      "is_subagent": false,
+      "subagent_tiers": {
+        "openai": {
+          "smart": "openai/gpt-6-astra",
+          "balanced": "openai/gpt-6-sol",
+          "fast": "openai/gpt-6-luna"
+        },
+        "anthropic": {
+          "smart": "anthropic/claude-opus-4-8",
+          "balanced": "anthropic/claude-sonnet-5",
+          "fast": "anthropic/claude-haiku-4-5"
+        },
+        "google": {
+          "smart": "gemini/gemini-pro-latest",
+          "balanced": "gemini/gemini-flash-latest",
+          "fast": "gemini/gemini-flash-lite-latest"
+        }
+      },
+      "max_parallel_subagents": 4,
+      "subagent_max_turns": 100,
+      "subagent_max_cost": 1.0,
+      "max_critique_rounds": 0,
+      "critique_mode": "continue",
+      "critique_model": null,
+      "critique_effort": null,
+      "max_viewpoint_iterations": 6,
+      "viewpoint_model": null,
+      "viewpoint_effort": null
+    }
+  },
+  "turns": 32,
+  "validations": 5,
+  "validation_failures": {
+    "build_errors": {},
+    "failing_checks": {
+      "no_collisions": 1,
+      "connected": 2
+    }
+  },
+  "critique_rounds": 0,
+  "tool_calls": {
+    "explore": 7,
+    "write_build": 1,
+    "read_build": 2,
+    "edit_build": 2,
+    "validate": 5,
+    "multi_edit_build": 2,
+    "render": 15,
+    "finalize": 1
+  },
+  "timing": {
+    "total": 613.595,
+    "llm": 531.407,
+    "tools": {
+      "explore": 14.315,
+      "write_build": 0.001,
+      "read_build": 0.0,
+      "edit_build": 0.003,
+      "validate": 10.306,
+      "multi_edit_build": 0.004,
+      "render": 53.686,
+      "finalize": 3.622
+    },
+    "other": 0.251
+  },
+  "usage": {
+    "prompt_tokens": 1145823,
+    "completion_tokens": 73200,
+    "total_tokens": 1219023,
+    "cost_usd": 0.0,
+    "known_cost_usd": 0.0,
+    "prompt_tokens_details": {
+      "cached_tokens": 1067520
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": null,
+      "accepted_prediction_tokens": null,
+      "rejected_prediction_tokens": null
+    }
+  },
+  "forked_from": null
+}
