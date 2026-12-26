@@ -1,0 +1,50 @@
+{
+  "ok": true,
+  "source_sha256": "a6c78b67464aa480c1513e69ada8c633bd70eb1be28a08c0ad1eb6f0ac0e2794",
+  "build_error": null,
+  "error_type": null,
+  "checks": [
+    {
+      "name": "no_floating",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "no_collisions",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "connected",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "magenta accent count",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "dark blue accents",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "detailed build (>= 20 elements)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "tall antennae",
+      "passed": true,
+      "detail": null
+    }
+  ],
+  "dimensions": {
+    "width": 16.0,
+    "depth": 16.0,
+    "height": 8.333333333333334
+  },
+  "brick_count": 25,
+  "stdout": ""
+}

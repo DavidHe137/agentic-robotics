@@ -1,0 +1,104 @@
+{
+  "id": "20261226-002656-this-is-a-custom-24dd8d46",
+  "created": "2026-12-26T00:26:56Z",
+  "status": "valid",
+  "validated_source_sha256": "4df4cbc32328d592287f5197f8de56b09a64eb5123f82a81edebf1b975c89404",
+  "exported_source_sha256": null,
+  "finalized": false,
+  "stop_reason": "max_turns",
+  "over_budget": false,
+  "prompt": "This is a custom-built LEGO build of a fantastical, insectoid creature, constructed primarily from dark blue and black pieces with vibrant magenta accents for its claws, tail stinger, and decorative elements, showcased from multiple angles to highlight its articulated limbs and unique design.",
+  "prompt_image": null,
+  "generation": {
+    "model": "openai/inkling",
+    "effort": "high",
+    "external": false,
+    "config": {
+      "model": "openai/inkling",
+      "effort": "high",
+      "max_validations": 50,
+      "max_turns": 200,
+      "max_cost": 5.0,
+      "build_timeout": 30.0,
+      "render_timeout": 60.0,
+      "request_timeout": 1800.0,
+      "subagents_enabled": false,
+      "is_subagent": false,
+      "subagent_tiers": {
+        "openai": {
+          "smart": "openai/gpt-6-astra",
+          "balanced": "openai/gpt-6-sol",
+          "fast": "openai/gpt-6-luna"
+        },
+        "anthropic": {
+          "smart": "anthropic/claude-opus-4-8",
+          "balanced": "anthropic/claude-sonnet-5",
+          "fast": "anthropic/claude-haiku-4-5"
+        },
+        "google": {
+          "smart": "gemini/gemini-pro-latest",
+          "balanced": "gemini/gemini-flash-latest",
+          "fast": "gemini/gemini-flash-lite-latest"
+        }
+      },
+      "max_parallel_subagents": 4,
+      "subagent_max_turns": 100,
+      "subagent_max_cost": 1.0,
+      "max_critique_rounds": 0,
+      "critique_mode": "continue",
+      "critique_model": null,
+      "critique_effort": null,
+      "max_viewpoint_iterations": 6,
+      "viewpoint_model": null,
+      "viewpoint_effort": null
+    }
+  },
+  "turns": 200,
+  "validations": 5,
+  "validation_failures": {
+    "build_errors": {},
+    "failing_checks": {
+      "no_collisions": 2
+    }
+  },
+  "critique_rounds": 0,
+  "tool_calls": {
+    "explore": 168,
+    "read_build": 7,
+    "write_build": 2,
+    "validate": 5,
+    "render": 16,
+    "edit_build": 2,
+    "multi_edit_build": 4
+  },
+  "timing": {
+    "total": 2704.753,
+    "llm": 2133.612,
+    "tools": {
+      "explore": 465.058,
+      "read_build": 0.001,
+      "write_build": 0.004,
+      "validate": 14.656,
+      "render": 90.566,
+      "edit_build": 0.004,
+      "multi_edit_build": 0.006
+    },
+    "other": 0.846
+  },
+  "usage": {
+    "prompt_tokens": 7471577,
+    "completion_tokens": 269006,
+    "total_tokens": 7740583,
+    "cost_usd": 0.0,
+    "known_cost_usd": 0.0,
+    "prompt_tokens_details": {
+      "cached_tokens": 7022336
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": null,
+      "accepted_prediction_tokens": null,
+      "rejected_prediction_tokens": null
+    }
+  },
+  "forked_from": null
+}
