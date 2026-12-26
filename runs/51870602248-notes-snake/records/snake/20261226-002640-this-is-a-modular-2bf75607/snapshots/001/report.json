@@ -1,0 +1,55 @@
+{
+  "ok": true,
+  "source_sha256": "2cc612a3153740b1bda68833840f31e058aabee06549dfe6897df150d9fe6513",
+  "build_error": null,
+  "error_type": null,
+  "checks": [
+    {
+      "name": "no_floating",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "no_collisions",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "connected",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "six articulated body segments",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "one head plate",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "six ball joints (head + five body junctions)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "long serpent shape (>15 studs)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "posing range is collision/support safe",
+      "passed": true,
+      "detail": null
+    }
+  ],
+  "dimensions": {
+    "width": 21.4,
+    "depth": 2.0,
+    "height": 2.333333333333333
+  },
+  "brick_count": 18,
+  "stdout": ""
+}

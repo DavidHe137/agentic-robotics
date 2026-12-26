@@ -1,0 +1,204 @@
+snake 1 429 {"command": "ls; ls ldraw | head; ls ldraw | wc -l"}
+snake 2 572 {"command": "ls -la ldraw; find ldraw -maxdepth 2 | head -50"}
+snake 3 675 {"command": "ls /home/runner/ld/ldraw; find /home/runner/ld/ldraw -maxdepth 2 -type d | head -30"}
+snake 4 939 {"command": "ls /home/runner/ld/ldraw/parts | wc -l; ls /home/runner/ld/ldraw/parts | head -30; ls /home/runner/ld/ldraw
+snake 5 1357 {"command": "cd /home/runner/ld/ldraw/parts && ls | grep -iE \"snake|serpent|tube|flex|curve\" | head -50"}
+snake 6 1424 {"command": "cd /home/runner/ld/ldraw/parts && ls | grep -iE \"bend|curve|arc\" | head -50"}
+snake 7 1544 {"command": "cd /home/runner/ld/ldraw/parts && grep -il \"snake\" *.dat | head; grep -il \"flex\" *.dat | head"}
+snake 8 1738 {"command": "cd /home/runner/ld/ldraw/parts && head -30 004490i.dat; echo ====; head -30 12889.dat"}
+snake 9 3485 {"command": "cd /home/runner/ld/ldraw/parts && ls | grep -E \"^[0-9]+\\.dat$\" | grep -iE \"cone\" | head -20; echo ---;
+snake 10 3691 {"command": "cd /home/runner/ld/ldraw/parts && for f in $(ls | grep -E \"cone\" | head -20); do echo \"== $f\"; head -5 
+snake 11 3761 {"command": "cd /home/runner/ld/ldraw/parts && grep -il \"cone\" *.dat 2>/dev/null | head -20"}
+snake 12 4065 {"command": "cd /home/runner/ld/ldraw/parts && grep -i \"Name:\" 20.dat 112.dat 1746.dat 2338.dat 2343.dat 2435.dat 2536
+snake 13 4381 {"command": "cd /home/runner/ld/ldraw/parts && grep -iE \"^0 Name:\" -r . 2>/dev/null | grep -iE \"cone\" | head -30"}
+snake 14 4456 {"command": "cd /home/runner/ld/ldraw/parts && grep -i \"name\" 20.dat | head -5; echo ---; head -40 20.dat"}
+snake 15 5616 {"command": "cd /home/runner/ld/ldraw/parts && for f in *.dat; do t=$(head -1 \"$f\"); echo \"$f|$t\"; done > /tmp/part_
+snake 16 5683 {"command": "grep -iE \"cone\" /tmp/part_index.txt | head -40"}
+snake 17 6787 {"command": "grep -iE \"tube|pipe|neck|joint|flex|snake|head|tail|fang\" /tmp/part_index.txt | head -60"}
+snake 18 8640 {"command": "grep -iE \"animal\" /tmp/part_index.txt | wc -l; grep -iE \"snake|lizard|gecko|serpent|viper|turtle|dragon|
+snake 19 9971 {"command": "grep -iE \"Animal\" /tmp/part_index.txt | grep -vE \"Horse|Eagle|Turtle|Cat|Dog|Sheep|Duck|Cow|Pig|Chicken|
+snake 20 11300 {"command": "cd /home/runner/ld/ldraw/parts && head -40 15678.dat; echo =====; head -40 28959.dat"}
+snake 21 11832 {"command": "cd /home/runner/ld/ldraw/parts && cat 43892.dat | head -50; echo ====; cat 18904.dat | head -60"}
+snake 22 14701 {"command": "grep -E \"Brick  1 x 1|Brick 1 x 1|Plate  1 x 2|Brick 1 x 2 \" /tmp/part_index.txt | grep -vE \"set|Spring|
+snake 23 14971 {"command": "grep -E \"0 Brick|0 Plate|0 Technic Brick|0 Technic Lift|0 Technic Axle|0 Cylinder|0 Cone\" /tmp/part_index
+snake 24 16782 {"command": "grep -E \"Brick 1 x 1 x|Cylinder|Plate 1 x 1\" /tmp/part_index.txt | head -30"}
+snake 25 17737 {"command": "cd /home/runner/ld/ldraw/parts && cat 14716.dat"}
+snake 26 18559 {"command": "grep -iE \"hinge|articulat|neck|tail|spinner\" /tmp/part_index.txt | head -40"}
+snake 27 20331 {"command": "grep -iE \"Technic  Hinge|Hinge\" /tmp/part_index.txt | head -40"}
+snake 28 21693 {"command": "grep -iE \"Technic Pin|pin  \" /tmp/part_index.txt | head -40"}
+snake 29 23043 {"command": "cd /home/runner/ld/ldraw/parts && cat 19952.dat 19953.dat; echo =====; cat 4446.dat 2>/dev/null | head -30"
+snake 30 23392 {"command": "cd /home/runner/ld/ldraw/parts && cat 2429.dat; echo =====; cat 2430.dat"}
+snake 31 26642 {"command": "grep -iE \"Technic Brick|Technic  Panel|Technic Lift|Technic  Row\" /tmp/part_index.txt | grep -vE \"with|x
+snake 32 26940 {"command": "grep -iE \"Technic Brick  1 x|Technic Brick 1 x|Technic Brick 2 x|Technic Brick 2x|Technic Liftarm 1 x|Tech
+snake 33 28876 {"command": "cd /home/runner/ld/ldraw/parts && cat 3701.dat"}
+snake 34 31940 {"command": "grep -iE \"flex\" /tmp/part_index.txt | head -40"}
+snake 35 33180 {"command": "cd /home/runner/ld/ldraw/parts && head -60 27328.dat; echo ====; head -40 27328k02.dat"}
+snake 36 34735 {"command": "cd /home/runner/ld/ldraw/parts/s && ls | grep -E \"15678|28959|43892\" | head; echo ===; cat 15678s02.dat 2
+snake 37 36954 {"command": "grep -E \"Brick  1 x 1 x 2|Brick  1 x 1 x|Brick  1 x 2 x 2 \" /tmp/part_index.txt | head -20"}
+snake 38 37022 {"command": "grep -E \"Brick  1 x 1|Brick 1 x 1\" /tmp/part_index.txt | head -30"}
+snake 39 37462 {"command": "cd /home/runner/ld/ldraw/parts && grep -l \"1 x  1 x\\|1 x 1 x\" *.dat | head; echo ===; grep -i \"1x1x2\\|
+snake 40 38127 {"command": "cd /home/runner/ld/ldraw/parts && head -25 15444.dat; echo =====; head -40 1871.dat"}
+snake 41 39352 {"command": "grep -iE \"pipe|flexible\" /tmp/part_index.txt | grep -vE \"Sticker|Set|Hose|Cable|Technic|Bamboo|Barrel|Ti
+snake 42 41022 {"command": "grep -iE \"lateral|side stud|horizontal stud\" /tmp/part_index.txt | head -20"}
+snake 43 42049 {"command": "cd /home/runner/ld/ldraw/parts && cat 32000.dat"}
+snake 44 45246 {"command": "cd /home/runner/ld/ldraw/parts && cat peghole.dat; echo ====; cat stud.dat; echo ====; cat stug-1x2.dat"}
+snake 45 45431 {"command": "cd /home/runner/ld/ldraw/parts && ls | grep -E \"^(peghole|stud|stug|rect|box|rect2p|rect3|stud2|stud3|4-4c
+snake 46 45522 {"command": "cd /home/runner/ld/ldraw/parts && find . -name \"peghole.dat\" -o -name \"stud.dat\" | head; ls | grep -iE 
+snake 47 45744 {"command": "cd /home/runner/ld/ldraw && find . -name \"stud.dat\" 2>/dev/null | head; echo ---; find . -name \"peghole*
+snake 48 50885 {"command": "cd /home/runner/ld/ldraw/p && cat stud.dat; echo ===; cat peghole.dat; echo ===; cat box5.dat; echo ===; ca
+snake 49 2298 {"command": "which l3d povray blender python3; python3 --version"}
+snake 50 2659 {"command": "ls ldraw/parts | head -5; ls ldraw/p 2>/dev/null | head -20"}
+snake 51 2983 {"command": "head -30 ldraw/parts/4459.dat; echo ====; head -30 ldraw/parts/3701.dat"}
+snake 52 4563 {"command": "sed -n 30,80p ldraw/parts/32000.dat"}
+snake 53 6218 {"command": "cat ldraw/p/4-4edge.dat; echo =====; cat ldraw/p/4-4cyli.dat"}
+snake 54 9736 {"command": "cd ldraw/parts && head -20 3005.dat && echo ==== && head -15 14716.dat && echo ==== && head -30 4589.dat"}
+snake 55 10894 {"command": "cd ldraw/parts && sed -n 20,40p 3005.dat && echo ===== && cat 6475.dat 2>/dev/null | tail -30"}
+snake 56 15732 {"command": "cd ldraw/parts && cat 4589.dat | tail -10 && echo ===== && cat 14716.dat | tail -20"}
+snake 57 18448 {"command": "ls /home/runner/ld/ldraw/ | head -40; find /home/runner/ld -maxdepth 2 -name \"*.txt\" -o -maxdepth 2 -name
+snake 58 23441 {"command": "cd ldraw/parts && grep -E \"^[0-9]\" 32000.dat | head -60; echo ===; grep -E \"^[0-9]\" 3005.dat; echo ===;
+snake 59 37252 {"command": "cd ldraw && cat p/confric.dat && echo ==== && for f in 3673 4274 32002; do echo \"--- $f\"; head -25 parts/
+snake 60 42457 {"command": "cd ldraw && cat p/connect.dat && echo ==== && cat parts/connect3.dat 2>/dev/null | tail -40"}
+snake 61 53378 {"command": "cd ldraw/parts && sed -n '1,25p' 32000.dat && sed -n '60,120p' 32000.dat"}
+snake 62 4708 {"command": "ls -la /home/runner 2>/dev/null; pwd; ls -la"}
+snake 63 5586 {"command": "cd /home/runner/out/alone/snake && cat ldraw/parts/32000.dat && echo ================= && cat ldraw/parts/3
+snake 64 10310 {"command": "cd /home/runner/out/alone/snake && cat ldraw/parts/32002.dat | grep -v '^0' && echo =====3673 && cat ldraw/
+snake 65 10690 {"command": "cd /home/runner/out/alone/snake && grep -v '^0' ldraw/parts/32002.dat && echo =====3673 && grep -v '^0' ldr
+snake 66 11054 {"command": "cd /home/runner/out/alone/snake && ls ldraw && ls ldraw/p 2>/dev/null | head -20 && echo ==== && cat ldraw/
+snake 67 12337 {"command": "cd /home/runner/out/alone/snake && python3 - <<'EOF'\nimport re\ndef parse(fn):\n    for line in open(fn):\
+snake 68 14715 {"command": "cd /home/runner/out/alone/snake && cat ldraw/p/4-4edge.dat ldraw/p/4-4cyli.dat ldraw/p/4-4ring3.dat ldraw/p
+snake 69 24340 {"command": "cd /home/runner/out/alone/snake && grep -iE '^#Color|16|24' ldraw/LDConfig.ldr | head -40 && echo ===== && 
+snake 70 26591 {"command": "cd /home/runner/out/alone/snake && grep -iE 'green' ldraw/LDConfig.ldr ldraw/LDCfgalt.ldr | head -20"}
+snake 71 27997 {"command": "cd /home/runner/out/alone/snake && grep -E '^1 ' ldraw/parts/3005.dat ldraw/parts/3701.dat ldraw/parts/4589
+snake 72 33844 {"command": "cd /home/runner/out/alone/snake && grep -rn \"Main_Colour\\|16\" ldraw/LDCfgalt.ldr | head -5; echo ====; g
+snake 73 34131 {"command": "cd /home/runner/out/alone/snake && grep -n -B6 \"CODE   16\\|CODE 16\" ldraw/LDConfig.ldr; echo ===; grep -
+snake 74 34248 {"command": "cd /home/runner/out/alone/snake && grep -n \"CODE\" ldraw/LDConfig.ldr | grep -w -E \"16|2|288\" | head -10
+snake 75 35860 {"command": "cd /home/runner/out/alone/snake && head -100 ldraw/LDConfig.ldr && echo ===== && grep -rn \"color code\" ld
+snake 76 38401 {"command": "cd /home/runner/out/alone/snake && sed -n '620,635p' ldraw/LDConfig.ldr"}
+snake 77 39925 {"command": "cd /home/runner/out/alone/snake && ls ldraw/models && find ldraw/models -name '*.ldr' | head"}
+snake 78 41099 {"command": "cd /home/runner/out/alone/snake && head -60 ldraw/models/car.ldr"}
+snake 79 43802 {"command": "cd /home/runner/out/alone/snake && sed -n '10,20p' ldraw/parts/32000.dat | cat -A | head -12"}
+snake 80 44653 {"command": "cd /home/runner/out/alone/snake && cat ldraw/p/stud2.dat | grep -v '^0' && echo ==== stud3a refs === && gre
+snake 81 47198 {"command": "cd /home/runner/out/alone/snake && grep -v '^0' ldraw/parts/s/3001s01.dat && echo ==== stud2a && grep -v '^
+snake 82 52986 {"command": "cd /home/runner/out/alone/snake && grep -v '^0' ldraw/p/box5.dat ldraw/p/stud4.dat ldraw/p/stud.dat ldraw/p
+snake 83 11559 {"command": "cd /home/runner/out/alone/snake && ls -la && cat model.ldr 2>/dev/null | head -50"}
+snake 84 11826 {"command": "cd /home/runner/out/alone/snake && ls ldraw/parts/ | head -30 && echo \"---\" && ls ldraw/parts/ | wc -l &&
+snake 85 12992 {"command": "cd /home/runner/out/alone/snake && cat ldraw/parts/32000.dat"}
+snake 86 20658 {"command": "cd /home/runner/out/alone/snake && cat ldraw/parts/3005s01.dat"}
+snake 87 20761 {"command": "cd /home/runner/out/alone/snake && ls ldraw/parts | grep -E \"^3005\" && echo --- && cat ldraw/parts/3004s0
+snake 88 22008 {"command": "cd /home/runner/out/alone/snake && grep -l \"Brick\" ldraw/parts/*.dat 2>/dev/null | xargs grep -l \"1 x 2 
+snake 89 22360 {"command": "cd /home/runner/out/alone/snake && ls ldraw/parts/3200*.dat | sort && echo === && cat ldraw/parts/32001.dat
+snake 90 23297 {"command": "cd /home/runner/out/alone/snake && head -60 ldraw/parts/3005.dat && echo === && head -20 ldraw/parts/3005-0
+snake 91 23888 {"command": "cd /home/runner/out/alone/snake && head -80 ldraw/parts/3005pt0.dat"}
+snake 92 24517 {"command": "cd /home/runner/out/alone/snake && cat ldraw/parts/s/3005s01.dat 2>/dev/null || find ldraw -name \"3005s01.
+snake 93 25939 {"command": "cd /home/runner/out/alone/snake && cat ldraw/parts/stud.dat && echo ==== && cat ldraw/parts/stud2.dat && ec
+snake 94 26036 {"command": "cd /home/runner/out/alone/snake && find ldraw -name \"stud*.dat\" | head -20 && echo === && find ldraw -nam
+snake 95 26252 {"command": "cd /home/runner/out/alone/snake && ls ldraw && echo === && ls ldraw/parts/s | head -20 && echo === && cat l
+snake 96 26990 {"command": "cd /home/runner/out/alone/snake && ls ldraw/p | head -40 && echo === && cat ldraw/p/stud.dat 2>/dev/null"}
+snake 97 30286 {"command": "cd /home/runner/out/alone/snake && ls ldraw/models 2>/dev/null; find ldraw -maxdepth 2 -name \"*.ldr\" | he
+snake 98 31442 {"command": "cd /home/runner/out/alone/snake && head -60 ldraw/models/car.ldr"}
+snake 99 44478 {"command": "cd /home/runner/out/alone/snake && ls ldraw/parts | grep -iE \"axle|pin\" | head -50"}
+snake 100 44546 {"command": "cd /home/runner/out/alone/snake && ls ldraw/parts | grep -iE \"technic|320\" | head -80"}
+snake 101 45070 {"command": "cd /home/runner/out/alone/snake && head -30 ldraw/parts/32002.dat && echo ====== && head -25 ldraw/parts/32
+snake 102 46008 {"command": "cd /home/runner/out/alone/snake && grep -il \"axle\" ldraw/parts/*.dat | head -30 && echo === && grep -il \
+snake 103 46749 {"command": "cd /home/runner/out/alone/snake && grep -ilE \"technic axle\" ldraw/parts/*.dat ldraw/parts/s/*.dat | head 
+snake 104 47521 {"command": "cd /home/runner/out/alone/snake && head -40 ldraw/parts/32073.dat && echo ===== && head -20 ldraw/parts/320
+snake 105 48185 {"command": "cd /home/runner/out/alone/snake && cat ldraw/parts/32073.dat && echo ===== && ls ldraw/parts | grep -iE \"a
+snake 106 17596 {"command": "pwd; ls -la; ls -la ldraw 2>/dev/null | head"}
+snake 107 17859 {"command": "ls ldraw | head -50; echo ---; ls ldraw/parts | wc -l; echo ---; cat ldraw/parts/32000.dat"}
+snake 108 20903 {"command": "cd ldraw/parts && for p in 32062.dat 32073.dat 32002.dat 32020.dat 32009.dat 32005.dat 32000.dat; do echo \
+snake 109 25854 {"command": "cd ldraw/parts && grep -l \"Technic Axle\" *.dat | while read f; do t=$(head -1 \"$f\"); echo \"$f : $t\"; 
+snake 110 27137 {"command": "cd ldraw/parts && for p in 3704.dat 4519.dat 3705.dat 45272.dat; do echo \"=== $p ===\"; head -50 $p 2>/dev
+snake 111 34505 {"command": "cd ldraw/parts && head -60 3749.dat && echo === && head -30 axleend2.dat && echo === && head -30 axlehol8.d
+snake 112 35065 {"command": "cd ldraw && find . -name \"axleend2.dat\" -o -name \"axlehol8.dat\" | head; echo ---; find . -name \"stud2.
+snake 113 35181 {"command": "cd ldraw/p && head -40 axleend2.dat; echo ===; head -40 axlehol8.dat; echo ===; head -60 stud2.dat"}
+snake 114 44198 {"command": "cd ldraw && find . -iname \"*color*\" -maxdepth 2 | head -20; echo ---; head -30 Readme.txt"}
+snake 115 44654 {"command": "cd ldraw/parts && grep -il \"dark green\" *.dat | head -5; echo ---; grep -m2 \"16\" $(grep -il \"dark gree
+snake 116 44921 {"command": "cd ldraw/parts && grep -il \"\\bdark green\\b\" *.dat | while read f; do echo \"== $f\"; head -3 \"$f\"; gr
+snake 117 45785 {"command": "cd ldraw && ls p | grep -i col; echo ---; head -5 p/2-4cyli.dat 2>/dev/null; ls models | head"}
+snake 118 46231 {"command": "cd ldraw && find . -name \"peghole.dat\" -o -name \"rect.dat\" -o -name \"4-4cyli.dat\" -o -name \"4-4ndis.
+snake 119 46770 {"command": "cd ldraw/parts && cat 3704.dat"}
+snake 120 49591 {"command": "mkdir -p /home/runner/out/alone/snake && cat > /home/runner/out/alone/snake/gen_snake.py << 'EOF'\nimport m
+snake 121 2955 {"command": "cd /home/runner/out/alone/snake && ls -la && cat gen_snake.py 2>/dev/null | head -100"}
+snake 122 4760 {"command": "cd /home/runner/out/alone/snake && python3 gen_snake.py"}
+snake 123 6569 {"command": "cd /home/runner/out/alone/snake && cat ldraw/parts/32000.dat && echo ===== && cat ldraw/parts/3704.dat"}
+snake 124 9975 {"command": "cd /home/runner/out/alone/snake && cat ldraw/parts/stud2.dat && echo ===== && ls ldraw/parts/ | grep -E \"^
+snake 125 10117 {"command": "cd /home/runner/out/alone/snake && find ldraw -name \"stud2.dat\" -o -name \"peghole.dat\" -o -name \"axlee
+snake 126 10228 {"command": "cd /home/runner/out/alone/snake && ls ldraw && find ldraw -name \"*.dat\" | head -20 && echo === && find ld
+snake 127 10411 {"command": "cd /home/runner/out/alone/snake && ls ldraw/parts | head -30 && echo === && ls ldraw/parts | wc -l && echo 
+snake 128 11172 {"command": "cd /home/runner/out/alone/snake && find -L ldraw -name \"stud2.dat\" -o -L ldraw -name \"peghole.dat\" -o -
+snake 129 11501 {"command": "cd /home/runner/out/alone/snake && find -L ldraw -name \"stud2.dat\"; echo \"rc=$?\"; find -L ldraw -name \
+snake 130 12003 {"command": "cd /home/runner/out/alone/snake && cat ldraw/p/stud2.dat && echo ===== && cat ldraw/p/axlehol8.dat && echo 
+snake 131 13913 {"command": "cd /home/runner/out/alone/snake && cat ldraw/p/4-4edge.dat | head -40 && echo ===== && cat ldraw/p/4-4cyli.
+snake 132 24973 {"command": "cd /home/runner/out/alone/snake && cat ldraw/p/peghole.dat"}
+snake 133 31372 {"command": "cd /home/runner/out/alone/snake && cat > check_collide.py << 'EOF'\nimport math\n\nHEADINGS = [0.0, 12.0, 2
+snake 134 31918 {"command": "cd /home/runner/out/alone/snake && python3 -c \"\nfrom check_collide import *\n\" 2>/dev/null; python3 << '
+snake 135 33889 {"command": "cd /home/runner/out/alone/snake && cat > check2.py << 'EOF'\nimport math\n\ndef signed_area(P):\n    a=0.0\
+snake 136 35132 {"command": "cd /home/runner/out/alone/snake && cat > check3.py << 'EOF'\nimport math\nfrom check2 import inter_area, si
+snake 137 42899 {"command": "cd /home/runner/out/alone/snake && ls ldraw/parts | grep -iE \"32000|32001|32002|32003|32004|32005|32006|32
+snake 138 43236 {"command": "cd /home/runner/out/alone/snake && for f in 32000.dat 32001.dat 32002.dat 32003.dat 32004a.dat 32005.dat 32
+snake 139 43858 {"command": "cd /home/runner/out/alone/snake && grep -E \"^[0-9]\" ldraw/parts/32000.dat | grep -vE \"^0 \" | head -40"}
+snake 140 45168 {"command": "cd /home/runner/out/alone/snake && head -30 ldraw/parts/30000.dat && echo ==== && head -40 ldraw/parts/3038
+snake 141 46776 {"command": "cd /home/runner/out/alone/snake && find -L ldraw -name \"*.txt\" -o -name \"*Spec*\" -o -name \"*spec*\" | 
+snake 142 47476 {"command": "cd /home/runner/out/alone/snake && grep -l \"^2 \" ldraw/parts/*.dat | head -3 && echo === && head -25 $(gr
+snake 143 48139 {"command": "cd /home/runner/out/alone/snake && head -25 ldraw/parts/0901.dat && echo ==== && grep -h \"^2 \" ldraw/part
+snake 144 3337 {"command": "cd /home/runner/out/alone/snake && ls -la && cat gen_snake.py 2>/dev/null | head -100"}
+snake 145 5279 {"command": "cd /home/runner/out/alone/snake && cat check2.py && echo ================= && cat check3.py && echo =======
+snake 146 9540 {"command": "cd /home/runner/out/alone/snake && grep -l -i \"technic brick 1 x 2\" ldraw/parts/*.dat 2>/dev/null; echo =
+snake 147 10013 {"command": "cd /home/runner/out/alone/snake && cat ldraw/parts/32000.dat && echo \"========32001\" && cat ldraw/parts/3
+snake 148 15649 {"command": "cd /home/runner/out/alone/snake && grep -i \"technic beam\" ldraw/parts/*.dat 2>/dev/null | head -30"}
+snake 149 17076 {"command": "cd /home/runner/out/alone/snake && grep -i \"technic beam\" ldraw/parts/*.dat 2>/dev/null | grep -v \"x \" 
+snake 150 18287 {"command": "cd /home/runner/out/alone/snake && cat ldraw/parts/43857.dat"}
+snake 151 22356 {"command": "cd /home/runner/out/alone/snake && grep -i \"1 x 1 with hole\" ldraw/parts/*.dat 2>/dev/null; echo ===; gre
+snake 152 22444 {"command": "cd /home/runner/out/alone/snake && cat ldraw/parts/32064.dat"}
+snake 153 22646 {"command": "cd /home/runner/out/alone/snake && cat ldraw/parts/32064a.dat"}
+snake 154 31104 {"command": "cd /home/runner/out/alone/snake && grep -il \"slinky\\|flexible\" ldraw/parts/*.dat | head; echo ===; grep 
+snake 155 31347 {"command": "cd /home/runner/out/alone/snake && cat ldraw/parts/32339.dat && echo \"############ 43857 body parse\" && c
+snake 156 37287 {"command": "cd /home/runner/out/alone/snake && grep -iE \"technic (brick|beam|plate|liftarm)\" ldraw/parts/*.dat 2>/dev
+snake 157 39591 {"command": "cd /home/runner/out/alone/snake && python3 - <<'EOF'\nimport re\nfor f in [\"2730.dat\",\"18654.dat\",\"320
+snake 158 39763 {"command": "cd /home/runner/out/alone/snake && grep -E \"^1 \" ldraw/parts/2730.dat | head -40"}
+snake 159 41350 {"command": "cd /home/runner/out/alone/snake && grep -E \"peghole|cyli|ring8|beamhole|npeghol|axlehol\" ldraw/parts/1865
+snake 160 41411 {"command": "cd /home/runner/out/alone/snake && cat ldraw/parts/18654.dat | head -60"}
+snake 161 43487 {"command": "cd /home/runner/out/alone/snake && cat > holes.py <<'EOF'\nimport re, sys\ndef parse_1(line):\n    p = line
+snake 162 48933 {"command": "cd /home/runner/out/alone/snake && grep -E \"box4|box5|rect.dat|box2\" ldraw/parts/2730.dat"}
+snake 163 3404 {"command": "pwd && ls -la && echo ---- && cat gen_snake.py 2>/dev/null | head -100"}
+snake 164 5379 {"command": "cat check2.py check3.py holes.py check_collide.py"}
+snake 165 9404 {"command": "cat holes.py && echo ==== && head -40 ldraw/parts/32000.dat && echo ====3704 && cat ldraw/parts/3704.dat"}
+snake 166 10833 {"command": "sed -n 40,120p ldraw/parts/32000.dat"}
+snake 167 12385 {"command": "sed -n 120,200p ldraw/parts/32000.dat && wc -l ldraw/parts/32000.dat"}
+snake 168 14176 {"command": "cat ldraw/p/stud2.dat && echo =====peghole && cat ldraw/p/peghole.dat && echo =====cyli && head -30 ldraw/p
+snake 169 16341 {"command": "head -60 ldraw/p/4-4edge.dat && echo ==== ring2 && head -40 ldraw/p/4-4ring2.dat"}
+snake 170 23842 {"command": "cat ldraw/p/4-4cyli.dat && echo ==== axlehol8 && cat ldraw/p/axlehol8.dat && echo ==== axleend2 && cat ldra
+snake 171 29283 {"command": "cd /home/runner/out/alone/snake && python3 gen_snake.py"}
+snake 172 35662 {"command": "grep -n \"peghole\\|cyli\\|ndis\\|stud2\" ldraw/parts/32000.dat"}
+snake 173 43561 {"command": "which fprime lod squish mcmathclete blender inkscape gcode-jit 2>/dev/null; python3 -c \"import ldraw\" 2>&
+snake 174 43806 {"command": "cat ldraw/p/4-4ndis.dat && echo ==== ring3 && cat ldraw/p/4-4ring3.dat"}
+snake 175 55801 {"command": "grep -iE \"technic.*brick|technic.*beam|technic.*plate|technic.*wing\" ldraw/parts/*.dat -l | head -40"}
+snake 176 4327 {"command": "cd /home/runner/out/alone/snake 2>/dev/null && ls -la && cat gen_snake.py"}
+snake 177 6279 {"command": "cd /home/runner/out/alone/snake && cat check3.py check2.py holes.py"}
+snake 178 8830 {"command": "cd /home/runner/out/alone/snake && cat ldraw/parts/32000.dat && echo ================= && cat ldraw/parts/3
+snake 179 12273 {"command": "cd /home/runner/out/alone/snake && cat ldraw/parts/4-4cyli.dat && echo ================= && head -50 ldraw/
+snake 180 12414 {"command": "cd /home/runner/out/alone/snake && find -L ldraw -name '4-4cyli.dat' -o -name '4-4ndis.dat' -o -name 'pegho
+snake 181 12632 {"command": "cd /home/runner/out/alone/snake && cat ldraw/p/4-4cyli.dat && echo ================= && cat ldraw/p/peghole
+snake 182 17225 {"command": "cd /home/runner/out/alone/snake && head -30 ldraw/p/4-4edge.dat && echo ==== && head -40 ldraw/p/4-4ring2.d
+snake 183 22544 {"command": "cd /home/runner/out/alone/snake && cat ldraw/p/axlehol8.dat && echo ===== && cat ldraw/p/axleend2.dat"}
+snake 184 35761 {"command": "cd /home/runner/out/alone/snake && python3 << 'EOF'\nimport itertools\nimport re\nmins = [1e9]*3; maxs=[-1.
+snake 185 36398 {"command": "cd /home/runner/out/alone/snake && python3 << 'EOF'\nmins=[1e9]*3; maxs=[-1.9e9]*3\nminx=[9,9,9]; miny=[9,9
+snake 186 37509 {"command": "cd /home/runner/out/alone/snake && python3 << 'EOF'\nimport re\nvs=[]\nfor line in open('ldraw/parts/32000.
+snake 187 44051 {"command": "cd /home/runner/out/alone/snake && python3 << 'EOF'\n# text extents of axlehol8.dat and axleend2.dat\nfor f
+
+[1;31mGive Feedback / Get Help: https://github.com/BerriAI/litellm/issues/new[0m
+LiteLLM.Info: If you need to debug this error, use `litellm.turn_on_debug()'.
+
+no notes litellm.ContextWindowExceededError: litellm.BadRequestError: ContextWindowExceededError: OpenAIException - This model's maximum context length is 65536 tokens. However, your prompt contains 65636 input tokens, which exceeds this limit even without any output tokens. Please reduce the length of the i
+snake 189 454 {"command": "ls -la && ls ldraw | head"}
+snake 190 871 {"command": "cat gen_snake.py check2.py check3.py check_collide.py holes.py"}
+snake 191 4901 {"command": "ls -la; ls ldraw/parts | wc -l; ls ldraw/parts | grep -iE \"32000|3704|3034|3620|4260|9570|60623\" | head -
+snake 192 5464 {"command": "head -30 ldraw/parts/32000.dat; echo ====; head -20 ldraw/parts/3704.dat"}
+snake 193 6497 {"command": "cat ldraw/parts/32000.dat"}
+snake 194 14508 {"command": "ls -la __pycache__/; cat holes.py"}
+snake 195 15265 {"command": "python3 -c \"import numpy; print('numpy', numpy.__version__)\"; python3 -c \"import matplotlib; print('matp
+snake 196 15564 {"command": "python3 --version; pip list 2>/dev/null | head -30; which blender xvfb-run 2>/dev/null; ls /usr/bin | grep 
+snake 197 16974 {"command": "grep -h \"^2 \" ldraw/parts/32000.dat | head -5; echo ---; grep -h \"^4 \" ldraw/parts/32000.dat | head -5;
+snake 198 18023 {"command": "grep -h \"^2 \" ldraw/parts/3034.dat | head -5; echo ---; grep -h \"^3 \" ldraw/parts/3034.dat | head -5; e
+snake 199 19041 {"command": "grep -m3 \"^2 \" ldraw/parts/32000.dat | cat -A | head; echo ===; grep -m2 \"^3 \" ldraw/parts/32000.dat; e
+snake 200 19776 {"command": "grep -r \"Type 2\" ldraw/*.txt ldraw/*.md 2>/dev/null | head; cat \"ldraw/CAreadme.txt\" | head -40"}
