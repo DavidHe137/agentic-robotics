@@ -1,0 +1,65 @@
+{
+  "ok": true,
+  "source_sha256": "9362685fb4cadf83596639ae196d62d479f3536529e7eb6599acc74efd419646",
+  "build_error": null,
+  "error_type": null,
+  "checks": [
+    {
+      "name": "no_floating",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "no_collisions",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "connected",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "brick count is 15",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "2 wheel feet",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "2 wheel hands",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "4 technic bricks (2 bosses + 2 arms)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "2 technic pins",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "head is centered over torso (x-span of head == torso center)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "two yellow torso bricks (4x2x1)",
+      "passed": true,
+      "detail": null
+    }
+  ],
+  "dimensions": {
+    "width": 6.199999999999999,
+    "depth": 2.0,
+    "height": 6.833333333333333
+  },
+  "brick_count": 15,
+  "stdout": ""
+}

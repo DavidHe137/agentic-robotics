@@ -1,0 +1,129 @@
+robot 1 432 {"command": "ls && ls ldraw | head -50"}
+robot 2 580 {"command": "ls ldraw/parts | head; echo ---; ls ldraw/models | head"}
+robot 3 1126 {"command": "ls ldraw/models/ | grep -v Note | head -20; echo ---; find ldraw -name \"*.ldr\" | head -20"}
+robot 4 1331 {"command": "ls ldraw/parts | wc -l; ls ldraw/parts | grep -E \"^(300[0-9]|325|370|421|625|48|363|974|969)\" | head -60"
+robot 5 1830 {"command": "ls ldraw/parts | grep -E \"^(48|96)[0-9]\" | head -40"}
+robot 6 2102 {"command": "ls ldraw/parts | grep -E \"wheel|tire\" | head -40"}
+robot 7 2333 {"command": "head -20 ldraw/parts/969.dat 2>/dev/null; echo ===; head -20 ldraw/parts/550.dat 2>/dev/null; echo ===; ls 
+robot 8 3131 {"command": "cd ldraw/parts && grep -il \"wheel\" *.dat | head -40"}
+robot 9 3473 {"command": "cd ldraw/parts && grep -i \"name:\" 10715.dat 11002.dat 110638.dat 11767.dat 11950.dat 11140.dat 122c01.dat
+robot 10 4254 {"command": "cd ldraw/parts && grep -il \"tyre\\|tire\" *.dat | head -40"}
+robot 11 4598 {"command": "cd ldraw/parts && for f in 110100.dat 15038c01.dat 18977.dat; do echo \"=== $f\"; sed -n '2,4p' $f; head -2
+robot 12 5770 {"command": "cd ldraw/parts && grep -i \"CATEGORY\" *.dat | grep -i \"wheel\\|tyre\\|tire\" | head"}
+robot 13 5993 {"command": "cd ldraw/parts && for f in 12588.dat 12589.dat 12590.dat 15315.dat 116980.dat; do echo \"=== $f\"; sed -n '
+robot 14 7181 {"command": "cd ldraw/parts && grep -i \"name\" 3710.dat 3711.dat 3701.dat 3700.dat 470.dat 471.dat 4227.dat 16338.dat 4
+robot 15 8863 {"command": "cd ldraw/parts && for f in 3710 3711 3700 3701 470 471 472 4216 4218 4219 4228 3622 3563 461 46001; do echo
+robot 16 9087 {"command": "cd ldraw/parts && for f in 3710 3711 3700 3701 470 471 472 4216 4218 4219 4228 3622 3563 461; do echo \"===
+robot 17 9492 {"command": "cd ldraw/parts && grep -iE \"^0 .*[Tt]yre\" *.dat | head -40"}
+robot 18 10890 {"command": "cd ldraw/parts && grep -iE \"^0 Wheel|^0 ~Wheel\" *.dat | head -40"}
+robot 19 12825 {"command": "cd ldraw/parts && for f in 1124 1110 1125 1126 1127 1178 1179 1110a 1110b 1121 1122 1123 1128 1129 1130 113
+robot 20 13013 {"command": "cd ldraw/parts && grep -rE \"Hing\" --include=*.dat -i -l . | head -30"}
+robot 21 13492 {"command": "cd ldraw/parts && grep -E \"^0 \" 1011322.dat 101347.dat 11641.dat 12884.dat 13252.dat 13355.dat 13358.dat 
+robot 22 15188 {"command": "cd ldraw/parts && for f in 1110 1111 1112 1120 1121 1122 1123 1124 1125 1126 1127 1128 1129 1130; do printf
+robot 23 15372 {"command": "cd ldraw/parts && for f in 1110 1111 1112 1120 1121 1122 1123 1124 1125 1128 1129 1130; do echo \"=== $f\";
+robot 24 15591 {"command": "cd ldraw/parts && grep -l -i \"hinge\" *.dat | xargs grep -E \"^0 [A-Z]\" | head -20; echo ===; grep -iE \"
+robot 25 16749 {"command": "cd ldraw/parts && grep -iE \"^0 .*Hinge Pin\" *.dat | head -20; echo ===; grep -iE \"^0 .*Turntable|^0 .*Te
+robot 26 17913 {"command": "cd ldraw/parts && grep -iE \"^0 .*Technic (Axle|Pin|Beam|Connector|Hinge)\" *.dat | sort | head -40"}
+robot 27 18837 {"command": "cd ldraw/parts && grep -iE \"^0 .*(Pin)\" *.dat | grep -viE \"name|author|history|keywords|license|fc|--\" 
+robot 28 20445 {"command": "cd ldraw/parts && for f in 973a 973b 973d 973p 99 100 101 101a 102 103 104 105; do echo \"=== $f\"; sed -n 
+robot 29 20963 {"command": "cd ldraw/parts && grep -E \"^0 [^N]\" 100.dat 101.dat 102.dat 103.dat 104.dat 105.dat 99.dat 99a.dat 99b.da
+robot 30 21790 {"command": "cd ldraw/parts && grep -E \"^0 Brick\" *.dat | awk '{$1=$1};1' | sort -t: -k2 | head -60"}
+robot 31 23304 {"command": "cd ldraw/parts && grep -E \"^0 Brick 1 x( 1| 2| 3| 4| 5| 6| 7| 8| 9| 10) \" *.dat | grep -vE \"Sticker|Patt
+robot 32 23539 {"command": "cd ldraw/parts && for f in 3001 3002 3003 3004 3005 3006 3007 3008 3009 30010 30011 30012 30013 30014 30015
+robot 33 24318 {"command": "cd ldraw/parts && for f in 3020 3021 3022 3023 3024 3025 3026 3027 3028 3029 3030 3031 3032 3033 3034 3035 
+robot 34 24993 {"command": "cd ldraw/parts && for f in 3144 3145 3146 3147 3148 3149 3150 3151 3152 3153 3154 3155 3156 3157 3158 3159 
+robot 35 25564 {"command": "cd ldraw/parts && grep -E \"^0 Cylinder|^0 ~Cylinder|^0 Round\" *.dat | head -60"}
+robot 36 27816 {"command": "cd ldraw/parts && cat 30361a.dat; echo =====; sed -n '1,30p' 30367a.dat"}
+robot 37 29485 {"command": "cd ldraw/parts && grep -iE \"^0 ~*Hing\" *.dat | grep -viE \"garage|car|window|door|windscreen|bucket|bucke
+robot 38 30919 {"command": "cd ldraw/parts && grep -iE \"^0 .*Technic Pin\" *.dat | head -40"}
+robot 39 31928 {"command": "cd ldraw/parts && grep -iE \"^0 .*Technic Axle\" *.dat | head -40"}
+robot 40 32868 {"command": "cd ldraw/parts && grep -iE \"^0 .*Technic\" *.dat | grep -vE \"Technic Axle|Technic Pin|Technic Steering|Sw
+robot 41 34619 {"command": "cd ldraw/parts && for f in 3061a 3061b 3065 3062b 3145 3146 3147 3079 3080 3081 3082 3083 3084 3085 3086 30
+robot 42 35073 {"command": "cd ldraw/parts && grep -E \"^0 .*(Plate).*(Round|2 x 2)\" *.dat | head -30"}
+robot 43 36326 {"command": "cd ldraw/parts && for f in 2994 2998 2999 3000 3001 3002 3003 3004 3005 3006 3007 3008 3009 3010 3011 3012 
+robot 44 37695 {"command": "cd ldraw/parts && grep -l -i \"wheel\" *.dat | xargs grep -E \"^0 Wheel\" | grep -viE \"spoke|rim|laser|spa
+robot 45 38879 {"command": "cd ldraw/parts && cat 24314.dat; echo ===; cat 24314p01.dat"}
+robot 46 40173 {"command": "cd ldraw/parts && cat 2994.dat; echo =====; grep -E \"^0\" 32193.dat | head -8; echo =====; grep -E \"^0\" 
+robot 47 44876 {"command": "cd ldraw/parts && cat 30361d.dat; echo ====; cat 3262.dat | head -40"}
+robot 48 46023 {"command": "cd ldraw && grep -l \"30361d\" models/*.ldr models/*/*.ldr models/*/*.dat parts/*.dat 2>/dev/null | head; f
+robot 49 46208 {"command": "cd ldraw && cat parts/s/30361ds01.dat | head -50; echo ===; cat parts/4-4cyli.dat | head -40"}
+robot 50 48241 {"command": "cd ldraw/parts && for f in 3012 3013 3014 3015 3016 3017 3018 3019 3020 3021 3022 3023 3024 3025; do printf
+robot 51 3413 {"command": "ls /workspace 2>/dev/null; ls . 2>/dev/null | head -50; pwd"}
+robot 52 3532 {"command": "ls ldraw; ls ldraw/parts | head; ls ldraw/parts/s | head -5; cat ldraw/LDConfig.ldr 2>/dev/null | head -40"
+robot 53 4481 {"command": "grep -iE \"Yellow|Black\" ldraw/LDConfig.ldr | head; echo ---; grep -n \"14\" ldraw/LDConfig.ldr | head -20
+robot 54 5548 {"command": "cd ldraw/parts && head -30 3001.dat && echo ================ && head -30 3003.dat && echo ================ 
+robot 55 6901 {"command": "cd ldraw/parts && cat 3001.dat"}
+robot 56 7487 {"command": "cd ldraw/parts && ls s/ | grep -E \"^3001|^3003|^3010\" ; cat s/3001s01.dat 2>/dev/null | head -50"}
+robot 57 9206 {"command": "cd ldraw/parts && ls stud4.dat stud.dat box5.dat box3u2p.dat 2>&1; ls s/stud4.dat s/box5.dat 2>&1"}
+robot 58 9445 {"command": "cd ldraw && find . -name \"stud4.dat\" -o -name \"box3u2p.dat\" -o -name \"stud.dat\" -o -name \"box5.dat\"
+robot 59 9746 {"command": "cd ldraw && ls models | head; find models -name \"*.ldr\" | head -5"}
+robot 60 9914 {"command": "cd ldraw && grep -m5 \"^1 \" models/car.ldr; echo ---; grep -m3 \"^1 \" models/pyramid.ldr"}
+robot 61 10541 {"command": "cd ldraw/parts/s && ls | grep -iE \"^stud|^box|^circular|^beam\" | head -20; echo ---; grep -rn \"stud.dat\
+robot 62 10990 {"command": "cd ldraw/p && ls | wc -l; ls | head -50; echo ---; head -5 stud4.dat box3u2p.dat 2>/dev/null"}
+robot 63 12007 {"command": "cd ldraw && cat Readme.txt; echo =====; ls p/8 | head -20; ls p | grep -iE \"stud|box3|box5\" | head"}
+robot 64 14450 {"command": "cd ldraw/parts && cat 30367a.dat && echo ================ && cat 30361d.dat"}
+robot 65 16133 {"command": "cd ldraw/parts && cat 2994.dat && echo ============ && cat s/2994s01.dat 2>/dev/null | head -80"}
+robot 66 22469 {"command": "cd ldraw/parts && cat 3262.dat | tail -40 && echo ============ && cat 3665.dat 2>/dev/null | tail -40"}
+robot 67 23045 {"command": "cd ldraw/parts && cat 3673.dat | tail -30 && echo =======3704 && cat 3704.dat | tail -20 && echo =======370
+robot 68 24075 {"command": "cd ldraw/parts/s 2>/dev/null; cd ../p 2>/dev/null; ls | grep -iE \"axle|connect\" ; echo ---; cat axlehol8.
+robot 69 24208 {"command": "cd ldraw && find . -name \"axleend2.dat\" -o -name \"axlehol8.dat\" -o -name \"connect.dat\" | head; echo -
+robot 70 24313 {"command": "cd ldraw/p && cat axleend2.dat && echo ======== && cat axlehol8.dat && echo ======== && cat connect.dat | t
+robot 71 32530 {"command": "cd ldraw/parts && python3 -c \"\nimport re\nfor ln in open('2994.dat'):\n    if ln.startswith('1 '):\n     
+robot 72 33330 {"command": "cd ldraw/parts && python3 -c \"\nfor ln in open('2994.dat'):\n    if ln.startswith('1 '):\n        parts=ln
+robot 73 38829 {"command": "cd ldraw && cat models/pyramid.ldr && cat models/car.ldr"}
+robot 74 42350 {"command": "cd ldraw/p && head -60 stud4.dat && echo ======== && head -40 4-4cyli.dat && echo ======== && head -30 box5
+robot 75 46931 {"command": "cd ldraw/parts && cat 30361a.dat | tail -45 && echo ====== && cat s/30361ds01.dat | tail -30"}
+robot 76 49823 {"command": "cd ldraw/parts && grep -il \"eye\\|face\" *.dat 2>/dev/null | head; grep -iE \"^0 Brick.*Face|^0 Round.*Fac
+robot 77 3785 {"command": "ls; echo ---; cat notes 2>/dev/null | head; ls ldraw | head"}
+robot 78 3942 {"command": "ls -la; echo ---; ls ldraw | wc -l"}
+robot 79 4179 {"command": "cd /home/runner/out/alone/robot && head -50 ldraw/parts/3010.dat && echo ===== && head -40 ldraw/parts/3003
+robot 80 4975 {"command": "cd /home/runner/out/alone/robot && cat ldraw/parts/s/3010s01.dat && echo =====3003 && cat ldraw/parts/s/300
+robot 81 5710 {"command": "cd /home/runner/out/alone/robot && cat ldraw/parts/s/3003s02.dat"}
+robot 82 6237 {"command": "cd /home/runner/out/alone/robot && cat ldraw/p/stug-1x4.dat ldraw/p/stug3-1x3.dat"}
+robot 83 6924 {"command": "cd /home/runner/out/alone/robot && cat ldraw/parts/3004.dat && echo ===3005=== && cat ldraw/parts/3005.dat 
+robot 84 8651 {"command": "cd /home/runner/out/alone/robot && cat ldraw/parts/2994.dat && echo ====== && cat ldraw/parts/s/2994s01.dat
+robot 85 14370 {"command": "cd /home/runner/out/alone/robot && head -40 ldraw/parts/30367a.dat && echo ====== && cat ldraw/parts/s/3036
+robot 86 15641 {"command": "cd /home/runner/out/alone/robot && head -60 ldraw/parts/3704.dat && echo =====3706 && head -80 ldraw/parts/
+robot 87 17492 {"command": "cd /home/runner/out/alone/robot && for f in 3704.dat 3706.dat; do echo ===$f; grep '^1 ' ldraw/parts/$f | w
+robot 88 19070 {"command": "cd /home/runner/out/alone/robot && grep '^1 ' ldraw/parts/3704.dat | cat -A"}
+robot 89 20186 {"command": "cd /home/runner/out/alone/robot && python3 - <<'EOF'\nfor f in ['ldraw/parts/3704.dat','ldraw/parts/3706.da
+robot 90 21253 {"command": "cd /home/runner/out/alone/robot && grep -n -i -E '^16\\b|^14\\b|^1\\b|^0\\b' ldraw/LDConfig.ldr | head -20"
+robot 91 21806 {"command": "cd /home/runner/out/alone/robot && grep -n -E '^(0|1|14|16|17|20|99|96|93|13|21|22|24|25|28|32|37|54|100|10
+robot 92 22470 {"command": "cd /home/runner/out/alone/robot && grep -n '^0 !COLOUR' ldraw/LDConfig.ldr | head -80"}
+robot 93 25758 {"command": "cd /home/runner/out/alone/robot && cat ldraw/models/pyramid.ldr && echo ===== && grep -n '<rotation' ldraw/
+robot 94 26807 {"command": "cd /home/runner/out/alone/robot && cat ldraw/parts/s/3004s01.dat && echo =====3005 && cat ldraw/parts/s/300
+robot 95 28070 {"command": "cd /home/runner/out/alone/robot && cat ldraw/p/box5.dat && echo ====box4t && cat ldraw/p/box4t.dat && echo 
+robot 96 29894 {"command": "cd /home/runner/out/alone/robot && grep -n '^1 ' ldraw/parts/2994.dat | wc -l && grep -n 's/' ldraw/parts/2
+robot 97 30366 {"command": "cd /home/runner/out/alone/robot && cat ldraw/parts/s/30361as01.dat && echo ====== && grep -n '^1 ' ldraw/pa
+robot 98 35807 {"command": "cd /home/runner/out/alone/robot && ls ldraw/p/ | grep -E '4-4|cyli|ring|ax' "}
+robot 99 39808 {"command": "cd /home/runner/out/alone/robot && cat ldraw/p/4-4cyli.dat"}
+robot 100 44060 {"command": "cd /home/runner/out/alone/robot && cat ldraw/p/axlehol8.dat && echo ===== && head -30 ldraw/p/axleend2.dat 
+robot 101 49093 {"command": "cd /home/runner/out/alone/robot && ls ldraw/parts | grep -E '^37[0-9][0-9]' | head -40 && echo ==== && cat 
+robot 102 7095 {"command": "cd /home/runner/out/alone/robot && ls && ls ldraw 2>/dev/null | head"}
+robot 103 7275 {"command": "cd /home/runner/out/alone/robot && ls -la && cat model.ldr 2>/dev/null | head -50"}
+robot 104 7464 {"command": "cd /home/runner/out/alone/robot && cat ldraw/parts/3001.dat && echo ===== && cat ldraw/parts/3005.dat"}
+robot 105 8250 {"command": "cd /home/runner/out/alone/robot && cat ldraw/parts/3701.dat && echo ===3702=== && head -40 ldraw/parts/3702
+robot 106 23603 {"command": "cd /home/runner/out/alone/robot && ls ldraw/parts/ | grep -E '^37[0-9][0-9]' | head -50 && echo ===== && ls
+robot 107 24000 {"command": "cd /home/runner/out/alone/robot && head -12 ldraw/parts/3705.dat && echo ===3705=== && head -30 ldraw/parts
+robot 108 25469 {"command": "cd /home/runner/out/alone/robot && grep -v '^0' ldraw/parts/2994.dat | head -60"}
+robot 109 27390 {"command": "cd /home/runner/out/alone/robot && cat ldraw/p/4-4cyli.dat 2>/dev/null || ls ldraw/p | grep 4-4"}
+robot 110 44052 {"command": "cd /home/runner/out/alone/robot && for p in 3011 3036 3008 3030; do echo ===$p===; head -6 ldraw/parts/$p.d
+robot 111 45492 {"command": "cd /home/runner/out/alone/robot && grep -l \"Technic Brick\" ldraw/parts/*.dat | while read f; do echo \"$f
+robot 112 46544 {"command": "cd /home/runner/out/alone/robot && grep -l \"Expert\\|Technic Brick 1\\|70145\\|70126\" ldraw/parts/*.dat 2
+robot 113 52948 {"command": "cd /home/runner/out/alone/robot && grep -v '^0' ldraw/parts/3700.dat"}
+robot 114 18941 {"command": "ls /home/runner/out/alone/robot/ && cat /home/runner/out/alone/robot/notes.md 2>/dev/null | head -5; echo -
+robot 115 19123 {"command": "cd /home/runner/ld/ldraw && cat s\\2994.dat | head -80"}
+robot 116 19249 {"command": "cd /home/runner/ld/ldraw && find . -name '2994.dat' -o -name '3700.dat' -o -name '3701.dat' -o -name '3706.
+robot 117 19370 {"command": "cd /home/runner/ld/ldraw && cat parts/2994.dat"}
+robot 118 24402 {"command": "cd /home/runner/ld/ldraw && cat parts/3700.dat && echo ================ && grep -v '^0' parts/3701.dat | he
+robot 119 29683 {"command": "cd /home/runner/ld/ldraw && head -60 parts/3001.dat && echo ========= && grep -c '' parts/3003.dat"}
+robot 120 30185 {"command": "cd /home/runner/ld/ldraw && grep -E '^(0|1 16 [^\\s]+ [^\\s]+ [^\\s]+ 4| 0)' parts/3003.dat parts/3004.dat 
+robot 121 31209 {"command": "cd /home/runner/ld/ldraw && cat parts/3706.dat | grep -v '^0' && echo ===== && grep -E '^(1|2|4|0)' parts/3
+robot 122 32235 {"command": "cd /home/runner/ld/ldraw && cat parts/axleend2.dat parts/axlehol8.dat | grep -v '^0' ; echo ====; cat parts
+robot 123 32381 {"command": "cd /home/runner/ld/ldraw && ls p | grep -i axle | head; find . -name 'axleend2.dat' -o -name 'axlehol8.dat'
+robot 124 32578 {"command": "cd /home/runner/ld/ldraw && grep -v '^0' p/axleend2.dat && cat p/axlehol8.dat | grep -v '^0' | head -20"}
+robot 125 38833 {"command": "cd /home/runner/ld/ldraw && grep -v '^0' p/4-4cyli.dat && cat p/2994/2994s01.dat 2>/dev/null | head -30; fi
+robot 126 41330 {"command": "cd /home/runner/ld/ldraw && python3 -c \"\nfor line in open('parts/2994.dat'):\n    t=line.split()\n    if 
+robot 127 44754 {"command": "cd /home/runner/ld/ldraw && python3 -c \"\nlines = [l for l in open('parts/2994.dat') if l.strip().startswi
+robot 128 47206 {"command": "cd /home/runner/ld/ldraw && sed -n '15,30p' parts/2994.dat | cat -A | head -5; wc -l parts/2994.dat"}
+robot 129 48766 {"command": "which blender ldviewer view3d pyldraw ldm l3d ldrawrender 3d-print 2>/dev/null; python3 -c \"import bpy\" 2

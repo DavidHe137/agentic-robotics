@@ -1,0 +1,106 @@
+{
+  "id": "20261226-005003-this-is-a-small-d730572e",
+  "created": "2026-12-26T00:50:03Z",
+  "status": "valid",
+  "validated_source_sha256": "cd3ff1f06adde53f0ac869ab39df7a74574c83c036ce18045ed3746558a63220",
+  "exported_source_sha256": "cd3ff1f06adde53f0ac869ab39df7a74574c83c036ce18045ed3746558a63220",
+  "finalized": true,
+  "stop_reason": "finalized",
+  "over_budget": false,
+  "prompt": "This is a small, blocky LEGO robot model, primarily constructed from yellow and black bricks, featuring articulated limbs with wheel-like hands and feet, and presented from multiple angles to showcase its design.",
+  "prompt_image": null,
+  "generation": {
+    "model": "openai/inkling",
+    "effort": "high",
+    "external": false,
+    "config": {
+      "model": "openai/inkling",
+      "effort": "high",
+      "max_validations": 50,
+      "max_turns": 200,
+      "max_cost": 5.0,
+      "build_timeout": 30.0,
+      "render_timeout": 60.0,
+      "request_timeout": 1800.0,
+      "subagents_enabled": false,
+      "is_subagent": false,
+      "subagent_tiers": {
+        "openai": {
+          "smart": "openai/gpt-6-astra",
+          "balanced": "openai/gpt-6-sol",
+          "fast": "openai/gpt-6-luna"
+        },
+        "anthropic": {
+          "smart": "anthropic/claude-opus-4-8",
+          "balanced": "anthropic/claude-sonnet-5",
+          "fast": "anthropic/claude-haiku-4-5"
+        },
+        "google": {
+          "smart": "gemini/gemini-pro-latest",
+          "balanced": "gemini/gemini-flash-latest",
+          "fast": "gemini/gemini-flash-lite-latest"
+        }
+      },
+      "max_parallel_subagents": 4,
+      "subagent_max_turns": 100,
+      "subagent_max_cost": 1.0,
+      "max_critique_rounds": 0,
+      "critique_mode": "continue",
+      "critique_model": null,
+      "critique_effort": null,
+      "max_viewpoint_iterations": 6,
+      "viewpoint_model": null,
+      "viewpoint_effort": null
+    }
+  },
+  "turns": 147,
+  "validations": 4,
+  "validation_failures": {
+    "build_errors": {},
+    "failing_checks": {
+      "no_collisions": 1
+    }
+  },
+  "critique_rounds": 0,
+  "tool_calls": {
+    "explore": 123,
+    "read_build": 7,
+    "write_build": 1,
+    "edit_build": 1,
+    "validate": 4,
+    "render": 9,
+    "multi_edit_build": 3,
+    "finalize": 1
+  },
+  "timing": {
+    "total": 2851.378,
+    "llm": 2480.066,
+    "tools": {
+      "explore": 312.47,
+      "read_build": 0.001,
+      "write_build": 0.001,
+      "edit_build": 0.001,
+      "validate": 9.891,
+      "render": 43.687,
+      "multi_edit_build": 0.007,
+      "finalize": 4.523
+    },
+    "other": 0.731
+  },
+  "usage": {
+    "prompt_tokens": 5246430,
+    "completion_tokens": 285459,
+    "total_tokens": 5531889,
+    "cost_usd": 0.0,
+    "known_cost_usd": 0.0,
+    "prompt_tokens_details": {
+      "cached_tokens": 4914816
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": null,
+      "accepted_prediction_tokens": null,
+      "rejected_prediction_tokens": null
+    }
+  },
+  "forked_from": null
+}

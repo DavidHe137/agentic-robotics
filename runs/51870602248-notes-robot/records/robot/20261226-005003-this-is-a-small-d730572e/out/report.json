@@ -1,0 +1,80 @@
+{
+  "ok": true,
+  "source_sha256": "cd3ff1f06adde53f0ac869ab39df7a74574c83c036ce18045ed3746558a63220",
+  "build_error": null,
+  "error_type": null,
+  "checks": [
+    {
+      "name": "no_floating",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "no_collisions",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "connected",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "brick count is 16",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "2 wheel feet (4032a)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "2 wheel hands (6141)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "wheel hands rest on arm open studs",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "feet rest on the ground",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "head rises above the shoulder bosses",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "4 technic bricks (2 bosses + 2 arms)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "2 technic pins",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "head is centered over torso (x-span of head == torso center)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "two yellow torso bricks (4x2x1)",
+      "passed": true,
+      "detail": null
+    }
+  ],
+  "dimensions": {
+    "width": 6.199999999999999,
+    "depth": 2.0,
+    "height": 7.500000000000001
+  },
+  "brick_count": 16,
+  "stdout": ""
+}

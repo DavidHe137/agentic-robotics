@@ -1,0 +1,75 @@
+{
+  "ok": false,
+  "source_sha256": "1f281693ad3c7d548365e363c557202fc5f0fee825ce68fdba9cd78000da46de",
+  "build_error": null,
+  "error_type": null,
+  "checks": [
+    {
+      "name": "no_floating",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "no_collisions",
+      "passed": false,
+      "detail": "4 collisions: boss_r @ Position(1.5, 0, 5.333)  overlaps  hand_r @ Position(2.6, -0.5, 6.333); boss_l @ Position(-1.5, 0, 5.333)  overlaps  hand_l @ Position(-2.6, -0.5, 6.333); arm_r @ Position(2.6, 0, 5.333)  overlaps  hand_r @ Position(2.6, -0.5, 6.333); arm_l @ Position(-2.6, 0, 5.333)  overlaps  hand_l @ Position(-2.6, -0.5, 6.333)"
+    },
+    {
+      "name": "connected",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "brick count is 16",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "2 wheel feet + 2 wheel hands (4032a)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "wheel hands rest on arm open studs",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "feet rest on the ground",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "head rises above the shoulder bosses",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "4 technic bricks (2 bosses + 2 arms)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "2 technic pins",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "head is centered over torso (x-span of head == torso center)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "two yellow torso bricks (4x2x1)",
+      "passed": true,
+      "detail": null
+    }
+  ],
+  "dimensions": {
+    "width": 7.199999999999999,
+    "depth": 2.5,
+    "height": 7.500000000000001
+  },
+  "brick_count": 16,
+  "stdout": ""
+}
