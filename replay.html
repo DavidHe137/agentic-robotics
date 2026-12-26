@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Episode replay</title>
+<style>
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#ffffff, #14161a); --panel: light-dark(#f2f4f7, #1e2127); --ink: light-dark(#16181d, #e9ebef);
+  --quiet: light-dark(#5b6270, #9aa2b1); --unsaid: light-dark(#a7adb8, #5c6472); --think: light-dark(#2f6fdb, #6ea0ff);
+  --move: light-dark(#d9571c, #ff8a50); --bad: light-dark(#b3261e, #ff8a80);
+}
+* { box-sizing: border-box; min-width: 0; }
+html, body { height: 100%; margin: 0; }
+body { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); background: var(--bg); color: var(--ink); font: 15px/1.5 system-ui, sans-serif; }
+main { padding: 20px 24px; overflow-y: auto; }
+h1 { margin: 0; font-size: 20px; }
+.quiet { color: var(--quiet); }
+.bad { color: var(--bad); }
+canvas { display: block; width: 100%; margin-top: 16px; border-radius: 6px; }
+.cameras { display: grid; grid-template-columns: 1fr 1fr; margin: 4px 0 16px; }
+#now { min-height: 1.5em; font-variant-numeric: tabular-nums; }
+#now b.think, .key.think { color: var(--think); }
+#now b.move, .key.move { color: var(--move); }
+#timeline { position: relative; display: flex; gap: 1px; height: 36px; margin: 8px 0; cursor: pointer; touch-action: none; }
+#timeline div { background: var(--think); }
+#timeline .move { background: var(--move); }
+#timeline #playhead { position: absolute; top: -5px; bottom: -5px; width: 3px; margin-left: -1px; background: var(--ink); pointer-events: none; }
+.controls { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; margin-top: 16px; }
+button, select { height: 40px; padding: 0 14px; border: 0; border-radius: 6px; background: var(--panel); color: inherit; font: inherit; cursor: pointer; }
+#play { width: 88px; background: var(--ink); color: var(--bg); font-weight: 600; }
+:focus-visible { outline: 2px solid var(--think); outline-offset: 2px; }
+aside { overflow-y: auto; padding: 20px 24px 40vh; background: var(--panel); }
+article { padding: 16px 0; }
+article h2 { margin: 0; font-size: 16px; }
+article h2 button { height: auto; padding: 0; font-weight: 600; }
+article.current h2 button { color: var(--think); }
+article p { margin: 6px 0; overflow-wrap: anywhere; white-space: pre-wrap; }
+.unsaid { color: var(--unsaid); }
+.answer { font: 14px/1.5 ui-monospace, monospace; }
+summary { cursor: pointer; }
+details p { white-space: pre-wrap; }
+@media (max-width: 800px) {
+  body { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
+  main, aside { padding-inline: 16px; }
+}
+</style>
+</head>
+<body>
+<main>
+  <h1 id="name"></h1>
+  <div id="summary" class="quiet"></div>
+  <canvas id="screen"></canvas>
+  <div class="cameras quiet"><span>Front camera</span><span>Wrist camera</span></div>
+  <div id="now"></div>
+  <div id="timeline"></div>
+  <div class="quiet"><b class="key think">Thinking</b> is the measured wait for the model. <b class="key move">Moving</b> is simulated robot time.</div>
+  <div class="controls">
+    <button id="play">Play</button>
+    <button id="back">Back</button>
+    <button id="next">Next</button>
+    <label>Thinking speed
+      <select id="speed"><option value="1">1×</option><option value="4" selected>4×</option><option value="16">16×</option><option value="1000">Skip</option></select>
+    </label>
+    <span class="quiet">Space plays, arrow keys step</span>
+  </div>
+</main>
+<aside>
+  <details><summary>System prompt</summary><p id="system"></p></details>
+  <div id="turns"></div>
+</aside>
+<script>
+const record = RECORD_JSON;
+const $ = id => document.getElementById(id);
+const make = (tag, className, text) => Object.assign(document.createElement(tag), { className, textContent: text });
+const film = record.film.map(src => Object.assign(new Image(), { src }));
+
+const segments = [];
+let total = 0;
+record.turns.forEach((turn, index) => {
+  const moving = (turn.last_frame - turn.first_frame) / record.fps;
+  for (const [kind, seconds] of [["think", turn.seconds], ["move", moving]]) {
+    if (!seconds) continue;
+    segments.push({ index, turn, kind, start: total, seconds });
+    total += seconds;
+  }
+});
+const sum = kind => segments.filter(s => s.kind === kind).reduce((a, s) => a + s.seconds, 0);
+
+$("name").textContent = `${record.name}: ${record.success ? "lifted the cube" : "did not lift the cube"}`;
+$("summary").textContent = `Seed ${record.seed}, ${record.turns.length} actions, ${sum("think").toFixed(1)} s thinking, ${sum("move").toFixed(1)} s moving`;
+$("system").textContent = record.system;
+
+const articles = record.turns.map((turn, index) => {
+  const article = make("article", "", "");
+  const heading = make("h2", "", "");
+  const jump = make("button", "", `Action ${index + 1}`);
+  jump.onclick = () => seek(segments.find(s => s.index === index).start);
+  heading.append(jump);
+  const moving = (turn.last_frame - turn.first_frame) / record.fps;
+  const timing = `Thought for ${turn.seconds.toFixed(1)} s (${turn.tokens.toLocaleString()} tokens), moved for ${moving.toFixed(1)} s`;
+  const thinking = make("p", "", "");
+  thinking.append(make("span", "", ""), make("span", "unsaid", turn.thinking));
+  article.append(heading, make("div", "quiet", turn.observation.replace(/^Action \d+\. /, "")), make("div", "quiet", timing), thinking);
+  article.append(make("p", "answer unsaid", turn.answer || "No answer"));
+  if (turn.error) article.append(make("p", "bad", `No valid action: ${turn.error}`));
+  $("turns").append(article);
+  return article;
+});
+
+for (const segment of segments) {
+  const bar = make("div", segment.kind, "");
+  bar.style.flex = `${segment.seconds} 0 0`;
+  bar.title = `Action ${segment.index + 1}: ${segment.kind === "think" ? "thinking" : "moving"} ${segment.seconds.toFixed(1)} s`;
+  $("timeline").append(bar);
+}
+const playhead = make("div", "", "");
+playhead.id = "playhead";
+$("timeline").append(playhead);
+
+let time = 0, playing = false, last = 0;
+const current = () => segments.findLast(s => s.start <= time);
+
+function draw() {
+  const { index, turn, kind, start, seconds } = current();
+  const elapsed = time - start;
+  const frame = kind === "think" ? turn.first_frame : Math.min(turn.last_frame, turn.first_frame + Math.floor(elapsed * record.fps));
+  if (film[frame].complete) {
+    const screen = $("screen");
+    if (screen.width !== film[frame].width) [screen.width, screen.height] = [film[frame].width, film[frame].height];
+    screen.getContext("2d").drawImage(film[frame], 0, 0);
+  }
+  playhead.style.left = `${100 * time / total}%`;
+  $("now").replaceChildren(make("b", kind, kind === "think" ? "Thinking" : "Moving"),
+    ` for action ${index + 1}, ${elapsed.toFixed(1)} of ${seconds.toFixed(1)} s. Episode ${time.toFixed(1)} of ${total.toFixed(1)} s.`);
+  $("play").textContent = playing ? "Pause" : "Play";
+  articles.forEach((article, i) => {
+    article.classList.toggle("current", i === index);
+    const text = record.turns[i].thinking;
+    const answered = i < index || (i === index && (kind === "move" || elapsed >= seconds));
+    const said = answered ? text.length : i === index ? Math.floor(text.length * elapsed / seconds) : 0;
+    const [before, after] = article.querySelectorAll("p span");
+    if (before.textContent.length !== said) [before.textContent, after.textContent] = [text.slice(0, said), text.slice(said)];
+    article.querySelector(".answer").classList.toggle("unsaid", !answered);
+  });
+}
+
+function follow() {
+  const panel = document.querySelector("aside");
+  const { index, kind } = current();
+  const spot = kind === "move" ? articles[index].lastChild : articles[index].querySelector("p span");
+  panel.scrollTop += spot.getBoundingClientRect().bottom - panel.getBoundingClientRect().top - panel.clientHeight / 2;
+}
+
+function seek(to) {
+  time = Math.max(0, Math.min(total, to));
+  draw();
+  follow();
+}
+
+function tick(now) {
+  if (!playing) return;
+  const segment = current();
+  const speed = segment.kind === "think" ? Number($("speed").value) : 1;
+  const end = segment.start + segment.seconds;
+  time = Math.min(end, time + speed * Math.max(0, now - last) / 1000);
+  last = now;
+  if (time >= total) playing = false;
+  draw();
+  follow();
+  requestAnimationFrame(tick);
+}
+
+function toggle() {
+  playing = !playing;
+  if (playing && time >= total) time = 0;
+  last = performance.now();
+  draw();
+  requestAnimationFrame(tick);
+}
+
+function step(direction) {
+  const at = segments.indexOf(current());
+  seek(at + direction < segments.length ? segments[Math.max(0, at + direction)].start : total);
+}
+
+$("play").onclick = toggle;
+$("back").onclick = () => step(-1);
+$("next").onclick = () => step(1);
+$("timeline").onpointerdown = $("timeline").onpointermove = event => {
+  if (!event.buttons) return;
+  const box = $("timeline").getBoundingClientRect();
+  seek(total * (event.clientX - box.left) / box.width);
+};
+document.onkeydown = event => {
+  if (event.target.tagName === "SELECT") return;
+  if (event.key === " " && event.target.tagName !== "BUTTON") { event.preventDefault(); toggle(); }
+  if (event.key === "ArrowLeft") step(-1);
+  if (event.key === "ArrowRight") step(1);
+};
+Promise.all(film.map(image => image.decode())).then(draw);
+draw();
+</script>
+</body>
+</html>

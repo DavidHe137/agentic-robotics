@@ -4,6 +4,7 @@ import io
 import json
 import multiprocessing
 import sys
+import time
 from pathlib import Path
 
 import numpy as np
@@ -19,6 +20,7 @@ EFFORT = 0.5
 MAX_TOKENS = 8192
 MAX_ACTIONS = 8
 WORKERS = 8
+IMAGE_SIZE = 1024
 
 SYSTEM = f"""You control a Franka robot arm with a parallel gripper. Task: pick up the red cube and lift it.
 Each turn you see two camera images (first the front camera, then the wrist camera) and the gripper's tool point in cm, where z is the height above the table.
@@ -62,43 +64,61 @@ def parse_action(text):
     return np.array([action["dx"], action["dy"], action["dz"]], dtype=float) / 100, action["gripper"]
 
 
+def transcript(record):
+    lines = [record["system"]]
+    for number, turn in enumerate(record["turns"], 1):
+        lines += [f"## {turn['observation']}", f"![]({number}_front.png) ![]({number}_wrist.png)", turn["thinking"]]
+        lines.append(f"**{turn['answer'] or 'No answer'}**")
+        if "error" in turn:
+            lines.append(f"No valid action: {turn['error']}")
+    return "\n\n".join(lines) + "\n"
+
+
 def episode(seed, out):
     out = out / f"{seed:03d}"
     out.mkdir(parents=True)
     renderer = renderers.Inkling2(EFFORT)
     params = tinker.SamplingParams(max_tokens=MAX_TOKENS, stop=renderer.stop())
+    sampler = model()
     env = Lift(seed)
     messages = system_message()
-    tokens = 0
-    with open(out / "transcript.md", "w") as transcript:
-        transcript.write(SYSTEM + "\n")
-        for turn in range(1, MAX_ACTIONS + 1):
-            images, text = env.images(), describe(env, turn)
-            messages += user_message(images, text)
-            for name, image in zip(["front", "wrist"], images):
-                image.save(out / f"{turn}_{name}.png")
-            transcript.write(f"\n## {text}\n\n![]({turn}_front.png) ![]({turn}_wrist.png)\n")
+    turns = []
+    for number in range(1, MAX_ACTIONS + 1):
+        images, observation = env.images(IMAGE_SIZE), describe(env, number)
+        messages += user_message(images, observation)
+        for name, image in zip(["front", "wrist"], images):
+            image.save(out / f"{number}_{name}.png")
 
-            spans, parser = renderer.render_for_completion(messages)
-            prompt = token_spans_to_tinker_model_input(spans)
-            reply = model().sample(prompt, 1, params).result().sequences[0].tokens
-            tokens += len(reply)
-            try:
-                parsed = list(parser.parse_tokens(reply))
-                answer = "".join(m.content.text for m in parsed if isinstance(m.content, Text))
-                thinking = "".join(m.content.text for m in parsed if isinstance(m.content, Thinking))
-                transcript.write(f"\n{thinking}\n\n**{answer}**\n")
-                delta, gripper = parse_action(answer)
-            except (ValueError, KeyError, TypeError) as error:
-                transcript.write(f"\nNo valid action: {error!r}\n")
-                break
-            messages += parsed
-            env.move(delta)
-            env.set_gripper(gripper)
-            if env.success:
-                break
+        spans, parser = renderer.render_for_completion(messages)
+        prompt = token_spans_to_tinker_model_input(spans)
+        start = time.time()
+        reply = sampler.sample(prompt, 1, params).result().sequences[0].tokens
+        turn = {
+            "observation": observation, "thinking": renderer.tokenizer.decode(reply), "answer": "",
+            "tokens": len(reply), "seconds": time.time() - start,
+        }
+        turns.append(turn)
+        try:
+            parsed = list(parser.parse_tokens(reply))
+            turn["thinking"] = "".join(m.content.text for m in parsed if isinstance(m.content, Thinking))
+            turn["answer"] = "".join(m.content.text for m in parsed if isinstance(m.content, Text))
+            delta, gripper = parse_action(turn["answer"])
+        except (ValueError, KeyError, TypeError) as error:
+            turn["error"] = repr(error)
+            break
+        messages += parsed
+        env.move(delta)
+        env.set_gripper(gripper)
+        if env.success:
+            break
     env.close()
-    return {"seed": seed, "success": env.success, "turns": turn, "tokens": tokens}
+    record = {"seed": seed, "success": env.success, "system": SYSTEM, "turns": turns}
+    (out / "episode.json").write_text(json.dumps(record, indent=1))
+    (out / "transcript.md").write_text(transcript(record))
+    return {
+        "seed": seed, "success": env.success, "turns": len(turns),
+        "tokens": sum(turn["tokens"] for turn in turns), "seconds": round(sum(turn["seconds"] for turn in turns), 1),
+    }
 
 
 def main():

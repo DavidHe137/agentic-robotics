@@ -6,7 +6,6 @@ from robosuite.utils.placement_samplers import UniformRandomSampler
 TABLE = np.array([0.0, 0.0, 0.8])
 CUBE_RANGE = [-0.15, 0.15]
 CAMERAS = ["agentview", "robot0_eye_in_hand"]
-IMAGE_SIZE = 1024
 METERS_PER_UNIT = 0.05
 TOLERANCE = 0.004
 MAX_MOVE_STEPS = 80
@@ -33,8 +32,8 @@ class Lift:
         left, right = self.obs["robot0_gripper_qpos"]
         return left - right
 
-    def images(self):
-        renders = [self.sim.sim.render(camera_name=camera, width=IMAGE_SIZE, height=IMAGE_SIZE) for camera in CAMERAS]
+    def images(self, size):
+        renders = [self.sim.sim.render(camera_name=camera, width=size, height=size) for camera in CAMERAS]
         return [Image.fromarray(render[::-1]) for render in renders]
 
     def step(self, velocity):
