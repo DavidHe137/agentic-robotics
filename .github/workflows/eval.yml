@@ -1,0 +1,31 @@
+name: eval
+
+on:
+  push:
+    branches: [clean]
+    paths: [.github/workflows/eval.yml]
+
+jobs:
+  eval:
+    strategy:
+      fail-fast: false
+      matrix:
+        prompt: [facts]
+        repeat: [1, 2]
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      EPISODES: 100
+      TINKER_API_KEY: ${{ secrets.TINKER_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq libegl1 libgl1
+      - run: uv run agent.py ${{ matrix.prompt }} runs/${{ matrix.prompt }}-${{ matrix.repeat }} $EPISODES
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.prompt }}-${{ matrix.repeat }}
+          path: |
+            runs/*/results.jsonl
+            runs/*/*/episode.json

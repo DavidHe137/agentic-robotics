@@ -23,18 +23,14 @@ CONTEXT = 65536
 WORKERS = 8
 IMAGE_SIZE = 1024
 
-SYSTEM = """You control a robot arm with a gripper. Task: pick up the red cube and lift it.
-Each turn you see a front camera image, a wrist camera image, and the state of the gripper.
-End each reply with one line of JSON: {"dx": cm, "dy": cm, "dz": cm, "gripper": "open" or "close"}. The gripper moves by (dx, dy, dz), then opens or closes."""
-
 
 @functools.cache
 def model():
     return tinker.ServiceClient().create_sampling_client(base_model=MODEL).result()
 
 
-def system_message():
-    return MessageList.from_openai_chat_dicts([{"role": "system", "content": SYSTEM}]).messages
+def system_message(system):
+    return MessageList.from_openai_chat_dicts([{"role": "system", "content": system}]).messages
 
 
 def user_message(images, text):
@@ -70,14 +66,14 @@ def transcript(record):
     return "\n\n".join(lines) + "\n"
 
 
-def episode(seed, out):
+def episode(seed, system, out):
     out = out / f"{seed:03d}"
     out.mkdir(parents=True)
     renderer = renderers.Inkling2(EFFORT)
     params = tinker.SamplingParams(max_tokens=MAX_TOKENS, stop=renderer.stop())
     sampler = model()
     env = Lift(seed)
-    messages = system_message()
+    messages = system_message(system)
     turns = []
     for number in itertools.count(1):
         images, observation = env.images(IMAGE_SIZE), describe(env, number)
@@ -110,7 +106,7 @@ def episode(seed, out):
         if env.success:
             break
     env.close()
-    record = {"seed": seed, "success": env.success, "system": SYSTEM, "turns": turns}
+    record = {"seed": seed, "success": env.success, "system": system, "turns": turns}
     (out / "episode.json").write_text(json.dumps(record, indent=1))
     (out / "transcript.md").write_text(transcript(record))
     return {
@@ -120,11 +116,12 @@ def episode(seed, out):
 
 
 def main():
-    out, episodes = Path(sys.argv[1]), int(sys.argv[2])
+    prompt, out, episodes = sys.argv[1], Path(sys.argv[2]), int(sys.argv[3])
+    system = Path(__file__).with_name("prompts").joinpath(f"{prompt}.txt").read_text().strip()
     out.mkdir(parents=True)
     results = []
     with multiprocessing.Pool(min(WORKERS, episodes)) as pool, open(out / "results.jsonl", "w") as file:
-        for result in pool.imap_unordered(functools.partial(episode, out=out), range(episodes)):
+        for result in pool.imap_unordered(functools.partial(episode, system=system, out=out), range(episodes)):
             results.append(result)
             print(json.dumps(result), file=file, flush=True)
             print(result, flush=True)
