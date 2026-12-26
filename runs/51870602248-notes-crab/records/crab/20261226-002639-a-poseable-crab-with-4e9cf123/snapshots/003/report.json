@@ -1,0 +1,45 @@
+{
+  "ok": false,
+  "source_sha256": "a6e4fa9f5f416e289ec42128f52fe755738cd0c2e3d9a13bcb0ef8f25f41c666",
+  "build_error": null,
+  "error_type": null,
+  "checks": [
+    {
+      "name": "no_floating",
+      "passed": false,
+      "detail": "12 floating: legL_0_base @ Position(3.25, -2.25, 0.333); legL_0_top @ Position(5, -2, 0.333); legL_0_beam @ Position(6.5, -2, 1.333); legR_0_base @ Position(-3.25, -1.75, 0.333); legR_0_top @ Position(-5, -2, 0.333); legR_0_beam @ Position(-6.5, -2, 1.333); legL_2_base @ Position(3.25, 0.75, 0.333); legL_2_top @ Position(5, 1, 0.333); legL_2_beam @ Position(6.5, 1, 1.333); legR_2_base @ Position(-3.25, 1.25, 0.333); legR_2_top @ Position(-5, 1, 0.333); legR_2_beam @ Position(-6.5, 1, 1.333)"
+    },
+    {
+      "name": "no_collisions",
+      "passed": false,
+      "detail": "8 collisions: base @ Position(0, 0, 0)  overlaps  legL_0_base @ Position(3.25, -2.25, 0.333); base @ Position(0, 0, 0)  overlaps  legL_0_top @ Position(5, -2, 0.333); base @ Position(0, 0, 0)  overlaps  legR_0_base @ Position(-3.25, -1.75, 0.333); base @ Position(0, 0, 0)  overlaps  legR_0_top @ Position(-5, -2, 0.333); base @ Position(0, 0, 0)  overlaps  legL_2_base @ Position(3.25, 0.75, 0.333); base @ Position(0, 0, 0)  overlaps  legL_2_top @ Position(5, 1, 0.333); base @ Position(0, 0, 0)  overlaps  legR_2_base @ Position(-3.25, 1.25, 0.333); base @ Position(0, 0, 0)  overlaps  legR_2_top @ Position(-5, 1, 0.333)"
+    },
+    {
+      "name": "connected",
+      "passed": false,
+      "detail": "Expected 1 connected component(s), found 5"
+    },
+    {
+      "name": "8 revolute leg joints",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "4 cylindrical claw finger joints",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "crab spans wider than tall body",
+      "passed": true,
+      "detail": null
+    }
+  ],
+  "dimensions": {
+    "width": 17.9,
+    "depth": 10.424273933558798,
+    "height": 5.499999999999999
+  },
+  "brick_count": 36,
+  "stdout": ""
+}

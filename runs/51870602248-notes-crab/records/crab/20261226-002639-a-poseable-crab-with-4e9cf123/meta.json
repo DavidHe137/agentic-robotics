@@ -1,0 +1,106 @@
+{
+  "id": "20261226-002639-a-poseable-crab-with-4e9cf123",
+  "created": "2026-12-26T00:26:39Z",
+  "status": "invalid",
+  "validated_source_sha256": "a6e4fa9f5f416e289ec42128f52fe755738cd0c2e3d9a13bcb0ef8f25f41c666",
+  "exported_source_sha256": null,
+  "finalized": false,
+  "stop_reason": "max_turns",
+  "over_budget": false,
+  "prompt": "A poseable crab with eight jointed legs, opening claws, and raised eyestalks.",
+  "prompt_image": null,
+  "generation": {
+    "model": "openai/inkling",
+    "effort": "high",
+    "external": false,
+    "config": {
+      "model": "openai/inkling",
+      "effort": "high",
+      "max_validations": 50,
+      "max_turns": 200,
+      "max_cost": 5.0,
+      "build_timeout": 30.0,
+      "render_timeout": 60.0,
+      "request_timeout": 1800.0,
+      "subagents_enabled": false,
+      "is_subagent": false,
+      "subagent_tiers": {
+        "openai": {
+          "smart": "openai/gpt-6-astra",
+          "balanced": "openai/gpt-6-sol",
+          "fast": "openai/gpt-6-luna"
+        },
+        "anthropic": {
+          "smart": "anthropic/claude-opus-4-8",
+          "balanced": "anthropic/claude-sonnet-5",
+          "fast": "anthropic/claude-haiku-4-5"
+        },
+        "google": {
+          "smart": "gemini/gemini-pro-latest",
+          "balanced": "gemini/gemini-flash-latest",
+          "fast": "gemini/gemini-flash-lite-latest"
+        }
+      },
+      "max_parallel_subagents": 4,
+      "subagent_max_turns": 100,
+      "subagent_max_cost": 1.0,
+      "max_critique_rounds": 0,
+      "critique_mode": "continue",
+      "critique_model": null,
+      "critique_effort": null,
+      "max_viewpoint_iterations": 6,
+      "viewpoint_model": null,
+      "viewpoint_effort": null
+    }
+  },
+  "turns": 200,
+  "validations": 3,
+  "validation_failures": {
+    "build_errors": {},
+    "failing_checks": {
+      "no_collisions": 2,
+      "no_floating": 1,
+      "connected": 1
+    }
+  },
+  "critique_rounds": 0,
+  "tool_calls": {
+    "explore": 190,
+    "read_build": 7,
+    "bash": 1,
+    "write_build": 2,
+    "render": 4,
+    "validate": 3,
+    "multi_edit_build": 2
+  },
+  "timing": {
+    "total": 3395.083,
+    "llm": 2986.328,
+    "tools": {
+      "explore": 385.453,
+      "read_build": 0.0,
+      "bash": 0.0,
+      "write_build": 0.004,
+      "render": 16.212,
+      "validate": 6.412,
+      "multi_edit_build": 0.003
+    },
+    "other": 0.671
+  },
+  "usage": {
+    "prompt_tokens": 7380511,
+    "completion_tokens": 340823,
+    "total_tokens": 7721334,
+    "cost_usd": 0.0,
+    "known_cost_usd": 0.0,
+    "prompt_tokens_details": {
+      "cached_tokens": 6869760
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": null,
+      "accepted_prediction_tokens": null,
+      "rejected_prediction_tokens": null
+    }
+  },
+  "forked_from": null
+}
