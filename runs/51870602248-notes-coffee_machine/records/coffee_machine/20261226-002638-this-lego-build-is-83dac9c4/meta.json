@@ -1,0 +1,108 @@
+{
+  "id": "20261226-002638-this-lego-build-is-83dac9c4",
+  "created": "2026-12-26T00:26:38Z",
+  "status": "valid",
+  "validated_source_sha256": "682e1ba042d261d8a8b94024df75ec71ca36ba74b7b59d387b2df04eaa34f8aa",
+  "exported_source_sha256": "682e1ba042d261d8a8b94024df75ec71ca36ba74b7b59d387b2df04eaa34f8aa",
+  "finalized": true,
+  "stop_reason": "finalized",
+  "over_budget": false,
+  "prompt": "This LEGO build is a detailed, dual-grouphead espresso machine with an attached coffee grinder, all mounted on a brown baseplate.",
+  "prompt_image": null,
+  "generation": {
+    "model": "openai/inkling",
+    "effort": "high",
+    "external": false,
+    "config": {
+      "model": "openai/inkling",
+      "effort": "high",
+      "max_validations": 50,
+      "max_turns": 200,
+      "max_cost": 5.0,
+      "build_timeout": 30.0,
+      "render_timeout": 60.0,
+      "request_timeout": 1800.0,
+      "subagents_enabled": false,
+      "is_subagent": false,
+      "subagent_tiers": {
+        "openai": {
+          "smart": "openai/gpt-6-astra",
+          "balanced": "openai/gpt-6-sol",
+          "fast": "openai/gpt-6-luna"
+        },
+        "anthropic": {
+          "smart": "anthropic/claude-opus-4-8",
+          "balanced": "anthropic/claude-sonnet-5",
+          "fast": "anthropic/claude-haiku-4-5"
+        },
+        "google": {
+          "smart": "gemini/gemini-pro-latest",
+          "balanced": "gemini/gemini-flash-latest",
+          "fast": "gemini/gemini-flash-lite-latest"
+        }
+      },
+      "max_parallel_subagents": 4,
+      "subagent_max_turns": 100,
+      "subagent_max_cost": 1.0,
+      "max_critique_rounds": 0,
+      "critique_mode": "continue",
+      "critique_model": null,
+      "critique_effort": null,
+      "max_viewpoint_iterations": 6,
+      "viewpoint_model": null,
+      "viewpoint_effort": null
+    }
+  },
+  "turns": 68,
+  "validations": 4,
+  "validation_failures": {
+    "build_errors": {},
+    "failing_checks": {
+      "no_floating": 1,
+      "no_collisions": 1,
+      "connected": 1
+    }
+  },
+  "critique_rounds": 0,
+  "tool_calls": {
+    "explore": 39,
+    "write_build": 1,
+    "read_build": 2,
+    "multi_edit_build": 2,
+    "validate": 4,
+    "render": 19,
+    "edit_build": 2,
+    "finalize": 1
+  },
+  "timing": {
+    "total": 1105.963,
+    "llm": 894.01,
+    "tools": {
+      "explore": 96.214,
+      "write_build": 0.002,
+      "read_build": 0.0,
+      "multi_edit_build": 0.004,
+      "validate": 11.203,
+      "render": 99.008,
+      "edit_build": 0.006,
+      "finalize": 5.079
+    },
+    "other": 0.437
+  },
+  "usage": {
+    "prompt_tokens": 2513559,
+    "completion_tokens": 112407,
+    "total_tokens": 2625966,
+    "cost_usd": 0.0,
+    "known_cost_usd": 0.0,
+    "prompt_tokens_details": {
+      "cached_tokens": 2357888
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": null,
+      "accepted_prediction_tokens": null,
+      "rejected_prediction_tokens": null
+    }
+  },
+  "forked_from": null
+}

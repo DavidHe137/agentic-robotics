@@ -1,0 +1,60 @@
+{
+  "ok": true,
+  "source_sha256": "68c2c07535d751ac39c7c6dd1969a8f8392ccd7b6a250c947b677ecdd49e2329",
+  "build_error": null,
+  "error_type": null,
+  "checks": [
+    {
+      "name": "no_floating",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "no_collisions",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "connected",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "brown baseplate present",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "two metallic silver groupheads",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "transparent hopper and tank",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "grinder placed on baseplate area",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "roughly 15 studs wide at least",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "solid parts count >= 30",
+      "passed": true,
+      "detail": null
+    }
+  ],
+  "dimensions": {
+    "width": 16.0,
+    "depth": 16.0,
+    "height": 6.166666666666666
+  },
+  "brick_count": 55,
+  "stdout": ""
+}

@@ -1,0 +1,60 @@
+{
+  "ok": false,
+  "source_sha256": "16cc0cd66e946eb6d94b9eff7ad2a87d7c268961aefe1956b0744aa255057764",
+  "build_error": null,
+  "error_type": null,
+  "checks": [
+    {
+      "name": "no_floating",
+      "passed": false,
+      "detail": "6 floating: grouphead_left @ Position(12, 5, 0.667); grouphead_right @ Position(16, 5, 0.667); handle_left @ Position(12.5, 3, 0.667); handle_right @ Position(16.5, 3, 0.667); cap_right @ Position(14, 7, 4.667); power_button @ Position(18.5, 6.5, 4.667)"
+    },
+    {
+      "name": "no_collisions",
+      "passed": false,
+      "detail": "3 collisions: grouphead_left @ Position(12, 5, 0.667)  overlaps  Brick  2 x  6 @ Position(12, 7, 0.333); grouphead_left @ Position(12, 5, 0.667)  overlaps  Brick  2 x  3 @ Position(13, 5.5, 1.333); grouphead_left @ Position(12, 5, 0.667)  overlaps  Brick  1 x  3 @ Position(11.5, 5.5, 1.333)"
+    },
+    {
+      "name": "connected",
+      "passed": false,
+      "detail": "Expected 1 connected component(s), found 7"
+    },
+    {
+      "name": "brown baseplate present",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "two metallic silver groupheads",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "transparent hopper and tank",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "grinder placed on baseplate area",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "roughly 15 studs wide at least",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "solid parts count >= 30",
+      "passed": true,
+      "detail": null
+    }
+  ],
+  "dimensions": {
+    "width": 19.0,
+    "depth": 16.0,
+    "height": 6.166666666666666
+  },
+  "brick_count": 55,
+  "stdout": ""
+}

@@ -1,0 +1,135 @@
+coffee_machine 1 422 {"command": "ls && ls ldraw | head -50"}
+coffee_machine 2 590 {"command": "ls ldraw/parts | head -30; echo ---; ls ldraw/parts | wc -l; echo ---; ls ldraw/models 2>/dev/null | head"}
+coffee_machine 3 1250 {"command": "ls ldraw/parts | grep -E '^(3001|3002|3003|3004|3005|3006|3007|3008|3009|3010|3011|3012|3013|3014|3015|3016
+coffee_machine 4 1797 {"command": "head -50 ldraw/parts/3001.dat; echo ======; head -30 ldraw/parts/3004.dat"}
+coffee_machine 5 2652 {"command": "grep -l 'Baseplate' ldraw/parts/*.dat | head -20; echo ===; grep 'Name:' ldraw/parts/3002.dat"}
+coffee_machine 6 3010 {"command": "grep -E 'Name:' ldraw/parts/3002.dat ldraw/parts/3022.dat ldraw/parts/3023.dat ldraw/parts/3024.dat ldraw/p
+coffee_machine 7 3211 {"command": "for f in 3002 3022 3023 3024 3005 3006 3003 3005; do echo \"=== $f\"; head -6 ldraw/parts/$f.dat; done"}
+coffee_machine 8 3955 {"command": "grep -E '^0 Brick 4 x|^0 Baseplate' ldraw/parts/*.dat | grep -E '^[^:]+:0 Baseplate' | head -30; echo =====
+coffee_machine 9 4961 {"command": "grep -E '^0 Baseplate' ldraw/parts/3*.dat | head -40"}
+coffee_machine 10 6160 {"command": "head -30 ldraw/parts/3867.dat; echo =====; head -40 ldraw/parts/3865.dat"}
+coffee_machine 11 8363 {"command": "grep -E '^0 ' ldraw/parts/30[0-9][0-9][0-9].dat | grep -Ei 'round|plate|brick|cylinder|handle|lever|door|tr
+coffee_machine 12 12415 {"command": "cat ldraw/parts/stug-8x8.dat 2>/dev/null | head -40; echo =====; cat ldraw/parts/stug8.dat 2>/dev/null | he
+coffee_machine 13 12483 {"command": "ls ldraw; find ldraw -name 'stug*' | head; find ldraw -name '1-4edge*' | head"}
+coffee_machine 14 12676 {"command": "find ldraw -name 'stug*' | head; echo ===; ls ldraw/p | head; find ldraw -name '1-4edge.dat' | head"}
+coffee_machine 15 12844 {"command": "ls ldraw/p | wc -l; find ldraw -name 'stug*' -o -name 's\\3001s01.dat' | head; echo ===; head -60 ldraw/par
+coffee_machine 16 14430 {"command": "ls ldraw/p | grep -iE 'stug|edge|cyli|disc' | head; echo ===; grep -A5 'stug8' ldraw/parts/3867.dat | head;
+coffee_machine 17 14897 {"command": "cat ldraw/p/stug-8x8.dat"}
+coffee_machine 18 15312 {"command": "cat ldraw/p/stug-4x4.dat; echo ====; cat ldraw/p/stug-3x3.dat 2>/dev/null | head -30"}
+coffee_machine 19 16387 {"command": "cat ldraw/p/stud.dat"}
+coffee_machine 20 17193 {"command": "cat ldraw/p/4-4cyli.dat; echo ====; cat ldraw/p/4-4edge.dat"}
+coffee_machine 21 23446 {"command": "grep -n 'cyli' ldraw/p/stud.dat | cat -A | head -5"}
+coffee_machine 22 24283 {"command": "cat -A ldraw/p/stug8.dat | head -30"}
+coffee_machine 23 24644 {"command": "cat -A ldraw/p/stug-2x2.dat; echo ======; cat -A ldraw/p/stud.dat"}
+coffee_machine 24 26649 {"command": "grep -E '^[0-9]' ldraw/p/4-4cyli.dat | head -6; echo =====; grep -E '^[0-9]' ldraw/p/4-4disc.dat | head -10
+coffee_machine 25 26949 {"command": "grep -E '^[0-9]+ ' ldraw/p/4-4cyli.dat | grep -v '4 ' | head -30"}
+coffee_machine 26 27265 {"command": "grep -E '^[45]' ldraw/p/4-4cyli.dat | head -8; echo ======; grep -E '^[45]' ldraw/p/4-4disc.dat | head -4; 
+coffee_machine 27 29283 {"command": "pip list 2>/dev/null | head -50; which LDCad ldraw pdflatex pyrender 2>/dev/null; python3 -c \"import trime
+coffee_machine 28 30225 {"command": "timeout 20 python3 -c \"\nimport urllib.request\ntry:\n    r = urllib.request.urlopen('https://pypi.org/sim
+coffee_machine 29 31130 {"command": "ls ldraw/models/; echo ===; grep -iE 'baseplate|3867|3022' -r ldraw/models | head -20"}
+coffee_machine 30 34560 {"command": "grep -E '^0 ' ldraw/parts/3[0-9][0-9][0-9][0-9]?\\.dat | grep -E 'Plate|Brick|Baseplate|Tile|Handle|Lever|K
+coffee_machine 31 36646 {"command": "grep -E '^0 Plate [0-9x ]+$' ldraw/parts/3*.dat | grep -vE 'Obsolete|Sticker|Flipped|Bump' | head -70"}
+coffee_machine 32 36741 {"command": "grep -E '^0 ' ldraw/parts/3[0-9]*.dat | grep -E 'Plate' | grep -vE 'Obsolete|Sticker|Flipped|Bump|Texture|G
+coffee_machine 33 38831 {"command": "grep -E '^0 Plate 1 ' ldraw/parts/3*.dat | grep -vE 'Obsolete|Flipped|Sticker|Texture|Graphics' | sort; ech
+coffee_machine 34 39070 {"command": "grep -E '^0 Plate  *1' ldraw/parts/3*.dat | grep -vE 'Obsolete|Sticker|Texture|Graphics|Flipped' | sort | h
+coffee_machine 35 40949 {"command": "grep -E '^0 Brick  *1x|^0 Brick  *1 ' ldraw/parts/3*.dat | grep -vE 'Obsolete|Sticker|Texture|Graphics|with
+coffee_machine 36 41869 {"command": "grep -E '^0 ' ldraw/parts/3*.dat | grep -E 'Round' | grep -vE 'Obsolete|Sticker|Texture|Graphics|Pattern|wi
+coffee_machine 37 44030 {"command": "grep -E '^0 ' ldraw/parts/3*.dat | grep -E '^.*(Handle|Handlebar|Lever|Knob|Funnel|Cone|Dome|Spike|Stile|An
+coffee_machine 38 46109 {"command": "grep -E '^0 ' ldraw/parts/3*.dat | grep -E 'Knob|Funnel|Cone' | grep -vE 'Obsolete|Sticker|Texture|Graphics
+coffee_machine 39 46747 {"command": "grep -E '^0 ' ldraw/parts/*.dat | grep -E 'Handle' | grep -vE 'Obsolete|Sticker|Texture|Graphics|Pattern|Mi
+coffee_machine 40 48058 {"command": "grep -E '^0 ' ldraw/parts/*.dat | grep -E 'Knob' | grep -vE 'Obsolete|Sticker|Texture|Graphics|Pattern' | s
+coffee_machine 41 3216 {"command": "ls -la && ls ldraw/ | head -20 && cat LDConfig.ldr 2>/dev/null | head -20"}
+coffee_machine 42 3474 {"command": "grep -iE \"brown|dark grey|dark gray|black|grey|gray|red|orange|yellow|green|blue|transparent|trans\" LDCon
+coffee_machine 43 3536 {"command": "ls ldraw/ && ls ldraw/parts | wc -l"}
+coffee_machine 44 3695 {"command": "grep -iE \"^0 (Brown|Dark Grey|Black|Red|Orange|Yellow|Green|Blue|Transparent)\" ldraw/LDConfig.ldr | head 
+coffee_machine 45 3766 {"command": "head -60 ldraw/LDConfig.ldr; echo ===; grep -iE \"brown|grey\" ldraw/LDConfig.ldr | head -20"}
+coffee_machine 46 5508 {"command": "grep -E \"!COLOUR\" ldraw/LDConfig.ldr | grep -iE \"yellow|orange|green|white|gold|silver|chrome|transparen
+coffee_machine 47 7038 {"command": "grep -E \"!COLOUR\" ldraw/LDConfig.ldr | grep -iE \"transparent|clear|chrome|silver\" | head -30"}
+coffee_machine 48 8038 {"command": "cd ldraw/parts && grep -iE \"slope\" -l *.dat 2>/dev/null | head -30; echo ===; ls | grep -iE \"funnel|hopp
+coffee_machine 49 8363 {"command": "cd ldraw/parts && grep -iE \"^0 (Slope 1 x 2 |Slope 1 x 4 |Slope 1 x 1 )\" *.dat 2>/dev/null | head; echo =
+coffee_machine 50 8477 {"command": "cd ldraw/parts && grep -iE \"slope\" *.dat 2>/dev/null | grep -vE \"ac01|bc01|d0|d1|cc01\" | grep -E \"^[0-
+coffee_machine 51 9962 {"command": "cd ldraw/parts && grep -iE \"^0 (Slope |Slope)\" *.dat 2>/dev/null | grep -viE \"curved|pattern|sticker|arm
+coffee_machine 52 11166 {"command": "cd ldraw/parts && grep -iE \"^0 .*(Handle|Knob)\" *.dat 2>/dev/null | grep -viE \"technic|steering|axle|whe
+coffee_machine 53 12404 {"command": "cd ldraw/parts && cat 30236.dat; echo \"===== 30089b =====\"; head -50 30089b.dat"}
+coffee_machine 54 14430 {"command": "cd ldraw/parts && grep -iE \"^0 Technic Bar\" *.dat 2>/dev/null | head -20; echo ===; grep -iE \"^0 .*(Bar)
+coffee_machine 55 15082 {"command": "cd ldraw/parts && grep -iE \"^0 .*(Bar |Bar\\.|Bar -)\" *.dat 2>/dev/null | grep -viE \"technic|minifig|ste
+coffee_machine 56 15758 {"command": "cd ldraw/parts && ls | grep -E \"^3004\" | head -20; echo ===; grep -iE \"^0 (Technic|Technic)\" *.dat 2>/d
+coffee_machine 57 16477 {"command": "cd ldraw/parts && grep -iE \"^0 Technic 1 x 2|^0 Technic 1 x 3|^0 Technic 1 x 4|^0 Technic 1 x 6|^0 Technic
+coffee_machine 58 16862 {"command": "cd ldraw/parts && head -8 3614.dat; echo ===; head -8 30057.dat 2>/dev/null; echo ===; head -8 30055.dat 2>
+coffee_machine 59 17728 {"command": "cd ldraw/parts && cat 30057.dat | tail -20; echo \"=== 3004 (Brick 1x2) ===\"; cat 3004.dat | tail -20"}
+coffee_machine 60 18376 {"command": "cd ldraw/parts && grep -iE \"^0 (Jar|Cone|Funnel)\" *.dat 2>/dev/null | grep -viE \"pattern|sticker|curved\
+coffee_machine 61 19070 {"command": "cd ldraw/parts && ls | grep -iE \"^3008\" | xargs -I{} sh -c 'head -1 {}' | head -40"}
+coffee_machine 62 19911 {"command": "cd ldraw/parts && grep -iE \"^0 (Cup|Jar|Container|Bottle|Flask)\" *.dat 2>/dev/null | head -30"}
+coffee_machine 63 20766 {"command": "cd ldraw/parts && grep -iE \"^0 .*(Cup|Glass|Jar|Bottle|Container)\" *.dat 2>/dev/null | grep -iE \"(transp
+coffee_machine 64 21572 {"command": "cd ldraw/parts && grep -iE \"^0 Block\" *.dat 2>/dev/null | grep -iE \"transparent|trans|clear\" | head -10
+coffee_machine 65 21652 {"command": "cd ldraw/parts && grep -iE \"^0 .*(Cylinder)\" *.dat 2>/dev/null | head -40"}
+coffee_machine 66 22798 {"command": "cd ldraw/parts && ls | grep -E \"^30[0-9]{3}\\.dat\" | xargs -I{} sh -c 'head -1 {}' 2>/dev/null | grep -iE
+coffee_machine 67 22945 {"command": "cd ldraw/parts && for f in 30057.dat 6141.dat 30151a.dat 30367a.dat 3942a.dat 30361a.dat; do echo \"=== $f 
+coffee_machine 68 23429 {"command": "cd ldraw/parts && head -20 49309.dat; echo \"=== 3942a ===\"; head -30 3942a.dat"}
+coffee_machine 69 24442 {"command": "cd ldraw/parts && cat 3867.dat"}
+coffee_machine 70 26123 {"command": "cd ldraw/parts && cat stug8.dat; echo === ; cat ../p/stug-8x8.dat 2>/dev/null | head -20; ls ../p/ | grep s
+coffee_machine 71 27688 {"command": "cd ldraw/p && cat stug-4x4.dat; echo ===; cat stud.dat"}
+coffee_machine 72 28608 {"command": "cd ldraw/p && cat 4-4cyli.dat | head -40; echo \"=== 4-4edge ===\"; head -8 4-4edge.dat"}
+coffee_machine 73 30832 {"command": "cd ldraw/p && grep -E \"^[0-9]\" 4-4cyli.dat | head -30; echo \"=== edge ===\"; grep -E \"^[0-9]\" 4-4edge.
+coffee_machine 74 33023 {"command": "cd ldraw/p && grep -E \"^[0-9]\" 4-4disc.dat"}
+coffee_machine 75 33913 {"command": "cd ldraw/parts && cat 3004.dat; echo \"=== s3004s01 ===\"; head -40 s\\3004s01.dat 2>/dev/null || find / -n
+coffee_machine 76 34066 {"command": "ls ldraw/parts/s/ | head -30; echo ===; ls ldraw/parts/s/3004s01.dat 2>/dev/null"}
+coffee_machine 77 34352 {"command": "cd ldraw/parts && sed -n '1,60p' 3004.dat"}
+coffee_machine 78 34733 {"command": "cd ldraw/parts && cat s/3004s01.dat"}
+coffee_machine 79 35693 {"command": "cd ldraw/p && cat stud3.dat; echo \"=== box4t ===\"; cat ../parts/box4t.dat | head -30"}
+coffee_machine 80 36131 {"command": "cd ldraw/parts && ls s | grep -i box | head; echo ===; find / -name \"box4t.dat\" 2>/dev/null | head"}
+coffee_machine 81 36231 {"command": "cd ldraw/p && head -30 box4t.dat; echo ===; head -20 box5.dat 2>/dev/null"}
+coffee_machine 82 43354 {"command": "cd ldraw/parts && cat 3005.dat"}
+coffee_machine 83 43735 {"command": "cd ldraw/parts && cat s/3005s01.dat"}
+coffee_machine 84 46347 {"command": "cd ldraw/parts && cat 3001.dat | head -60"}
+coffee_machine 85 46740 {"command": "cd ldraw/parts && cat s/3001s01.dat"}
+coffee_machine 86 48141 {"command": "cd ldraw/p && python3 - <<'EOF'\nimport re\nfor f in ['box4t.dat','box5.dat','box3u2p.dat','box4.dat','box1
+coffee_machine 87 3725 {"command": "ls -la && ls ldraw | head && cat model.ldr 2>/dev/null | head -50"}
+coffee_machine 88 3982 {"command": "cd ldraw && cat parts/3867.dat && echo ===== && head -60 parts/s/3004s01.dat"}
+coffee_machine 89 6253 {"command": "cd ldraw && cat p/stug8.dat 2>/dev/null || find . -name 'stug8.dat' | head"}
+coffee_machine 90 6469 {"command": "cd ldraw && cat p/stug-8x8.dat | tail -30 && echo ====== && cat p/stud.dat && echo ====== && cat p/stud3.da
+coffee_machine 91 8128 {"command": "cd ldraw && tail -20 parts/3004.dat && echo ======3005 && tail -20 parts/3005.dat && echo ======30144 && ta
+coffee_machine 92 9349 {"command": "cd ldraw && for f in 3024 3030 3031 3023b 3022; do echo =====$f; tail -25 parts/$f.dat; done"}
+coffee_machine 93 13045 {"command": "cd ldraw && tail -30 parts/3030.dat && echo =====30145 && tail -30 parts/30145.dat && echo =====49309 && ta
+coffee_machine 94 14574 {"command": "cd ldraw && tail -40 parts/s/49309s01.dat && echo =====30151a && tail -25 parts/30151a.dat && echo =====303
+coffee_machine 95 17174 {"command": "cd ldraw && tail -20 parts/3039.dat && echo =====30057 && tail -25 parts/30057.dat && echo =====3008 && tai
+coffee_machine 96 18527 {"command": "cd ldraw && cat parts/s/3039s01.dat | tail -15 && echo ====3038s01 && cat parts/s/3038s01.dat | tail -15 &&
+coffee_machine 97 24988 {"command": "cd ldraw && grep -l \"Cylinder\" parts/*.dat | head -40"}
+coffee_machine 98 25383 {"command": "cd ldraw && grep -il \"cylinder\" parts/300*.dat | head -20 && grep -il \"cone\" parts/300*.dat"}
+coffee_machine 99 25475 {"command": "cd ldraw && sed -n '1,40p' parts/30093.dat && echo ==== && sed -n '1,50p' parts/30002.dat | tail -30"}
+coffee_machine 100 26977 {"command": "cd ldraw && grep -l \"Cylinder\" parts/*.dat | xargs grep -i \"cylinder\" | grep -i \"Name: Cylinder\" | he
+coffee_machine 101 27059 {"command": "cd ldraw && grep -i \"cylinder\" parts/*.dat | grep -io \"Cylinder [0-9x. ]*\" | sort | uniq -c | sort -rn 
+coffee_machine 102 27622 {"command": "cd ldraw && grep -i \"Cylinder  2 x  2 x  2\" parts/*.dat | cut -d: -f1 | head && echo === && grep -i \"Nam
+coffee_machine 103 27814 {"command": "cd ldraw && cat parts/30361d.dat | tail -40 && echo ===== && grep -i \"Name: Cylinder\" parts/614*.dat | he
+coffee_machine 104 28710 {"command": "cd ldraw && tail -15 parts/30150.dat && echo =====30153 && tail -15 parts/30153.dat && echo ====30158 && ta
+coffee_machine 105 29755 {"command": "cd ldraw && tail -14 parts/3001.dat && echo ====3002 && tail -10 parts/3002.dat && echo ====3003 && tail -1
+coffee_machine 106 36552 {"command": "cd ldraw && cat p/4-4con1.dat | tail -30 && echo ====3504con? && cat p/4-4con2.dat | tail -20"}
+coffee_machine 107 39889 {"command": "cd ldraw && cat p/stug-4x4.dat | tail -12 && echo ====stug-2x2 && tail -12 p/stug-2x2.dat && echo ====stug 
+coffee_machine 108 41582 {"command": "cd ldraw && head -30 LDConfig.ldr && echo ===== && tail -5 parts/3867.dat | head"}
+coffee_machine 109 42369 {"command": "cd ldraw && ls parts/stug8.dat p/stug8.dat 2>&1; ls p/ | head -20; echo ---; ls parts/s/ | head -20"}
+coffee_machine 110 44185 {"command": "cd ldraw && tail -15 p/box5.dat && echo ====box4t && tail -12 p/box4t.dat"}
+coffee_machine 111 57094 {"command": "cd ldraw && for f in 3942a 3942c 3943a 3569; do echo =====$f; head -12 parts/$f.dat; tail -8 parts/$f.dat; 
+coffee_machine 112 7113 {"command": "ls -la && ls ldraw 2>/dev/null | head"}
+coffee_machine 113 7604 {"command": "cd ldraw && ls parts/ | grep -E \"^(3867|3030|30144|30145|3031|3004|3023b|3024|30057|30236|3020|3021|3942a|
+coffee_machine 114 8099 {"command": "cd ldraw && for f in 3867.dat 3030.dat 30144.dat 30145.dat 3031.dat 3023b.dat 3024.dat 30057.dat 30236.dat 
+coffee_machine 115 11721 {"command": "cd ldraw && cat parts/30144.dat"}
+coffee_machine 116 12215 {"command": "cd ldraw && cat parts/30145.dat | sed -n '15,80p' && echo ============ && cat parts/s/30144s01.dat"}
+coffee_machine 117 13476 {"command": "cd ldraw && cat parts/3030.dat | sed -n '15,60p'"}
+coffee_machine 118 14999 {"command": "cd ldraw && cat parts/3030.dat | sed -n '60,120p'"}
+coffee_machine 119 16963 {"command": "cd ldraw && cat parts/s/stud.dat 2>/dev/null || cat parts/stud.dat 2>/dev/null; echo ====; cat parts/s/stud
+coffee_machine 120 17066 {"command": "cd ldraw && find . -name \"stud4.dat\" -o -name \"stud.dat\" | head; echo ===; cat parts/stud.dat 2>/dev/nu
+coffee_machine 121 17165 {"command": "cd ldraw && cat p/stud.dat && echo ====== && cat p/stud4.dat"}
+coffee_machine 122 19485 {"command": "cd ldraw && cat parts/30236.dat | sed -n '15,200p'"}
+coffee_machine 123 20351 {"command": "cd ldraw && cat parts/6141.dat | sed -n '15,80p' && echo ========== && cat parts/3024.dat | sed -n '15,80p'
+coffee_machine 124 20918 {"command": "cd ldraw && cat parts/s/3024s01.dat | sed -n '15,80p'"}
+coffee_machine 125 21427 {"command": "cd ldraw && cat parts/3020.dat | sed -n '15,80p'"}
+coffee_machine 126 22363 {"command": "cd ldraw && cat parts/3021.dat | sed -n '15,80p' && echo ====3023b && cat parts/3023b.dat | sed -n '15,80p'
+coffee_machine 127 23370 {"command": "cd ldraw && cat parts/s/3023bs01.dat"}
+coffee_machine 128 24172 {"command": "cd ldraw && cat parts/3942a.dat"}
+coffee_machine 129 30113 {"command": "cd ldraw && ls parts | grep -vE \"^[0-9a-z]\" | head -20; echo ===; ls parts | grep -iE \"box|cyl|stud|stug
+coffee_machine 130 30170 {"command": "cd ldraw && ls parts | head -40 && echo === && ls p | head -60"}
+coffee_machine 131 31322 {"command": "cd ldraw && for f in \"p/box5.dat\" \"p/box4t.dat\" \"p/box3u2p.dat\" \"p/box3u5p.dat\" \"p/boxjcyl4.dat\" 
+coffee_machine 132 34469 {"command": "cd ldraw && for f in p/4-4cyli.dat p/4-4disc.dat p/4-4edge.dat p/4-4ring3.dat p/4-4con1.dat p/1-16cyli.dat 
+coffee_machine 133 41062 {"command": "cd ldraw && find . -name \"box3u2p.dat\" -o -name \"4-4cylo.dat\" -o -name \"phandle2.dat\" -o -name \"rect
+coffee_machine 134 45990 {"command": "cd ldraw && cat parts/3031.dat | sed -n '15,80p'"}
+coffee_machine 135 57873 {"command": "mkdir -p /home/runner/work && cat > /home/runner/work/ld.py << 'EOF'\n\"\"\"LDraw geometry helper: parse pa
