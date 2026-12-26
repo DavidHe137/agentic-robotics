@@ -1,4 +1,9 @@
+import logging
+
 import numpy as np
+
+logging.getLogger("robosuite_logs").disabled = True
+
 import robosuite
 from PIL import Image
 from robosuite.utils.placement_samplers import UniformRandomSampler

@@ -5,11 +5,14 @@ import itertools
 import json
 import multiprocessing
 import sys
+import threading
 import time
 from pathlib import Path
 
 import numpy as np
 import tinker
+from rich.progress import BarColumn, Progress, TextColumn, TimeElapsedColumn
+from rich.table import Column
 from tml_renderers import renderers
 from tml_renderers.chat import MessageList, Text, Thinking
 from tml_renderers.tinker import token_spans_to_tinker_model_input
@@ -73,15 +76,17 @@ def save(out, seed, system, turns, success):
     (out / "transcript.md").write_text(transcript(record))
 
 
-def episode(seed, system, out):
+def episode(seed, system, out, status):
     out = out / f"{seed:03d}"
     out.mkdir(parents=True)
+    status.put((seed, "starting", 0, ""))
     renderer = renderers.Inkling2(EFFORT)
     params = tinker.SamplingParams(max_tokens=MAX_TOKENS, stop=renderer.stop())
     sampler = model()
     env = Lift(seed)
     messages = system_message(system)
     turns = []
+    action = ""
     for number in itertools.count(1):
         images, observation = env.images(IMAGE_SIZE), describe(env, number)
         messages += user_message(images, observation)
@@ -92,7 +97,7 @@ def episode(seed, system, out):
         prompt = token_spans_to_tinker_model_input(spans)
         if prompt.length + MAX_TOKENS > CONTEXT:
             break
-        print(f"seed {seed}, action {number}: waiting for the model, context {prompt.length:,}/{CONTEXT:,} tokens", flush=True)
+        status.put((seed, f"action {number} thinking", prompt.length, action))
         start = time.time()
         reply = sampler.sample(prompt, 1, params).result().sequences[0].tokens
         turn = {
@@ -107,9 +112,9 @@ def episode(seed, system, out):
             delta, gripper = parse_action(turn["answer"])
         except (ValueError, KeyError, TypeError) as error:
             turn["error"] = repr(error)
-            print(f"seed {seed}, action {number}: no valid action after {len(reply):,} tokens in {turn['seconds']:.0f} s", flush=True)
             break
-        print(f"seed {seed}, action {number}: {turn['answer'].strip().rpartition(chr(10))[2]} after {len(reply):,} tokens in {turn['seconds']:.0f} s", flush=True)
+        action = turn["answer"].strip().rpartition("\n")[2]
+        status.put((seed, f"action {number} moving", prompt.length, action))
         save(out, seed, system, turns, env.success)
         messages += parsed
         env.move(delta)
@@ -118,10 +123,22 @@ def episode(seed, system, out):
             break
     env.close()
     save(out, seed, system, turns, env.success)
+    status.put((seed, None, 0, ""))
     return {
         "seed": seed, "success": env.success, "turns": len(turns),
         "tokens": sum(turn["tokens"] for turn in turns), "seconds": round(sum(turn["seconds"] for turn in turns), 1),
     }
+
+
+def show(status, progress):
+    rows = {}
+    for seed, stage, context, action in iter(status.get, None):
+        if stage is None:
+            progress.remove_task(rows.pop(seed))
+            continue
+        if seed not in rows:
+            rows[seed] = progress.add_task("", total=CONTEXT, info="")
+        progress.reset(rows[seed], completed=context, description=f"seed {seed}: {stage}", info=f"{context:,} tokens  {action}")
 
 
 def main():
@@ -129,13 +146,25 @@ def main():
     system = Path(__file__).with_name("prompts").joinpath(f"{prompt}.txt").read_text().strip()
     out.mkdir(parents=True)
     results = []
-    with multiprocessing.Pool(min(WORKERS, episodes)) as pool, open(out / "results.jsonl", "w") as file:
-        for result in pool.imap_unordered(functools.partial(episode, system=system, out=out), range(episodes)):
+    info = TextColumn("{task.fields[info]}", markup=False, table_column=Column(ratio=1, no_wrap=True))
+    progress = Progress(TextColumn("{task.description}"), BarColumn(20), TimeElapsedColumn(), info, expand=True)
+    with (
+        multiprocessing.Manager() as manager, multiprocessing.Pool(min(WORKERS, episodes)) as pool,
+        open(out / "results.jsonl", "w") as file, progress,
+    ):
+        status = manager.Queue()
+        display = threading.Thread(target=show, args=(status, progress), daemon=True)
+        display.start()
+        total = progress.add_task(prompt, total=episodes, info=f"0 of {episodes} done")
+        for result in pool.imap_unordered(functools.partial(episode, system=system, out=out, status=status), range(episodes)):
             results.append(result)
             print(json.dumps(result), file=file, flush=True)
-            print(result, flush=True)
-    successes = sum(r["success"] for r in results)
-    print(f"{successes}/{episodes} lifted, {sum(r['tokens'] for r in results) / episodes:.0f} tokens per episode")
+            progress.console.print(result)
+            lifted = sum(r["success"] for r in results)
+            progress.update(total, advance=1, info=f"{len(results)} of {episodes} done, {lifted} lifted")
+        status.put(None)
+        display.join()
+    print(f"{lifted}/{episodes} lifted, {sum(r['tokens'] for r in results) / episodes:.0f} tokens per episode")
 
 
 if __name__ == "__main__":
