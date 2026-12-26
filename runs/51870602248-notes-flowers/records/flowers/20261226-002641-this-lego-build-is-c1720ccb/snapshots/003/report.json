@@ -1,0 +1,50 @@
+{
+  "ok": false,
+  "source_sha256": "c29f7798313b5792563b00b4adf34dcef44055f01f9d76f2083397b688739d34",
+  "build_error": null,
+  "error_type": null,
+  "checks": [
+    {
+      "name": "no_floating",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "no_collisions",
+      "passed": false,
+      "detail": "3 collisions: stem_4petals @ Position(6.5, 3.5, 0.333)  overlaps  leaf_1 @ Position(5.5, 1.5, 0.333); bloom_large @ Position(13, 6, 0.333)  overlaps  leaf_4 @ Position(14.5, 4.5, 0.333); grass_4 @ Position(13.5, 3.5, 0.333)  overlaps  leaf_4 @ Position(14.5, 4.5, 0.333)"
+    },
+    {
+      "name": "connected",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "four stemmed flower variants planted",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "leaves and grass present (>= 6)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "multi-angle rotations present",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "multi-part cluster (>= 15 parts)",
+      "passed": true,
+      "detail": null
+    }
+  ],
+  "dimensions": {
+    "width": 17.365499999999997,
+    "depth": 9.4235,
+    "height": 4.666666666666666
+  },
+  "brick_count": 16,
+  "stdout": ""
+}

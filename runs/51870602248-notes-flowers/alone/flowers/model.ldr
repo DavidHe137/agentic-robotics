@@ -1,0 +1,18 @@
+0
+0 Name: White Flower Cluster - 6 White Flowers on a Green Multi-Angle Stem Cluster
+0 Author: Philippe Hurbain [Philo] (2015) (part design); assembly from official LDraw shortcut 19119c01
+0 !LICENSE Licensed under CC BY 4.0 : see CAreadme.txt
+0
+0 Modular, multi-angle cluster of white flowers with green stems:
+0 green 19119.dat stem cluster with 6 stems (fan-out multi-angle design),
+0 6 white 3742.dat flowers placed on the 6 stem tips exactly as specified
+0 by the official LDraw submodel 19119c01.dat.
+0 Only official LDraw catalogue parts are referenced; no custom geometry.
+
+1 2 0 0 0 1 0 0 0 1 0 0 0 1 19119.dat
+1 16 -16.5 -27.383 0 0.866025 0.5 0 -0.5 0.866025 0 0 0 1 3742.dat
+1 16 25.372 -12.235 0 0.34202 -0.939693 0 0.939693 0.34202 0 0 0 1 3742.dat
+1 16 8.25 -27.383 14.289 -0.433013 -0.25 0.866025 -0.5 0.866025 0 -0.75 -0.433013 -0.5 3742.dat
+1 16 -12.686 -12.235 -21.973 -0.17101 0.469846 0.866025 0.939693 0.34202 0 -0.296198 0.813798 -0.5 3742.dat
+1 16 8.25 -27.383 -14.289 -0.433013 -0.25 -0.866025 -0.5 0.866025 0 0.75 0.433013 -0.5 3742.dat
+1 16 -12.686 -12.235 21.973 -0.17101 0.469846 -0.866025 0.939693 0.34202 0 0.296198 -0.813798 -0.5 3742.dat

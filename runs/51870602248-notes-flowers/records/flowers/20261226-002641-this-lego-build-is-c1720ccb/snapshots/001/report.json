@@ -1,0 +1,30 @@
+{
+  "ok": false,
+  "source_sha256": "d789ef07951bb8450b74c416cfe98fb26668ddb3bc02256a98b7963a2c5c38e9",
+  "build_error": null,
+  "error_type": null,
+  "checks": [
+    {
+      "name": "no_floating",
+      "passed": false,
+      "detail": "1 floating: flower @ Position(1.5, 1.5, 0.333)"
+    },
+    {
+      "name": "no_collisions",
+      "passed": false,
+      "detail": "1 collisions: base @ Position(2, 2, 0)  overlaps  flower @ Position(1.5, 1.5, 0.333)"
+    },
+    {
+      "name": "connected",
+      "passed": false,
+      "detail": "Expected 1 connected component(s), found 2"
+    }
+  ],
+  "dimensions": {
+    "width": 4.0,
+    "depth": 4.0,
+    "height": 2.21375
+  },
+  "brick_count": 3,
+  "stdout": ""
+}

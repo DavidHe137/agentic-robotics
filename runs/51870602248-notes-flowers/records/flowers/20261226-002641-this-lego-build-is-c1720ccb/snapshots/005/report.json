@@ -1,0 +1,50 @@
+{
+  "ok": true,
+  "source_sha256": "be84b2889452009bc86c4bd7e99769c70c8dec4b472fb1cc8ecdf37a1dc3098e",
+  "build_error": null,
+  "error_type": null,
+  "checks": [
+    {
+      "name": "no_floating",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "no_collisions",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "connected",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "four stemmed flower variants planted",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "leaves and grass present (>= 6)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "multi-angle rotations present",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "multi-part cluster (>= 15 parts)",
+      "passed": true,
+      "detail": null
+    }
+  ],
+  "dimensions": {
+    "width": 17.365499999999997,
+    "depth": 9.4235,
+    "height": 4.666666666666666
+  },
+  "brick_count": 16,
+  "stdout": ""
+}

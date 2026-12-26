@@ -1,0 +1,10 @@
+{
+  "ok": false,
+  "source_sha256": "f8e4ba418d22c98994947807ab63ec8b672079e8ec712b982ef5de349afdc413",
+  "build_error": "Traceback (most recent call last):\n  File \"/home/runner/bw/packages/brickwright/src/brickwright/tools/validation.py\", line 151, in build_and_validate\n    build = create()\n  File \"/home/runner/out/records/flowers/20261226-002641-this-lego-build-is-c1720ccb/build.py\", line 7, in create_build\n    base = build.add(bl.plate(16, 11, bl.Color.GREEN), (0, 0, 0), name=\"base\")\n                     ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/bw/packages/bricklayer/src/bricklayer/construction/basic.py\", line 129, in plate\n    return _PLATES.element(Footprint(width, depth), color)\n           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/bw/packages/bricklayer/src/bricklayer/construction/_factories.py\", line 74, in element\n    return Element(self.find(shape, variant).ldraw_id, color)\n                   ~~~~~~~~~^^^^^^^^^^^^^^^^\n  File \"/home/runner/bw/packages/bricklayer/src/bricklayer/construction/_factories.py\", line 95, in find\n    raise InvalidPartError(\n    ...<2 lines>...\n    )\nbricklayer.parts.catalog.InvalidPartError: 16x11 is not a real Plate; closest available dimensions: 16x8, 16x6, 16x16, 14x6, 12x6\n",
+  "error_type": "InvalidPartError",
+  "checks": [],
+  "dimensions": null,
+  "brick_count": null,
+  "stdout": ""
+}
