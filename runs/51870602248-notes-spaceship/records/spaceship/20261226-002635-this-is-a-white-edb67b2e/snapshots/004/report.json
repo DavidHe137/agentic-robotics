@@ -1,0 +1,60 @@
+{
+  "ok": true,
+  "source_sha256": "051ce4c777a4038140f6a83b30b9cb1d548f834873e8f0566bb093535f25f2e0",
+  "build_error": null,
+  "error_type": null,
+  "checks": [
+    {
+      "name": "no_floating",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "no_collisions",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "connected",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "connected: hull + pilot as the one seated separate piece",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "canopy present (transparent light blue)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "blue-suited pilot present",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "two rear thrusters present",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "two side-mounted weapons present",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "hull is sizable (>= 60 bricks)",
+      "passed": true,
+      "detail": null
+    }
+  ],
+  "dimensions": {
+    "width": 8.0,
+    "depth": 20.0,
+    "height": 4.979166666666666
+  },
+  "brick_count": 84,
+  "stdout": ""
+}

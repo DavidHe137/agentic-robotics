@@ -1,0 +1,10 @@
+{
+  "ok": false,
+  "source_sha256": "533d8eca7b88721184a5dfdf3fa0845556ae126a879b8915ccd2141b02df937f",
+  "build_error": "Traceback (most recent call last):\n  File \"/home/runner/bw/packages/brickwright/src/brickwright/tools/validation.py\", line 155, in build_and_validate\n    custom = list(module.run_tests())\n                  ~~~~~~~~~~~~~~~~^^\n  File \"/home/runner/out/records/spaceship/20261226-002635-this-is-a-white-edb67b2e/build.py\", line 86, in run_tests\n    tests.check_connected(\n    ~~~~~~~~~~~~~~~~~~~~~^\n        expected_components=2,\n        ^^^^^^^^^^^^^^^^^^^^^^\n        name=\"ship hull connected + seated pilot (2 components)\",\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\nTypeError: TestContext.check_connected() got an unexpected keyword argument 'name'\n",
+  "error_type": "TypeError",
+  "checks": [],
+  "dimensions": null,
+  "brick_count": null,
+  "stdout": ""
+}

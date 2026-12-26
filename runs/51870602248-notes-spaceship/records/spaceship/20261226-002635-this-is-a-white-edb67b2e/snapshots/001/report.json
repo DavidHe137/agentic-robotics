@@ -1,0 +1,55 @@
+{
+  "ok": false,
+  "source_sha256": "2005c1892967032b89955fc46398e0368559f175f9a1f5a068d6010279d27482",
+  "build_error": null,
+  "error_type": null,
+  "checks": [
+    {
+      "name": "no_floating",
+      "passed": false,
+      "detail": "1 floating: Plate  1 x  1 @ Position(0, -2.5, 3)"
+    },
+    {
+      "name": "no_collisions",
+      "passed": false,
+      "detail": "6 collisions: Brick  2 x  8 @ Position(0, -1, 0)  overlaps  Minifig Leg Right @ Position(-0.5, -0.837, 1.417); Brick  2 x  8 @ Position(0, -1, 0)  overlaps  Minifig Leg Left @ Position(0.5, -0.837, 1.417); Brick  2 x  8 @ Position(0, 1, 0)  overlaps  Minifig Leg Right @ Position(-0.5, -0.837, 1.417); Brick  2 x  8 @ Position(0, 1, 0)  overlaps  Minifig Leg Left @ Position(0.5, -0.837, 1.417); Brick  2 x  4 @ Position(0, -2, 2)  overlaps  Plate  1 x  1 @ Position(0, -2.5, 3); Plate  1 x  1 @ Position(0, -2.5, 3)  overlaps  Windscreen  6 x  4 x  2 Canopy Curved @ Position(0, 0, 3)"
+    },
+    {
+      "name": "connected",
+      "passed": false,
+      "detail": "Expected 1 connected component(s), found 9"
+    },
+    {
+      "name": "canopy present (transparent light blue)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "blue-suited pilot present",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "two rear thrusters present",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "two side-mounted weapons present",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "hull is sizable (>= 60 bricks)",
+      "passed": true,
+      "detail": null
+    }
+  ],
+  "dimensions": {
+    "width": 8.0,
+    "depth": 20.0,
+    "height": 4.979166666666666
+  },
+  "brick_count": 61,
+  "stdout": ""
+}
