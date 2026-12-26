@@ -1,0 +1,10 @@
+{
+  "ok": false,
+  "source_sha256": "39f27144a275eaf1ad1aadbb81a81b52b765c31dd6f14e7e465d0b70484c04bb",
+  "build_error": "Traceback (most recent call last):\n  File \"/home/runner/bw/packages/brickwright/src/brickwright/tools/validation.py\", line 151, in build_and_validate\n    build = create()\n  File \"/home/runner/out/records/station/20261226-004524-this-lego-model-is-e7e177f9/build.py\", line 79, in create_build\n    build.add(bl.brick(1, 1, 2, color=WHITE), position=(px, -1, 5.667), name=f\"railpost_{j}\")\n              ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/bw/packages/bricklayer/src/bricklayer/construction/basic.py\", line 113, in brick\n    return _BRICKS.element(Box(width, depth, height), color)\n           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/bw/packages/bricklayer/src/bricklayer/construction/_factories.py\", line 74, in element\n    return Element(self.find(shape, variant).ldraw_id, color)\n                   ~~~~~~~~~^^^^^^^^^^^^^^^^\n  File \"/home/runner/bw/packages/bricklayer/src/bricklayer/construction/_factories.py\", line 95, in find\n    raise InvalidPartError(\n    ...<2 lines>...\n    )\nbricklayer.parts.catalog.InvalidPartError: 1x1x2 is not a real Brick; closest available dimensions: 1x1x1, 1x1x3, 2x1x2, 2x1x1, 2x1x3\n",
+  "error_type": "InvalidPartError",
+  "checks": [],
+  "dimensions": null,
+  "brick_count": null,
+  "stdout": ""
+}

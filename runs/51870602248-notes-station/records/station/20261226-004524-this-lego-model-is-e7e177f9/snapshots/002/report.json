@@ -1,0 +1,55 @@
+{
+  "ok": false,
+  "source_sha256": "234c44f37d68efc4987949a78166446a01c55d8bdf440e52cb3822221720c2ff",
+  "build_error": null,
+  "error_type": null,
+  "checks": [
+    {
+      "name": "no_floating",
+      "passed": false,
+      "detail": "7 floating: panel @ Position(2, -1, 2.333); lamp_base @ Position(4, 0, 2.333); hinge_base @ Position(4, -0.5, 2.667); hinge_cap @ Position(4, -0.854, 3.545); arm @ Position(4, -1.207, 3.25); cone @ Position(4, -1.49, 3.486); lens @ Position(4, -2.338, 4.193)"
+    },
+    {
+      "name": "no_collisions",
+      "passed": false,
+      "detail": "5 collisions: base @ Position(0, -2, 0)  overlaps  Brick  2 x  4 @ Position(2, 1, 0); base_back @ Position(0, 3, 0)  overlaps  Brick  2 x  4 @ Position(2, 1, 0); base_back @ Position(0, 3, 0)  overlaps  Brick  2 x  4 @ Position(2, 3, 0); Brick  2 x  4 @ Position(2, 3, 0)  overlaps  post_2 @ Position(0.5, 2.5, 0.333); Brick  2 x  3 @ Position(1.5, 2, 1)  overlaps  post_2 @ Position(0.5, 2.5, 0.333)"
+    },
+    {
+      "name": "connected",
+      "passed": false,
+      "detail": "Expected 1 connected component(s), found 5"
+    },
+    {
+      "name": "yellow door present (838)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "control panel present (3068bp58)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "lamp head present (98100)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "yellow lens present (6141)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "multiple levels (mezz deck present)",
+      "passed": true,
+      "detail": null
+    }
+  ],
+  "dimensions": {
+    "width": 12.0,
+    "depth": 10.0,
+    "height": 5.833333333333333
+  },
+  "brick_count": 26,
+  "stdout": ""
+}

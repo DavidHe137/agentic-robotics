@@ -1,0 +1,55 @@
+{
+  "ok": true,
+  "source_sha256": "4cb28ffd2c66cf0586080cace6d704e5e6cf7347db7640d8676ad2b429838520",
+  "build_error": null,
+  "error_type": null,
+  "checks": [
+    {
+      "name": "no_floating",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "no_collisions",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "connected",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "yellow door (838)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "control panel (3068bp58)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "lamp head (98100)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "yellow lens (6141)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "mezzanine deck at z>=5",
+      "passed": true,
+      "detail": null
+    }
+  ],
+  "dimensions": {
+    "width": 12.0,
+    "depth": 6.0,
+    "height": 8.833333333333334
+  },
+  "brick_count": 42,
+  "stdout": ""
+}
