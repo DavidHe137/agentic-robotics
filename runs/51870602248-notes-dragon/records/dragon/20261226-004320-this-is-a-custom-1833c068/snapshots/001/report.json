@@ -1,0 +1,70 @@
+{
+  "ok": false,
+  "source_sha256": "f3d804eb3208703e368ab8c949541ce8df1f93c1a86901fb9c8b19088fc2f15b",
+  "build_error": null,
+  "error_type": null,
+  "checks": [
+    {
+      "name": "no_floating",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "no_collisions",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "connected",
+      "passed": false,
+      "detail": "Expected 1 connected component(s), found 2"
+    },
+    {
+      "name": "brick count at least 20",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "body spans at least 6 studs wide",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "creature spans at least 6 studs deep",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "creature is at least 7 bricks tall",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "one translucent orange flame at the rear",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "two amber eye plates",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "three side-stud posts (2 eyes + tail)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "technic bar carries the flame",
+      "passed": true,
+      "detail": null
+    }
+  ],
+  "dimensions": {
+    "width": 6.2,
+    "depth": 8.160527475611595,
+    "height": 9.246615231792438
+  },
+  "brick_count": 21,
+  "stdout": ""
+}

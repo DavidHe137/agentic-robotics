@@ -1,0 +1,1 @@
+bw-dragon resampling a malformed tool call: build.brick_count >= 20,","old_str":"    items = list(build.flattened_placements)\n    ld = [str(p.content.ldraw_id) for p in items]\n    colors = [p.content.color for p in items]\n\n    tests.check(\"brick count at least 20\", build.brick_count >= 20,"}}<|end_message|><|content_model_end_sampling|>

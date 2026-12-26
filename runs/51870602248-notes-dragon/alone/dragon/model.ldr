@@ -1,0 +1,35 @@
+0 Blocky Orange LEGO Dragon - stylized, translucent flame at rear
+0 Name: blocky_orange_dragon.ldr
+0 Author: coding agent
+0 Description: Stylized blocky dragon built from orange 300x parts, amber (Trans Orange) 1x1 eye pieces, and a translucent flame tail.
+0 Model frame: x = left/right, y = up (0 = ground), z = depth (+z = tail/rear, -z = head/front)
+0 1x1 = 20mm, brick height = 24mm. Only identity-rotation and 90-deg y-rotation parts.
+0 Legs (orange 25), 3004 (1x2) rotated 90 deg about y so 2-stud axis runs front-to-back
+1 25 -30 0 -22 0 0 1 0 1 0 -1 0 0 ldraw/parts/3004.dat
+1 25 30 0 -22 0 0 1 0 1 0 -1 0 0 ldraw/parts/3004.dat
+1 25 -30 0 22 0 0 1 0 1 0 -1 0 0 ldraw/parts/3004.dat
+1 25 30 0 22 0 0 1 0 1 0 -1 0 0 ldraw/parts/3004.dat
+0 Torso 3002 (2x3), chest 3003 (2x2)
+1 25 0 24 0 1 0 0 0 1 0 0 0 1 ldraw/parts/3002.dat
+1 25 0 48 0 1 0 0 0 1 0 0 0 1 ldraw/parts/3003.dat
+0 Head 3003 (2x2) at front of chest
+1 25 0 72 -16 1 0 0 0 1 0 0 0 1 ldraw/parts/3003.dat
+0 Snout 3004 (1x2) rotated 90 deg about y, narrow nose protruding forward
+1 25 0 72 -56 0 0 1 0 1 0 -1 0 0 ldraw/parts/3004.dat
+0 Amber 1x1 eye caps (Trans Orange 57) on front corners of head
+1 57 -10 96 -26 1 0 0 0 1 0 0 0 1 ldraw/parts/3005.dat
+1 57 10 96 -26 1 0 0 0 1 0 0 0 1 ldraw/parts/3005.dat
+0 2x orange horn stacks (1x1 + 1x1) on rear corners of head
+1 25 -10 96 -6 1 0 0 0 1 0 0 0 1 ldraw/parts/3005.dat
+1 25 10 96 -6 1 0 0 0 1 0 0 0 1 ldraw/parts/3005.dat
+1 25 -10 120 -6 1 0 0 0 1 0 0 0 1 ldraw/parts/3005.dat
+1 25 10 120 -6 1 0 0 0 1 0 0 0 1 ldraw/parts/3005.dat
+0 Tail (orange 25): 2x2, then rotated 1x2, then 1x1 - extends backward from torso through gap between rear legs
+1 25 0 24 40 1 0 0 0 1 0 0 0 1 ldraw/parts/3003.dat
+1 25 0 24 80 0 0 1 0 1 0 -1 0 0 ldraw/parts/3004.dat
+1 25 0 24 110 1 0 0 0 1 0 0 0 1 ldraw/parts/3005.dat
+0 Flame (translucent): neon orange -> bright light orange -> fire yellow, with a rising flick
+1 38 0 24 130 1 0 0 0 1 0 0 0 1 ldraw/parts/3005.dat
+1 231 0 24 150 1 0 0 0 1 0 0 0 1 ldraw/parts/3005.dat
+1 234 0 24 170 1 0 0 0 1 0 0 0 1 ldraw/parts/3005.dat
+1 234 0 48 150 1 0 0 0 1 0 0 0 1 ldraw/parts/3005.dat

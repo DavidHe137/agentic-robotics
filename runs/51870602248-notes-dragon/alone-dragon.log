@@ -1,0 +1,113 @@
+dragon 1 451 {"command": "ls; ls ldraw | head; find ldraw -name \"*.dat\" | head -5"}
+dragon 2 595 {"command": "find ldraw -type d | head -50; echo ---; find ldraw -name \"*.dat\" | wc -l"}
+dragon 3 647 {"command": "ls -la ldraw; ls ldraw | wc -l"}
+dragon 4 743 {"command": "ls -la /home/runner/ld/ldraw; find /home/runner/ld/ldraw | head -50"}
+dragon 5 2269 {"command": "find /home/runner/ld/ldraw/parts -type d | head -40; echo ---; find /home/runner/ld/ldraw/parts -name \"*.d
+dragon 6 2390 {"command": "ls /home/runner/ld/ldraw/parts/s | head -50; echo ---; ls /home/runner/ld/ldraw/parts/s | wc -l"}
+dragon 7 2893 {"command": "ls /home/runner/ld/ldraw/p; find /home/runner/ld/ldraw/p -type d | head; find /home/runner/ld/ldraw/p -name
+dragon 8 7959 {"command": "cd /home/runner/ld/ldraw && sed -n '1,80p' LDConfig.ldr"}
+dragon 9 9702 {"command": "cd /home/runner/ld/ldraw && grep -n \"CODE\" LDConfig.ldr | grep -iE \"amber|trans|yellow|flame|red\" | hea
+dragon 10 11298 {"command": "cd /home/runner/ld/ldraw && grep -n \"CODE\" LDConfig.ldr | grep -iE \"amber|fire|gold|orange\" "}
+dragon 11 12787 {"command": "cd /home/runner/ld/ldraw && grep -in \"amber\" LDConfig.ldr"}
+dragon 12 12849 {"command": "cd /home/runner/ld/ldraw && grep -in \"trans\" LDConfig.ldr | head -60"}
+dragon 13 15693 {"command": "cd /home/runner/ld/ldraw && find . -iname \"*flame*\" | head; find . -iname \"*fire*\" | head; find . -inam
+dragon 14 16114 {"command": "cd /home/runner/ld/ldraw && ls p | grep -iE \"cone\" ; echo ---; ls p | grep -iE \"triangle|tric\""}
+dragon 15 16208 {"command": "cd /home/runner/ld/ldraw && ls parts/s | grep -iE \"cone\" | head -30; echo ===; ls parts/s | grep -iE \"fl
+dragon 16 16292 {"command": "cd /home/runner/ld/ldraw && find . -iname \"*cone*\" | head -30; echo ===; find . -iname \"*taper*\" | head
+dragon 17 16566 {"command": "cd /home/runner/ld/ldraw && head -30 triangle.dat 2>/dev/null; head -20 p/triangle.dat 2>/dev/null; head -2
+dragon 18 17292 {"command": "cd /home/runner/ld/ldraw && ls parts/s | grep -E \"^300\" | head -30; echo ===; ls parts/s | grep -E \"2x4\
+dragon 19 17614 {"command": "cd /home/runner/ld/ldraw && head -20 parts/s/3001s01.dat; echo ===; head -20 parts/s/3001s02.dat"}
+dragon 20 18467 {"command": "cd /home/runner/ld/ldraw && ls parts/s | grep -E \"^3001[.a-z0-9]*$\"; echo ===; cat parts/s/3001.dat 2>/de
+dragon 21 18718 {"command": "cd /home/runner/ld/ldraw && find . -name \"3001*\" ; echo ===; find . -name \"*1x1*\" | head"}
+dragon 22 19554 {"command": "cd /home/runner/ld/ldraw && ls parts | head -30; echo ===; ls parts | wc -l"}
+dragon 23 20662 {"command": "cd /home/runner/ld/ldraw && for f in 3001.dat 3002.dat 3003.dat 3004.dat 3034.dat 3035.dat 3024.dat 3023.da
+dragon 24 21529 {"command": "cd /home/runner/ld/ldraw && for f in 3001b.dat 3040b.dat 3025.dat 3024c01.dat 3064.dat 3064b.dat 3064c00.da
+dragon 25 21674 {"command": "cd /home/runner/ld/ldraw && ls parts | grep -E \"^30(01|02|03|04|05|10|30|32)\" | head -40"}
+dragon 26 22376 {"command": "cd /home/runner/ld/ldraw && for f in 3001 3002 3003 3004 3005 3006 3007 3008 3009 3010 3011 3012 3013 3014 
+dragon 27 22894 {"command": "cd /home/runner/ld/ldraw && for f in 3001 3002 3003 3004 3005 3006 3007 3008 3009 3010 3011 3013 3017 3018 
+dragon 28 23292 {"command": "cd /home/runner/ld/ldraw && for f in 3001 3002 3003 3004 3005 3006 3007 3008 3009 3010 3011 3013 3017 3018 
+dragon 29 23735 {"command": "cd /home/runner/ld/ldraw && grep -l \"Slope\" parts/*.dat | head -30"}
+dragon 30 24127 {"command": "cd /home/runner/ld/ldraw && grep -m1 -E \"^0 (Slope|~|Tri)\" parts/3007*.dat parts/3014*.dat parts/3004*.da
+dragon 31 24874 {"command": "cd /home/runner/ld/ldraw && for f in 3015.dat 3014.dat 3016.dat 3018.dat 3019.dat 3020.dat; do [ -f parts/$
+dragon 32 26452 {"command": "cd /home/runner/ld/ldraw && ls parts | grep -E \"^30(05|06|07|08|09|10|11|12|13)\" ; echo ===; grep -m1 \"^
+dragon 33 30687 {"command": "cd /home/runner/ld/ldraw && grep -l -iE \"Slope\" parts/3*.dat | grep -v -E \"4[0-9][0-9][0-9]\" | head -20
+dragon 34 30963 {"command": "cd /home/runner/ld/ldraw && grep -m1 \"^0 \" parts/30156.dat parts/30180.dat parts/30182.dat parts/30183.da
+dragon 35 31352 {"command": "cd /home/runner/ld/ldraw && grep -h \"^0 Slope Brick 45\" parts/*.dat | sort | head -60"}
+dragon 36 33014 {"command": "cd /home/runner/ld/ldraw && grep -l \"^0 Slope Brick 45  1 x  1 Double$\\|^0 Slope Brick 45  1 x  2 Double/
+dragon 37 33140 {"command": "cd /home/runner/ld/ldraw && grep -H \"^0 Slope Brick 45  1 x  1\" parts/*.dat | head; echo ===; grep -H \"^
+dragon 38 33979 {"command": "cd /home/runner/ld/ldraw && grep -H \"^0 Slope Brick 45\" parts/3039.dat parts/3008.dat parts/3008b.dat par
+dragon 39 35181 {"command": "cd /home/runner/ld/ldraw && grep -H \"^0 Slope Brick 45  1 x 2$\\|^0 Slope Brick 45  2 x 1$\\|^0 Slope Bric
+dragon 40 35318 {"command": "cd /home/runner/ld/ldraw && grep -H \"Slope\" parts/3010*.dat 2>/dev/null | head; echo ===; grep -H \"Slope
+dragon 41 35438 {"command": "cd /home/runner/ld/ldraw && grep -rH \"^0 Slope\" parts/3012*.dat parts/3013*.dat parts/3016*.dat parts/301
+dragon 42 35809 {"command": "cd /home/runner/ld/ldraw && head -8 parts/3010.dat; head -8 parts/3011.dat; head -8 parts/3012.dat parts/30
+dragon 43 36324 {"command": "cd /home/runner/ld/ldraw && grep -rH \"Slope Brick 45  1 x 2\" parts/ scripts 2>/dev/null | head -5; grep -
+dragon 44 36411 {"command": "cd /home/runner/ld/ldraw && grep -rh -iE \"slope\" parts/ | sort | grep -E \"1 x 2|2 x 1|1 x 1\" | head -20
+dragon 45 36782 {"command": "cd /home/runner/ld/ldraw && grep -rH \"Slope Brick\" parts/ | grep -v \"//\" | grep -vE \"45  2 x 2|45  2 x
+dragon 46 37661 {"command": "cd /home/runner/ld/ldraw && grep -rH -E \"^0 +Slope Brick 45\" parts/ | grep -E \"45 +[0-9]+ x\" | grep -vE
+dragon 47 38502 {"command": "cd /home/runner/ld/ldraw && grep -H \"^0 Slope\" parts/3016*.dat parts/3016b.dat parts/3016c.dat parts/3016
+dragon 48 40946 {"command": "cd /home/runner/ld/ldraw && for f in 30111 30112 30113 30114 30115 30117 30119 30120 30121 30124 30125 3012
+dragon 49 41611 {"command": "cd /home/runner/ld/ldraw && for f in 30116 30117 30118 30119 30120 30114 30115 30120a; do printf \"%-10s\" 
+dragon 50 41871 {"command": "cd /home/runner/ld/ldraw && grep -H -E \"Slope Brick 45  1 x 1\" parts/*.dat | head; echo ===; grep -H -E \
+dragon 51 41983 {"command": "cd /home/runner/ld/ldraw && grep -H \"Slope Brick 45  1 x 1\" -r parts/ | head -5; grep -H \"1 x 1 Slope\\|
+dragon 52 42188 {"command": "cd /home/runner/ld/ldraw && grep -H \"^0 Slope\" parts/*.dat | grep -E \"1 x 1|2 x 1 |1 x 2 |2 x 2 \" | gre
+dragon 53 42276 {"command": "cd /home/runner/ld/ldraw && grep -h \"^0 Slope\" parts/s/*.dat parts/*.dat 2>/dev/null | sort | uniq -c | s
+dragon 54 43900 {"command": "cd /home/runner/ld/ldraw && grep -h -i \"cone\\|chimney\\|funnel\" parts/*.dat parts/s/*.dat 2>/dev/null | 
+dragon 55 44322 {"command": "cd /home/runner/ld/ldraw && grep -rH \"^0 =Cone  1 x  1$\\|^0  *Cone 1 x 1\\b\" parts/ | head; echo ===; gr
+dragon 56 45505 {"command": "cd /home/runner/ld/ldraw && grep -rH -E \"^0 =Cone  1 x  1$|^0 =Cone  1 x  1 with Stop$|^0 =Cone 1 x 1\" pa
+dragon 57 45623 {"command": "cd /home/runner/ld/ldraw && grep -rH -E \"1 x  1 with Stop|1 x  1$|Cone  1 x 1\" parts/*.dat | head"}
+dragon 58 45820 {"command": "cd /home/runner/ld/ldraw && grep -H -E \"^0 =Cone|^0 Cone\" parts/15551.dat parts/59900.dat parts/64288.dat
+dragon 59 46281 {"command": "cd /home/runner/ld/ldraw && cat parts/6188.dat; echo =====; head -30 parts/55525.dat"}
+dragon 60 46690 {"command": "cd /home/runner/ld/ldraw && sed -n '1,60p' parts/4589.dat"}
+dragon 61 49769 {"command": "cd /home/runner/ld/ldraw && grep -H \"^0 Plate\" parts/30*.dat | sort -u | head -40"}
+dragon 62 2544 {"command": "ls -la; ls ldraw 2>/dev/null | head; cat model.ldr 2>/dev/null | head"}
+dragon 63 2943 {"command": "head -1 ldraw/parts/4589.dat; echo ---; sed -n '1,60p' ldraw/parts/4589.dat"}
+dragon 64 4762 {"command": "ls ldraw/models/*.ldr 2>/dev/null | head; echo ---; find ldraw/models -name '*.ldr' | head -5"}
+dragon 65 8996 {"command": "grep -n -m5 -E '^!COLOUR|COLOUR 25\\b|COLOUR 57\\b' ldraw/LDConfig.ldr | head -20; echo ---; grep -n -E '25
+dragon 66 13511 {"command": "grep -rn \"type-1\\|type 1\\|<color>\" ldraw/Readme.txt ldraw/CAreadme.txt 2>/dev/null | head; ls ldraw | h
+dragon 67 13849 {"command": "grep -n '^1 ' ldraw/models/pyramid.ldr | head -8 | while IFS= read -r line; do echo \"$line\"; done; echo -
+dragon 68 15807 {"command": "sed -n '10,30p' ldraw/parts/3001.dat; echo ===; sed -n '10,30p' ldraw/parts/3024.dat; echo ===; sed -n '10,
+dragon 69 17603 {"command": "cat ldraw/parts/s/3024s01.dat"}
+dragon 70 19348 {"command": "grep '^1 ' ldraw/models/pyramid.ldr"}
+dragon 71 20540 {"command": "cat ldraw/parts/3003.dat | tail -5; echo ===; sed -n '1,40p' ldraw/parts/s/3003s01.dat 2>/dev/null; ls ldra
+dragon 72 23514 {"command": "head -30 ldraw/parts/s/3001s01.dat; echo ===; sed -n '15,30p' ldraw/parts/3001.dat"}
+dragon 73 28192 {"command": "which ldview ldraw2ldraw python3 2>/dev/null; pip list 2>/dev/null | grep -i -E 'ldraw|l3d|render' | head; 
+dragon 74 30493 {"command": "for n in 3001 3002 3003 3004 3005 3006 3008 3009; do echo \"== $n ==\"; grep -E '^4 ' ldraw/parts/$n.dat | 
+dragon 75 33856 {"command": "sed -n '1,50p' ldraw/parts/s/4589.dat 2>/dev/null; ls ldraw/parts/s | grep -E '^4-4' | head; echo ---; head
+dragon 76 33983 {"command": "find ldraw -name '4-4cyli.dat' -o -name '4-4edge.dat' -o -name '4-4ring*.dat' | head; echo ---; find ldraw 
+dragon 77 34348 {"command": "cd ldraw/parts && for f in 4-4edge.dat 4-4cyli.dat 4-4ring3.dat 4-4ring4.dat 4-4ring2.dat 4-4con3.dat 4-4co
+dragon 78 34879 {"command": "cd ldraw/parts && for f in 4-4edge.dat 4-4cyli.dat 4-4ring3.dat 4-4ring4.dat 4-4ring2.dat 4-4con3.dat 4-4co
+dragon 79 35517 {"command": "cd ldraw/parts/s && for f in stug-1x2.dat stud4a.dat stud3a.dat stud.dat box4-4a.dat box3u4a.dat 2-4cyli.da
+dragon 80 35921 {"command": "cd ldraw/parts && ls s/ | head -50; echo total:; ls s | wc -l; echo; cd s && ls | grep -E '^stud|^box|^2-4|
+dragon 81 36366 {"command": "cd ldraw/parts/s && ls | grep -E '^(stud|box|rect|stug|2-4|1-4|4-4)' | head -40"}
+dragon 82 36625 {"command": "find ldraw -name 'stud4.dat' -o -name 'stud.dat' -o -name 'box5.dat' -o -name 'box4t.dat' | head; echo ---;
+dragon 83 36964 {"command": "cd ldraw/parts && sed -n '1,20p' s/3003s01.dat; echo ===; sed -n '1,40p' s/3003s02.dat"}
+dragon 84 37926 {"command": "cd ldraw/parts && for f in stud4.dat stud.dat stug-2x2.dat box5.dat box4t.dat box3u2p.dat box3u4a.dat stug-
+dragon 85 38564 {"command": "cd ldraw/parts && for f in 3001.dat 3002.dat 3003.dat 3004.dat 3005.dat 3020.dat 3021.dat 3022.dat 3023a.da
+dragon 86 41558 {"command": "ls ldraw/p | head -20; echo ---; cd ldraw/p && head -40 $(ls | head -1)"}
+dragon 87 42510 {"command": "cd ldraw/parts && grep -E '^[0-9] ' 3039.dat"}
+dragon 88 44677 {"command": "cd ldraw/p && ls | grep -vE '^(1-16|2-8|3-16|4-8|5-16|6-16|7-16|8-8|9-16|10-16|11|12|13)' | head -60"}
+dragon 89 45696 {"command": "cd ldraw/parts && for f in *.dat; do if grep -qE '^1 ' \"$f\"; then echo \"HAS1  $f\"; else echo \"NO1   $f
+dragon 90 46434 {"command": "cd ldraw/parts && for f in *.dat; do if ! grep -qE '^1 ' \"$f\"; then head -1 \"$f\" | sed \"s|^|$f: |\"; f
+dragon 91 47865 {"command": "cd ldraw/parts && head -1 *.dat 2>/dev/null | grep -i cone | head -20"}
+dragon 92 48316 {"command": "cd ldraw/parts && grep -l 'Minifig Hat Cone' *.dat | head; echo ---; grep -l 'Cone  1 x  1 Inverted' *.dat"
+dragon 93 2979 {"command": "ls -la && cat ldraw 2>/dev/null | head"}
+dragon 94 3136 {"command": "ls ldraw && head -50 ldraw/models/pyramid.ldr"}
+dragon 95 3976 {"command": "sed -n '1,30p' ldraw/parts/3001.dat; echo ====; grep -E '^(0 name|0 Name)' ldraw/parts/3001.dat ldraw/parts
+dragon 96 4534 {"command": "sed -n '1,20p' ldraw/parts/3003.dat; echo ====; sed -n '1,20p' ldraw/parts/3004.dat; echo ====; sed -n '1,2
+dragon 97 5481 {"command": "grep -E '^[0-9]|^4|^1' ldraw/parts/3003.dat | tail -20; echo ====3004; grep -E '^[0-9]|^4|^1' ldraw/parts/3
+dragon 98 6670 {"command": "ls ldraw/parts/s/ | head -20; echo ===; ls ldraw/parts/s/ | wc -l; ls ldraw/parts/s/3003s01.dat ldraw/parts
+dragon 99 6913 {"command": "cat ldraw/parts/s/3003s01.dat; echo ===; cat ldraw/parts/s/3005s01.dat"}
+dragon 100 8346 {"command": "grep -E '^0 NAME' ldraw/LDConfig.ldr | head -5; grep -E '^!|^0 (CODE|NAME)' ldraw/LDConfig.ldr | head -100"
+dragon 101 8391 {"command": "head -60 ldraw/LDConfig.ldr"}
+dragon 102 9630 {"command": "grep -E 'CODE +(25|57|38|231|234)\\b' ldraw/LDConfig.ldr"}
+dragon 103 9954 {"command": "grep -E '^1' ldraw/models/car.ldr | head -5; echo ===; grep -E '^1' ldraw/models/pyramid.ldr | head -3"}
+dragon 104 22736 {"command": "ls ldraw/parts/s/ | grep -E 'stud|box|rect|4-4|stug|2-4' ; echo \"=== count in parts root:\"; ls ldraw/part
+dragon 105 26296 {"command": "cat > /home/runner/model.ldr << 'EOF'\n0 Blocky Orange LEGO Dragon - stylized, translucent flame at rear\n0
+dragon 106 27510 {"command": "pwd; ls -la ."}
+dragon 107 27681 {"command": "mv /home/runner/model.ldr /home/runner/out/alone/dragon/model.ldr && ls -la /home/runner/out/alone/dragon/"
+dragon 108 28351 {"command": "grep -E '^4' ldraw/parts/3002.dat; echo ===; grep -E '^4' ldraw/parts/3003.dat; echo ===; grep -E '^4' ldra
+dragon 109 30866 {"command": "cat > /home/runner/out/alone/dragon/validate.py << 'EOF'\nimport re, math, os, sys\n\nROOT = os.path.dirnam
+dragon 110 32801 {"command": "grep -vE '^(0|1)[ \\t]' model.ldr; echo \"exit: $? (1 means only type-0/1 lines)\"; echo ---; grep -c '^1 '
+dragon 111 33120 {"command": "grep -c -vE '^(0 |1 )' model.ldr; grep -vE '^(0 |1 |$)' model.ldr; echo \"---pyramid blank lines:\"; grep -
+dragon 112 33698 {"command": "grep -v '^$' model.ldr > model.ldr.tmp && mv model.ldr.tmp model.ldr && grep -c '' model.ldr && cat model.l
+dragon 113 35199 {"command": "rm validate.py; python3 /dev/stdin << 'EOF'\nimport os\nparts = {'3002.dat': (-30,30,0,24,-20,20),'3003.dat
