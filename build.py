@@ -8,6 +8,7 @@ import mujoco
 import numpy as np
 from PIL import Image
 
+import shapes
 from env import AWAY, PLATE, PLATE_CORNER, PLATE_HEIGHT, PLATE_STUDS, SNAP_DEGREES, SNAP_DISTANCE, STUD, TABLE, Env, add_stud, center, make_world, sample_build
 from robot import SIDES, Robot
 from studs import FRICTION, PRELOAD, Studs, hole_points
@@ -26,6 +27,9 @@ PRESS = PARTS + """- A part joins when you press it onto studs. It must be less 
 - A part joins to the plate, to the build, or to any other part, also to one on the table or in the other gripper.
 - A joined part comes off again when you hold it and pull it away from the studs, together with the parts that are on it. Open the gripper before you move away from a part that must stay. A part in a wrong position does not end the episode, so correct it."""
 BREAK = "\n- The studs hold only a limited force, about 2 N for each stud. A push or a pull that is too strong breaks the build, also at a place that you do not touch."
+REAL = [("less than 0.25 cm from the exact position and less than 8 degrees off", "less than about 0.03 cm from the exact position, because the studs have their real shape"),
+        ("2 to 3 cm past", "4 to 5 cm past")]
+REAL_DISTANCE, REAL_DEPTH = 0.0003, 0.0005  # with real studs, a part is joined when it is completely on the studs
 PRESS_DISTANCE, PRESS_DEPTH, PRESS_DEGREES = 0.0025, 0.0015, 8
 STUD_FORCE, LEAST_PULL, MOST_FORCE = 1.0, 4.0, 8.0
 LEAST_WAY = 0.005
@@ -69,9 +73,11 @@ def chamfer(hull):
 
 
 class Build(Env):
-    def __init__(self, name, seed, bags=None, press=True, built=0, law=False):
+    def __init__(self, name, seed, bags=None, press=True, built=0, law=False, real=False):
         design = random_set(seed) if name == "random" else json.loads((SETS / f"{name}.json").read_text())
-        self.rng, self.press, self.parts, self.law = np.random.default_rng(seed), press, (PRESS if press else SNAP) + BREAK * law, law
+        self.rng, self.press, self.parts, self.law, self.real = np.random.default_rng(seed), press, (PRESS if press else SNAP) + BREAK * law, law, real
+        for old, new in REAL * real:
+            self.parts = self.parts.replace(old, new)
         self.types = design["types"]
         self.extent = {kind: np.array([np.min(np.concatenate(each["hulls"]), 0), np.max(np.concatenate(each["hulls"]), 0)]) for kind, each in self.types.items()}
         self.bags = BAGS.get(name, [len(design["parts"])])[:bags]
@@ -91,6 +97,10 @@ class Build(Env):
             for n, hull in enumerate(kind["hulls"]):
                 shape = chamfer(hull) if press and n == 0 else np.array(hull)
                 spec.add_mesh(name=f"{name}/{n}", uservert=(shape * STUD).ravel(), inertia=mujoco.mjtMeshInertia.mjMESH_INERTIA_CONVEX)
+        if real:
+            spec.add_mesh(name="stud", uservert=(shapes.stud() * STUD).ravel())
+            for spot in GROUND[:, :3]:
+                self.add_real_stud(spec.worldbody, [*PLATE_CORNER, TABLE + PLATE_HEIGHT] + spot * STUD)
         for i in count:
             for name, free in (("loose", True), ("fixed", False)):
                 self.add_part(spec, f"{name}{i}", self.goal[i], free, [AWAY, i, 1 if free else 3])
@@ -147,8 +157,20 @@ class Build(Env):
         # The parts are 5 times heavier than real ones, because the contact solver lets a strong press push a lighter part through the plate.
         for n in range(len(self.types[kind]["hulls"])):
             body.add_geom(type=mujoco.mjtGeom.mjGEOM_MESH, meshname=f"{kind}/{n}", density=2000, friction=[1.5, 0.01, 0.001], priority=2, solref=[0.004, 1], solimp=[0.98, 0.9995, 0.0005, 0.5, 2], rgba=[*color, 1])
-        for stud in self.points(kind)[0]:
-            add_stud(body, stud[:3] * STUD + stud[3:] * 0.002, 0.002, [*color, 1], quaternion(np.c_[np.cross(np.roll(stud[3:], 1), stud[3:]), np.roll(stud[3:], 1), stud[3:]]))
+        studs, sockets = self.points(kind)
+        for each in studs:
+            turn = quaternion(np.c_[np.cross(np.roll(each[3:], 1), each[3:]), np.roll(each[3:], 1), each[3:]])
+            add_stud(body, each[:3] * STUD + each[3:] * 0.002, 0.002, [*color, 1], turn)
+            if self.real:
+                self.add_real_stud(body, each[:3] * STUD, turn)
+        if self.real and free and len(sockets):
+            walls, tubes = shapes.holes(sockets)
+            pieces = [(mujoco.mjtGeom.mjGEOM_BOX, spot, [*half, shapes.DEPTH / 2]) for spot, half in walls] + [(mujoco.mjtGeom.mjGEOM_CYLINDER, spot, [radius, shapes.DEPTH / 2, 0]) for spot, radius in tubes.items()]
+            for shape, spot, size in pieces:
+                body.add_geom(type=shape, pos=np.array([*spot, shapes.DEPTH / 2]) * STUD, size=np.array(size) * STUD, mass=0, group=4, **shapes.HOLE)
+
+    def add_real_stud(self, body, spot, turn=(1, 0, 0, 0)):
+        body.add_geom(type=mujoco.mjtGeom.mjGEOM_MESH, meshname="stud", pos=spot, quat=turn, mass=0, group=4, **shapes.STUD)  # the cameras do not show group 4
 
     def store(self, i):
         self.data.joint(f"loose{i}").qpos, self.data.joint(f"loose{i}").qvel = [AWAY, i, 1, 1, 0, 0, 0], 0
@@ -450,7 +472,10 @@ class Build(Env):
             return False
         targets = {self.owner[body][1] if body in self.owner else None for body in touched}
         fits = [fit for i, target in itertools.product(group, targets) if (fit := self.fit(i, target))]
-        fits = [fit for fit in fits if fit["aside"] < PRESS_DISTANCE and fit["deep"] < PRESS_DEPTH and fit["degrees"] < PRESS_DEGREES and force @ fit["axis"] > self.press_needed(fit)]
+        if self.real:
+            fits = [fit for fit in fits if fit["aside"] < REAL_DISTANCE and fit["deep"] < REAL_DEPTH]
+        else:
+            fits = [fit for fit in fits if fit["aside"] < PRESS_DISTANCE and fit["deep"] < PRESS_DEPTH and fit["degrees"] < PRESS_DEGREES and force @ fit["axis"] > self.press_needed(fit)]
         if not fits:
             return False
         self.connect(min(fits, key=lambda fit: fit["far"]))

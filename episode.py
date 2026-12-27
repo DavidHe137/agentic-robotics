@@ -28,13 +28,13 @@ def parse(answer):
 
 def make(level, seed):
     """A level from 1 to 7, or a set such as wall, serpent-1 (the first bag only) wall-snap (with the simple snap),
-    wall-studs (with the stud law),
+    wall-studs (with the stud law), wall-real (with the stud law, and with real stud shapes for the part that an arm presses),
     or serpent-only3 (bag 3 only, the bags before it are built at the start)."""
     if level.isdigit():
         return Env(int(level), seed)
     name, *options = level.split("-")
     only = next((int(option[4:]) for option in options if option.startswith("only")), 0)
-    return Build(name, seed, only or next((int(option) for option in options if option.isdigit()), None), "snap" not in options, max(only - 1, 0), "studs" in options)
+    return Build(name, seed, only or next((int(option) for option in options if option.isdigit()), None), "snap" not in options, max(only - 1, 0), "studs" in options or "real" in options, "real" in options)
 
 
 def name_of(level):

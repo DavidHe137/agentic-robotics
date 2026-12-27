@@ -13,12 +13,13 @@ from robot import SIDES, SPACING
 
 CORNER = np.array([*PLATE_CORNER, TABLE + PLATE_HEIGHT])
 SYMMETRIC = ("Brick 2 x 2", "Brick 2 x 4", "Plate 2 x 4", "Plate 2 x 3", "Plate 2 x 8")
-ABOVE, PRESS, PARK, DROP = 0.07, 0.025, 0.4, 0.0045
+ABOVE, PRESS, REAL_PRESS, PARK, DROP = 0.07, 0.025, 0.045, 0.4, 0.0045
 
 
 class Builder:
     def __init__(self, episode):
         self.episode, self.env, self.robot = episode, episode.env, episode.env.robot
+        self.press = REAL_PRESS if getattr(self.env, "real", False) else PRESS
 
     def act(self, side, position=None, yaw=None, width=0, relative=None):
         deltas = {s: np.zeros(6) for s in SIDES}
@@ -113,15 +114,15 @@ class Builder:
             position, rpy = self.robot.pose(side)
             self.act(side, position + (part["move"] - spot) * STUD + [0, 0, up], b + (rpy[2] + error - b + np.pi) % (2 * np.pi) - np.pi)
         if not drop:
-            self.act(side, relative=[0, 0, -PRESS])
+            self.act(side, relative=[0, 0, -self.press])
         self.act(side, width=0.004)
         self.act(side, relative=[0, 0, ABOVE / 2 + there[2] - min(there[2], self.robot.pose(side)[0][2])], width=0.06)
-        if drop:  # there is no room for the fingers beside the part, so press on it from above
+        if drop or i not in self.env.fixed:  # there is no room for the fingers beside the part, or the part is not completely on the studs, so press on it from above
             self.act(side, width=-0.05)
             top = self.env.extent[part["type"]][1, 2] * STUD
             self.act(side, [*(CORNER + part["move"] * STUD)[:2], self.robot.pose(side)[0][2]], self.yaws(side, there, b + np.pi / 2)[0])
-            self.act(side, [*(CORNER + part["move"] * STUD)[:2], CORNER[2] + part["move"][2] * STUD + top + 0.0095 - PRESS], self.yaws(side, there, b + np.pi / 2)[0])
-            self.act(side, relative=[0, 0, ABOVE / 2 + PRESS])
+            self.act(side, [*(CORNER + part["move"] * STUD)[:2], CORNER[2] + part["move"][2] * STUD + top + 0.0095 - self.press], self.yaws(side, there, b + np.pi / 2)[0])
+            self.act(side, relative=[0, 0, ABOVE / 2 + self.press])
         self.act(side, [0.2, SIDES[side] * PARK, 0])
 
     def run(self):
