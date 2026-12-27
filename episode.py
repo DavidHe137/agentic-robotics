@@ -10,8 +10,10 @@ from PIL import Image
 
 from env import Env
 from robot import SIDES
+from serpent import Serpent
 
-MAX_ACTIONS = {7: 100}
+MAX_ACTIONS = {7: 100, 8: 100, 9: 600}
+SERPENT_BAGS = {8: 1, 9: 7}
 IMAGE_SIZE, FILM_SIZE, FPS = (1024, 576), (640, 540), 5
 CAMERAS = ["head", "left_wrist", "right_wrist"]
 ARM = ["x", "y", "z", "roll", "pitch", "yaw"]
@@ -29,9 +31,9 @@ class Episode:
     def __init__(self, level, seed, out, model=None):
         self.out = Path(out)
         self.out.mkdir(parents=True)
-        self.env = Env(level, seed)
+        self.env = Serpent(SERPENT_BAGS[level], seed) if level in SERPENT_BAGS else Env(level, seed)
         self.limit = MAX_ACTIONS.get(level, 30)
-        system = Template(Path(__file__).with_name("prompt.txt").read_text()).substitute(task=self.env.task, actions=self.limit).strip()
+        system = Template(Path(__file__).with_name("prompt.txt").read_text()).substitute(task=self.env.task, parts=self.env.parts, actions=self.limit).strip()
         self.record = {"task": f"level{level}", "seed": seed, "model": model, "success": False, "end": None, "correct": 0, "attached": [], "tower": self.env.tower, "system": system, "fps": FPS, "turns": []}
         self.problem, self.frames = None, 0
         self.pictures = [self.save(picture, f"picture{n}") for n, picture in enumerate(self.env.pictures, 1)]

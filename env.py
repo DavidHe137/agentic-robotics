@@ -21,6 +21,8 @@ LEVELS = {
     7: "The first ten pictures show a build on the gray plate from straight above, after each of its 10 steps. Each step adds one brick. +x points toward the top of these pictures and +y toward their left. "
        "Make the same build on the gray plate. Each brick must be on exactly the same studs of the plate as in the pictures.",
 }
+PARTS = """- Each brick has 2x4 studs and is 6.4 cm long, 3.2 cm wide and 1.9 cm high. The loose bricks lie flat on the table.
+- A brick attaches when you open the gripper while the brick rests on studs, less than 0.5 cm from a stud position and less than 10 degrees off. An attached brick cannot be removed."""
 COLORS = {"red": (0.8, 0.05, 0.05, 1), "blue": (0.05, 0.2, 0.8, 1), "green": (0.05, 0.5, 0.15, 1), "yellow": (0.95, 0.75, 0.05, 1)}
 STUD, HEIGHT = 0.016, 0.0192
 PLATE_STUDS, PLATE_HEIGHT = 12, 0.006
@@ -109,14 +111,16 @@ def add_brick(spec, name, free):
         add_stud(brick, [(i % 4 - 1.5) * STUD, (i // 4 - 0.5) * STUD, HEIGHT / 2 + 0.002], 0.002)
 
 
-def add_stud(body, position, half, color=(1, 1, 1, 1)):
-    body.add_geom(type=mujoco.mjtGeom.mjGEOM_CYLINDER, size=[0.0048, half, 0], pos=position, rgba=color, contype=0, conaffinity=0, mass=0)
+def add_stud(body, position, half, color=(1, 1, 1, 1), quat=(1, 0, 0, 0)):
+    body.add_geom(type=mujoco.mjtGeom.mjGEOM_CYLINDER, size=[0.0048, half, 0], pos=position, quat=quat, rgba=color, contype=0, conaffinity=0, mass=0)
 
 
-def make_scene(loose, fixed):
+def make_world():
     spec = mujoco.MjSpec()
     spec.option.integrator = mujoco.mjtIntegrator.mjINT_IMPLICITFAST
+    spec.option.tolerance = 1e-12
     spec.visual.global_.offwidth = spec.visual.global_.offheight = 1024
+    spec.stat.extent, spec.stat.center = 1, [0.3, 0, 0]
     spec.visual.headlight.ambient, spec.visual.headlight.diffuse, spec.visual.headlight.specular = [0.4] * 3, [0.3] * 3, [0] * 3
     world = spec.worldbody
     world.add_light(pos=[0.2, 0.6, 1.5], dir=[0.1, -0.35, -1], type=mujoco.mjtLightType.mjLIGHT_DIRECTIONAL, diffuse=[0.5] * 3, specular=[0] * 3)
@@ -134,6 +138,11 @@ def make_scene(loose, fixed):
     for sign in SIDES.values():
         world.add_geom(type=mujoco.mjtGeom.mjGEOM_BOX, size=[0.05, 0.05, -TABLE / 2 - 0.001], pos=[0, sign * SPACING / 2, TABLE / 2], rgba=[0.3, 0.3, 0.3, 1], group=ROBOT_GROUP)
     add_arms(spec)
+    return spec
+
+
+def make_scene(loose, fixed):
+    spec = make_world()
     for i in range(loose):
         add_brick(spec, f"loose{i}", True)
     for i in range(fixed):
@@ -142,6 +151,8 @@ def make_scene(loose, fixed):
 
 
 class Env:
+    parts = PARTS
+
     def __init__(self, level, seed):
         self.level = level
         rng = np.random.default_rng(seed)
