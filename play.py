@@ -35,8 +35,10 @@ if __name__ == "__main__":
     if not out.exists():
         root.mkdir(parents=True, exist_ok=True)
         with open(root / f"{level}-{seed}.log", "w") as log:
-            subprocess.Popen([sys.executable, __file__, *sys.argv[1:4], "--serve"], stdout=log, stderr=log, start_new_session=True)
+            server = subprocess.Popen([sys.executable, __file__, *sys.argv[1:4], "--serve"], stdout=log, stderr=log, start_new_session=True)
         while not (out / "socket").exists():
+            if server.poll() is not None:
+                sys.exit(f"The simulator stopped at the start. Read {log.name}.")
             time.sleep(0.2)
     answer = sys.stdin.read() if len(sys.argv) > 4 else ""
     try:
