@@ -18,14 +18,16 @@
     "surface": "table",
     "surface_height": 0.82,
     "camera": "x=50.0 y=0.0 z=53.0 cm, looks along the direction (-0.71, 0.00, -0.71)",
-    "facts": "The nut lies flat and is 2 cm thick; it has a 3 cm wide handle. To grasp it, the tool point must be 1 cm above the table when the gripper closes. The top of the peg is 13 cm above the table."
+    "facts": "The nut lies flat and is 2 cm thick; it has a 3 cm wide handle. To grasp it, the tool point must be 1 cm above the table when the gripper closes. The top of the peg is 13 cm above the table.",
+    "part": "Grasp the nut by the handle that sticks out from its side, not by the ring around the hole."
   },
   "NutAssemblySquare": {
     "goal": "put the square wooden nut over the square wooden peg and let go",
     "surface": "table",
     "surface_height": 0.82,
     "camera": "x=50.0 y=0.0 z=53.0 cm, looks along the direction (-0.71, 0.00, -0.71)",
-    "facts": "The nut lies flat and is 2 cm thick; it has a 3 cm wide handle. To grasp it, the tool point must be 1 cm above the table when the gripper closes. The top of the peg is 13 cm above the table, and its sides are parallel to x and y."
+    "facts": "The nut lies flat and is 2 cm thick; it has a 3 cm wide handle. To grasp it, the tool point must be 1 cm above the table when the gripper closes. The top of the peg is 13 cm above the table, and its sides are parallel to x and y.",
+    "part": "Grasp the nut by the handle that sticks out from its side, not by the sides around the hole."
   },
   "PickPlaceMilk": {
     "goal": "pick up the milk carton from the left bin, put it in the far left one of the right bin's four compartments, and let go",
@@ -60,7 +62,8 @@
     "surface": "table",
     "surface_height": 0.8,
     "camera": "x=59.9 y=0.0 z=79.0 cm, looks along the direction (-0.78, 0.00, -0.63)",
-    "facts": "The door is on the left side of the front image and opens toward +y. Its handle is a horizontal bar 27 cm above the table; pushing the free end of the bar down releases the latch."
+    "facts": "The door is on the left side of the front image and opens toward +y. Its handle is a horizontal bar 27 cm above the table; pushing the free end of the bar down releases the latch.",
+    "part": "The end of the bar nearer the front camera is fixed to the door; the end farther from the front camera is the free end."
   },
   "Wipe": {
     "goal": "wipe all the brown dirt off the table",

@@ -10,8 +10,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        prompt: [robosuite]
-        task: [Lift, Stack, NutAssemblyRound, NutAssemblySquare, Door, Wipe]
+        prompt: [named_part]
+        task: [NutAssemblyRound, NutAssemblySquare, Door]
     runs-on: ubuntu-latest
     timeout-minutes: 350
     env:
