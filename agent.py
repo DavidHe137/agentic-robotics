@@ -5,8 +5,11 @@ import io
 import itertools
 import json
 import multiprocessing
+import subprocess
+import sys
 import threading
 import time
+from datetime import UTC, datetime
 from pathlib import Path
 from string import Template
 
@@ -22,6 +25,7 @@ from replay import replay
 
 MODEL = "thinkingmachines/Inkling-2-Mini:peft:65536:free"
 EFFORT = 0.5
+TEMPERATURE = 1.0
 MAX_TOKENS = 8192
 CONTEXT = 65536
 WORKERS = 8
@@ -69,7 +73,7 @@ def episode(seed, task, system, out, status):
     out.mkdir(parents=True)
     status.put((seed, "starting", 0, ""))
     renderer = renderers.Inkling2(EFFORT)
-    params = tinker.SamplingParams(max_tokens=MAX_TOKENS, stop=renderer.stop())
+    params = tinker.SamplingParams(max_tokens=MAX_TOKENS, temperature=TEMPERATURE, stop=renderer.stop())
     sampler = model()
     env = Env(task, seed)
     messages = system_message(system)
@@ -129,6 +133,18 @@ def show(status, progress):
         progress.reset(rows[seed], completed=context, description=f"seed {seed}: {stage}", info=f"{context:,} tokens  {action}")
 
 
+def git(*command):
+    return subprocess.run(["git", *command], cwd=Path(__file__).parent, capture_output=True, text=True, check=True).stdout
+
+
+def describe_run():
+    return {
+        "command": sys.argv, "started": datetime.now(UTC).isoformat(timespec="seconds"),
+        "commit": git("rev-parse", "HEAD").strip(), "uncommitted": git("diff", "HEAD"),
+        "model": MODEL, "effort": EFFORT, "temperature": TEMPERATURE, "max_tokens": MAX_TOKENS, "context": CONTEXT,
+    }
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("prompt")
@@ -141,6 +157,7 @@ def main():
     system = Path(__file__).with_name("prompts").joinpath(f"{prompt}.txt").read_text().strip()
     system = Template(system).substitute(TASKS[args.task])
     out.mkdir(parents=True)
+    (out / "run.json").write_text(json.dumps(describe_run(), indent=1))
     results = []
     info = TextColumn("{task.fields[info]}", markup=False, table_column=Column(ratio=1, no_wrap=True))
     progress = Progress(TextColumn("{task.description}"), BarColumn(20), TimeElapsedColumn(), info, expand=True)
