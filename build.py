@@ -91,7 +91,9 @@ class Build(Env):
             body = self.model.body(f"loose{i}")
             body.inertia[:] = np.maximum(body.inertia, LEAST_INERTIA)
         self.data = mujoco.MjData(self.model)
+        extent, middle = self.model.stat.extent, self.model.stat.center.copy()
         mujoco.mj_setConst(self.model, self.data)
+        self.model.stat.extent, self.model.stat.center[:] = extent, middle  # the cameras clip the near objects with a larger extent
         self.robot = Robot(self.model, self.data)
         self.owner = {self.model.body(f"{name}{i}").id: (name, i) for name in ("loose", "fixed") for i in count}
         self.arm_bodies = {body for body in range(self.model.nbody) if self.model.body(body).name.startswith(tuple(SIDES))}
