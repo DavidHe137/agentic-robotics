@@ -35,7 +35,7 @@ def rerun(folder):
     record["fps"] = env.sim.control_freq
     for number, turn in enumerate(record["turns"], 1):
         if describe(env, number) != turn["observation"]:
-            raise ValueError(f"{folder} differs from the recording at action {number}. Has env.py changed since the run?")
+            raise ValueError(f"{folder} differs from the recording at action {number}. Has env.py changed since the run, or was it on another machine?")
         turn["first_frame"] = len(env.film) - 1
         if "error" not in turn:
             delta, spin, gripper = parse_action(turn["answer"])
