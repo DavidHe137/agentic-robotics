@@ -57,7 +57,7 @@ jobs:
       - if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: ${{ matrix.action }}-1024px-${{ matrix.suite }}-${{ matrix.task }}
+          name: ${{ matrix.action }}-base-${{ matrix.suite }}-${{ matrix.task }}
           path: |
             runs/*/run.json
             runs/*/results.jsonl

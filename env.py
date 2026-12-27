@@ -43,6 +43,7 @@ def facts(task):
     known = FACTS[task]
     tops = ", ".join(f"{name} z={top:.1f}" for name, top in known["tops"].items())
     return f"""
+- the positions of the arm, the camera, the table and the objects are all measured from the robot's base, which is at x=0, y=0, z=0.
 - the agentview camera is at {known["camera"]} and has a 45 degree field of view; its image is mirrored, so +y is toward its left.
 - the table is at z={known["table"]:.1f}. The tops of the things on it are at: {tops}. To grasp an object, the tool point must be between the table and the object's top when the gripper closes.
 - before each move, compute the x and y of what you are moving to from where it appears in agentview and the camera pose above."""
