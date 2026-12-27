@@ -16,7 +16,7 @@ On each turn:
 
 3. It prints the next observation. Continue until it prints EPISODE ENDED. An invalid json block ends the episode at once.
 
-Send only one `act` command at a time.
+Send only one `act` command at a time, and only after you have seen both images of that turn. Never send `act` in the same step as Read.
 
 Rules, because this is a fair test against another model that sees only the text and the images:
 - Use only the two commands above, and Read only on the image paths that they print.
