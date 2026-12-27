@@ -28,14 +28,16 @@ jobs:
     needs: simulator
     strategy:
       fail-fast: false
-      max-parallel: 10
+      max-parallel: 16
       matrix:
+        action: [change, target]
         suite: [libero_10]
         task: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
     runs-on: ubuntu-latest
     timeout-minutes: 300
     env:
       EPISODES: 10
+      ACTION: ${{ matrix.action }}
       TINKER_API_KEY: ${{ secrets.TINKER_API_KEY }}
       RUN: runs/${{ matrix.suite }}-${{ matrix.task }}
     steps:
@@ -55,7 +57,7 @@ jobs:
       - if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: ${{ matrix.suite }}-${{ matrix.task }}
+          name: ${{ matrix.action }}-${{ matrix.suite }}-${{ matrix.task }}
           path: |
             runs/*/run.json
             runs/*/results.jsonl

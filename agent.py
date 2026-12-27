@@ -14,7 +14,7 @@ from tml_renderers import renderers
 from tml_renderers.chat import MessageList, Text, Thinking
 from tml_renderers.tinker import token_spans_to_tinker_model_input
 
-from env import CAMERAS, FIRST_TRIAL, SUITES, Episode
+from env import CAMERAS, FIRST_TRIAL, SUITES, TARGET, Episode
 
 MODEL = "thinkingmachines/Inkling-2-Mini:peft:65536:free"
 EFFORT = 0.5
@@ -80,7 +80,7 @@ def describe_run():
     return {
         "command": sys.argv, "started": datetime.now(UTC).isoformat(timespec="seconds"),
         "commit": git("rev-parse", "HEAD").strip(), "uncommitted": git("diff", "HEAD"),
-        "model": MODEL, "effort": EFFORT, "temperature": TEMPERATURE, "context": CONTEXT,
+        "model": MODEL, "effort": EFFORT, "temperature": TEMPERATURE, "context": CONTEXT, "action": "target" if TARGET else "change",
     }
 
 

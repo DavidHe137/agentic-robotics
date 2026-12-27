@@ -34,6 +34,12 @@ TARGET_TEXT = """The action moves the listed quantities to these target values:
 
 Write the target of every quantity; its current value leaves a quantity as it is."""
 WIDTH_TOLERANCE = 1.0
+TARGET = os.environ.get("ACTION") == "target"
+
+
+def fill(action, state):
+    kept = state if TARGET else {part: dict.fromkeys(names, 0) for part, names in LiberoEnv.SCHEMA.items()}
+    return {**kept, **{part: {**kept.get(part, {}), **values} for part, values in action.items()}}
 
 
 def target_to_change(target, state):
@@ -62,7 +68,8 @@ class Episode:
         result = episode.call(None)
         template = (ROOT / "pear/pear/envs/system_prompt.md").read_text()
         assert CHANGE_TEXT in template
-        template = template.replace(CHANGE_TEXT, TARGET_TEXT)
+        if TARGET:
+            template = template.replace(CHANGE_TEXT, TARGET_TEXT)
         episode.record["system"] = JsonBlockProtocol.system_prompt(template, LiberoEnv.ENVIRONMENT_PROMPT, result["instruction"])
         episode.observe(result)
         return episode
@@ -90,14 +97,14 @@ class Episode:
     def act(self, answer, **details):
         turn = self.record["turns"][-1]
         turn.update(answer=answer, **details)
+        state = json.loads(turn["observation"].partition("\n")[0])
         try:
-            action = json.loads(JsonBlockProtocol.JSON_BLOCK_PATTERN.findall(answer)[-1])
+            action = fill(json.loads(JsonBlockProtocol.JSON_BLOCK_PATTERN.findall(answer)[-1]), state)
             JsonBlockProtocol.check_action(action, LiberoEnv.SCHEMA)
-        except (IndexError, ValueError) as error:
+        except (IndexError, TypeError, ValueError) as error:
             turn["error"] = repr(error)
             return self.finish("invalid action")
-        state = json.loads(turn["observation"].partition("\n")[0])
-        result = self.call(target_to_change(action, state))
+        result = self.call(target_to_change(action, state) if TARGET else action)
         turn["actions"], turn["outcome"] = result["actions"], result["outcome"]
         if result["done"]:
             self.record["success"] = sum(result["rewards"]) > 0
