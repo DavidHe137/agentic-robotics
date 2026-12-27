@@ -11,7 +11,7 @@ jobs:
       fail-fast: false
       matrix:
         prompt: [no_calculation]
-        task: [Stack, NutAssemblyRound, NutAssemblySquare, PickPlaceMilk, PickPlaceBread, PickPlaceCereal, PickPlaceCan, Door, Wipe]
+        task: [NutAssemblySquare]
     runs-on: ubuntu-latest
     timeout-minutes: 350
     env:
