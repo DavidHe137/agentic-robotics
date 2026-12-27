@@ -19,11 +19,13 @@
 | Stack | robosuite | Claude Opus 5.6 | 10/10 | not measured | b0f614c | Subagents through play.py, at most 38 turns |
 | NutAssemblyRound | robosuite | Inkling 2 Mini | 3/100 | 24,316 | 55d799b | 0/10 on seeds 0 to 9 |
 | NutAssemblyRound | robosuite | Inkling 2 Mini | 4/100 | 22,125 | 194ee73 | Prompt says where the camera height is measured from; 0/10 on seeds 0 to 9 |
+| NutAssemblyRound | named_part | Inkling 2 Mini | 10/100 | 18,034 | befb178 | 1/10 on seeds 0 to 9 |
 | NutAssemblyRound | robosuite | Inkling 2 Mini | 1/10 | 29,614 | 95a726b | Replies of up to 16,384 tokens |
 | NutAssemblyRound | no_calculation | Inkling 2 Mini | 5/100 | 24,407 | bf38f40 | 0/10 on seeds 0 to 9 |
 | NutAssemblyRound | robosuite | Claude Opus 5.6 | 10/10 | not measured | b0f614c | Subagents through play.py, at most 38 turns |
 | NutAssemblySquare | robosuite | Inkling 2 Mini | 5/100 | 21,784 | 55d799b | 0/10 on seeds 0 to 9 |
 | NutAssemblySquare | robosuite | Inkling 2 Mini | 4/100 | 20,460 | 194ee73 | Prompt says where the camera height is measured from; 0/10 on seeds 0 to 9 |
+| NutAssemblySquare | named_part | Inkling 2 Mini | 6/100 | 20,382 | befb178 | 0/10 on seeds 0 to 9 |
 | NutAssemblySquare | robosuite | Inkling 2 Mini | 1/10 | 28,641 | 95a726b | Replies of up to 16,384 tokens |
 | NutAssemblySquare | no_calculation | Inkling 2 Mini | 4/100 | 24,649 | 832c49f | 1/10 on seeds 0 to 9 |
 | NutAssemblySquare | robosuite | Claude Opus 5.6 | 10/10 | not measured | b0f614c | Subagents through play.py, at most 38 turns |
@@ -49,6 +51,7 @@
 | PickPlaceCan | robosuite | Claude Opus 5.6 | 10/10 | not measured | b0f614c | Subagents through play.py, at most 38 turns |
 | Door | robosuite | Inkling 2 Mini | 1/100 | 22,986 | 55d799b | 0/10 on seeds 0 to 9 |
 | Door | robosuite | Inkling 2 Mini | 2/100 | 20,946 | 194ee73 | Prompt says where the camera height is measured from; 0/10 on seeds 0 to 9 |
+| Door | named_part | Inkling 2 Mini | 0/100 | 19,173 | befb178 | 0/10 on seeds 0 to 9 |
 | Door | robosuite | Inkling 2 Mini | 0/10 | 25,885 | 95a726b | Replies of up to 16,384 tokens |
 | Door | no_calculation | Inkling 2 Mini | 1/100 | 18,188 | bf38f40 | 0/10 on seeds 0 to 9 |
 | Door | robosuite | Claude Opus 5.6 | 9/10 | not measured | b0f614c | Subagents through play.py, at most 38 turns |
