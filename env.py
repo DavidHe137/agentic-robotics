@@ -33,6 +33,7 @@ TARGET_TEXT = """The action moves the listed quantities to these target values:
 {"<part>": {"<quantity>": <target>, ...}, ...}
 
 Write the target of every quantity; its current value leaves a quantity as it is."""
+IMAGE_SIZE = 1024
 WIDTH_TOLERANCE = 1.0
 TARGET = os.environ.get("ACTION") == "target"
 FACTS = json.loads((ROOT / "facts.json").read_text())
@@ -103,7 +104,7 @@ class Episode:
         turns.append({"observation": JsonBlockProtocol.turn_text(result["state"], REMINDER)})
         self.images = [self.folder / f"{len(turns)}_{camera}.png" for camera in CAMERAS]
         for path, image in zip(self.images, result["images"]):
-            image.save(path)
+            image.resize((IMAGE_SIZE, IMAGE_SIZE)).save(path)
         self.save()
 
     def act(self, answer, **details):
