@@ -28,6 +28,7 @@ PRESS_DISTANCE, PRESS_DEPTH, PRESS_DEGREES = 0.0025, 0.0015, 8
 STUD_FORCE, LEAST_PULL, MOST_FORCE = 1.0, 4.0, 8.0
 LEAST_WAY = 0.005
 CHAMFER = 0.06
+LEAST_INERTIA = 5e-6
 TURNS = [turn for order in itertools.permutations(range(3)) for signs in itertools.product([1, -1], repeat=3) if np.linalg.det(turn := np.eye(3)[list(order)] * signs) > 0]
 GROUND = np.array([[x + 0.5, y + 0.5, 0, 0, 0, 1] for x in range(PLATE_STUDS) for y in range(PLATE_STUDS)])
 VIEWS = {"right": (-130, -20), "left": (50, -20)}
@@ -86,7 +87,11 @@ class Build(Env):
         for i in count:
             spec.add_equality(name=f"loose{i}", type=mujoco.mjtEq.mjEQ_WELD, objtype=mujoco.mjtObj.mjOBJ_BODY, name1=f"loose{i}", name2="loose0" if i else "loose1", active=False, solref=[0.005, 1])
         self.model, self.renderers = spec.compile(), {}
+        for i in count:  # the contact solver is not stable for a held part with less inertia than this
+            body = self.model.body(f"loose{i}")
+            body.inertia[:] = np.maximum(body.inertia, LEAST_INERTIA)
         self.data = mujoco.MjData(self.model)
+        mujoco.mj_setConst(self.model, self.data)
         self.robot = Robot(self.model, self.data)
         self.owner = {self.model.body(f"{name}{i}").id: (name, i) for name in ("loose", "fixed") for i in count}
         self.arm_bodies = {body for body in range(self.model.nbody) if self.model.body(body).name.startswith(tuple(SIDES))}

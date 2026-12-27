@@ -12,7 +12,7 @@ from env import Env
 from robot import SIDES
 from build import Build
 
-ACTIONS_PER_PART = 15
+ACTIONS_PER_PART = 30
 IMAGE_SIZE, FILM_SIZE, FPS = (1024, 576), (640, 540), 5
 CAMERAS = ["head", "left_wrist", "right_wrist"]
 ARM = ["x", "y", "z", "roll", "pitch", "yaw"]
@@ -96,7 +96,7 @@ class Episode:
             turn["events"] = self.env.events[self.seen:]
             self.seen = len(self.env.events)
         turn["last_frame"] = self.frames - 1
-        end = self.env.result() or (f"{self.limit} actions" if len(self.record["turns"]) == self.limit else None)
+        end = self.env.result() or ("simulator fault" if self.env.data.warning.number.any() else None) or (f"{self.limit} actions" if len(self.record["turns"]) == self.limit else None)
         self.record["correct"], self.record["attached"] = self.env.correct(), self.env.attached
         self.observe()
         self.write(end)
