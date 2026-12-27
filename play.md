@@ -2,7 +2,7 @@ You play one episode of a robot control task. You choose each action yourself, f
 
 Start the episode with this Bash command:
 
-    cd /home/user/agentic-robotics && .venv/bin/python play.py start runs/opus/SUITE-TASK/0TRIAL SUITE TASK TRIAL claude-opus-5-6
+    cd /home/user/agentic-robotics && flock /tmp/libero-slot-$((RANDOM % 5)) .venv/bin/python play.py start runs/opus/SUITE-TASK/0TRIAL SUITE TASK TRIAL claude-opus-5-6
 
 It prints your instructions, then the first observation with the paths of two images. Follow those instructions exactly.
 
@@ -10,7 +10,7 @@ On each turn:
 1. Open both images with the Read tool. Do this on every turn.
 2. Think, then send your full reply, which must end with the json block, with this Bash command:
 
-        cd /home/user/agentic-robotics && .venv/bin/python play.py act runs/opus/SUITE-TASK/0TRIAL <<'REPLY'
+        cd /home/user/agentic-robotics && flock /tmp/libero-slot-$((RANDOM % 5)) .venv/bin/python play.py act runs/opus/SUITE-TASK/0TRIAL <<'REPLY'
         <your reply>
         REPLY
 
