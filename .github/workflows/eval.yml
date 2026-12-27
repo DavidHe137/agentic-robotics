@@ -1,32 +1,61 @@
-name: eval
+name: libero
 
 on:
   push:
-    branches: [clean]
+    branches: [libero]
     paths: [.github/workflows/eval.yml]
 
+env:
+  UV_LOCKED: 1
+
 jobs:
-  eval:
-    strategy:
-      fail-fast: false
-      matrix:
-        prompt: [camera]
-        task: [Lift]
+  simulator:
     runs-on: ubuntu-latest
-    timeout-minutes: 300
-    env:
-      EPISODES: 100
-      TINKER_API_KEY: ${{ secrets.TINKER_API_KEY }}
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v6
-      - run: sudo apt-get update -qq && sudo apt-get install -y -qq libegl1 libgl1 ffmpeg
-      - run: uv run agent.py ${{ matrix.prompt }} runs/${{ matrix.task }} $EPISODES --task ${{ matrix.task }}
-      - run: uv run film.py runs/${{ matrix.task }}
+      - id: cache
+        uses: actions/cache@v4
+        with:
+          path: |
+            pear
+            simulator
+          key: libero-${{ hashFiles('setup.sh') }}
+      - if: steps.cache.outputs.cache-hit != 'true'
+        run: bash setup.sh
+
+  eval:
+    needs: simulator
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix:
+        suite: [libero_goal, libero_spatial, libero_object, libero_10]
+        task: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    env:
+      EPISODES: 10
+      TINKER_API_KEY: ${{ secrets.TINKER_API_KEY }}
+      RUN: runs/${{ matrix.suite }}-${{ matrix.task }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - uses: actions/cache/restore@v4
+        with:
+          path: |
+            pear
+            simulator
+          key: libero-${{ hashFiles('setup.sh') }}
+          fail-on-cache-miss: true
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - run: uv run agent.py ${{ matrix.suite }} ${{ matrix.task }} $RUN $EPISODES
+      - if: always()
+        run: uv run film.py $RUN
       - if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: ${{ matrix.prompt }}-${{ matrix.task }}
+          name: ${{ matrix.suite }}-${{ matrix.task }}
           path: |
             runs/*/run.json
             runs/*/results.jsonl
