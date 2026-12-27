@@ -1,8 +1,8 @@
-name: libero
+name: libero-target
 
 on:
   push:
-    branches: [libero]
+    branches: [libero-target]
     paths: [.github/workflows/eval.yml]
 
 env:
