@@ -10,6 +10,7 @@ from PIL import Image
 
 from env import AWAY, PLATE, PLATE_CORNER, PLATE_HEIGHT, PLATE_STUDS, SNAP_DEGREES, SNAP_DISTANCE, STUD, TABLE, Env, add_stud, center, make_world, sample_build
 from robot import SIDES, Robot
+from studs import FRICTION, PRELOAD, Studs, hole_points
 
 SETS = Path(__file__).with_name("sets")
 BAGS = {"serpent": [9, 9, 9, 12, 8, 7, 8], "house": [6, 7, 7]}
@@ -24,9 +25,18 @@ SNAP = PARTS + """- A part joins when you open the gripper that holds it while i
 PRESS = PARTS + """- A part joins when you press it onto studs. It must be less than 0.25 cm from the exact position and less than 8 degrees off. To press, give a target 2 to 3 cm past the point of contact. The arm then stops when it cannot move further. A part that you only put down does not join. The fingertips must not touch the surface below, because they then take the force. You can also press on a part from above with a closed gripper.
 - A part joins to the plate, to the build, or to any other part, also to one on the table or in the other gripper.
 - A joined part comes off again when you hold it and pull it away from the studs, together with the parts that are on it. Open the gripper before you move away from a part that must stay. A part in a wrong position does not end the episode, so correct it."""
+BREAK = "\n- The studs hold only a limited force, about 2 N for each stud. A push or a pull that is too strong breaks the build, also at a place that you do not touch."
 PRESS_DISTANCE, PRESS_DEPTH, PRESS_DEGREES = 0.0025, 0.0015, 8
 STUD_FORCE, LEAST_PULL, MOST_FORCE = 1.0, 4.0, 8.0
 LEAST_WAY = 0.005
+LAW_STEPS = 5  # the stud law uses the mean force of this number of steps
+OVERLOADS = 3  # a connection comes apart after this number of solves in which it cannot carry the load
+SMOOTH = 0.3  # weight of the newest force, because the contact forces of the gripper jump
+SPRING = [0.004, 1], [0.95, 0.95, 0.001, 0.5, 2]  # about the stiffness of the studs of a 2 x 4 brick
+CALM_STEPS = 50  # a part of the build that no arm touched for this time is fixed again
+MOST_LOAD = 100.0  # N, an arm presses with less than this. A larger force is an error of one step, when a finger starts to touch a part.
+LEAST_LOAD = 1.0  # N, a smaller force cannot break a build that stands
+REAL_WEIGHT = 440 * 0.008 ** 3 * 9.81  # N for one cubic stud of a real part. The simulated parts are larger and heavier.
 CHAMFER = 0.06
 LEAST_INERTIA = 5e-6
 TURNS = [turn for order in itertools.permutations(range(3)) for signs in itertools.product([1, -1], repeat=3) if np.linalg.det(turn := np.eye(3)[list(order)] * signs) > 0]
@@ -59,9 +69,9 @@ def chamfer(hull):
 
 
 class Build(Env):
-    def __init__(self, name, seed, bags=None, press=True, built=0):
+    def __init__(self, name, seed, bags=None, press=True, built=0, law=False):
         design = random_set(seed) if name == "random" else json.loads((SETS / f"{name}.json").read_text())
-        self.rng, self.press, self.parts = np.random.default_rng(seed), press, PRESS if press else SNAP
+        self.rng, self.press, self.parts, self.law = np.random.default_rng(seed), press, (PRESS if press else SNAP) + BREAK * law, law
         self.types = design["types"]
         self.extent = {kind: np.array([np.min(np.concatenate(each["hulls"]), 0), np.max(np.concatenate(each["hulls"]), 0)]) for kind, each in self.types.items()}
         self.bags = BAGS.get(name, [len(design["parts"])])[:bags]
@@ -97,6 +107,10 @@ class Build(Env):
         self.robot = Robot(self.model, self.data)
         self.owner = {self.model.body(f"{name}{i}").id: (name, i) for name in ("loose", "fixed") for i in count}
         self.arm_bodies = {body for body in range(self.model.nbody) if self.model.body(body).name.startswith(tuple(SIDES))}
+        self.studs, self.loads, self.loaded, self.studs_of, self.smooth, self.over, self.sprung = None, None, None, None, None, 0, {}
+        self.fixed_part = np.full(self.model.nbody, -1)
+        for i in count:
+            self.fixed_part[self.model.body(f"fixed{i}").id] = i
         self.groups, self.bag, self.wrong, self.fixed, self.way, self.events = {i: {i: (np.eye(3), np.zeros(3))} for i in count}, 0, False, {}, {side: np.zeros(6) for side in SIDES}, []
         for i in count:
             self.store(i)
@@ -238,11 +252,15 @@ class Build(Env):
         shift = turn @ group[part][0].T
         poses = {i: (shift @ each, move + shift @ (spot - group[part][1])) for i, (each, spot) in group.items()}
         if anchored:
+            self.studs = None
             for i, pose in poses.items():
                 self.fixed[i] = tuple(np.round(value, 3) for value in pose)
                 self.data.eq_active[self.model.equality(f"loose{i}").id] = 0
-                self.store(i)
-                self.place_fixed(i, pose)
+                if self.law:
+                    self.spring(i)
+                else:
+                    self.store(i)
+                    self.place_fixed(i, pose)
             right = all(self.key_of(i, self.fixed[i]) in self.keys for i in poses)
         else:
             root = self.group_of(target)
@@ -281,14 +299,148 @@ class Build(Env):
         return total, touched
 
     def watch(self):
+        if self.law:
+            self.load()
         if not self.robot.closed:
             return
         for side in self.robot.closed:
             fingers = {self.model.geom_bodyid[pad] for pad in self.robot.pads[side]}
             held = {self.owner[self.model.geom_bodyid[geom]] for contact in self.data.contact for geom, pad in (contact.geom, contact.geom[::-1]) if pad in self.robot.pads[side] and self.model.geom_bodyid[geom] in self.owner}
             for name, part in held:
-                if name == "loose" and part not in self.fixed and self.press_in(part) or self.pull_off(name, part, side, fingers):
+                if name == "loose" and part not in self.fixed and self.press_in(part) or not self.law and self.pull_off(name, part, side, fingers):
                     return
+
+    def studs_between(self, poses, plate=True):
+        """The rows of Studs for these parts. They have the numbers of their order in poses."""
+        rows, order = [], {i: n for n, i in enumerate(poses)}
+        tops = {i: (studs[:, :3] @ turn.T + move, studs[:, 3:] @ turn.T) for i, (turn, move) in poses.items() if len(studs := self.points(self.goal[i]["type"])[0])}
+        spots = np.concatenate([top[0] for top in tops.values()] + [GROUND[:, :3]] * plate)
+        axes = np.concatenate([top[1] for top in tops.values()] + [GROUND[:, 3:]] * plate)
+        owner = np.concatenate([np.full(len(top[0]), order[i]) for i, top in tops.items()] + [np.full(len(GROUND), -1)] * plate)
+        for i, (turn, move) in poses.items():
+            sockets = self.points(self.goal[i]["type"])[1]
+            for socket, sides in zip(sockets, hole_points(np.round(sockets[:, :2] - sockets[:1, :2]).astype(int).tolist())):
+                spot = turn @ socket + move
+                near = np.where((np.linalg.norm(spots - spot, axis=1) < 0.05) & (axes @ turn[:, 2] > 0.9) & (owner != order[i]))[0]
+                if len(near):
+                    rows.append((order[i], owner[near[0]], spot * STUD, turn[:, 2], np.c_[sides, np.zeros(len(sides))] @ turn.T))
+        return rows
+
+    def spring(self, i):
+        """While an arm touches a part of the build, a spring holds the part at its place, as the plastic of real studs does."""
+        weld, spot = self.model.equality(f"loose{i}").id, [*PLATE_CORNER, TABLE + PLATE_HEIGHT] + self.fixed[i][1] * STUD
+        self.sprung[i] = 0
+        self.model.eq_obj1id[weld], self.model.eq_obj2id[weld] = 0, self.model.body(f"loose{i}").id
+        self.model.eq_data[weld] = [0, 0, 0, *spot, *quaternion(self.fixed[i][0]), 1]
+        self.model.eq_solref[weld], self.model.eq_solimp[weld] = SPRING
+        self.data.eq_active[weld] = 1
+        self.model.body_gravcomp[self.model.body(f"loose{i}").id] = 1
+
+    def fix(self, i):
+        """The end of spring: no arm touches the part."""
+        self.free(i)
+        self.store(i)
+        self.place_fixed(i, self.fixed[i])
+
+    def free(self, i):
+        weld = self.model.equality(f"loose{i}").id
+        del self.sprung[i]
+        self.data.eq_active[weld] = 0
+        self.model.eq_solref[weld], self.model.eq_solimp[weld] = [0.005, 1], [0.9, 0.95, 0.001, 0.5, 2]
+
+    def load(self):
+        """Give the forces on the build to the stud law, and separate the parts that come off."""
+        if not self.fixed:
+            return
+        if self.loaded is None:
+            self.loads, self.loaded = np.zeros((len(self.goal), 6)), 0
+        self.loaded += 1
+        part_of = self.fixed_part.copy()
+        for i in self.sprung:
+            part_of[self.model.body(f"loose{i}").id] = i
+            self.sprung[i] += 1
+        now, bodies = np.zeros((len(self.goal), 6)), self.model.geom_bodyid[self.data.contact.geom].reshape(-1, 2)
+        parts, force = part_of[bodies], np.zeros(6)
+        # a loose part counts only while an arm touches it, because a real part that falls has almost no weight
+        touched = {self.owner[b][1] for pair in bodies.tolist() for a, b in (pair, pair[::-1]) if a in self.arm_bodies and self.owner.get(b, ("fixed",))[0] == "loose"}
+        pushers = self.arm_bodies | {self.model.body(f"loose{i}").id for group in self.groups.values() if touched & set(group) for i in group}
+        for n in np.where((parts >= 0).sum(1) == 1)[0]:  # not the contacts inside the build
+            contact, side = self.data.contact[n], int(parts[n, 1] >= 0)
+            part, other = parts[n, side], self.model.geom_bodyid[contact.geom[1 - side]]
+            if part not in self.fixed or other not in pushers:
+                continue
+            mujoco.mj_contactForce(self.model, self.data, n, force)
+            push = (2 * side - 1) * contact.frame.reshape(3, 3).T @ force[:3]
+            now[part] += np.r_[push, np.cross(contact.pos - self.weight_center(part), push)]
+            if part in self.sprung:
+                self.sprung[part] = 0
+            elif other in self.arm_bodies:
+                self.put_loose(part, [*PLATE_CORNER, TABLE + PLATE_HEIGHT] + self.fixed[part][1] * STUD, quaternion(self.fixed[part][0]))
+                self.place_fixed(part, None)
+                self.spring(part)
+        self.loads += now * np.minimum(1, MOST_LOAD / np.maximum(np.linalg.norm(now[:, :3], axis=1), 1e-9))[:, None]
+        if self.loaded < LAW_STEPS:
+            return
+        loads, self.loads, self.loaded = self.loads / LAW_STEPS, None, None
+        for i in [i for i, calm in self.sprung.items() if calm > CALM_STEPS]:
+            self.fix(i)
+        self.smooth = loads if self.smooth is None else self.smooth + SMOOTH * (loads - self.smooth)
+        if np.abs(self.smooth[:, :3]).max() < LEAST_LOAD:
+            self.over = 0
+            return
+        if self.studs is None or self.studs_of != list(self.fixed):
+            self.studs_of = list(self.fixed)
+            centers = [self.weight_center(i) - [*PLATE_CORNER, TABLE + PLATE_HEIGHT] for i in self.fixed]
+            self.studs = Studs(centers, self.studs_between(self.fixed), STUD)
+        loads = self.smooth[self.studs_of]
+        loads[:, 2] -= [self.volume(i) * REAL_WEIGHT for i in self.fixed]
+        before = self.studs.move.copy()
+        if self.studs.solve(loads) is not None:
+            self.over = 0
+            return
+        self.over += 1
+        parts = {self.studs_of[n] for n in self.studs.loose()} if self.over >= OVERLOADS else set()
+        self.studs.move = before
+        if parts:
+            self.take_off(parts, np.linalg.norm(loads[:, :3], axis=1).max())
+
+    def volume(self, i):
+        return sum(np.prod(np.ptp(hull, axis=0)) for hull in self.types[self.goal[i]["type"]]["hulls"])
+
+    def weight_center(self, i):
+        turn, move = self.fixed[i]
+        return [*PLATE_CORNER, TABLE + PLATE_HEIGHT] + (turn @ self.extent[self.goal[i]["type"]].mean(0) + move) * STUD
+
+    def take_off(self, parts, newtons):
+        """Make the parts of the build loose. Parts that are still on each other stay together."""
+        taken = {i: self.fixed.pop(i) for i in parts}
+        for i in taken:
+            if i in self.sprung:
+                self.free(i)
+            self.place_fixed(i, None)
+        self.smooth, self.over = None, 0
+        while taken:
+            wave, group = [next(iter(taken))], {}
+            while wave:
+                here = wave.pop()
+                if here in taken:
+                    group[here] = taken.pop(here)
+                    wave += [b if a == here else a for a, b, _ in self.edges({**group, **taken}) if here in (a, b) and None not in (a, b)]
+            self.make_group(group, np.eye(3), np.zeros(3))
+        mujoco.mj_forward(self.model, self.data)
+        self.events.append({"event": "off", "parts": sorted(parts), "newtons": round(float(newtons), 1)})
+
+    def press_needed(self, fit):
+        """The force that moves the group of this fit onto all studs below it (stud law), against the friction of each point."""
+        if not self.law:
+            return min(MOST_FORCE, STUD_FORCE * fit["studs"])
+        group, anchored = self.groups[self.group_of(fit["part"])], fit["target"] is None or fit["target"] in self.fixed
+        frame, corner = self.pose_of(fit["target"])
+        shift = frame @ fit["turn"] @ group[fit["part"]][0].T
+        poses = {i: (shift @ turn, corner + frame @ fit["move"] + shift @ (move - group[fit["part"]][1])) for i, (turn, move) in group.items()}
+        others = self.fixed if anchored else {i: (self.body_pose(i)) for i in self.groups[self.group_of(fit["target"])]}
+        rows, mine = self.studs_between({**poses, **others}, anchored), len(poses)
+        return FRICTION * PRELOAD * sum(len(row[4]) for row in rows if (row[0] < mine) != (0 <= row[1] < mine))
 
     def press_in(self, part):
         group = self.groups[self.group_of(part)]
@@ -298,7 +450,7 @@ class Build(Env):
             return False
         targets = {self.owner[body][1] if body in self.owner else None for body in touched}
         fits = [fit for i, target in itertools.product(group, targets) if (fit := self.fit(i, target))]
-        fits = [fit for fit in fits if fit["aside"] < PRESS_DISTANCE and fit["deep"] < PRESS_DEPTH and fit["degrees"] < PRESS_DEGREES and force @ fit["axis"] > min(MOST_FORCE, STUD_FORCE * fit["studs"])]
+        fits = [fit for fit in fits if fit["aside"] < PRESS_DISTANCE and fit["deep"] < PRESS_DEPTH and fit["degrees"] < PRESS_DEGREES and force @ fit["axis"] > self.press_needed(fit)]
         if not fits:
             return False
         self.connect(min(fits, key=lambda fit: fit["far"]))

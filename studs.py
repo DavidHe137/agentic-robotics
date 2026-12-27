@@ -6,10 +6,8 @@ The stiffness, friction and preload are the values that BrickSim fitted to real 
 """
 import numpy as np
 
-STUD = 0.008
 STIFF, FACE = 1 / 6.7e-5, 1 / 6.7e-6  # N/m for one point
 FRICTION, PRELOAD = 0.2, 3.5
-STUD_RADIUS = 0.0024
 SLIP = 0.0005  # m, a build with a larger slip comes apart
 
 
@@ -24,19 +22,20 @@ def hole_points(cells):
 
 
 class Studs:
-    """joints: rows (upper part, lower part, stud position, stud axis, directions of the points). Part -1 is the plate. Units are SI."""
+    """joints: rows (upper part, lower part, stud position, stud axis, directions of the points). Part -1 is the plate. The pitch is the distance between two studs. Units are SI."""
 
-    def __init__(self, centers, joints):
-        self.count, self.centers = len(centers), np.asarray(centers, float)
+    def __init__(self, centers, joints, pitch=0.008):
+        self.count, self.centers, self.joints = len(centers), np.asarray(centers, float), joints
         self.reach = 0.01  # rotations are in units of 1 rad / reach
+        self.joint = np.repeat(np.arange(len(joints)), [len(joint[4]) + 4 for joint in joints])
         upper, lower, spots, normals, sides, axes, faces = [], [], [], [], [], [], []
         for up, low, spot, axis, directions in joints:
             for n in directions:
-                upper.append(up), lower.append(low), spots.append(spot + STUD_RADIUS * n + 0.0009 * axis), normals.append(n), sides.append(np.cross(axis, n)), axes.append(axis), faces.append(False)
+                upper.append(up), lower.append(low), spots.append(spot + pitch * (0.3 * n + 0.11 * axis)), normals.append(n), sides.append(np.cross(axis, n)), axes.append(axis), faces.append(False)
             for a in (1, -1):
                 for b in (1, -1):  # the corners of the cell, where the bottom of the upper part pushes on the lower part
                     one = directions[-1]
-                    upper.append(up), lower.append(low), spots.append(spot + STUD / 2 * (a * one + b * np.cross(axis, one))), normals.append(axis), sides.append(one), axes.append(np.cross(axis, one)), faces.append(True)
+                    upper.append(up), lower.append(low), spots.append(spot + pitch / 2 * (a * one + b * np.cross(axis, one))), normals.append(axis), sides.append(one), axes.append(np.cross(axis, one)), faces.append(True)
         self.upper, self.lower, self.face = np.array(upper), np.array(lower), np.array(faces)
         frame = np.stack([normals, sides, axes], 1)
         spots = np.array(spots)
@@ -94,3 +93,15 @@ class Studs:
             return None
         self.force = force
         return float(use.max())
+
+    def loose(self):
+        """After a solve that returned None: the parts that are no longer attached to the plate (or to part 0, if no part is on the plate)."""
+        least = np.full(len(self.joints), np.inf)
+        np.minimum.at(least, self.joint[~self.face], self.slid[~self.face])
+        links = [joint[:2] for joint, slid in zip(self.joints, least) if slid <= SLIP]
+        seen, wave = set(), [-1 if any(-1 in joint[:2] for joint in self.joints) else 0]
+        while wave:
+            here = wave.pop()
+            seen.add(here)
+            wave += [b if a == here else a for a, b in links if here in (a, b) and (b if a == here else a) not in seen]
+        return set(range(self.count)) - seen
