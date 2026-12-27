@@ -21,6 +21,7 @@
 | NutAssemblyRound | robosuite | Claude Opus 5.6 | 10/10 | not measured | b0f614c | Subagents through play.py, at most 38 turns |
 | NutAssemblySquare | robosuite | Inkling 2 Mini | 5/100 | 21,784 | 55d799b | 0/10 on seeds 0 to 9 |
 | NutAssemblySquare | robosuite | Inkling 2 Mini | 1/10 | 28,641 | 95a726b | Replies of up to 16,384 tokens |
+| NutAssemblySquare | no_calculation | Inkling 2 Mini | 4/100 | 24,649 | 832c49f | 1/10 on seeds 0 to 9 |
 | NutAssemblySquare | robosuite | Claude Opus 5.6 | 10/10 | not measured | b0f614c | Subagents through play.py, at most 38 turns |
 | PickPlaceMilk | robosuite | Inkling 2 Mini | 5/100 | 21,909 | 55d799b | 2/10 on seeds 0 to 9 |
 | PickPlaceMilk | robosuite | Inkling 2 Mini | 1/10 | 30,268 | 95a726b | Replies of up to 16,384 tokens |
