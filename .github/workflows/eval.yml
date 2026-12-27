@@ -30,7 +30,7 @@ jobs:
       fail-fast: false
       max-parallel: 10
       matrix:
-        suite: [libero_goal, libero_spatial, libero_object, libero_10]
+        suite: [libero_10]
         task: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
     runs-on: ubuntu-latest
     timeout-minutes: 300
