@@ -27,11 +27,13 @@ def parse(answer):
 
 
 def make(level, seed):
-    """A level from 1 to 7, or a set such as wall, serpent-1 (the first bag only) or wall-snap (with the simple snap)."""
+    """A level from 1 to 7, or a set such as wall, serpent-1 (the first bag only) wall-snap (with the simple snap),
+    or serpent-only3 (bag 3 only, the bags before it are built at the start)."""
     if level.isdigit():
         return Env(int(level), seed)
     name, *options = level.split("-")
-    return Build(name, seed, next((int(option) for option in options if option.isdigit()), None), "snap" not in options)
+    only = next((int(option[4:]) for option in options if option.startswith("only")), 0)
+    return Build(name, seed, only or next((int(option) for option in options if option.isdigit()), None), "snap" not in options, max(only - 1, 0))
 
 
 def name_of(level):
@@ -43,7 +45,7 @@ class Episode:
         self.out = Path(out)
         self.out.mkdir(parents=True)
         self.env = make(str(level), seed)
-        self.limit = 30 if len(self.env.tower) < 4 else ACTIONS_PER_PART * len(self.env.tower)
+        self.limit = 30 if len(self.env.tower) < 4 else ACTIONS_PER_PART * (len(self.env.tower) - len(getattr(self.env, "fixed", ())))
         system = Template(Path(__file__).with_name("prompt.txt").read_text()).substitute(task=self.env.task, parts=self.env.parts, actions=self.limit, mistake="" if getattr(self.env, "press", False) else "after a wrong brick or a wrong position in a build, ").strip()
         self.record = {"task": name_of(level), "seed": seed, "model": model, "success": False, "end": None, "correct": 0, "attached": [], "tower": self.env.tower, "system": system, "fps": FPS, "turns": []}
         self.problem, self.frames, self.seen = None, 0, 0

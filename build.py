@@ -59,7 +59,7 @@ def chamfer(hull):
 
 
 class Build(Env):
-    def __init__(self, name, seed, bags=None, press=True):
+    def __init__(self, name, seed, bags=None, press=True, built=0):
         design = random_set(seed) if name == "random" else json.loads((SETS / f"{name}.json").read_text())
         self.rng, self.press, self.parts = np.random.default_rng(seed), press, PRESS if press else SNAP
         self.types = design["types"]
@@ -72,7 +72,7 @@ class Build(Env):
         self.keys = [self.key(part["type"], part["color"], part["turn"], part["move"]) for part in self.goal]
         self.tower = [{name: part[name] for name in ("type", "color", "position", "rotation")} for part in self.goal]
         count = range(len(self.goal))
-        self.task = TASK.format(steps="\n".join(f"{n}. {part['type']}, {part['color']}" for n, part in enumerate(self.goal, 1)))
+        self.task = (f"The first {sum(self.bags[:built])} steps are complete at the start.\n\n" if built else "") + TASK.format(steps="\n".join(f"{n}. {part['type']}, {part['color']}" for n, part in enumerate(self.goal, 1)))
         spec = make_world()
         spec.option.enableflags |= mujoco.mjtEnableBit.mjENBL_MULTICCD  # without this, a loose part turns slowly on the table
         if press:
@@ -83,7 +83,7 @@ class Build(Env):
                 spec.add_mesh(name=f"{name}/{n}", uservert=(shape * STUD).ravel(), inertia=mujoco.mjtMeshInertia.mjMESH_INERTIA_CONVEX)
         for i in count:
             for name, free in (("loose", True), ("fixed", False)):
-                self.add_part(spec, f"{name}{i}", self.goal[i], free)
+                self.add_part(spec, f"{name}{i}", self.goal[i], free, [AWAY, i, 1 if free else 3])
         for i in count:
             spec.add_equality(name=f"loose{i}", type=mujoco.mjtEq.mjEQ_WELD, objtype=mujoco.mjtObj.mjOBJ_BODY, name1=f"loose{i}", name2="loose0" if i else "loose1", active=False, solref=[0.005, 1])
         self.model, self.renderers = spec.compile(), {}
@@ -101,6 +101,10 @@ class Build(Env):
         self.pictures = [self.step_picture(n) for n in count]
         for i in count:
             self.place_fixed(i, None)
+        for i in range(sum(self.bags[:built])):  # the sections that are complete at the start
+            self.fixed[i] = self.goal[i]["turn"], self.goal[i]["move"]
+            self.place_fixed(i, self.fixed[i])
+        self.bag = built
         self.open_bag()
         self.robot.hold(200)
         self.robot.watch = self.watch if press else None
@@ -119,9 +123,9 @@ class Build(Env):
         shift = PLATE_STUDS / 2 - (spots.min(0) + spots.max(0)) / 2
         return [*(np.floor(spots[0] + shift) + 0.5 - spots[0]), 0]
 
-    def add_part(self, spec, name, part, free):
+    def add_part(self, spec, name, part, free, spot):
         kind, color = part["type"], COLORS[part["color"]]
-        body = spec.worldbody.add_body(name=name, pos=[AWAY, 0, 0])
+        body = spec.worldbody.add_body(name=name, pos=spot)
         if free:
             body.add_freejoint(name=name)
         # The parts are 5 times heavier than real ones, because the contact solver lets a strong press push a lighter part through the plate.
