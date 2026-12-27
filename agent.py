@@ -28,6 +28,8 @@ CONTEXT = 65536
 WORKERS = 8
 IMAGE_SIZE = 1024
 JPEG_QUALITY = 95
+ANSWER_START = '{"dx":'
+MAX_ANSWER_TOKENS = 200
 SETTINGS = {"model": MODEL, "effort": EFFORT, "temperature": TEMPERATURE, "max_tokens": MAX_TOKENS, "context": CONTEXT}
 
 
@@ -50,12 +52,25 @@ def user_message(images, text):
     return MessageList.from_openai_chat_dicts([{"role": "user", "content": content}]).messages
 
 
-def episode(seed, task, system, out, status):
+def sample(sampler, renderer, prompt, think):
+    """Return the tokens of one reply. Without thinking, the reply starts inside the JSON action and stops at its end."""
+    if think:
+        params = tinker.SamplingParams(max_tokens=MAX_TOKENS, temperature=TEMPERATURE, stop=renderer.stop())
+        return sampler.sample(prompt, 1, params).result().sequences[0].tokens
+    tokenizer = renderer.tokenizer
+    start = [tokenizer.encode_special(name) for name in ["message_model", "content_text"]] + tokenizer.encode_ordinary(ANSWER_START)
+    end = [tokenizer.encode_special(name) for name in ["end_message", "content_model_end_sampling"]]
+    params = tinker.SamplingParams(max_tokens=MAX_ANSWER_TOKENS, temperature=TEMPERATURE, stop=end[:1])
+    prompt = prompt.append(tinker.EncodedTextChunk(tokens=start))
+    tokens = sampler.sample(prompt, 1, params).result().sequences[0].tokens
+    return start + list(itertools.takewhile(lambda token: token != end[0], tokens)) + end
+
+
+def episode(seed, task, system, out, status, effort, think):
     out = out / f"{seed:03d}"
     out.mkdir(parents=True)
     status.put((seed, "starting", 0, ""))
-    renderer = renderers.Inkling2(EFFORT)
-    params = tinker.SamplingParams(max_tokens=MAX_TOKENS, temperature=TEMPERATURE, stop=renderer.stop())
+    renderer = renderers.Inkling2(effort)
     sampler = model()
     env = Env(task, seed)
     messages = system_message(system)
@@ -73,7 +88,7 @@ def episode(seed, task, system, out, status):
             break
         status.put((seed, f"action {number} thinking", prompt.length, action))
         start = time.time()
-        reply = sampler.sample(prompt, 1, params).result().sequences[0].tokens
+        reply = sample(sampler, renderer, prompt, think == "always" or think == "first" and number == 1)
         turn = {
             "observation": observation, "thinking": renderer.tokenizer.decode(reply), "answer": "",
             "tokens": len(reply), "seconds": time.time() - start,
@@ -121,12 +136,14 @@ def main():
     parser.add_argument("out", type=Path)
     parser.add_argument("episodes", type=int)
     parser.add_argument("--task", default="Lift", choices=TASKS)
+    parser.add_argument("--effort", type=float, default=EFFORT)
+    parser.add_argument("--think", default="always", choices=["always", "first", "never"])
     parser.add_argument("--replay", action="store_true")
     args = parser.parse_args()
     prompt, out, episodes = args.prompt, args.out, args.episodes
     system = load_prompt(prompt, args.task)
     out.mkdir(parents=True)
-    (out / "run.json").write_text(json.dumps(describe_run(SETTINGS), indent=1))
+    (out / "run.json").write_text(json.dumps(describe_run(SETTINGS | {"effort": args.effort, "think": args.think}), indent=1))
     results = []
     info = TextColumn("{task.fields[info]}", markup=False, table_column=Column(ratio=1, no_wrap=True))
     progress = Progress(TextColumn("{task.description}"), BarColumn(20), TimeElapsedColumn(), info, expand=True)
@@ -138,7 +155,7 @@ def main():
         display = threading.Thread(target=show, args=(status, progress), daemon=True)
         display.start()
         total = progress.add_task(prompt, total=episodes, info=f"0 of {episodes} done")
-        for result in pool.imap_unordered(functools.partial(episode, task=args.task, system=system, out=out, status=status), range(episodes)):
+        for result in pool.imap_unordered(functools.partial(episode, task=args.task, system=system, out=out, status=status, effort=args.effort, think=args.think), range(episodes)):
             results.append(result)
             print(json.dumps(result), file=file, flush=True)
             progress.console.print(result)

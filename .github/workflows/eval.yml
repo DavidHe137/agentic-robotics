@@ -2,7 +2,7 @@ name: eval
 
 on:
   push:
-    branches: [robosuite]
+    branches: [exp/latency]
     paths: [.github/workflows/eval.yml]
 
 jobs:
@@ -10,8 +10,12 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        prompt: [named_part]
-        task: [NutAssemblyRound, NutAssemblySquare, Door]
+        task: [Lift, Stack]
+        arm:
+          - {name: control, args: ""}
+          - {name: effort-0.1, args: --effort 0.1}
+          - {name: think-first, args: --think first}
+          - {name: think-never, args: --think never}
     runs-on: ubuntu-latest
     timeout-minutes: 350
     env:
@@ -20,21 +24,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v6
-      - run: sudo apt-get update -qq && sudo apt-get install -y -qq libegl1 libgl1 ffmpeg
-      - run: uv run agent.py ${{ matrix.prompt }} runs/${{ matrix.task }} $EPISODES --task ${{ matrix.task }}
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq libegl1 libgl1
+      - run: uv run agent.py robosuite runs/${{ matrix.task }} $EPISODES --task ${{ matrix.task }} ${{ matrix.arm.args }}
       - if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: ${{ matrix.prompt }}-${{ matrix.task }}
+          name: ${{ matrix.arm.name }}-${{ matrix.task }}
           path: |
             runs/*/run.json
             runs/*/results.jsonl
             runs/*/*/episode.json
-      - run: uv run film.py runs/${{ matrix.task }}
-      - if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: film-${{ matrix.prompt }}-${{ matrix.task }}
-          path: |
-            runs/*/*/episode.json
-            runs/*/*/film.mp4
