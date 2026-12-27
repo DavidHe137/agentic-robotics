@@ -1,35 +1,77 @@
-name: eval
+name: train without thinking
 
 on:
   push:
     branches: [exp/latency]
     paths: [.github/workflows/eval.yml]
 
+env:
+  TASK: Stack
+  EPISODES: 60
+  TINKER_API_KEY: ${{ secrets.TINKER_API_KEY }}
+
 jobs:
-  eval:
+  collect:
     strategy:
       fail-fast: false
       matrix:
-        task: [Lift, Stack]
-        arm:
-          - {name: control, args: ""}
-          - {name: effort-0.1, args: --effort 0.1}
-          - {name: think-first, args: --think first}
-          - {name: think-never, args: --think never}
+        first_seed: [1000, 1060, 1120, 1180, 1240, 1300, 1360, 1420, 1480, 1540]
     runs-on: ubuntu-latest
-    timeout-minutes: 350
-    env:
-      EPISODES: 100
-      TINKER_API_KEY: ${{ secrets.TINKER_API_KEY }}
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v6
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq libegl1 libgl1
-      - run: uv run agent.py robosuite runs/${{ matrix.task }} $EPISODES --task ${{ matrix.task }} ${{ matrix.arm.args }}
+      - run: uv run agent.py robosuite runs/${{ matrix.first_seed }} $EPISODES --task $TASK --first-seed ${{ matrix.first_seed }}
+      - name: Remove the images of failed episodes
+        run: grep -L '"success":\s*true' runs/*/*/episode.json | while read file; do rm "$(dirname "$file")"/*.jpg; done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: collect-${{ matrix.first_seed }}
+          retention-days: 14
+          path: |
+            runs/*/run.json
+            runs/*/results.jsonl
+            runs/*/*/episode.json
+            runs/*/*/*.jpg
+
+  train:
+    needs: collect
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    outputs:
+      checkpoint: ${{ steps.train.outputs.checkpoint }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq libegl1 libgl1
+      - uses: actions/download-artifact@v4
+        with: {pattern: collect-*, path: data}
+      - id: train
+        run: |
+          uv run train.py data out
+          echo "checkpoint=$(cat out/checkpoint.txt)" >> "$GITHUB_OUTPUT"
       - if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: ${{ matrix.arm.name }}-${{ matrix.task }}
+          name: train
+          path: |
+            out/loss.jsonl
+            out/checkpoint.txt
+
+  eval:
+    needs: train
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq libegl1 libgl1
+      - run: uv run agent.py robosuite runs/$TASK 100 --task $TASK --think never --checkpoint ${{ needs.train.outputs.checkpoint }}
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: eval-trained-never
           path: |
             runs/*/run.json
             runs/*/results.jsonl

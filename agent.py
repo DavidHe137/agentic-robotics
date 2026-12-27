@@ -34,8 +34,15 @@ SETTINGS = {"model": MODEL, "effort": EFFORT, "temperature": TEMPERATURE, "max_t
 
 
 @functools.cache
-def model():
-    return tinker.ServiceClient().create_sampling_client(base_model=MODEL).result()
+def model(checkpoint):
+    source = {"model_path": checkpoint} if checkpoint else {"base_model": MODEL}
+    return tinker.ServiceClient().create_sampling_client(**source).result()
+
+
+def answer_frame(tokenizer):
+    """Return the tokens that come before and after the generated part of a reply without thinking."""
+    start = [tokenizer.encode_special(name) for name in ["message_model", "content_text"]] + tokenizer.encode_ordinary(ANSWER_START)
+    return start, [tokenizer.encode_special(name) for name in ["end_message", "content_model_end_sampling"]]
 
 
 def system_message(system):
@@ -57,21 +64,19 @@ def sample(sampler, renderer, prompt, think):
     if think:
         params = tinker.SamplingParams(max_tokens=MAX_TOKENS, temperature=TEMPERATURE, stop=renderer.stop())
         return sampler.sample(prompt, 1, params).result().sequences[0].tokens
-    tokenizer = renderer.tokenizer
-    start = [tokenizer.encode_special(name) for name in ["message_model", "content_text"]] + tokenizer.encode_ordinary(ANSWER_START)
-    end = [tokenizer.encode_special(name) for name in ["end_message", "content_model_end_sampling"]]
+    start, end = answer_frame(renderer.tokenizer)
     params = tinker.SamplingParams(max_tokens=MAX_ANSWER_TOKENS, temperature=TEMPERATURE, stop=end[:1])
     prompt = prompt.append(tinker.EncodedTextChunk(tokens=start))
     tokens = sampler.sample(prompt, 1, params).result().sequences[0].tokens
     return start + list(itertools.takewhile(lambda token: token != end[0], tokens)) + end
 
 
-def episode(seed, task, system, out, status, effort, think):
+def episode(seed, task, system, out, status, effort, think, checkpoint):
     out = out / f"{seed:03d}"
     out.mkdir(parents=True)
     status.put((seed, "starting", 0, ""))
     renderer = renderers.Inkling2(effort)
-    sampler = model()
+    sampler = model(checkpoint)
     env = Env(task, seed)
     messages = system_message(system)
     turns = []
@@ -136,6 +141,8 @@ def main():
     parser.add_argument("out", type=Path)
     parser.add_argument("episodes", type=int)
     parser.add_argument("--task", default="Lift", choices=TASKS)
+    parser.add_argument("--first-seed", type=int, default=0)
+    parser.add_argument("--checkpoint")
     parser.add_argument("--effort", type=float, default=EFFORT)
     parser.add_argument("--think", default="always", choices=["always", "first", "never"])
     parser.add_argument("--replay", action="store_true")
@@ -143,7 +150,7 @@ def main():
     prompt, out, episodes = args.prompt, args.out, args.episodes
     system = load_prompt(prompt, args.task)
     out.mkdir(parents=True)
-    (out / "run.json").write_text(json.dumps(describe_run(SETTINGS | {"effort": args.effort, "think": args.think}), indent=1))
+    (out / "run.json").write_text(json.dumps(describe_run(SETTINGS | {"effort": args.effort, "think": args.think, "checkpoint": args.checkpoint}), indent=1))
     results = []
     info = TextColumn("{task.fields[info]}", markup=False, table_column=Column(ratio=1, no_wrap=True))
     progress = Progress(TextColumn("{task.description}"), BarColumn(20), TimeElapsedColumn(), info, expand=True)
@@ -155,7 +162,10 @@ def main():
         display = threading.Thread(target=show, args=(status, progress), daemon=True)
         display.start()
         total = progress.add_task(prompt, total=episodes, info=f"0 of {episodes} done")
-        for result in pool.imap_unordered(functools.partial(episode, task=args.task, system=system, out=out, status=status, effort=args.effort, think=args.think), range(episodes)):
+        run = functools.partial(
+            episode, task=args.task, system=system, out=out, status=status, effort=args.effort, think=args.think, checkpoint=args.checkpoint,
+        )
+        for result in pool.imap_unordered(run, range(args.first_seed, args.first_seed + episodes)):
             results.append(result)
             print(json.dumps(result), file=file, flush=True)
             progress.console.print(result)
@@ -165,7 +175,7 @@ def main():
         display.join()
     print(f"{succeeded}/{episodes} succeeded, {sum(r['tokens'] for r in results) / episodes:.0f} tokens per episode")
     if args.replay:
-        for seed in range(episodes):
+        for seed in range(args.first_seed, args.first_seed + episodes):
             replay(out / f"{seed:03d}")
 
 
