@@ -10,8 +10,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        prompt: [no_calculation]
-        task: [NutAssemblySquare]
+        prompt: [camera_zero]
+        task: [PickPlaceMilk, PickPlaceBread, PickPlaceCereal, PickPlaceCan]
     runs-on: ubuntu-latest
     timeout-minutes: 350
     env:
