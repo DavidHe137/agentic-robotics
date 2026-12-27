@@ -7,6 +7,7 @@
 | Lift | not_done | Inkling 2 Mini | 16/100 | 13,978 | 73d8baf | No action limit, JPEG images |
 | Lift | height | Inkling 2 Mini | 34/100 | 12,900 | de0d574 | No action limit, JPEG images |
 | Lift | camera | Inkling 2 Mini | 28/100 | 13,272 | 39a6f75 | No action limit, JPEG images |
+| Lift | camera_height | Inkling 2 Mini | 82/100 | 6,384 | ffc22ce | No action limit, JPEG images |
 | Lift | robosuite | Inkling 2 Mini | 92/100 | 6,267 | 55d799b | 10/10 on seeds 0 to 9 |
 | Lift | robosuite | Inkling 2 Mini | 10/10 | 5,187 | 95a726b | Replies of up to 16,384 tokens |
 | Lift | robosuite | Claude Opus 5.6 | 10/10 | not measured | b0f614c | Subagents through play.py, at most 38 turns |
