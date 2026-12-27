@@ -23,7 +23,7 @@ def serve(out, level, seed):
             with listener.accept() as connection:
                 answer = connection.recv()
                 if answer:
-                    result = episode.act(answer)
+                    result = episode.act(answer[max(answer.rfind("```json"), 0):])
                 connection.send(f"The episode is over: {result}." if result else text(episode.message()) if episode.record["turns"] else f"{episode.record['system']}\n\n{text(episode.message())}")
 
 
