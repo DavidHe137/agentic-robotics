@@ -5,13 +5,9 @@ import io
 import itertools
 import json
 import multiprocessing
-import subprocess
-import sys
 import threading
 import time
-from datetime import UTC, datetime
 from pathlib import Path
-from string import Template
 
 import tinker
 from rich.progress import BarColumn, Progress, TextColumn, TimeElapsedColumn
@@ -21,6 +17,7 @@ from tml_renderers.chat import MessageList, Text, Thinking
 from tml_renderers.tinker import token_spans_to_tinker_model_input
 
 from env import TASKS, Env, describe, parse_action
+from record import describe_run, load_prompt, save
 from replay import replay
 
 MODEL = "thinkingmachines/Inkling-2-Mini:peft:65536:free"
@@ -31,6 +28,7 @@ CONTEXT = 65536
 WORKERS = 8
 IMAGE_SIZE = 1024
 JPEG_QUALITY = 95
+SETTINGS = {"model": MODEL, "effort": EFFORT, "temperature": TEMPERATURE, "max_tokens": MAX_TOKENS, "context": CONTEXT}
 
 
 @functools.cache
@@ -50,22 +48,6 @@ def user_message(images, text):
         content.append({"type": "image_url", "image_url": {"url": "data:image/jpeg;base64," + base64.b64encode(jpeg.getvalue()).decode()}})
     content.append({"type": "text", "text": text})
     return MessageList.from_openai_chat_dicts([{"role": "user", "content": content}]).messages
-
-
-def transcript(record):
-    lines = [record["system"]]
-    for number, turn in enumerate(record["turns"], 1):
-        lines += [f"## {turn['observation']}", f"![]({number}_front.jpg) ![]({number}_wrist.jpg)", turn["thinking"]]
-        lines.append(f"**{turn['answer'] or 'No answer'}**")
-        if "error" in turn:
-            lines.append(f"No valid action: {turn['error']}")
-    return "\n\n".join(lines) + "\n"
-
-
-def save(out, task, seed, system, turns, success):
-    record = {"task": task, "seed": seed, "success": success, "system": system, "turns": turns}
-    (out / "episode.json").write_text(json.dumps(record, indent=1))
-    (out / "transcript.md").write_text(transcript(record))
 
 
 def episode(seed, task, system, out, status):
@@ -133,18 +115,6 @@ def show(status, progress):
         progress.reset(rows[seed], completed=context, description=f"seed {seed}: {stage}", info=f"{context:,} tokens  {action}")
 
 
-def git(*command):
-    return subprocess.run(["git", *command], cwd=Path(__file__).parent, capture_output=True, text=True, check=True).stdout
-
-
-def describe_run():
-    return {
-        "command": sys.argv, "started": datetime.now(UTC).isoformat(timespec="seconds"),
-        "commit": git("rev-parse", "HEAD").strip(), "uncommitted": git("diff", "HEAD"),
-        "model": MODEL, "effort": EFFORT, "temperature": TEMPERATURE, "max_tokens": MAX_TOKENS, "context": CONTEXT,
-    }
-
-
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("prompt")
@@ -154,10 +124,9 @@ def main():
     parser.add_argument("--replay", action="store_true")
     args = parser.parse_args()
     prompt, out, episodes = args.prompt, args.out, args.episodes
-    system = Path(__file__).with_name("prompts").joinpath(f"{prompt}.txt").read_text().strip()
-    system = Template(system).substitute(TASKS[args.task])
+    system = load_prompt(prompt, args.task)
     out.mkdir(parents=True)
-    (out / "run.json").write_text(json.dumps(describe_run(), indent=1))
+    (out / "run.json").write_text(json.dumps(describe_run(SETTINGS), indent=1))
     results = []
     info = TextColumn("{task.fields[info]}", markup=False, table_column=Column(ratio=1, no_wrap=True))
     progress = Progress(TextColumn("{task.description}"), BarColumn(20), TimeElapsedColumn(), info, expand=True)
