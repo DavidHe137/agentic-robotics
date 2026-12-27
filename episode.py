@@ -7,7 +7,7 @@ import numpy as np
 
 from env import Env
 
-MAX_ACTIONS = 30
+MAX_ACTIONS = {7: 100}
 IMAGE_SIZE = 1024
 ASK = "The current camera frames follow. End your response with one json block containing the next action."
 
@@ -23,7 +23,8 @@ class Episode:
         self.out = Path(out)
         self.out.mkdir(parents=True)
         self.env = Env(level, seed)
-        self.system = Template(Path(__file__).with_name("prompt.txt").read_text()).substitute(task=self.env.task).strip()
+        self.limit = MAX_ACTIONS.get(level, 30)
+        self.system = Template(Path(__file__).with_name("prompt.txt").read_text()).substitute(task=self.env.task, actions=self.limit).strip()
         self.record = {"level": level, "seed": seed, "result": None, "correct": 0, "tower": self.env.tower, "system": self.system, "turns": []}
         self.pictures = [self.save(picture, f"picture{n}") for n, picture in enumerate(self.env.pictures, 1)]
         self.observe()
@@ -53,7 +54,7 @@ class Episode:
             turn["error"] = repr(error)
             action = np.zeros(3), 0.0, 0.0
         self.env.act(*action)
-        self.record["result"] = self.env.result() or ("30 actions" if len(self.record["turns"]) == MAX_ACTIONS else None)
+        self.record["result"] = self.env.result() or (f"{self.limit} actions" if len(self.record["turns"]) == self.limit else None)
         self.record["correct"], self.record["attached"] = self.env.correct(), self.env.attached
         self.observe()
         self.write()

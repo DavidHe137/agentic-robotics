@@ -37,7 +37,7 @@ End your response with exactly one fenced json block containing the action, and 
 - bricks: each brick has 2x4 studs and is 6.4 cm long, 3.2 cm wide and 1.9 cm high. One stud is 1.6 cm. The loose bricks lie flat on the table.
 - plate: the gray plate has 12x12 studs, and its top is 0.6 cm above the table.
 - attaching: a brick attaches when you open the gripper while the brick rests on studs, less than 0.5 cm from a stud position and less than 10 degrees off. An attached brick cannot be removed.
-- the episode ends by itself as soon as the task is done, after a wrong brick or a wrong position in a build, or after 30 actions.
+- the episode ends by itself as soon as the task is done, after a wrong brick or a wrong position in a build, or after $actions actions.
 
 ## TASK
 

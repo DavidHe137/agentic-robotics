@@ -25,6 +25,8 @@ LEVELS = {
        "Make the same build on the gray plate, in the same order. The build may stand anywhere on the plate, but do not turn it.",
     6: "An example tower of three bricks stands on the table near the agentview camera. Make the same tower on the gray plate, with the same colors, order, directions and stud offsets. "
        "The copy may stand anywhere on the plate, but do not turn it. Do not touch the example tower.",
+    7: "The first ten pictures show a build on the gray plate from straight above, after each of its 10 steps. Each step adds one brick. +x points toward the bottom of these pictures and +y toward their right. "
+       "Make the same build on the gray plate. Each brick must be on exactly the same studs of the plate as in the pictures.",
 }
 COLORS = {"red": (0.8, 0.05, 0.05, 1), "blue": (0.05, 0.2, 0.8, 1), "green": (0.05, 0.5, 0.15, 1), "yellow": (0.95, 0.75, 0.05, 1)}
 STUD, HEIGHT = 0.016, 0.0192
@@ -34,8 +36,9 @@ PLATE_CORNER = PLATE - PLATE_STUDS * STUD / 2
 EXAMPLE = np.array([0.17, 0.1])
 PICTURE = np.array([0.25, -0.18])
 AWAY = 30
-LOOSE = 5
-LOOSE_LOW, LOOSE_HIGH, LOOSE_GAP = [-0.13, -0.02], [0.04, 0.25], 0.088
+LOOSE = {7: 10}
+LAYERS = [4, 3, 3]
+LOOSE_LOW, LOOSE_HIGH, LOOSE_GAP = [-0.13, -0.02], {7: [0.2, 0.22]}, 0.088
 SNAP_DISTANCE, SNAP_DEGREES, SNAP_HEIGHT = 0.005, 10, 0.004
 LIFTED = 0.05
 CAMERAS = ["agentview", "robot0_eye_in_hand"]
@@ -76,11 +79,40 @@ def sample_tower(rng):
     return tower
 
 
+def finger_cells(brick):
+    x, y = brick["x"], brick["y"]
+    return {(x + i, y + j) for i in (1, 2) for j in (-2, -1, 2, 3)} if brick["along"] == "x" else {(x + i, y + j) for i in (-2, -1, 2, 3) for j in (1, 2)}
+
+
+def sample_build(rng):
+    build = []
+    for layer, count in enumerate(LAYERS):
+        for _ in range(count):
+            options = []
+            for along in "xy":
+                for x in range(PLATE_STUDS):
+                    for y in range(PLATE_STUDS):
+                        brick = {"x": x, "y": y, "along": along, "layer": layer}
+                        on_plate = all(0 <= c < PLATE_STUDS for cell in cells(brick) for c in cell)
+                        below = [other["layer"] for other in build if cells(other) & cells(brick)]
+                        room = all(not finger_cells(brick) & cells(other) for other in build if other["layer"] >= layer)
+                        if on_plate and room and max(below, default=-1) == layer - 1:
+                            options.append(brick)
+            if not options:
+                return sample_build(rng)
+            build.append({"color": str(rng.choice(list(COLORS))), **options[rng.integers(len(options))]})
+    return build
+
+
 class Scene(Lift):
+    def __init__(self, loose, fixed, **options):
+        self.counts = loose, fixed
+        super().__init__(**options)
+
     def _load_model(self):
         super()._load_model()
-        self.loose = [self.brick(f"loose{i}", "default") for i in range(LOOSE)]
-        self.fixed = [self.brick(f"fixed{i}", None) for i in range(3)]
+        self.loose = [self.brick(f"loose{i}", "default") for i in range(self.counts[0])]
+        self.fixed = [self.brick(f"fixed{i}", None) for i in range(self.counts[1])]
         self.model = ManipulationTask(self.model.mujoco_arena, [r.robot_model for r in self.robots], [self.cube, *self.loose, *self.fixed])
         self.placement_initializer.reset()
         self.placement_initializer.add_objects(self.cube)
@@ -106,30 +138,31 @@ class Env:
     def __init__(self, level, seed):
         self.level = level
         rng = np.random.default_rng(seed)
-        self.tower = sample_tower(rng)
+        self.tower = sample_build(rng) if level == 7 else [{**brick, "layer": layer} for layer, brick in enumerate(sample_tower(rng))]
+        loose, high = LOOSE.get(level, 5), LOOSE_HIGH.get(level, [0.04, 0.25])
         spots = []
-        while len(spots) < LOOSE:
+        while len(spots) < loose:
             tries = 0
             spots = []
-            while len(spots) < LOOSE and tries < 500:
-                spot = rng.uniform(LOOSE_LOW, LOOSE_HIGH)
+            while len(spots) < loose and tries < 500:
+                spot = rng.uniform(LOOSE_LOW, high)
                 tries += 1
                 if all(np.linalg.norm(spot - other) > LOOSE_GAP for other in spots):
                     spots.append(spot)
-        yaws = rng.uniform(-90, 90, LOOSE)
+        yaws = rng.uniform(-90, 90, loose)
         if level <= 4:
             self.tower = self.tower[:2]
             others = [c for c in COLORS if c != self.tower[1]["color"]]
-            self.colors = [self.tower[1]["color"], *rng.choice(others, LOOSE - 1)]
+            self.colors = [self.tower[1]["color"], *rng.choice(others, loose - 1)]
         else:
-            self.colors = [*[brick["color"] for brick in self.tower], *rng.choice(list(COLORS), LOOSE - 3)]
+            self.colors = [*[brick["color"] for brick in self.tower], *rng.choice(list(COLORS), loose - len(self.tower))]
         self.colors = [str(c) for c in rng.permutation(self.colors)]
         old, new = self.tower[:2]
         dx, dy = (center(new) - center(old)).astype(int)
         self.task = LEVELS[level].format(new=new["color"], old=old["color"], along=new["along"], dx=dx, dy=dy)
 
         still = UniformRandomSampler("still", x_range=[0, 0], y_range=[0, 0], ensure_object_boundary_in_range=False, reference_pos=(0, 0, 0.8), rng=np.random.default_rng(seed))
-        self.scene = Scene(robots="Panda", has_renderer=False, has_offscreen_renderer=True, use_camera_obs=False, ignore_done=True, seed=seed, placement_initializer=still)
+        self.scene = Scene(loose, max(3, len(self.tower)), robots="Panda", has_renderer=False, has_offscreen_renderer=True, use_camera_obs=False, ignore_done=True, seed=seed, placement_initializer=still)
         self.obs = self.scene.reset()
         self.table = self.scene.table_offset[2]
         self.data.set_joint_qpos(self.scene.cube.joints[0], [AWAY, 0, 0.2, 1, 0, 0, 0])
@@ -137,12 +170,12 @@ class Env:
             half = np.radians(yaw) / 2
             self.data.set_joint_qpos(brick.joints[0], [*spot, self.table + HEIGHT / 2 + 0.001, np.cos(half), 0, 0, np.sin(half)])
             self.paint(brick, color)
-        self.pictures = [self.picture(self.tower[:n]) for n in {4: [1, 2], 5: [1, 2, 3]}.get(level, [])]
+        self.pictures = [self.picture(self.tower[:n]) for n in {4: [1, 2], 5: [1, 2, 3], 7: range(1, 11)}.get(level, [])]
         self.show([], PICTURE, 0)
         self.attached, self.locked = [], set()
         if level in (3, 4):
             self.show(self.tower[:1], PLATE_CORNER, PLATE_HEIGHT)
-            self.attached = [{**old, "layer": 0}]
+            self.attached = [old]
         if level == 6:
             self.show(self.tower, EXAMPLE - middle(self.tower) * STUD, 0)
         self.gripper = "open"
@@ -173,24 +206,30 @@ class Env:
             self.model.body_pos[body] = [AWAY, i, 0.2]
             if i < len(tower):
                 half = np.pi / 4 * (tower[i]["along"] == "y")
-                self.model.body_pos[body] = [*(corner + center(tower[i]) * STUD), self.table + base + HEIGHT * (i + 0.5)]
+                self.model.body_pos[body] = [*(corner + center(tower[i]) * STUD), self.table + base + HEIGHT * (tower[i]["layer"] + 0.5)]
                 self.model.body_quat[body] = [np.cos(half), 0, 0, np.sin(half)]
                 self.paint(brick, tower[i]["color"])
         self.scene.sim.forward()
 
     def picture(self, tower):
-        self.show(tower, PICTURE - middle(self.tower) * STUD, 0)
+        spot, field, base = PICTURE, 20, self.model.body_name2id("robot0_base")
+        if self.level == 7:
+            spot, field = PLATE, 18
+            self.model.body_pos[base][0] -= AWAY
+        self.show(tower, PLATE_CORNER if self.level == 7 else spot - middle(self.tower) * STUD, PLATE_HEIGHT if self.level == 7 else 0)
         camera = self.model.camera_name2id(CAMERAS[0])
         saved = self.model.cam_pos[camera].copy(), self.model.cam_quat[camera].copy(), self.model.cam_fovy[camera]
-        self.model.cam_pos[camera] = [*PICTURE, self.table + 0.7]
+        self.model.cam_pos[camera] = [*spot, self.table + 0.7]
         self.model.cam_quat[camera] = [np.sqrt(0.5), 0, 0, np.sqrt(0.5)]
-        self.model.cam_fovy[camera] = 20
+        self.model.cam_fovy[camera] = field
         diffuse, specular = self.model.light_diffuse.copy(), self.model.light_specular.copy()
         self.model.light_diffuse[:], self.model.light_specular[:] = 0.6 * diffuse, 0
         self.scene.sim.forward()
         image = self.render(CAMERAS[0], 1024)
         self.model.cam_pos[camera], self.model.cam_quat[camera], self.model.cam_fovy[camera] = saved
         self.model.light_diffuse[:], self.model.light_specular[:] = diffuse, specular
+        if self.level == 7:
+            self.model.body_pos[base][0] += AWAY
         return image
 
     def render(self, camera, pixels):
@@ -276,6 +315,8 @@ class Env:
             self.locked.add(i)
 
     def correct(self):
+        if self.level == 7:
+            return sum(placed in self.tower for placed in self.attached)
         shift = lambda brick, first: (brick["color"], brick["along"], brick["x"] - first["x"], brick["y"] - first["y"])
         count = 0
         for layer, (placed, wanted) in enumerate(zip(self.attached, self.tower)):
