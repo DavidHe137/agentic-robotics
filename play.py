@@ -7,6 +7,7 @@ from pathlib import Path
 from episode import Episode
 
 IDLE_SECONDS = 7200
+MODEL = "claude-opus-5-6"
 
 
 def text(message):
@@ -14,7 +15,7 @@ def text(message):
 
 
 def serve(out, level, seed):
-    episode = Episode(level, seed, out)
+    episode = Episode(level, seed, out, MODEL)
     result = None
     with Listener(str(out / "socket")) as listener:
         while not result:
@@ -23,12 +24,12 @@ def serve(out, level, seed):
                 answer = connection.recv()
                 if answer:
                     result = episode.act(answer)
-                connection.send(f"The episode is over: {result}." if result else text(episode.message()) if episode.record["turns"] else f"{episode.system}\n\n{text(episode.message())}")
+                connection.send(f"The episode is over: {result}." if result else text(episode.message()) if episode.record["turns"] else f"{episode.record['system']}\n\n{text(episode.message())}")
 
 
 if __name__ == "__main__":
     root, level, seed = Path(sys.argv[1]), int(sys.argv[2]), int(sys.argv[3])
-    out = root / str(level) / f"{seed:03d}"
+    out = root / f"level{level}" / f"{seed:03d}"
     if "--serve" in sys.argv:
         serve(out, level, seed)
         sys.exit()

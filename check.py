@@ -4,48 +4,80 @@ import sys
 
 import numpy as np
 
-from env import HEIGHT, PLATE_CORNER, PLATE_HEIGHT, STUD, center, wrap
-from episode import Episode
+from env import HEIGHT, PLATE_CORNER, PLATE_HEIGHT, STUD, TABLE, center, wrap
+from episode import ARM, Episode
+from robot import SIDES, SPACING
+
+HIGH, PARK, CLEAR = TABLE + 0.12, 0.27, 0.12
+MIDDLE = np.pi / 2
+
+
+def best_turn(side, target, yaw, turn):
+    straight = MIDDLE + np.arctan2(target[1] - SIDES[side] * SPACING / 2, target[0])
+    return wrap(yaw + turn - straight, np.pi) - wrap(yaw - straight, 2 * np.pi)
 
 
 def builder(env):
-    tool, layer = env.tool(), len(env.attached)
+    robot, layer = env.robot, len(env.attached)
+    pose = {side: robot.pose(side) for side in SIDES}
+    down = {side: np.array([0, 0, 0, *(np.array([0, 0, pose[side][1][2]]) - pose[side][1])]) for side in SIDES}
+    still = lambda: {side: np.zeros(6) for side in SIDES}
+    if max(np.abs(turn).max() for turn in down.values()) > 0.05:
+        return down, {}
     wanted = env.tower[1 if env.level <= 2 else layer]
-    goal = np.array([*(PLATE_CORNER + center(wanted) * STUD), PLATE_HEIGHT + HEIGHT * (wanted["layer"] * (env.level > 2) + 0.5)])
+    goal = np.array([*(PLATE_CORNER + center(wanted) * STUD), TABLE + PLATE_HEIGHT + HEIGHT * (wanted["layer"] * (env.level > 2) + 0.5)])
     goal_yaw = 0 if wanted["along"] == "x" else 90
-    if env.gripper == "open":
-        if min([np.linalg.norm(env.pose(i)[0] - tool) for i in env.locked], default=1) < 0.04:
-            return [0, 0, 0.08], 0, 0
-        i = min((i for i in range(len(env.colors)) if i not in env.locked and env.colors[i] == wanted["color"]), key=lambda i: np.linalg.norm(env.pose(i)[0] - tool))
+    moves = still()
+    for side, sign in SIDES.items():
+        position = pose[side][0]
+        if side not in robot.closed and abs(position[1]) < PARK - 0.01:
+            moves[side][:3] = [0, 0, HIGH - position[2]] if position[2] < HIGH - 0.01 else [0.25 - position[0], sign * PARK - position[1], 0]
+    if any(moves[side].any() and abs(pose[side][0][1]) < CLEAR for side in SIDES):
+        return moves, {}
+    if not robot.closed:
+        free = [i for i in range(len(env.colors)) if i not in env.locked and env.colors[i] == wanted["color"]]
+        i = min(free, key=lambda i: min(np.linalg.norm(env.pose(i)[0] - pose[side][0]) for side in SIDES))
         brick, yaw, _ = env.pose(i)
-        turn = np.radians(wrap(yaw, 180)) - env.yaw()
-        turn -= np.pi * np.round(turn / np.pi) if abs(env.yaw() + turn - np.pi * np.round(turn / np.pi)) < 1.6 else 0
-        if np.linalg.norm((brick - tool)[:2]) > 0.01 or abs(turn) > 0.07:
-            return np.array([*brick[:2], 0.12]) - tool, turn, 0
-        return brick + [0, 0, 0.003] - tool, 0, -8
-    if env.width() < 0.025:
-        return [0, 0, 0.08], 0, 8
-    i = min((i for i in range(len(env.colors)) if i not in env.locked), key=lambda i: np.linalg.norm(env.pose(i)[0] - tool))
+        side = "left" if brick[1] > 0 else "right"
+        position, turn = pose[side][0], best_turn(side, brick, pose[side][1][2], np.radians(yaw) + MIDDLE - pose[side][1][2])
+        moves[side] = np.zeros(6)
+        if np.linalg.norm((brick - position)[:2]) > 0.005 or abs(turn) > 0.05:
+            moves[side][:3], moves[side][5] = [*(brick - position)[:2], HIGH - position[2]], turn
+        else:
+            moves[side][:3] = brick + [0, 0, 0.002] - position
+            return moves, {side: -0.08}
+        return moves, {}
+    side = next(iter(robot.closed))
+    position = pose[side][0]
+    if robot.width(side) < 0.025:
+        moves[side][2] = 0.08
+        return moves, {side: 0.095}
+    i = min((i for i in range(len(env.colors)) if i not in env.locked), key=lambda i: np.linalg.norm(env.pose(i)[0] - position))
     brick, yaw, _ = env.pose(i)
-    turn = np.radians(wrap(goal_yaw - yaw, 180))
-    turn -= np.pi * np.sign(turn) if abs(env.yaw() + turn) > 1.6 else 0
-    if np.linalg.norm((goal - brick)[:2]) > 0.003 or abs(turn) > 0.05:
-        if brick[2] < goal[2] + 0.04:
-            return [0, 0, goal[2] + 0.06 - brick[2]], 0, 0
-        return [*(goal - brick)[:2], 0], turn, 0
-    return [*(goal - brick)[:2], goal[2] - brick[2] + 0.001], 0, 8
+    turn = best_turn(side, goal, pose[side][1][2], np.radians(goal_yaw - yaw))
+    if np.linalg.norm((goal - brick)[:2]) > 0.002 or abs(turn) > 0.03:
+        if brick[2] < goal[2] + 0.03:
+            moves[side][2] = HIGH - position[2]
+        else:
+            moves[side][:2], moves[side][5] = (goal - brick)[:2], turn
+        return moves, {}
+    moves[side][:3] = goal + [0, 0, 0.001] - brick
+    return moves, {side: 0.02}
 
 
 def run(job):
     out, level, seed = job
-    episode = Episode(level, seed, f"{out}/{level}/{seed:03d}")
-    result = None
-    while not result:
-        (x, y, z), yaw, width = builder(episode.env)
-        action = {"arm": {"x": round(100 * x, 1), "y": round(100 * y, 1), "z": round(100 * z, 1), "yaw": round(yaw, 2)}, "gripper": {"width": width}}
+    episode = Episode(level, seed, f"{out}/level{level}/{seed:03d}")
+    episode.env.robot.film, result = None, None
+    while not result and [bool(turn["observation"].startswith(("Nothing", "Something"))) for turn in episode.record["turns"][-3:]] != [True] * 3:
+        moves, widths = builder(episode.env)
+        action = {f"{side}_arm": dict(zip(ARM, [*(100 * moves[side][:3]).round(1), *moves[side][3:].round(2)])) for side in SIDES}
+        action |= {f"{side}_gripper": {"width": round(100 * widths.get(side, 0), 1)} for side in SIDES}
         result = episode.act(f"```json\n{json.dumps(action)}\n```")
+    if not result:
+        episode.write("three problems")
     episode.env.close()
-    return level, seed, result, episode.record["correct"], len(episode.record["turns"])
+    return level, seed, result, episode.record["correct"], len(episode.record["turns"]), sum(bool(turn["observation"].startswith(("Nothing", "Something"))) for turn in episode.record["turns"])
 
 
 if __name__ == "__main__":

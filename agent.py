@@ -32,20 +32,20 @@ def user(message):
 
 def run(job):
     out, level, seed = job
-    episode = Episode(level, seed, out / str(level) / f"{seed:03d}")
+    episode = Episode(level, seed, out / f"level{level}" / f"{seed:03d}", MODEL)
     service = tinker.ServiceClient()
     sampler = service.create_sampling_client(base_model=MODEL)
     sampler = sampler.result() if hasattr(sampler, "result") else sampler
     renderer = renderers.Inkling2(EFFORT)
     params = tinker.SamplingParams(max_tokens=MAX_TOKENS, temperature=TEMPERATURE, stop=renderer.stop())
-    messages, result, tokens = chat("system", episode.system), None, 0
+    messages, result, tokens = chat("system", episode.record["system"]), None, 0
     while not result:
         messages += user(episode.message())
         spans, parser = renderer.render_for_completion(messages)
         prompt = token_spans_to_tinker_model_input(spans)
         if prompt.length + MAX_TOKENS > CONTEXT:
-            result = episode.record["result"] = "context full"
-            episode.write()
+            result = "context full"
+            episode.write(result)
             break
         start = time.time()
         reply = sampler.sample(prompt, 1, params).result(timeout=SAMPLE_TIMEOUT).sequences[0].tokens

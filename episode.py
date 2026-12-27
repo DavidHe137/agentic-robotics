@@ -1,33 +1,54 @@
 import json
 import re
+import subprocess
+import time
 from pathlib import Path
 from string import Template
 
 import numpy as np
+from PIL import Image
 
 from env import Env
+from robot import SIDES
 
 MAX_ACTIONS = {7: 100}
-IMAGE_SIZE = 1024
+IMAGE_SIZE, FILM_SIZE, FPS = (1024, 576), (640, 540), 5
+CAMERAS = ["head", "left_wrist", "right_wrist"]
+ARM = ["x", "y", "z", "roll", "pitch", "yaw"]
 ASK = "The current camera frames follow. End your response with one json block containing the next action."
 
 
 def parse(answer):
     action = json.loads(re.findall(r"```json\s*(.*?)```", answer, re.DOTALL)[-1])
-    arm = action["arm"]
-    return np.array([arm["x"], arm["y"], arm["z"]], dtype=float) / 100, float(arm["yaw"]), float(action["gripper"]["width"])
+    units = np.array([0.01] * 3 + [1.0] * 3)
+    deltas = {side: units * [float(action[f"{side}_arm"][name]) for name in ARM] for side in SIDES}
+    return deltas, {side: float(action[f"{side}_gripper"]["width"]) / 100 for side in SIDES}
 
 
 class Episode:
-    def __init__(self, level, seed, out):
+    def __init__(self, level, seed, out, model=None):
         self.out = Path(out)
         self.out.mkdir(parents=True)
         self.env = Env(level, seed)
         self.limit = MAX_ACTIONS.get(level, 30)
-        self.system = Template(Path(__file__).with_name("prompt.txt").read_text()).substitute(task=self.env.task, actions=self.limit).strip()
-        self.record = {"level": level, "seed": seed, "result": None, "correct": 0, "tower": self.env.tower, "system": self.system, "turns": []}
+        system = Template(Path(__file__).with_name("prompt.txt").read_text()).substitute(task=self.env.task, actions=self.limit).strip()
+        self.record = {"task": f"level{level}", "seed": seed, "model": model, "success": False, "end": None, "correct": 0, "attached": [], "tower": self.env.tower, "system": system, "fps": FPS, "turns": []}
+        self.problem, self.frames = None, 0
         self.pictures = [self.save(picture, f"picture{n}") for n, picture in enumerate(self.env.pictures, 1)]
+        self.video = subprocess.Popen(["ffmpeg", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", "{}x{}".format(*FILM_SIZE), "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-threads", "1",
+                                       "-pix_fmt", "yuv420p", "-crf", "28", "-movflags", "+faststart", self.out / "film.mp4"], stdin=subprocess.PIPE)
+        self.env.robot.film = self.film
+        self.film()
         self.observe()
+
+    def film(self):
+        width, height = FILM_SIZE[0], FILM_SIZE[0] * 9 // 16
+        frame = Image.new("RGB", FILM_SIZE)
+        frame.paste(self.env.render("head", width, height), (0, 0))
+        for i, camera in enumerate(CAMERAS[1:]):
+            frame.paste(self.env.render(f"{camera}_cam", width // 2, height // 2), (i * width // 2, height))
+        self.video.stdin.write(frame.tobytes())
+        self.frames += 1
 
     def save(self, image, name):
         path = self.out / f"{name}.jpg"
@@ -35,30 +56,42 @@ class Episode:
         return path
 
     def observe(self):
-        (x, y, z), number = 100 * self.env.tool(), len(self.record["turns"])
-        state = {"arm": {"x": x, "y": y, "z": z, "yaw": self.env.yaw()}, "gripper": {"width": 100 * self.env.width()}}
-        self.state = json.dumps({part: {name: round(float(v), 2 if name == "yaw" else 1) + 0.0 for name, v in values.items()} for part, values in state.items()})
-        self.images = [self.save(image, f"{number:02d}_{name}") for name, image in zip(["agentview", "wrist"], self.env.images(IMAGE_SIZE))]
+        state, number = {}, len(self.record["turns"])
+        for side in SIDES:
+            position, rpy = self.env.robot.pose(side)
+            state[f"{side}_arm"] = {name: round(float(v), digits) + 0.0 for name, v, digits in zip(ARM, [*100 * position, *rpy], [1] * 3 + [2] * 3)}
+        state |= {f"{side}_gripper": {"width": round(100 * self.env.robot.width(side), 1) + 0.0} for side in SIDES}
+        self.state = json.dumps(state)
+        self.asked = time.time()
+        self.images = [self.save(image, f"{number:03d}_{name}") for name, image in zip(CAMERAS, self.env.images(*IMAGE_SIZE))]
 
     def message(self):
         first = not self.record["turns"]
         parts = [part for n, path in enumerate(self.pictures, 1) for part in (f"[picture {n}]", path)] if first else []
-        return [*parts, f"{self.state}\n\n{ASK}", "[agentview]", self.images[0], "[wrist]", self.images[1]]
+        parts += [self.problem] if self.problem else []
+        return [*parts, f"{self.state}\n\n{ASK}", *[part for name, path in zip(CAMERAS, self.images) for part in (f"[{name}]", path)]]
 
     def act(self, answer, **extra):
-        turn = {"state": self.state, "answer": answer, **extra}
+        turn = {"observation": f"{self.problem}\n\n{self.state}" if self.problem else self.state, "answer": answer, "thinking": "", "tokens": None, "seconds": round(time.time() - self.asked, 1), **extra, "first_frame": self.frames}
         self.record["turns"].append(turn)
         try:
-            action = parse(answer)
+            self.problem = self.env.act(*parse(answer))
         except (ValueError, KeyError, TypeError, IndexError) as error:
+            self.problem = "Nothing moved: the answer has no valid action."
             turn["error"] = repr(error)
-            action = np.zeros(3), 0.0, 0.0
-        self.env.act(*action)
-        self.record["result"] = self.env.result() or (f"{self.limit} actions" if len(self.record["turns"]) == self.limit else None)
+        turn["last_frame"] = self.frames - 1
+        end = self.env.result() or (f"{self.limit} actions" if len(self.record["turns"]) == self.limit else None)
         self.record["correct"], self.record["attached"] = self.env.correct(), self.env.attached
         self.observe()
-        self.write()
-        return self.record["result"]
+        self.write(end)
+        return end
 
-    def write(self):
+    def write(self, end):
+        self.record["success"], self.record["end"] = end == "success", end
         (self.out / "episode.json").write_text(json.dumps(self.record, indent=1))
+        if end:
+            self.video.communicate()
+            row = {name: self.record[name] for name in ("task", "seed", "success", "end")}
+            row |= {"turns": len(self.record["turns"]), "tokens": sum(turn["tokens"] or 0 for turn in self.record["turns"]) or None, "seconds": round(sum(turn["seconds"] for turn in self.record["turns"]), 1)}
+            with open(self.out.parent / "results.jsonl", "a") as results:
+                results.write(json.dumps(row) + "\n")
