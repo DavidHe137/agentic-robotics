@@ -1,8 +1,28 @@
-| Task | Prompt | Succeeded | Tokens per episode | Code | Notes |
-|---|---|---|---|---|---|
-| Lift | facts | 95/100 | 4,783 | 1ff4d58 | Limited to 8 actions, and the prompt said so |
-| Lift | facts | 98/100 | 4,847 | 005b9a0 | No action limit, PNG images |
-| Lift | minimal | 1/100 | 14,917 | 32d43e0 | No action limit, JPEG images |
-| Lift | axes | 17/100 | 11,540 | 32d43e0 | No action limit, JPEG images |
-| Lift | not_done | 16/100 | 13,978 | 73d8baf | No action limit, JPEG images |
-| Lift | height | 34/100 | 12,900 | de0d574 | No action limit, JPEG images |
+| Task | Prompt | Model | Succeeded | Tokens per episode | Code | Notes |
+|---|---|---|---|---|---|---|
+| Lift | facts | Inkling 2 Mini | 95/100 | 4,783 | 1ff4d58 | Limited to 8 actions, and the prompt said so |
+| Lift | facts | Inkling 2 Mini | 98/100 | 4,847 | 005b9a0 | No action limit, PNG images |
+| Lift | minimal | Inkling 2 Mini | 1/100 | 14,917 | 32d43e0 | No action limit, JPEG images |
+| Lift | axes | Inkling 2 Mini | 17/100 | 11,540 | 32d43e0 | No action limit, JPEG images |
+| Lift | not_done | Inkling 2 Mini | 16/100 | 13,978 | 73d8baf | No action limit, JPEG images |
+| Lift | height | Inkling 2 Mini | 34/100 | 12,900 | de0d574 | No action limit, JPEG images |
+| Lift | robosuite | Inkling 2 Mini | 92/100 | 6,267 | 55d799b | 10/10 on seeds 0 to 9 |
+| Lift | robosuite | Claude Opus 5.6 | 10/10 | not measured | b0f614c | Subagents through play.py, at most 38 turns |
+| Stack | robosuite | Inkling 2 Mini | 74/100 | 13,530 | 55d799b | 7/10 on seeds 0 to 9 |
+| Stack | robosuite | Claude Opus 5.6 | 10/10 | not measured | b0f614c | Subagents through play.py, at most 38 turns |
+| NutAssemblyRound | robosuite | Inkling 2 Mini | 3/100 | 24,316 | 55d799b | 0/10 on seeds 0 to 9 |
+| NutAssemblyRound | robosuite | Claude Opus 5.6 | 10/10 | not measured | b0f614c | Subagents through play.py, at most 38 turns |
+| NutAssemblySquare | robosuite | Inkling 2 Mini | 5/100 | 21,784 | 55d799b | 0/10 on seeds 0 to 9 |
+| NutAssemblySquare | robosuite | Claude Opus 5.6 | 10/10 | not measured | b0f614c | Subagents through play.py, at most 38 turns |
+| PickPlaceMilk | robosuite | Inkling 2 Mini | 5/100 | 21,909 | 55d799b | 2/10 on seeds 0 to 9 |
+| PickPlaceMilk | robosuite | Claude Opus 5.6 | 10/10 | not measured | b0f614c | Subagents through play.py, at most 38 turns |
+| PickPlaceBread | robosuite | Inkling 2 Mini | 28/100 | 19,114 | 55d799b | 4/10 on seeds 0 to 9 |
+| PickPlaceBread | robosuite | Claude Opus 5.6 | 10/10 | not measured | b0f614c | Subagents through play.py, at most 38 turns |
+| PickPlaceCereal | robosuite | Inkling 2 Mini | 1/100 | 21,607 | 55d799b | 0/10 on seeds 0 to 9 |
+| PickPlaceCereal | robosuite | Claude Opus 5.6 | 10/10 | not measured | b0f614c | Subagents through play.py, at most 38 turns |
+| PickPlaceCan | robosuite | Inkling 2 Mini | 16/100 | 20,471 | 55d799b | 3/10 on seeds 0 to 9 |
+| PickPlaceCan | robosuite | Claude Opus 5.6 | 10/10 | not measured | b0f614c | Subagents through play.py, at most 38 turns |
+| Door | robosuite | Inkling 2 Mini | 1/100 | 22,986 | 55d799b | 0/10 on seeds 0 to 9 |
+| Door | robosuite | Claude Opus 5.6 | 9/10 | not measured | b0f614c | Subagents through play.py, at most 38 turns |
+| Wipe | robosuite | Inkling 2 Mini | 27/100 | 15,216 | 55d799b | 5/10 on seeds 0 to 9 |
+| Wipe | robosuite | Claude Opus 5.6 | 10/10 | not measured | b0f614c | Subagents through play.py, at most 38 turns |
