@@ -126,7 +126,8 @@ def make_world():
     world.add_light(pos=[0.2, 0.6, 1.5], dir=[0.1, -0.35, -1], type=mujoco.mjtLightType.mjLIGHT_DIRECTIONAL, diffuse=[0.5] * 3, specular=[0] * 3)
     world.add_geom(name="table", type=mujoco.mjtGeom.mjGEOM_BOX, size=[0.5, 0.7, 0.02], pos=[0.3, 0, TABLE - 0.02], rgba=[0.85, 0.8, 0.72, 1])
     half = PLATE_STUDS * STUD / 2
-    world.add_geom(name="plate", type=mujoco.mjtGeom.mjGEOM_BOX, size=[half, half, PLATE_HEIGHT / 2], pos=[*PLATE, TABLE + PLATE_HEIGHT / 2], rgba=[0.55, 0.55, 0.55, 1])
+    # The plate continues down into the table, because the contact solver lets a part pass through a thin box.
+    world.add_geom(name="plate", type=mujoco.mjtGeom.mjGEOM_BOX, size=[half, half, 0.03], pos=[*PLATE, TABLE + PLATE_HEIGHT - 0.03], rgba=[0.55, 0.55, 0.55, 1])
     for i in range(PLATE_STUDS):
         for j in range(PLATE_STUDS):
             add_stud(world, [*(PLATE_CORNER + (np.array([i, j]) + 0.5) * STUD), TABLE + PLATE_HEIGHT + 0.001], 0.001, [0.62, 0.62, 0.62, 1])

@@ -29,7 +29,8 @@ class Builder:
             deltas[side][:3] = relative
         straight = np.pi / 2 + np.arctan2(now[1] - SIDES[side] * SPACING / 2, now[0])
         rpy[2] += 2 * np.pi * np.round((straight - rpy[2]) / (2 * np.pi))  # a wrist cannot turn a full circle
-        deltas[side][3:] = [-rpy[0], -rpy[1], 0 if yaw is None else yaw - rpy[2]]
+        if position is not None or relative is not None:
+            deltas[side][3:] = [-rpy[0], -rpy[1], 0 if yaw is None else yaw - rpy[2]]
         action = {f"{s}_arm": dict(zip(ARM, [*(100 * deltas[s][:3]).round(2), *deltas[s][3:].round(3)])) for s in SIDES}
         action |= {f"{s}_gripper": {"width": 100 * width if s == side else 0} for s in SIDES}
         self.end = self.end or self.episode.act(f"```json\n{json.dumps(action)}\n```")
@@ -84,7 +85,7 @@ class Builder:
                         for a, b in itertools.product(self.yaws(side, here, angle(turn)), self.yaws(side, there, angle(part["turn"]))):
                             if np.cos(a - angle(turn) - b + angle(part["turn"])) * flip < 0.9:
                                 continue
-                            if all(self.clear(side, there + [0, 0, lift], b, gap + 0.004, None) for lift in (0.0005, 0.01, 0.02, 0.03)) and self.clear(side, here, a, gap + 0.012, body):
+                            if all(self.clear(side, there + [0, 0, lift], b, gap + 0.008, None) for lift in (0.0005, 0.01, 0.02, 0.03)) and self.clear(side, here, a, gap + 0.012, body):
                                 return side, here, a, there, b, gap
         return None
 
@@ -126,7 +127,7 @@ class Builder:
     def run(self):
         self.end = None
         for side in SIDES:
-            self.act(side)
+            self.act(side, relative=[0, 0, 0])
         for part in self.env.goal:
             problem = self.place(part)
             if self.end or self.env.correct() < len(self.env.fixed) or len(self.env.fixed) <= self.env.goal.index(part):

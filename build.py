@@ -26,7 +26,7 @@ PRESS = PARTS + """- A part joins when you press it onto studs. It must be less 
 - A joined part comes off again when you hold it and pull it away from the studs, together with the parts that are on it. Open the gripper before you move away from a part that must stay. A part in a wrong position does not end the episode, so correct it."""
 PRESS_DISTANCE, PRESS_DEPTH, PRESS_DEGREES = 0.0025, 0.0015, 8
 STUD_FORCE, LEAST_PULL, MOST_FORCE = 1.0, 4.0, 8.0
-WATCH_STEPS = 5
+LEAST_WAY = 0.005
 CHAMFER = 0.06
 TURNS = [turn for order in itertools.permutations(range(3)) for signs in itertools.product([1, -1], repeat=3) if np.linalg.det(turn := np.eye(3)[list(order)] * signs) > 0]
 GROUND = np.array([[x + 0.5, y + 0.5, 0, 0, 0, 1] for x in range(PLATE_STUDS) for y in range(PLATE_STUDS)])
@@ -90,7 +90,7 @@ class Build(Env):
         self.robot = Robot(self.model, self.data)
         self.owner = {self.model.body(f"{name}{i}").id: (name, i) for name in ("loose", "fixed") for i in count}
         self.arm_bodies = {body for body in range(self.model.nbody) if self.model.body(body).name.startswith(tuple(SIDES))}
-        self.groups, self.bag, self.wrong, self.fixed, self.events = {i: {i: (np.eye(3), np.zeros(3))} for i in count}, 0, False, {}, []
+        self.groups, self.bag, self.wrong, self.fixed, self.way, self.events = {i: {i: (np.eye(3), np.zeros(3))} for i in count}, 0, False, {}, {side: np.zeros(6) for side in SIDES}, []
         for i in count:
             self.store(i)
         self.pictures = [self.step_picture(n) for n in count]
@@ -119,8 +119,9 @@ class Build(Env):
         body = spec.worldbody.add_body(name=name, pos=[AWAY, 0, 0])
         if free:
             body.add_freejoint(name=name)
+        # The parts are 5 times heavier than real ones, because the contact solver lets a strong press push a lighter part through the plate.
         for n in range(len(self.types[kind]["hulls"])):
-            body.add_geom(type=mujoco.mjtGeom.mjGEOM_MESH, meshname=f"{kind}/{n}", density=400, friction=[1.5, 0.01, 0.001], priority=1, solref=[0.004, 1], rgba=[*color, 1])
+            body.add_geom(type=mujoco.mjtGeom.mjGEOM_MESH, meshname=f"{kind}/{n}", density=2000, friction=[1.5, 0.01, 0.001], priority=2, solref=[0.004, 1], solimp=[0.98, 0.9995, 0.0005, 0.5, 2], rgba=[*color, 1])
         for stud in self.points(kind)[0]:
             add_stud(body, stud[:3] * STUD + stud[3:] * 0.002, 0.002, [*color, 1], quaternion(np.c_[np.cross(np.roll(stud[3:], 1), stud[3:]), np.roll(stud[3:], 1), stud[3:]]))
 
@@ -269,7 +270,7 @@ class Build(Env):
         return total, touched
 
     def watch(self):
-        if self.robot.steps % WATCH_STEPS or not self.robot.closed:
+        if not self.robot.closed:
             return
         for side in self.robot.closed:
             fingers = {self.model.geom_bodyid[pad] for pad in self.robot.pads[side]}
@@ -314,8 +315,9 @@ class Build(Env):
             return False
         body = self.model.body(f"{name}{part}").id
         force, _ = self.push({body}, lambda other: other in fingers)
-        pull = force @ self.data.xmat[body].reshape(3, 3)[:, 2]
-        if abs(pull) < STUD_FORCE:
+        axis = self.data.xmat[body].reshape(3, 3)[:, 2]
+        pull = force @ axis
+        if abs(pull) < STUD_FORCE or self.way[side][:3] @ axis * np.sign(pull) < LEAST_WAY:  # only an arm that must move away removes a part, not one that moves back from a press
             return False
         pairs = self.edges(poses)
         cut = [pair for pair in pairs if pair[0 if pull > 0 else 1] == part]
@@ -371,7 +373,9 @@ class Build(Env):
         return [int(name[5:]) for name in names if name.startswith("loose")]
 
     def act(self, deltas, changes):
+        self.way = deltas
         problem = self.robot.move(deltas)
+        self.way = {side: np.zeros(6) for side in SIDES}
         if not problem and any(changes.values()):
             released = [] if self.press else self.touched([side for side in self.robot.closed if changes[side] > 0])
             self.join(released)

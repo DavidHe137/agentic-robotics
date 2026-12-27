@@ -12,7 +12,8 @@ TOOL = np.array([[0.0, 1, 0], [1, 0, 0], [0, 0, -1]])
 OPEN, SHUT = 0.0475, -0.005
 SPEED, JOINT_SPEED, START_TIME = 0.2, 1.0, 0.5
 WAY, WAY_ANGLE = 0.01, 0.05
-BLOCKED, FILM_STEPS = 0.15, 100
+BLOCKED, LAG, FILM_STEPS = 0.15, 0.003, 100
+MOST_TORQUE = 20  # newton meters from contact on one joint, where the robot stops, as a real arm does after a collision
 DAMPING, CORRECTION = 15, 0.008
 POSITION_ERROR, ANGLE_ERROR = 0.0005, 0.005
 
@@ -109,8 +110,10 @@ class Robot:
             goal = {side: np.array([np.interp(now, times, joint) for joint in joints[side].T]) for side in SIDES}
             self.step(goal, {side: (goal[side] - before[side]) / dt for side in SIDES})
             before = goal
-            if max(np.abs(self.data.qpos[self.joints[side]] - goal[side]).max() for side in SIDES) > BLOCKED:
-                return self.stop()
+            for side in SIDES:
+                error, moved, torque = goal[side] - self.data.qpos[self.joints[side]], goal[side] - path[0][side], self.data.qfrc_constraint[self.dofs[side]]
+                if np.abs(error).max() > BLOCKED or (-torque * np.sign(moved))[np.abs(moved) > LAG].max(initial=0) > MOST_TORQUE:
+                    return self.stop()
         return self.settle(path[-1])
 
     def step(self, goal, speed):

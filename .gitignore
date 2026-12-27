@@ -3,3 +3,4 @@ __pycache__/
 .env
 runs/
 .menagerie/
+MUJOCO_LOG.TXT
