@@ -23,13 +23,12 @@ from replay import replay
 MODEL = "thinkingmachines/Inkling-2-Mini:peft:65536:free"
 EFFORT = 0.5
 TEMPERATURE = 1.0
-MAX_TOKENS = 16384
-MIN_TOKENS = 8192
+MAX_TOKENS = 8192
 CONTEXT = 65536
 WORKERS = 8
 IMAGE_SIZE = 1024
 JPEG_QUALITY = 95
-SETTINGS = {"model": MODEL, "effort": EFFORT, "temperature": TEMPERATURE, "max_tokens": MAX_TOKENS, "min_tokens": MIN_TOKENS, "context": CONTEXT}
+SETTINGS = {"model": MODEL, "effort": EFFORT, "temperature": TEMPERATURE, "max_tokens": MAX_TOKENS, "context": CONTEXT}
 
 
 @functools.cache
@@ -56,6 +55,7 @@ def episode(seed, task, system, out, status):
     out.mkdir(parents=True)
     status.put((seed, "starting", 0, ""))
     renderer = renderers.Inkling2(EFFORT)
+    params = tinker.SamplingParams(max_tokens=MAX_TOKENS, temperature=TEMPERATURE, stop=renderer.stop())
     sampler = model()
     env = Env(task, seed)
     messages = system_message(system)
@@ -69,10 +69,8 @@ def episode(seed, task, system, out, status):
 
         spans, parser = renderer.render_for_completion(messages)
         prompt = token_spans_to_tinker_model_input(spans)
-        room = CONTEXT - prompt.length
-        if room < MIN_TOKENS:
+        if prompt.length + MAX_TOKENS > CONTEXT:
             break
-        params = tinker.SamplingParams(max_tokens=min(MAX_TOKENS, room), temperature=TEMPERATURE, stop=renderer.stop())
         status.put((seed, f"action {number} thinking", prompt.length, action))
         start = time.time()
         reply = sampler.sample(prompt, 1, params).result().sequences[0].tokens

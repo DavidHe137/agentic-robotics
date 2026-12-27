@@ -1,7 +1,6 @@
 name: eval
 
 on:
-  workflow_dispatch:
   push:
     branches: [robosuite]
     paths: [.github/workflows/eval.yml]
@@ -11,12 +10,12 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        prompt: [robosuite]
-        task: [Lift, Stack, NutAssemblyRound, NutAssemblySquare, PickPlaceMilk, PickPlaceBread, PickPlaceCereal, PickPlaceCan, Door, Wipe]
+        prompt: [camera_height]
+        task: [Lift]
     runs-on: ubuntu-latest
     timeout-minutes: 300
     env:
-      EPISODES: 10
+      EPISODES: 100
       TINKER_API_KEY: ${{ secrets.TINKER_API_KEY }}
     steps:
       - uses: actions/checkout@v4
