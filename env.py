@@ -35,6 +35,16 @@ TARGET_TEXT = """The action moves the listed quantities to these target values:
 Write the target of every quantity; its current value leaves a quantity as it is."""
 WIDTH_TOLERANCE = 1.0
 TARGET = os.environ.get("ACTION") == "target"
+FACTS = json.loads((ROOT / "facts.json").read_text())
+
+
+def facts(task):
+    known = FACTS[task]
+    tops = ", ".join(f"{name} z={top:.1f}" for name, top in known["tops"].items())
+    return f"""
+- the agentview camera is at {known["camera"]} and has a 45 degree field of view; its image is mirrored, so +y is toward its left.
+- the table is at z={known["table"]:.1f}. The tops of the things on it are at: {tops}. To grasp an object, the tool point must be between the table and the object's top when the gripper closes.
+- before each move, compute the x and y of what you are moving to from where it appears in agentview and the camera pose above."""
 
 
 def fill(action, state):
@@ -70,7 +80,9 @@ class Episode:
         assert CHANGE_TEXT in template
         if TARGET:
             template = template.replace(CHANGE_TEXT, TARGET_TEXT)
-        episode.record["system"] = JsonBlockProtocol.system_prompt(template, LiberoEnv.ENVIRONMENT_PROMPT, result["instruction"])
+        episode.record["system"] = JsonBlockProtocol.system_prompt(
+            template, LiberoEnv.ENVIRONMENT_PROMPT + facts(episode.record["task"]), result["instruction"]
+        )
         episode.observe(result)
         return episode
 
