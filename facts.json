@@ -102,5 +102,135 @@
    "yellow and white mug": 9.1,
    "microwave": 19.7
   }
+ },
+ "libero_object/0": {
+  "camera": "x=149.7 y=0.0 z=65.0, looks along the direction (-0.85, 0.00, -0.53)",
+  "table": 0.0,
+  "tops": {
+   "alphabet soup can": 7.6,
+   "basket": 14.1,
+   "salad dressing bottle": 14.6,
+   "cream cheese box": 1.8,
+   "milk carton": 13.1,
+   "tomato sauce can": 7.6,
+   "butter box": 1.7
+  }
+ },
+ "libero_object/1": {
+  "camera": "x=149.7 y=0.0 z=65.0, looks along the direction (-0.85, 0.00, -0.53)",
+  "table": 0.0,
+  "tops": {
+   "cream cheese box": 1.8,
+   "basket": 14.1,
+   "alphabet soup can": 7.6,
+   "milk carton": 13.1,
+   "tomato sauce can": 7.6,
+   "butter box": 1.7,
+   "orange juice carton": 13.1
+  }
+ },
+ "libero_object/2": {
+  "camera": "x=149.7 y=0.0 z=65.0, looks along the direction (-0.85, 0.00, -0.53)",
+  "table": 0.0,
+  "tops": {
+   "salad dressing bottle": 14.6,
+   "basket": 14.1,
+   "ketchup bottle": 14.6,
+   "alphabet soup can": 7.6,
+   "cream cheese box": 1.8,
+   "milk carton": 13.1,
+   "tomato sauce can": 7.6
+  }
+ },
+ "libero_object/3": {
+  "camera": "x=149.7 y=0.0 z=65.0, looks along the direction (-0.85, 0.00, -0.53)",
+  "table": 0.0,
+  "tops": {
+   "bbq sauce bottle": 10.7,
+   "basket": 14.1,
+   "chocolate pudding box": 2.7,
+   "ketchup bottle": 14.6,
+   "salad dressing bottle": 14.6,
+   "alphabet soup can": 7.6,
+   "cream cheese box": 1.8
+  }
+ },
+ "libero_object/4": {
+  "camera": "x=149.7 y=0.0 z=65.0, looks along the direction (-0.85, 0.00, -0.53)",
+  "table": 0.0,
+  "tops": {
+   "ketchup bottle": 14.6,
+   "basket": 14.1,
+   "bbq sauce bottle": 10.7,
+   "salad dressing bottle": 14.6,
+   "alphabet soup can": 7.6,
+   "cream cheese box": 1.8,
+   "milk carton": 13.1
+  }
+ },
+ "libero_object/5": {
+  "camera": "x=149.7 y=0.0 z=65.0, looks along the direction (-0.85, 0.00, -0.53)",
+  "table": 0.0,
+  "tops": {
+   "tomato sauce can": 7.6,
+   "basket": 14.1,
+   "milk carton": 13.1,
+   "butter box": 1.7,
+   "orange juice carton": 13.1,
+   "chocolate pudding box": 2.7,
+   "bbq sauce bottle": 10.7
+  }
+ },
+ "libero_object/6": {
+  "camera": "x=149.7 y=0.0 z=65.0, looks along the direction (-0.85, 0.00, -0.53)",
+  "table": 0.0,
+  "tops": {
+   "butter box": 1.7,
+   "basket": 14.1,
+   "tomato sauce can": 7.6,
+   "orange juice carton": 13.1,
+   "chocolate pudding box": 2.7,
+   "bbq sauce bottle": 10.7,
+   "ketchup bottle": 14.6
+  }
+ },
+ "libero_object/7": {
+  "camera": "x=149.7 y=0.0 z=65.0, looks along the direction (-0.85, 0.00, -0.53)",
+  "table": 0.0,
+  "tops": {
+   "milk carton": 13.1,
+   "basket": 14.1,
+   "cream cheese box": 1.8,
+   "tomato sauce can": 7.6,
+   "butter box": 1.7,
+   "orange juice carton": 13.1,
+   "chocolate pudding box": 2.7
+  }
+ },
+ "libero_object/8": {
+  "camera": "x=149.7 y=0.0 z=65.0, looks along the direction (-0.85, 0.00, -0.53)",
+  "table": 0.0,
+  "tops": {
+   "chocolate pudding box": 2.7,
+   "basket": 14.1,
+   "orange juice carton": 13.1,
+   "bbq sauce bottle": 10.7,
+   "ketchup bottle": 14.6,
+   "salad dressing bottle": 14.6,
+   "alphabet soup can": 7.6
+  }
+ },
+ "libero_object/9": {
+  "camera": "x=149.7 y=0.0 z=65.0, looks along the direction (-0.85, 0.00, -0.53)",
+  "table": 0.0,
+  "tops": {
+   "orange juice carton": 13.1,
+   "basket": 14.1,
+   "butter box": 1.7,
+   "chocolate pudding box": 2.7,
+   "bbq sauce bottle": 10.7,
+   "ketchup bottle": 14.6,
+   "salad dressing bottle": 14.6
+  }
  }
 }

@@ -28,10 +28,10 @@ jobs:
     needs: simulator
     strategy:
       fail-fast: false
-      max-parallel: 16
+      max-parallel: 10
       matrix:
-        action: [change, target]
-        suite: [libero_10]
+        action: [target]
+        suite: [libero_object]
         task: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
     runs-on: ubuntu-latest
     timeout-minutes: 300
