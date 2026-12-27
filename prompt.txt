@@ -53,7 +53,7 @@ Parts:
 $parts
 
 Ending:
-- The episode ends by itself as soon as the task is done, after a wrong brick or a wrong position in a build, or after $actions actions.
+- The episode ends by itself as soon as the task is done, ${mistake}or after $actions actions.
 
 Answer format:
 - Every action lists all four parts with every quantity; write 0 for whatever should not change. For example, this action only lowers the right gripper by 5 and closes it:

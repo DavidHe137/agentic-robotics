@@ -10,10 +10,9 @@ from PIL import Image
 
 from env import Env
 from robot import SIDES
-from serpent import Serpent
+from build import Build
 
-MAX_ACTIONS = {7: 100, 8: 100, 9: 600}
-SERPENT_BAGS = {8: 1, 9: 7}
+ACTIONS_PER_PART = 15
 IMAGE_SIZE, FILM_SIZE, FPS = (1024, 576), (640, 540), 5
 CAMERAS = ["head", "left_wrist", "right_wrist"]
 ARM = ["x", "y", "z", "roll", "pitch", "yaw"]
@@ -27,15 +26,27 @@ def parse(answer):
     return deltas, {side: float(action[f"{side}_gripper"]["width"]) / 100 for side in SIDES}
 
 
+def make(level, seed):
+    """A level from 1 to 7, or a set such as wall, serpent-1 (the first bag only) or wall-snap (with the simple snap)."""
+    if level.isdigit():
+        return Env(int(level), seed)
+    name, *options = level.split("-")
+    return Build(name, seed, next((int(option) for option in options if option.isdigit()), None), "snap" not in options)
+
+
+def name_of(level):
+    return f"level{level}" if str(level).isdigit() else str(level)
+
+
 class Episode:
     def __init__(self, level, seed, out, model=None):
         self.out = Path(out)
         self.out.mkdir(parents=True)
-        self.env = Serpent(SERPENT_BAGS[level], seed) if level in SERPENT_BAGS else Env(level, seed)
-        self.limit = MAX_ACTIONS.get(level, 30)
-        system = Template(Path(__file__).with_name("prompt.txt").read_text()).substitute(task=self.env.task, parts=self.env.parts, actions=self.limit).strip()
-        self.record = {"task": f"level{level}", "seed": seed, "model": model, "success": False, "end": None, "correct": 0, "attached": [], "tower": self.env.tower, "system": system, "fps": FPS, "turns": []}
-        self.problem, self.frames = None, 0
+        self.env = make(str(level), seed)
+        self.limit = 30 if len(self.env.tower) < 4 else ACTIONS_PER_PART * len(self.env.tower)
+        system = Template(Path(__file__).with_name("prompt.txt").read_text()).substitute(task=self.env.task, parts=self.env.parts, actions=self.limit, mistake="" if getattr(self.env, "press", False) else "after a wrong brick or a wrong position in a build, ").strip()
+        self.record = {"task": name_of(level), "seed": seed, "model": model, "success": False, "end": None, "correct": 0, "attached": [], "tower": self.env.tower, "system": system, "fps": FPS, "turns": []}
+        self.problem, self.frames, self.seen = None, 0, 0
         self.pictures = [self.save(picture, f"picture{n}") for n, picture in enumerate(self.env.pictures, 1)]
         self.video = subprocess.Popen(["ffmpeg", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", "{}x{}".format(*FILM_SIZE), "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-threads", "1",
                                        "-pix_fmt", "yuv420p", "-crf", "28", "-movflags", "+faststart", self.out / "film.mp4"], stdin=subprocess.PIPE)
@@ -81,6 +92,9 @@ class Episode:
         except (ValueError, KeyError, TypeError, IndexError) as error:
             self.problem = "Nothing moved: the answer has no valid action."
             turn["error"] = repr(error)
+        if hasattr(self.env, "events"):
+            turn["events"] = self.env.events[self.seen:]
+            self.seen = len(self.env.events)
         turn["last_frame"] = self.frames - 1
         end = self.env.result() or (f"{self.limit} actions" if len(self.record["turns"]) == self.limit else None)
         self.record["correct"], self.record["attached"] = self.env.correct(), self.env.attached

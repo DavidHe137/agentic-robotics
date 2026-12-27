@@ -4,7 +4,7 @@ import time
 from multiprocessing.connection import Client, Listener
 from pathlib import Path
 
-from episode import Episode
+from episode import Episode, name_of
 
 IDLE_SECONDS = 7200
 MODEL = "claude-opus-5-6"
@@ -28,8 +28,8 @@ def serve(out, level, seed):
 
 
 if __name__ == "__main__":
-    root, level, seed = Path(sys.argv[1]), int(sys.argv[2]), int(sys.argv[3])
-    out = root / f"level{level}" / f"{seed:03d}"
+    root, level, seed = Path(sys.argv[1]), sys.argv[2], int(sys.argv[3])
+    out = root / name_of(level) / f"{seed:03d}"
     if "--serve" in sys.argv:
         serve(out, level, seed)
         sys.exit()

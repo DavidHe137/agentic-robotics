@@ -1,4 +1,4 @@
-"""Write serpent.json: the sea serpent of a BrickWright scene as plain numbers. Run it with BrickWright's Python: export.py SCENE.ldr serpent.json"""
+"""Write an LDraw file as plain numbers. Run it with BrickWright's Python: export.py SCENE.ldr OUT.json [FIRST:LAST]"""
 import json
 import sys
 from pathlib import Path
@@ -6,7 +6,6 @@ from pathlib import Path
 import numpy as np
 from bricklayer.io.reader import from_ldraw
 
-SERPENT = range(211, 273)
 STUD = np.array([1, 1, 1.2])  # one unit of z in BrickWright is one brick, which is 1.2 studs
 
 
@@ -38,11 +37,12 @@ def describe(part, turn, move):
 
 
 if __name__ == "__main__":
-    placed = list(from_ldraw(Path(sys.argv[1]).read_text()).flattened_placements)
-    base, types, parts = np.array(tuple(placed[SERPENT[0]].pose.translation)) * STUD, {}, []
-    for i in SERPENT:
-        part = placed[i]
-        turn, move = np.array(part.pose.rotation.array), np.array(tuple(part.pose.translation)) * STUD
+    first, last = map(int, sys.argv[3].split(":")) if len(sys.argv) > 3 else (0, None)
+    placed = list(from_ldraw(Path(sys.argv[1]).read_text()).flattened_placements)[first:last]
+    moves = [np.array(tuple(part.pose.translation)) * STUD for part in placed]
+    base, types, parts = moves[0] - [0, 0, moves[0][2] - min(move[2] for move in moves)], {}, []
+    for part, move in zip(placed, moves):
+        turn = np.array(part.pose.rotation.array)
         name, color = " ".join(str(part.content)[8:-1].rsplit(", ", 1)[0].split()), str(part.content)[8:-1].rsplit(", ", 1)[1]
         types.setdefault(name, describe(part, turn, move))
         parts.append({"type": name, "color": color, "position": (move - base).round(3).tolist(), "rotation": turn.round().astype(int).tolist()})

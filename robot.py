@@ -10,7 +10,7 @@ SIDES = {"left": 1, "right": -1}
 SPACING = 0.61
 TOOL = np.array([[0.0, 1, 0], [1, 0, 0], [0, 0, -1]])
 OPEN, SHUT = 0.0475, -0.005
-SPEED, JOINT_SPEED = 0.2, 1.0
+SPEED, JOINT_SPEED, START_TIME = 0.2, 1.0, 0.5
 WAY, WAY_ANGLE = 0.01, 0.05
 BLOCKED, FILM_STEPS = 0.15, 100
 DAMPING, CORRECTION = 15, 0.008
@@ -31,6 +31,7 @@ def add_arms(spec):
         for key in arm.keys:
             arm.delete(key)
         arm.body("wrist_camera").gravcomp = 1
+        arm.equalities[0].solref, arm.equalities[0].solimp = [0.004, 1], [0.99, 0.999, 0.001, 0.5, 2]  # the two fingers move as one
         for i in (1, 2, 3):
             arm.actuator(f"joint{i}").biasprm[2] = -DAMPING
         spec.attach(arm, prefix=f"{side}_", frame=spec.worldbody.add_frame(pos=[0, sign * SPACING / 2, 0]))
@@ -56,7 +57,7 @@ class Robot:
         self.grippers = {side: model.actuator(f"{side}_gripper").id for side in SIDES}
         self.pads = {side: {model.geom(f"{side}_{finger}_pad").id for finger in SIDES} for side in SIDES}
         self.offset = {side: np.zeros(6) for side in SIDES}
-        self.closed, self.steps, self.film = set(), 0, None
+        self.closed, self.steps, self.film, self.watch = set(), 0, None, None
         for side in SIDES:
             data.qpos[self.fingers[side]] = data.ctrl[self.grippers[side]] = OPEN
         mujoco.mj_forward(model, data)
@@ -97,15 +98,19 @@ class Robot:
                 if solved is None:
                     return f"Nothing moved: the target of {side}_arm is out of reach. Along the requested change it can go at most {100 * (way - 1) // ways}%."
                 path[-1][side] = solved
-        for before, after in zip(path, path[1:]):
-            seconds = max(max(np.abs(after[side] - before[side]).max() / JOINT_SPEED, np.linalg.norm(deltas[side][:3]) / ways / SPEED) for side in SIDES)
-            steps = max(5, int(seconds / self.model.opt.timestep))
-            for step in range(1, steps + 1):
-                goal = {side: before[side] + (after[side] - before[side]) * step / steps for side in SIDES}
-                speed = {side: (after[side] - before[side]) / steps / self.model.opt.timestep for side in SIDES}
-                self.step(goal, speed)
-                if max(np.abs(self.data.qpos[self.joints[side]] - goal[side]).max() for side in SIDES) > BLOCKED:
-                    return self.stop()
+        joints = {side: np.array([point[side] for point in path]) for side in SIDES}
+        times = [0] + [max(max(np.abs(np.diff(joints[side][way:way + 2], axis=0)).max() / JOINT_SPEED, np.linalg.norm(deltas[side][:3]) / ways / SPEED) for side in SIDES) for way in range(ways)]
+        times, dt = np.cumsum(times), self.model.opt.timestep
+        steps = int((times[-1] + START_TIME) / dt)
+        before = path[0]
+        for step in range(1, steps + 1):
+            part = step / steps
+            now = times[-1] * (3 * part ** 2 - 2 * part ** 3)  # start and stop softly
+            goal = {side: np.array([np.interp(now, times, joint) for joint in joints[side].T]) for side in SIDES}
+            self.step(goal, {side: (goal[side] - before[side]) / dt for side in SIDES})
+            before = goal
+            if max(np.abs(self.data.qpos[self.joints[side]] - goal[side]).max() for side in SIDES) > BLOCKED:
+                return self.stop()
         return self.settle(path[-1])
 
     def step(self, goal, speed):
@@ -114,6 +119,8 @@ class Robot:
             self.data.ctrl[motors] = goal[side] + speed[side] * damping / stiffness + self.offset[side]
         mujoco.mj_step(self.model, self.data)
         self.steps += 1
+        if self.watch:
+            self.watch()
         if self.film and self.steps % FILM_STEPS == 0:
             self.film()
 
@@ -121,7 +128,7 @@ class Robot:
         for step in range(500):
             error = {side: goal[side] - self.data.qpos[self.joints[side]] for side in SIDES}
             worst = max(np.abs(e).max() for e in error.values())
-            if step > 50 and worst < 0.002 and max(np.abs(self.data.qvel[self.dofs[side]]).max() for side in SIDES) < 0.02:
+            if step > 50 and worst < 0.0005 and max(np.abs(self.data.qvel[self.dofs[side]]).max() for side in SIDES) < 0.02:
                 return None
             for side in SIDES:
                 self.offset[side] = np.clip(self.offset[side] + CORRECTION * error[side], -0.05, 0.05)
