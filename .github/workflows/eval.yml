@@ -10,8 +10,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        prompt: [camera_zero]
-        task: [PickPlaceMilk, PickPlaceBread, PickPlaceCereal, PickPlaceCan]
+        prompt: [robosuite]
+        task: [Lift, Stack, NutAssemblyRound, NutAssemblySquare, Door, Wipe]
     runs-on: ubuntu-latest
     timeout-minutes: 350
     env:
