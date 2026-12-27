@@ -9,7 +9,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        task: [Lift, Stack, PickPlaceCan, PickPlaceBread]
+        task: [PickPlaceMilk, PickPlaceCereal, Wipe, NutAssemblySquare]
     runs-on: ubuntu-latest
     timeout-minutes: 300
     permissions:
