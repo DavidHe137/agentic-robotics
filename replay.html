@@ -88,7 +88,7 @@ record.turns.forEach((turn, index) => {
 });
 const sum = kind => segments.filter(s => s.kind === kind).reduce((a, s) => a + s.seconds, 0);
 
-$("name").textContent = `${record.name}: ${record.success ? "lifted the cube" : "did not lift the cube"}`;
+$("name").textContent = `${record.name}: ${record.success ? "succeeded" : "failed"}`;
 $("summary").textContent = `Seed ${record.seed}, ${record.turns.length} actions, ${sum("think").toFixed(1)} s thinking, ${sum("move").toFixed(1)} s moving`;
 $("system").textContent = record.system;
 

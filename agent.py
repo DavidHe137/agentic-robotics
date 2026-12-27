@@ -8,6 +8,7 @@ import multiprocessing
 import threading
 import time
 from pathlib import Path
+from string import Template
 
 import tinker
 from rich.progress import BarColumn, Progress, TextColumn, TimeElapsedColumn
@@ -16,7 +17,7 @@ from tml_renderers import renderers
 from tml_renderers.chat import MessageList, Text, Thinking
 from tml_renderers.tinker import token_spans_to_tinker_model_input
 
-from env import Lift, describe, parse_action
+from env import TASKS, Env, describe, parse_action
 from replay import replay
 
 MODEL = "thinkingmachines/Inkling-2-Mini:peft:65536:free"
@@ -57,20 +58,20 @@ def transcript(record):
     return "\n\n".join(lines) + "\n"
 
 
-def save(out, seed, system, turns, success):
-    record = {"seed": seed, "success": success, "system": system, "turns": turns}
+def save(out, task, seed, system, turns, success):
+    record = {"task": task, "seed": seed, "success": success, "system": system, "turns": turns}
     (out / "episode.json").write_text(json.dumps(record, indent=1))
     (out / "transcript.md").write_text(transcript(record))
 
 
-def episode(seed, system, out, status):
+def episode(seed, task, system, out, status):
     out = out / f"{seed:03d}"
     out.mkdir(parents=True)
     status.put((seed, "starting", 0, ""))
     renderer = renderers.Inkling2(EFFORT)
     params = tinker.SamplingParams(max_tokens=MAX_TOKENS, stop=renderer.stop())
     sampler = model()
-    env = Lift(seed)
+    env = Env(task, seed)
     messages = system_message(system)
     turns = []
     action = ""
@@ -96,20 +97,20 @@ def episode(seed, system, out, status):
             parsed = list(parser.parse_tokens(reply))
             turn["thinking"] = "".join(m.content.text for m in parsed if isinstance(m.content, Thinking))
             turn["answer"] = "".join(m.content.text for m in parsed if isinstance(m.content, Text))
-            delta, gripper = parse_action(turn["answer"])
+            delta, spin, gripper = parse_action(turn["answer"])
         except (ValueError, KeyError, TypeError) as error:
             turn["error"] = repr(error)
             break
         action = turn["answer"].strip().rpartition("\n")[2]
         status.put((seed, f"action {number} moving", prompt.length, action))
-        save(out, seed, system, turns, env.success)
+        save(out, task, seed, system, turns, env.success)
         messages += parsed
-        env.move(delta)
+        env.move(delta, spin)
         env.set_gripper(gripper)
         if env.success:
             break
     env.close()
-    save(out, seed, system, turns, env.success)
+    save(out, task, seed, system, turns, env.success)
     status.put((seed, None, 0, ""))
     return {
         "seed": seed, "success": env.success, "turns": len(turns),
@@ -133,10 +134,12 @@ def main():
     parser.add_argument("prompt")
     parser.add_argument("out", type=Path)
     parser.add_argument("episodes", type=int)
+    parser.add_argument("--task", default="Lift", choices=TASKS)
     parser.add_argument("--replay", action="store_true")
     args = parser.parse_args()
     prompt, out, episodes = args.prompt, args.out, args.episodes
     system = Path(__file__).with_name("prompts").joinpath(f"{prompt}.txt").read_text().strip()
+    system = Template(system).substitute(TASKS[args.task])
     out.mkdir(parents=True)
     results = []
     info = TextColumn("{task.fields[info]}", markup=False, table_column=Column(ratio=1, no_wrap=True))
@@ -149,15 +152,15 @@ def main():
         display = threading.Thread(target=show, args=(status, progress), daemon=True)
         display.start()
         total = progress.add_task(prompt, total=episodes, info=f"0 of {episodes} done")
-        for result in pool.imap_unordered(functools.partial(episode, system=system, out=out, status=status), range(episodes)):
+        for result in pool.imap_unordered(functools.partial(episode, task=args.task, system=system, out=out, status=status), range(episodes)):
             results.append(result)
             print(json.dumps(result), file=file, flush=True)
             progress.console.print(result)
-            lifted = sum(r["success"] for r in results)
-            progress.update(total, advance=1, info=f"{len(results)} of {episodes} done, {lifted} lifted")
+            succeeded = sum(r["success"] for r in results)
+            progress.update(total, advance=1, info=f"{len(results)} of {episodes} done, {succeeded} succeeded")
         status.put(None)
         display.join()
-    print(f"{lifted}/{episodes} lifted, {sum(r['tokens'] for r in results) / episodes:.0f} tokens per episode")
+    print(f"{succeeded}/{episodes} succeeded, {sum(r['tokens'] for r in results) / episodes:.0f} tokens per episode")
     if args.replay:
         for seed in range(episodes):
             replay(out / f"{seed:03d}")
