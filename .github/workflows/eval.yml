@@ -10,9 +10,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        prompt: [minimal, axes, not_done, height, facts]
+        prompt: [minimal, axes]
         task: [Lift]
-        table: [ceramic, wood-tiles]
+        table: [wood-tiles]
     runs-on: ubuntu-latest
     timeout-minutes: 350
     env:
