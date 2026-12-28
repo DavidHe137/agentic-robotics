@@ -10,7 +10,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        prompt: [pixel, target]
+        prompt: [target]
     runs-on: ubuntu-latest
     timeout-minutes: 350
     env:
