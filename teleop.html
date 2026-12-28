@@ -31,6 +31,7 @@ kbd { padding: 2px 7px; border-radius: 4px; background: var(--panel); color: lig
   <label>Task <select id="task"></select></label>
   <label>Table <select id="table"></select></label>
   <label>Seed <input id="seed" type="number" min="0"></label>
+  <label>Keys follow <select id="follow"><option value="wrist">wrist view</option><option value="table">front view</option></select></label>
 </div>
 <h1 id="goal"></h1>
 <div class="cameras">
@@ -40,7 +41,7 @@ kbd { padding: 2px 7px; border-radius: 4px; background: var(--panel); color: lig
 <div id="state">Starting</div>
 <div id="result"></div>
 <div class="keys">
-  <span><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> move in the images</span>
+  <span><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> move</span>
   <span><kbd>↑</kbd> <kbd>↓</kbd> raise, lower</span>
   <span><kbd>Q</kbd> <kbd>E</kbd> turn</span>
   <span><kbd>I</kbd> <kbd>J</kbd> <kbd>K</kbd> <kbd>L</kbd> tilt the fingers</span>
@@ -70,6 +71,7 @@ for (const id of ["task", "table", "seed"]) {
   find(id).value = options[id];
   find(id).addEventListener("change", () => { restart(); find(id).blur(); });
 }
+find("follow").addEventListener("change", () => find("follow").blur());
 
 addEventListener("keydown", event => {
   if (event.metaKey || event.ctrlKey || event.altKey || event.key === "Tab" || event.key === "Enter") return;
@@ -93,7 +95,7 @@ addEventListener("blur", () => held.clear());
 // Each request runs one control step, so the simulation stops when the page stops.
 async function step() {
   const started = performance.now();
-  const body = JSON.stringify({held: [...held], pressed: [...pressed], load: load ?? null});
+  const body = JSON.stringify({held: [...held], pressed: [...pressed], follow: find("follow").value, load: load ?? null});
   pressed = new Set();
   load = undefined;
   try {

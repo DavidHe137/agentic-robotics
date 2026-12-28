@@ -19,7 +19,7 @@ SLOW = 0.25
 # Each key adds to (x, y, z, tilt about x, tilt about y, spin). In the front image, +x points down and +y points right.
 KEYS = {
     "KeyW": (-1, 0, 0, 0, 0, 0), "KeyS": (1, 0, 0, 0, 0, 0), "KeyA": (0, -1, 0, 0, 0, 0), "KeyD": (0, 1, 0, 0, 0, 0),
-    "ArrowUp": (0, 0, 1, 0, 0, 0), "ArrowDown": (0, 0, -1, 0, 0, 0), "KeyQ": (0, 0, 0, 0, 0, 1), "KeyE": (0, 0, 0, 0, 0, -1),
+    "ArrowUp": (0, 0, 1, 0, 0, 0), "ArrowDown": (0, 0, -1, 0, 0, 0), "KeyQ": (0, 0, 0, 0, 0, 0.5), "KeyE": (0, 0, 0, 0, 0, -0.5),
     "KeyI": (0, 0, 0, 0, 0.25, 0), "KeyK": (0, 0, 0, 0, -0.25, 0), "KeyJ": (0, 0, 0, -0.25, 0, 0), "KeyL": (0, 0, 0, 0.25, 0, 0),
 }
 # These tasks are only for teleoperation. tasks.json holds the tasks that Inkling gets.
@@ -63,14 +63,17 @@ def jpeg_url(image):
     return "data:image/jpeg;base64," + base64.b64encode(jpeg.getvalue()).decode()
 
 
-def drive(env, held, pressed):
+def drive(env, held, pressed, follow):
     if "Space" in pressed:
         env.gripper = "close" if env.gripper == "open" else "open"
     command = sum((np.array(KEYS[key]) for key in {*held, *pressed} if key in KEYS), np.zeros(6))
     if "ShiftLeft" in held or "ShiftRight" in held:
         command *= SLOW
-    # A tilt alone pushes the tool point away, so pull it back to its position before the tilt.
-    if command[3:5].any() and not command[:3].any():
+    if follow == "wrist":
+        turned = env.rotation() @ env.start.T
+        command = np.concatenate([turned @ command[:3], turned @ command[3:]])
+    # A turn or tilt alone pushes the tool point away, so pull it back to its position before the rotation.
+    if command[3:].any() and not command[:3].any():
         command[:3] = np.clip((env.hold - env.tool()) / METERS_PER_UNIT, -1, 1)
     else:
         env.hold = env.tool()
@@ -107,7 +110,7 @@ def main():
             env = Env(**keys["load"])
             env.hold = env.tool()
             steps = 0
-        drive(env, keys["held"], keys["pressed"])
+        drive(env, keys["held"], keys["pressed"], keys["follow"])
         steps += 1
         front, wrist = env.images(IMAGE_SIZE)
         answer.put({
