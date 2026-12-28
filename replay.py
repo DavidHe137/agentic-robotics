@@ -7,16 +7,16 @@ from pathlib import Path
 
 from PIL import Image
 
-from env import Env, describe, parse_action
+from env import TABLES, Env, describe, parse_action
 
 FRAME_SIZE = 480
 JPEG_QUALITY = 85
 
 
 class FilmedEnv(Env):
-    def __init__(self, task, seed):
+    def __init__(self, task, seed, table):
         self.film = []
-        super().__init__(task, seed)
+        super().__init__(task, seed, table)
         del self.film[:-1]
 
     def step(self, velocity, spin):
@@ -31,7 +31,7 @@ class FilmedEnv(Env):
 
 def rerun(folder):
     record = json.loads((folder / "episode.json").read_text())
-    env = FilmedEnv(record["task"], record["seed"])
+    env = FilmedEnv(record["task"], record["seed"], record.get("table", TABLES[0]))
     record["fps"] = env.sim.control_freq
     for number, turn in enumerate(record["turns"], 1):
         if describe(env, number) != turn["observation"]:

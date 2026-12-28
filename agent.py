@@ -20,7 +20,7 @@ from tml_renderers import renderers
 from tml_renderers.chat import MessageList, Text, Thinking
 from tml_renderers.tinker import token_spans_to_tinker_model_input
 
-from env import TASKS, Env, describe, parse_action
+from env import TABLES, TASKS, Env, describe, parse_action
 from replay import replay
 
 MODEL = "thinkingmachines/Inkling-2-Mini:peft:65536:free"
@@ -62,20 +62,20 @@ def transcript(record):
     return "\n\n".join(lines) + "\n"
 
 
-def save(out, task, seed, system, turns, success):
-    record = {"task": task, "seed": seed, "success": success, "system": system, "turns": turns}
+def save(out, task, seed, table, system, turns, success):
+    record = {"task": task, "seed": seed, "table": table, "success": success, "system": system, "turns": turns}
     (out / "episode.json").write_text(json.dumps(record, indent=1))
     (out / "transcript.md").write_text(transcript(record))
 
 
-def episode(seed, task, system, out, status):
+def episode(seed, task, table, system, out, status):
     out = out / f"{seed:03d}"
     out.mkdir(parents=True)
     status.put((seed, "starting", 0, ""))
     renderer = renderers.Inkling2(EFFORT)
     params = tinker.SamplingParams(max_tokens=MAX_TOKENS, temperature=TEMPERATURE, stop=renderer.stop())
     sampler = model()
-    env = Env(task, seed)
+    env = Env(task, seed, table)
     messages = system_message(system)
     turns = []
     action = ""
@@ -107,14 +107,14 @@ def episode(seed, task, system, out, status):
             break
         action = turn["answer"].strip().rpartition("\n")[2]
         status.put((seed, f"action {number} moving", prompt.length, action))
-        save(out, task, seed, system, turns, env.success)
+        save(out, task, seed, table, system, turns, env.success)
         messages += parsed
         env.move(delta, spin)
         env.set_gripper(gripper)
         if env.success:
             break
     env.close()
-    save(out, task, seed, system, turns, env.success)
+    save(out, task, seed, table, system, turns, env.success)
     status.put((seed, None, 0, ""))
     return {
         "seed": seed, "success": env.success, "turns": len(turns),
@@ -151,6 +151,7 @@ def main():
     parser.add_argument("out", type=Path)
     parser.add_argument("episodes", type=int)
     parser.add_argument("--task", default="Lift", choices=TASKS)
+    parser.add_argument("--table", default=TABLES[0], choices=TABLES)
     parser.add_argument("--replay", action="store_true")
     args = parser.parse_args()
     prompt, out, episodes = args.prompt, args.out, args.episodes
@@ -169,7 +170,7 @@ def main():
         display = threading.Thread(target=show, args=(status, progress), daemon=True)
         display.start()
         total = progress.add_task(prompt, total=episodes, info=f"0 of {episodes} done")
-        for result in pool.imap_unordered(functools.partial(episode, task=args.task, system=system, out=out, status=status), range(episodes)):
+        for result in pool.imap_unordered(functools.partial(episode, task=args.task, table=args.table, system=system, out=out, status=status), range(episodes)):
             results.append(result)
             print(json.dumps(result), file=file, flush=True)
             progress.console.print(result)
