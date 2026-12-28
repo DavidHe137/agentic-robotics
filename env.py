@@ -12,6 +12,7 @@ from robosuite.utils.placement_samplers import UniformRandomSampler
 
 TASKS = json.loads(Path(__file__).with_name("tasks.json").read_text())
 CUBE_RANGE = [-0.15, 0.15]
+TABLES = ["ceramic", "light-wood", "dark-wood", "wood-tiles", "light-gray-floor-tile"]
 CAMERAS = ["agentview", "robot0_eye_in_hand"]
 METERS_PER_UNIT = 0.05
 RADIANS_PER_UNIT = 0.5
@@ -23,7 +24,7 @@ GRIPPER = {"open": -1, "close": 1}
 
 
 class Env:
-    def __init__(self, task, seed):
+    def __init__(self, task, seed, table=TABLES[0]):
         self.origin = np.array([0, 0, TASKS[task]["surface_height"]])
         options = {}
         if task == "Lift":
@@ -32,6 +33,7 @@ class Env:
                 ensure_object_boundary_in_range=False, rng=np.random.default_rng(seed),
             )
         self.sim = robosuite.make(task, robots="Panda", seed=seed, use_camera_obs=False, ignore_done=True, **options)
+        self.sim.set_xml_processor(lambda xml: xml.replace("textures/ceramic.png", f"textures/{table}.png"))
         self.obs = self.sim.reset()
         self.start = self.rotation()
         self.set_gripper("open")

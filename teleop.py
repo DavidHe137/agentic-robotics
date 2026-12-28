@@ -11,7 +11,7 @@ from pathlib import Path
 
 import numpy as np
 
-from env import TASKS, Env, describe
+from env import TABLES, TASKS, Env, describe
 
 IMAGE_SIZE = 480
 JPEG_QUALITY = 85
@@ -66,10 +66,11 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--task", default="Lift", choices=TASKS)
     parser.add_argument("--seed", type=int, default=0)
+    parser.add_argument("--table", default=TABLES[0], choices=TABLES)
     parser.add_argument("--port", type=int, default=8000)
     args = parser.parse_args()
     seed = args.seed
-    env = Env(args.task, seed)
+    env = Env(args.task, seed, args.table)
     page = Path(__file__).with_name("teleop.html").read_text()
     page = page.replace("GOAL", TASKS[args.task]["goal"]).replace("STEP_MS", str(1000 / env.sim.control_freq))
 
@@ -87,7 +88,7 @@ def main():
         if "KeyR" in keys["pressed"] or "KeyN" in keys["pressed"]:
             seed += "KeyN" in keys["pressed"]
             env.close()
-            env = Env(args.task, seed)
+            env = Env(args.task, seed, args.table)
             steps = 0
         drive(env, keys["held"], keys["pressed"])
         steps += 1
