@@ -13,7 +13,7 @@ JPEG_QUALITY = 95
 
 def act(env, turn):
     try:
-        delta, spin, gripper = parse_action(turn["answer"])
+        delta, spin, gripper = parse_action(env, turn["answer"])
     except (ValueError, KeyError, TypeError) as error:
         turn["error"] = repr(error)
         return

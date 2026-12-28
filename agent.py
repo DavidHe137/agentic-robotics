@@ -28,7 +28,7 @@ CONTEXT = 65536
 WORKERS = 8
 IMAGE_SIZE = 1024
 JPEG_QUALITY = 95
-ANSWER_START = '{"dx":'
+ANSWER_STARTS = {"robosuite": '{"dx":', "target": '{"x":', "pixel": '{"u":'}
 MAX_ANSWER_TOKENS = 200
 SETTINGS = {"model": MODEL, "effort": EFFORT, "temperature": TEMPERATURE, "max_tokens": MAX_TOKENS, "context": CONTEXT}
 
@@ -52,13 +52,13 @@ def user_message(images, text):
     return MessageList.from_openai_chat_dicts([{"role": "user", "content": content}]).messages
 
 
-def sample(sampler, renderer, prompt, think):
+def sample(sampler, renderer, prompt, think, answer_start):
     """Return the tokens of one reply. Without thinking, the reply starts inside the JSON action and stops at its end."""
     if think:
         params = tinker.SamplingParams(max_tokens=MAX_TOKENS, temperature=TEMPERATURE, stop=renderer.stop())
         return sampler.sample(prompt, 1, params).result().sequences[0].tokens
     tokenizer = renderer.tokenizer
-    start = [tokenizer.encode_special(name) for name in ["message_model", "content_text"]] + tokenizer.encode_ordinary(ANSWER_START)
+    start = [tokenizer.encode_special(name) for name in ["message_model", "content_text"]] + tokenizer.encode_ordinary(answer_start)
     end = [tokenizer.encode_special(name) for name in ["end_message", "content_model_end_sampling"]]
     params = tinker.SamplingParams(max_tokens=MAX_ANSWER_TOKENS, temperature=TEMPERATURE, stop=end[:1])
     prompt = prompt.append(tinker.EncodedTextChunk(tokens=start))
@@ -66,7 +66,7 @@ def sample(sampler, renderer, prompt, think):
     return start + list(itertools.takewhile(lambda token: token != end[0], tokens)) + end
 
 
-def episode(seed, task, system, out, status, effort, think):
+def episode(seed, task, system, out, status, effort, think, answer_start):
     out = out / f"{seed:03d}"
     out.mkdir(parents=True)
     status.put((seed, "starting", 0, ""))
@@ -88,7 +88,7 @@ def episode(seed, task, system, out, status, effort, think):
             break
         status.put((seed, f"action {number} thinking", prompt.length, action))
         start = time.time()
-        reply = sample(sampler, renderer, prompt, think == "always" or think == "first" and number == 1)
+        reply = sample(sampler, renderer, prompt, think == "always" or think == "first" and number == 1, answer_start)
         turn = {
             "observation": observation, "thinking": renderer.tokenizer.decode(reply), "answer": "",
             "tokens": len(reply), "seconds": time.time() - start,
@@ -98,7 +98,7 @@ def episode(seed, task, system, out, status, effort, think):
             parsed = list(parser.parse_tokens(reply))
             turn["thinking"] = "".join(m.content.text for m in parsed if isinstance(m.content, Thinking))
             turn["answer"] = "".join(m.content.text for m in parsed if isinstance(m.content, Text))
-            delta, spin, gripper = parse_action(turn["answer"])
+            delta, spin, gripper = parse_action(env, turn["answer"])
         except (ValueError, KeyError, TypeError) as error:
             turn["error"] = repr(error)
             break
@@ -155,7 +155,7 @@ def main():
         display = threading.Thread(target=show, args=(status, progress), daemon=True)
         display.start()
         total = progress.add_task(prompt, total=episodes, info=f"0 of {episodes} done")
-        for result in pool.imap_unordered(functools.partial(episode, task=args.task, system=system, out=out, status=status, effort=args.effort, think=args.think), range(episodes)):
+        for result in pool.imap_unordered(functools.partial(episode, task=args.task, system=system, out=out, status=status, effort=args.effort, think=args.think, answer_start=ANSWER_STARTS.get(prompt)), range(episodes)):
             results.append(result)
             print(json.dumps(result), file=file, flush=True)
             progress.console.print(result)

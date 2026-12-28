@@ -10,6 +10,7 @@ import robosuite
 from PIL import Image
 from robosuite.utils.placement_samplers import UniformRandomSampler
 
+CUBE_HEIGHT = 0.02
 TASKS = json.loads(Path(__file__).with_name("tasks.json").read_text())
 CUBE_RANGE = [-0.15, 0.15]
 CAMERAS = ["agentview", "robot0_eye_in_hand"]
@@ -85,9 +86,27 @@ def describe(env, turn):
     )
 
 
-def parse_action(text):
+def locate(env, u, v):
+    """Return the point at the height of the resting cube's center that the front image shows at (u, v), from 0 to 1000."""
+    model, data = env.sim.sim.model, env.sim.sim.data
+    camera = model.camera_name2id(CAMERAS[0])
+    scale = np.tan(np.radians(model.cam_fovy[camera] / 2)) / 500
+    ray = data.cam_xmat[camera].reshape(3, 3) @ [(u - 500) * scale, (500 - v) * scale, -1]
+    start = data.cam_xpos[camera] - env.origin
+    if ray[2] >= 0:
+        raise ValueError(f"({u}, {v}) is above the horizon")
+    return start + ray * (CUBE_HEIGHT - start[2]) / ray[2]
+
+
+def parse_action(env, text):
     action = json.loads(text.strip().rpartition("\n")[2])
     if action["gripper"] not in GRIPPER:
         raise ValueError(action["gripper"])
-    delta = np.array([action["dx"], action["dy"], action["dz"]], dtype=float) / 100
+    if "u" in action:
+        x, y, _ = locate(env, float(action["u"]), float(action["v"]))
+        delta = np.array([x, y, float(action["z"]) / 100]) - env.tool()
+    elif "x" in action:
+        delta = np.array([action["x"], action["y"], action["z"]], dtype=float) / 100 - env.tool()
+    else:
+        delta = np.array([action["dx"], action["dy"], action["dz"]], dtype=float) / 100
     return delta, np.radians(action.get("turn", 0)), action["gripper"]

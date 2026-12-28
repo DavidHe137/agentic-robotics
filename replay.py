@@ -38,7 +38,7 @@ def rerun(folder):
             raise ValueError(f"{folder} differs from the recording at action {number}. Has env.py changed since the run, or was it on another machine?")
         turn["first_frame"] = len(env.film) - 1
         if "error" not in turn:
-            delta, spin, gripper = parse_action(turn["answer"])
+            delta, spin, gripper = parse_action(env, turn["answer"])
             env.move(delta, spin)
             env.set_gripper(gripper)
         turn["last_frame"] = len(env.film) - 1

@@ -2,7 +2,7 @@ name: eval
 
 on:
   push:
-    branches: [exp/latency]
+    branches: [exp/pixel-action]
     paths: [.github/workflows/eval.yml]
 
 jobs:
@@ -10,12 +10,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        task: [Lift, Stack]
-        arm:
-          - {name: control, args: ""}
-          - {name: effort-0.1, args: --effort 0.1}
-          - {name: think-first, args: --think first}
-          - {name: think-never, args: --think never}
+        prompt: [pixel, target]
     runs-on: ubuntu-latest
     timeout-minutes: 350
     env:
@@ -25,11 +20,11 @@ jobs:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v6
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq libegl1 libgl1
-      - run: uv run agent.py robosuite runs/${{ matrix.task }} $EPISODES --task ${{ matrix.task }} ${{ matrix.arm.args }}
+      - run: uv run agent.py ${{ matrix.prompt }} runs/${{ matrix.prompt }} $EPISODES --think never
       - if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: ${{ matrix.arm.name }}-${{ matrix.task }}
+          name: ${{ matrix.prompt }}
           path: |
             runs/*/run.json
             runs/*/results.jsonl
