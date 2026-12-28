@@ -55,8 +55,8 @@ class Env:
         renders = [self.sim.sim.render(camera_name=camera, width=size, height=size) for camera in CAMERAS]
         return [Image.fromarray(render[::-1]) for render in renders]
 
-    def step(self, velocity, spin):
-        action = [*velocity, 0, 0, spin, GRIPPER[self.gripper]]
+    def step(self, velocity, spin, tilt=(0, 0)):
+        action = [*velocity, *tilt, spin, GRIPPER[self.gripper]]
         self.obs, _, _, _ = self.sim.step(action[: self.sim.action_dim])
         self.success = bool(self.sim._check_success())
 

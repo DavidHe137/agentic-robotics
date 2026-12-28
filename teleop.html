@@ -15,6 +15,9 @@ img { display: block; width: 100%; aspect-ratio: 1; border-radius: 6px; backgrou
 /* The wrist camera sees the table upside down relative to the front camera. Turn it so the keys match both views. */
 #wrist { rotate: 180deg; }
 figcaption, .keys { color: var(--quiet); }
+.options { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-bottom: 16px; color: var(--quiet); }
+select, input { height: 36px; padding: 0 10px; border: 0; border-radius: 6px; background: var(--panel); color: light-dark(#16181d, #e9ebef); font: inherit; }
+input { width: 80px; }
 .cameras { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 16px 0; }
 #state { font-variant-numeric: tabular-nums; }
 #result { min-height: 1.5em; font-weight: 600; color: var(--good); }
@@ -24,7 +27,12 @@ kbd { padding: 2px 7px; border-radius: 4px; background: var(--panel); color: lig
 </style>
 </head>
 <body>
-<h1>GOAL</h1>
+<div class="options">
+  <label>Task <select id="task"></select></label>
+  <label>Table <select id="table"></select></label>
+  <label>Seed <input id="seed" type="number" min="0"></label>
+</div>
+<h1 id="goal"></h1>
 <div class="cameras">
   <figure><img id="front" alt=""><figcaption>Front camera</figcaption></figure>
   <figure><img id="wrist" alt=""><figcaption>Wrist camera, turned 180° to match the keys</figcaption></figure>
@@ -35,22 +43,45 @@ kbd { padding: 2px 7px; border-radius: 4px; background: var(--panel); color: lig
   <span><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> move in the images</span>
   <span><kbd>↑</kbd> <kbd>↓</kbd> raise, lower</span>
   <span><kbd>Q</kbd> <kbd>E</kbd> turn</span>
+  <span><kbd>I</kbd> <kbd>J</kbd> <kbd>K</kbd> <kbd>L</kbd> tilt the fingers</span>
   <span><kbd>Space</kbd> open or close the gripper</span>
   <span><kbd>Shift</kbd> hold to move slowly</span>
   <span><kbd>R</kbd> restart</span>
   <span><kbd>N</kbd> next seed</span>
 </div>
 <script>
+const options = OPTIONS;
+const STEP_MS = 50; // The simulator runs 20 control steps for each second.
 const find = id => document.getElementById(id);
 const held = new Set();
 let pressed = new Set();
+let load;
+
+function restart() {
+  load = {task: find("task").value, table: find("table").value, seed: Math.max(0, parseInt(find("seed").value) || 0)};
+  find("seed").value = load.seed;
+  find("goal").textContent = options.goals[load.task];
+  find("result").textContent = "Loading";
+}
+
+find("task").append(...Object.keys(options.goals).map(task => new Option(task)));
+find("table").append(...options.tables.map(table => new Option(table)));
+for (const id of ["task", "table", "seed"]) {
+  find(id).value = options[id];
+  find(id).addEventListener("change", () => { restart(); find(id).blur(); });
+}
 
 addEventListener("keydown", event => {
-  if (event.metaKey || event.ctrlKey || event.altKey) return;
-  if (event.code === "Space" || event.code.startsWith("Arrow")) event.preventDefault();
+  if (event.metaKey || event.ctrlKey || event.altKey || event.key === "Tab" || event.key === "Enter") return;
+  if (event.target.id === "seed") return;
+  // The keys must drive the robot, not scroll the page or change a menu.
+  event.preventDefault();
+  document.activeElement.blur();
   if (event.repeat) return;
   held.add(event.code);
   pressed.add(event.code);
+  if (event.code === "KeyN") find("seed").value++;
+  if (event.code === "KeyN" || event.code === "KeyR") restart();
 });
 addEventListener("keyup", event => {
   // macOS sends no keyup for a key that is released while Command is down.
@@ -62,14 +93,15 @@ addEventListener("blur", () => held.clear());
 // Each request runs one control step, so the simulation stops when the page stops.
 async function step() {
   const started = performance.now();
-  const body = JSON.stringify({held: [...held], pressed: [...pressed]});
+  const body = JSON.stringify({held: [...held], pressed: [...pressed], load: load ?? null});
   pressed = new Set();
+  load = undefined;
   try {
     const answer = await (await fetch("/", {method: "POST", body})).json();
     find("front").src = answer.front;
     find("wrist").src = answer.wrist;
     find("state").textContent = answer.state;
-    find("result").textContent = answer.success ? "Success" : "";
+    if (!load) find("result").textContent = answer.success ? "Success" : "";
   } catch {
     find("result").className = "bad";
     find("result").textContent = "The script stopped. Start it again and reload this page.";
@@ -77,6 +109,7 @@ async function step() {
   }
   setTimeout(step, STEP_MS - (performance.now() - started));
 }
+restart();
 step();
 </script>
 </body>

@@ -11,16 +11,26 @@ from pathlib import Path
 
 import numpy as np
 
-from env import TABLES, TASKS, Env, describe
+from env import METERS_PER_UNIT, TABLES, TASKS, Env, describe
 
 IMAGE_SIZE = 480
 JPEG_QUALITY = 85
 SLOW = 0.25
-# Each key adds to (x, y, z, spin). In the front image, +x points down and +y points right.
+# Each key adds to (x, y, z, tilt about x, tilt about y, spin). In the front image, +x points down and +y points right.
 KEYS = {
-    "KeyW": (-1, 0, 0, 0), "KeyS": (1, 0, 0, 0), "KeyA": (0, -1, 0, 0), "KeyD": (0, 1, 0, 0),
-    "ArrowUp": (0, 0, 1, 0), "ArrowDown": (0, 0, -1, 0), "KeyQ": (0, 0, 0, 1), "KeyE": (0, 0, 0, -1),
+    "KeyW": (-1, 0, 0, 0, 0, 0), "KeyS": (1, 0, 0, 0, 0, 0), "KeyA": (0, -1, 0, 0, 0, 0), "KeyD": (0, 1, 0, 0, 0, 0),
+    "ArrowUp": (0, 0, 1, 0, 0, 0), "ArrowDown": (0, 0, -1, 0, 0, 0), "KeyQ": (0, 0, 0, 0, 0, 1), "KeyE": (0, 0, 0, 0, 0, -1),
+    "KeyI": (0, 0, 0, 0, 0.25, 0), "KeyK": (0, 0, 0, 0, -0.25, 0), "KeyJ": (0, 0, 0, -0.25, 0, 0), "KeyL": (0, 0, 0, 0.25, 0, 0),
 }
+# These tasks are only for teleoperation. tasks.json holds the tasks that Inkling gets.
+TASKS.update({
+    "NutAssembly": {"goal": "put each nut over the peg of the same shape and let go", "surface_height": 0.82},
+    "PickPlace": {
+        "goal": "put each object in its compartment of the right bin: milk far left, bread near left, cereal far right, can near right",
+        "surface_height": 0.82,
+    },
+    "ToolHang": {"goal": "stand the hook frame in the base, then hang the tool on the hook", "surface_height": 0.8},
+})
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -56,10 +66,15 @@ def jpeg_url(image):
 def drive(env, held, pressed):
     if "Space" in pressed:
         env.gripper = "close" if env.gripper == "open" else "open"
-    command = sum((np.array(KEYS[key]) for key in {*held, *pressed} if key in KEYS), np.zeros(4))
+    command = sum((np.array(KEYS[key]) for key in {*held, *pressed} if key in KEYS), np.zeros(6))
     if "ShiftLeft" in held or "ShiftRight" in held:
         command *= SLOW
-    env.step(command[:3], command[3])
+    # A tilt alone pushes the tool point away, so pull it back to its position before the tilt.
+    if command[3:5].any() and not command[:3].any():
+        command[:3] = np.clip((env.hold - env.tool()) / METERS_PER_UNIT, -1, 1)
+    else:
+        env.hold = env.tool()
+    env.step(command[:3], command[5], command[3:5])
 
 
 def main():
@@ -69,10 +84,11 @@ def main():
     parser.add_argument("--table", default=TABLES[0], choices=TABLES)
     parser.add_argument("--port", type=int, default=8000)
     args = parser.parse_args()
-    seed = args.seed
-    env = Env(args.task, seed, args.table)
-    page = Path(__file__).with_name("teleop.html").read_text()
-    page = page.replace("GOAL", TASKS[args.task]["goal"]).replace("STEP_MS", str(1000 / env.sim.control_freq))
+    options = {
+        "goals": {task: TASKS[task]["goal"] for task in TASKS}, "tables": TABLES,
+        "task": args.task, "table": args.table, "seed": args.seed,
+    }
+    page = Path(__file__).with_name("teleop.html").read_text().replace("OPTIONS", json.dumps(options))
 
     # The simulator can render only on the main thread, so the server thread passes each request to it.
     requests = queue.Queue()
@@ -82,20 +98,21 @@ def main():
     print(f"{url} (stop with Ctrl+C)")
     webbrowser.open(url)
 
-    steps = 0
+    env = None
     while True:
         keys, answer = requests.get()
-        if "KeyR" in keys["pressed"] or "KeyN" in keys["pressed"]:
-            seed += "KeyN" in keys["pressed"]
-            env.close()
-            env = Env(args.task, seed, args.table)
+        if keys["load"]:
+            if env:
+                env.close()
+            env = Env(**keys["load"])
+            env.hold = env.tool()
             steps = 0
         drive(env, keys["held"], keys["pressed"])
         steps += 1
         front, wrist = env.images(IMAGE_SIZE)
         answer.put({
             "front": jpeg_url(front), "wrist": jpeg_url(wrist), "success": env.success,
-            "state": describe(env, steps).replace("Action", f"Seed {seed}, step", 1),
+            "state": describe(env, steps).replace("Action", "Step", 1),
         })
 
 
