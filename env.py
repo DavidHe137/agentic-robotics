@@ -32,6 +32,9 @@ class Env:
                 ensure_object_boundary_in_range=False, rng=np.random.default_rng(seed),
             )
         self.sim = robosuite.make(task, robots="Panda", seed=seed, use_camera_obs=False, ignore_done=True, **options)
+        # reset() builds a second simulator but leaves the first one open. Python then deletes the first one at a random
+        # time, which also deletes the textures and image buffer of the second one. So close the first one now.
+        self.sim.close()
         self.obs = self.sim.reset()
         self.start = self.rotation()
         self.set_gripper("open")
