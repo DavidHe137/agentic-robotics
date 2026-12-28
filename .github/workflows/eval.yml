@@ -10,7 +10,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        prompt: [target]
+        prompt: [pixel]
+        task: [Stack]
     runs-on: ubuntu-latest
     timeout-minutes: 350
     env:
@@ -20,11 +21,11 @@ jobs:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v6
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq libegl1 libgl1
-      - run: uv run agent.py ${{ matrix.prompt }} runs/${{ matrix.prompt }} $EPISODES --think never
+      - run: uv run agent.py ${{ matrix.prompt }} runs/${{ matrix.prompt }} $EPISODES --task ${{ matrix.task }} --think never
       - if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: ${{ matrix.prompt }}
+          name: ${{ matrix.prompt }}-${{ matrix.task }}
           path: |
             runs/*/run.json
             runs/*/results.jsonl
