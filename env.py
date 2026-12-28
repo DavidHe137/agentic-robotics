@@ -33,6 +33,7 @@ class Env:
                 ensure_object_boundary_in_range=False, rng=np.random.default_rng(seed),
             )
         self.sim = robosuite.make(task, robots="Panda", seed=seed, use_camera_obs=False, ignore_done=True, **options)
+        self.sim.close()  # reset() leaves the first simulator open, and its later deletion can corrupt camera images
         self.obs = self.sim.reset()
         self.start = self.rotation()
         self.set_gripper("open")
