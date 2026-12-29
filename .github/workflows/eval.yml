@@ -2,7 +2,7 @@ name: eval
 
 on:
   push:
-    branches: [clean]
+    branches: [exp/hidden-step]
     paths: [.github/workflows/eval.yml]
 
 jobs:
@@ -10,9 +10,11 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        prompt: [minimal, axes]
-        task: [Lift]
-        table: [wood-tiles]
+        include:
+          - {name: step, prompt: step, flags: --step 10 --no-position}
+          - {name: step-look, prompt: step_look, flags: --step 10 --no-position}
+          - {name: step-position, prompt: step, flags: --step 10}
+          - {name: cm-no-position, prompt: not_done, flags: --no-position}
     runs-on: ubuntu-latest
     timeout-minutes: 350
     env:
@@ -22,20 +24,20 @@ jobs:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v6
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq libegl1 libgl1 ffmpeg
-      - run: uv run agent.py ${{ matrix.prompt }} runs/${{ matrix.task }} $EPISODES --task ${{ matrix.task }} --table ${{ matrix.table }}
+      - run: uv run agent.py ${{ matrix.prompt }} runs/Lift $EPISODES ${{ matrix.flags }}
       - if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: ${{ matrix.prompt }}-${{ matrix.task }}-${{ matrix.table }}
+          name: ${{ matrix.name }}
           path: |
             runs/*/run.json
             runs/*/results.jsonl
             runs/*/*/episode.json
-      - run: uv run film.py runs/${{ matrix.task }}
+      - run: uv run film.py runs/Lift
       - if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: film-${{ matrix.prompt }}-${{ matrix.task }}-${{ matrix.table }}
+          name: film-${{ matrix.name }}
           path: |
             runs/*/*/episode.json
             runs/*/*/film.mp4

@@ -1,0 +1,6 @@
+You control a robot arm with a gripper. Task: pick up the red cube and lift it.
+Each turn you see a front camera image, a wrist camera image, and the state of the gripper.
+In the front image, +x points down and +y points right. In the wrist image, +x points up and +y points left. +z points up from the table.
+The episode ends by itself as soon as the cube is lifted. If you are asked for another action, the task is not done yet, even if it looks done: find out what went wrong and fix it.
+Work in a loop: look at the images, reason about which way the gripper must go, move, then look again and adjust. Do not calculate the full move in advance.
+End each reply with one line of JSON: {"dx": number, "dy": number, "dz": number, "gripper": "open" or "close"}. Each number is from -1 to 1: the fraction of a fixed distance to move along that axis. You are not told the distance. The gripper moves by (dx, dy, dz), then opens or closes.

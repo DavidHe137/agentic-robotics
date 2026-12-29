@@ -62,13 +62,13 @@ def transcript(record):
     return "\n\n".join(lines) + "\n"
 
 
-def save(out, task, seed, table, system, turns, success):
-    record = {"task": task, "seed": seed, "table": table, "success": success, "system": system, "turns": turns}
+def save(out, task, seed, table, step, position, system, turns, success):
+    record = {"task": task, "seed": seed, "table": table, "step": step, "position": position, "success": success, "system": system, "turns": turns}
     (out / "episode.json").write_text(json.dumps(record, indent=1))
     (out / "transcript.md").write_text(transcript(record))
 
 
-def episode(seed, task, table, system, out, status):
+def episode(seed, task, table, step, position, system, out, status):
     out = out / f"{seed:03d}"
     out.mkdir(parents=True)
     status.put((seed, "starting", 0, ""))
@@ -80,7 +80,7 @@ def episode(seed, task, table, system, out, status):
     turns = []
     action = ""
     for number in itertools.count(1):
-        images, observation = env.images(IMAGE_SIZE), describe(env, number)
+        images, observation = env.images(IMAGE_SIZE), describe(env, number, position)
         messages += user_message(images, observation)
         for name, image in zip(["front", "wrist"], images):
             image.save(out / f"{number}_{name}.jpg", quality=JPEG_QUALITY)
@@ -101,20 +101,20 @@ def episode(seed, task, table, system, out, status):
             parsed = list(parser.parse_tokens(reply))
             turn["thinking"] = "".join(m.content.text for m in parsed if isinstance(m.content, Thinking))
             turn["answer"] = "".join(m.content.text for m in parsed if isinstance(m.content, Text))
-            delta, spin, gripper = parse_action(turn["answer"])
+            delta, spin, gripper = parse_action(turn["answer"], step)
         except (ValueError, KeyError, TypeError) as error:
             turn["error"] = repr(error)
             break
         action = turn["answer"].strip().rpartition("\n")[2]
         status.put((seed, f"action {number} moving", prompt.length, action))
-        save(out, task, seed, table, system, turns, env.success)
+        save(out, task, seed, table, step, position, system, turns, env.success)
         messages += parsed
         env.move(delta, spin)
         env.set_gripper(gripper)
         if env.success:
             break
     env.close()
-    save(out, task, seed, table, system, turns, env.success)
+    save(out, task, seed, table, step, position, system, turns, env.success)
     status.put((seed, None, 0, ""))
     return {
         "seed": seed, "success": env.success, "turns": len(turns),
@@ -152,6 +152,8 @@ def main():
     parser.add_argument("episodes", type=int)
     parser.add_argument("--task", default="Lift", choices=TASKS)
     parser.add_argument("--table", default=TABLES[0], choices=TABLES)
+    parser.add_argument("--step", type=float, help="cm that a move of 1 covers. The model outputs fractions of it and is not told it.")
+    parser.add_argument("--no-position", action="store_true", help="do not tell the model the position of the tool point")
     parser.add_argument("--replay", action="store_true")
     args = parser.parse_args()
     prompt, out, episodes = args.prompt, args.out, args.episodes
@@ -170,7 +172,7 @@ def main():
         display = threading.Thread(target=show, args=(status, progress), daemon=True)
         display.start()
         total = progress.add_task(prompt, total=episodes, info=f"0 of {episodes} done")
-        for result in pool.imap_unordered(functools.partial(episode, task=args.task, table=args.table, system=system, out=out, status=status), range(episodes)):
+        for result in pool.imap_unordered(functools.partial(episode, task=args.task, table=args.table, step=args.step, position=not args.no_position, system=system, out=out, status=status), range(episodes)):
             results.append(result)
             print(json.dumps(result), file=file, flush=True)
             progress.console.print(result)

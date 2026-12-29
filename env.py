@@ -81,18 +81,22 @@ class Env:
         self.sim.close()
 
 
-def describe(env, turn):
+def describe(env, turn, position=True):
     x, y, z = 100 * env.tool()
+    point = f"Tool point: x={x:.1f} y={y:.1f} z={z:.1f} cm. " if position else ""
     gripper = {"open": "open", "close": "closed"}[env.gripper]
     return (
-        f"Action {turn}. Tool point: x={x:.1f} y={y:.1f} z={z:.1f} cm. "
+        f"Action {turn}. {point}"
         f"Gripper {gripper}, width {100 * env.gripper_width():.1f} cm, angle {round(np.degrees(env.angle()))} degrees."
     )
 
 
-def parse_action(text):
+def parse_action(text, step=None):
     action = json.loads(text.strip().rpartition("\n")[2])
     if action["gripper"] not in GRIPPER:
         raise ValueError(action["gripper"])
-    delta = np.array([action["dx"], action["dy"], action["dz"]], dtype=float) / 100
+    delta = np.array([action["dx"], action["dy"], action["dz"]], dtype=float)
+    if step:  # Each number is a fraction of a fixed distance of `step` cm. The model does not know the distance.
+        delta = step * np.clip(delta, -1, 1)
+    delta = delta / 100
     return delta, np.radians(action.get("turn", 0)), action["gripper"]
