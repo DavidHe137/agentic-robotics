@@ -16,3 +16,7 @@
 | Lift | height | 31/100 | 15,359 | 308c3a1 | Wood-tiles table |
 | Lift | facts | 98/100 | 4,624 | 308c3a1 | White table, rerun as a control |
 | Lift | facts | 97/100 | 5,145 | 308c3a1 | Wood-tiles table |
+| Lift | step | 3/100 | 15,361 | 26d38ac | Hidden 10 cm distance, no position in the text |
+| Lift | step_look | 1/100 | 14,765 | 26d38ac | Hidden 10 cm distance, no position in the text |
+| Lift | step | 30/100 | 13,374 | 26d38ac | Hidden 10 cm distance, with the position in the text |
+| Lift | not_done | 5/100 | 15,956 | 26d38ac | Moves in cm, no position in the text |
