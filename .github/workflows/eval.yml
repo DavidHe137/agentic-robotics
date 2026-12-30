@@ -11,11 +11,16 @@ jobs:
       fail-fast: false
       matrix:
         prompt: [standard]
-        task: [Lift, Stack, NutAssemblyRound, NutAssemblySquare, PickPlaceMilk, PickPlaceBread, PickPlaceCereal, PickPlaceCan, Door, Wipe]
+        task: [NutAssemblyRound, NutAssemblySquare, PickPlaceMilk, PickPlaceCereal, PickPlaceCan, Door, Wipe]
+        episodes: [5]
+        include:
+          - {prompt: standard, task: Lift, episodes: 100}
+          - {prompt: standard, task: Stack, episodes: 100}
+          - {prompt: standard, task: PickPlaceBread, episodes: 100}
     runs-on: ubuntu-latest
     timeout-minutes: 350
     env:
-      EPISODES: 5
+      EPISODES: ${{ matrix.episodes }}
       TINKER_API_KEY: ${{ secrets.TINKER_API_KEY }}
     steps:
       - uses: actions/checkout@v4
