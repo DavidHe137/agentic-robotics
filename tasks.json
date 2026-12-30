@@ -1,6 +1,7 @@
 {
   "Lift": {
     "goal": "pick up the red cube and lift it",
+    "tool": "a parallel gripper",
     "surface": "table",
     "surface_height": 0.8,
     "camera": "x=50.0 y=0.0 z=55.0 cm, looks along the direction (-0.71, 0.00, -0.71)",
@@ -8,6 +9,7 @@
   },
   "Stack": {
     "goal": "put the red cube on top of the green cube and let go",
+    "tool": "a parallel gripper",
     "surface": "table",
     "surface_height": 0.8,
     "camera": "x=50.0 y=0.0 z=55.0 cm, looks along the direction (-0.71, 0.00, -0.71)",
@@ -15,6 +17,7 @@
   },
   "NutAssemblyRound": {
     "goal": "put the round metal nut over the round metal peg and let go",
+    "tool": "a parallel gripper",
     "surface": "table",
     "surface_height": 0.82,
     "camera": "x=50.0 y=0.0 z=53.0 cm, looks along the direction (-0.71, 0.00, -0.71)",
@@ -23,6 +26,7 @@
   },
   "NutAssemblySquare": {
     "goal": "put the square wooden nut over the square wooden peg and let go",
+    "tool": "a parallel gripper",
     "surface": "table",
     "surface_height": 0.82,
     "camera": "x=50.0 y=0.0 z=53.0 cm, looks along the direction (-0.71, 0.00, -0.71)",
@@ -31,6 +35,7 @@
   },
   "PickPlaceMilk": {
     "goal": "pick up the milk carton from the left bin, put it in the far left one of the right bin's four compartments, and let go",
+    "tool": "a parallel gripper",
     "surface": "bin floor",
     "surface_height": 0.82,
     "camera": "x=100.0 y=0.0 z=93.0 cm, looks along the direction (-0.71, 0.00, -0.71)",
@@ -38,6 +43,7 @@
   },
   "PickPlaceBread": {
     "goal": "pick up the bread from the left bin, put it in the near left one of the right bin's four compartments, and let go",
+    "tool": "a parallel gripper",
     "surface": "bin floor",
     "surface_height": 0.82,
     "camera": "x=100.0 y=0.0 z=93.0 cm, looks along the direction (-0.71, 0.00, -0.71)",
@@ -45,6 +51,7 @@
   },
   "PickPlaceCereal": {
     "goal": "pick up the cereal box from the left bin, put it in the far right one of the right bin's four compartments, and let go",
+    "tool": "a parallel gripper",
     "surface": "bin floor",
     "surface_height": 0.82,
     "camera": "x=100.0 y=0.0 z=93.0 cm, looks along the direction (-0.71, 0.00, -0.71)",
@@ -52,6 +59,7 @@
   },
   "PickPlaceCan": {
     "goal": "pick up the red can from the left bin, put it in the near right one of the right bin's four compartments, and let go",
+    "tool": "a parallel gripper",
     "surface": "bin floor",
     "surface_height": 0.82,
     "camera": "x=100.0 y=0.0 z=93.0 cm, looks along the direction (-0.71, 0.00, -0.71)",
@@ -59,6 +67,7 @@
   },
   "Door": {
     "goal": "open the door",
+    "tool": "a parallel gripper",
     "surface": "table",
     "surface_height": 0.8,
     "camera": "x=59.9 y=0.0 z=79.0 cm, looks along the direction (-0.78, 0.00, -0.63)",
@@ -67,6 +76,7 @@
   },
   "Wipe": {
     "goal": "wipe all the brown dirt off the table",
+    "tool": "a flat wiping pad instead of a gripper, so the gripper setting does nothing",
     "surface": "table",
     "surface_height": 0.9,
     "camera": "x=50.0 y=0.0 z=45.0 cm, looks along the direction (-0.71, 0.00, -0.71)",
