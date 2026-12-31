@@ -2,6 +2,7 @@ import json
 import logging
 from pathlib import Path
 
+import mujoco
 import numpy as np
 
 logging.getLogger("robosuite_logs").disabled = True
@@ -21,7 +22,7 @@ MAX_MOVE_STEPS = 80
 GRIPPER_STEPS = 15
 GRIPPER = {"open": -1, "close": 1}
 CURSOR_SCALE = 1000
-LOOK_SIZE = 500
+VISIBLE_GEOMS = np.array([0, 1, 0, 0, 0, 0], np.uint8)  # robosuite draws only the geoms of group 1
 NAMES = {
     "cubeB": "green cube", "cube": "red cube", "RoundNut": "round nut", "SquareNut": "square nut", "peg1": "square peg",
     "peg2": "round peg", "Milk": "milk carton", "Bread": "bread", "Cereal": "cereal box", "Can": "can", "Visual": "marker",
@@ -74,15 +75,14 @@ class Env:
 
     def look(self):
         """Name the object under the cursor in the wrist image, and give its depth from the camera in meters."""
-        sim, model = self.sim.sim, self.sim.sim.model
-        # The camera image is upside down, and images() rotates it by 180 degrees, so only the columns are reversed here.
-        column, row = [min(int(value * LOOK_SIZE / CURSOR_SCALE), LOOK_SIZE - 1) for value in self.cursor]
-        pixel = row, LOOK_SIZE - 1 - column
-        view = {"camera_name": CAMERAS[1], "width": LOOK_SIZE, "height": LOOK_SIZE}
-        geom = sim.render(**view, segmentation=True)[pixel][1]
-        near, far = model.vis.map.znear * model.stat.extent, model.vis.map.zfar * model.stat.extent
-        depth = near / (1 - sim.render(**view, depth=True)[1][pixel] * (1 - near / far))
-        body = model.body_id2name(model.geom_bodyid[geom])
+        model, data = self.sim.sim.model._model, self.sim.sim.data._data
+        camera = model.camera(CAMERAS[1]).id
+        # images() rotates the image by 180 degrees, so image right is camera left, and image down is camera up.
+        x, y = [(value / CURSOR_SCALE - 0.5) * 2 * np.tan(np.radians(model.cam_fovy[camera]) / 2) for value in self.cursor]
+        ray = data.cam_xmat[camera].reshape(3, 3) @ [-x, y, -1]
+        geom = np.zeros(1, np.int32)
+        depth = mujoco.mj_ray(model, data, data.cam_xpos[camera], ray, VISIBLE_GEOMS, 1, -1, geom)
+        body = model.body(model.geom_bodyid[geom[0]]).name
         return next(name for prefix, name in NAMES.items() if body.startswith(prefix)), depth
 
     def step(self, velocity, spin):
