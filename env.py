@@ -8,16 +8,17 @@ logging.getLogger("robosuite_logs").disabled = True
 
 import robosuite
 from PIL import Image
+from robosuite.controllers import load_composite_controller_config
 from robosuite.utils.placement_samplers import UniformRandomSampler
 
 TASKS = json.loads(Path(__file__).with_name("tasks.json").read_text())
 CUBE_RANGE = [-0.15, 0.15]
 CAMERAS = ["agentview", "robot0_eye_in_hand"]
-METERS_PER_UNIT = 0.05
-RADIANS_PER_UNIT = 0.5
-TOLERANCE = 0.004
-TURN_TOLERANCE = np.radians(2)
-MAX_MOVE_STEPS = 80
+RADIANS_PER_UNIT = 0.1
+STIFFNESS = 150
+TOLERANCE = np.radians(0.5)
+MAX_MOVE_STEPS = 120
+JOINTS = 7
 GRIPPER_STEPS = 15
 GRIPPER = {"open": -1, "close": 1}
 
@@ -25,7 +26,12 @@ GRIPPER = {"open": -1, "close": 1}
 class Env:
     def __init__(self, task, seed):
         self.origin = np.array([0, 0, TASKS[task]["surface_height"]])
-        options = {}
+        controller = load_composite_controller_config(robot="Panda")
+        # The stiffness is the same as that of the default hand controller.
+        controller["body_parts"]["right"].update(
+            type="JOINT_POSITION", output_max=RADIANS_PER_UNIT, output_min=-RADIANS_PER_UNIT, kp=STIFFNESS,
+        )
+        options = {"controller_configs": controller}
         if task == "Lift":
             options["placement_initializer"] = UniformRandomSampler(
                 "cube_sampler", x_range=CUBE_RANGE, y_range=CUBE_RANGE, reference_pos=self.origin, z_offset=0.01,
@@ -42,6 +48,9 @@ class Env:
     def tool(self):
         return self.obs["robot0_eef_pos"] - self.origin
 
+    def joints(self):
+        return self.sim.sim.data.qpos[self.sim.robots[0]._ref_joint_pos_indexes].copy()
+
     def rotation(self):
         return self.sim.sim.data.site_xmat[self.sim.robots[0].eef_site_id["right"]].reshape(3, 3).copy()
 
@@ -57,24 +66,22 @@ class Env:
         front, wrist = [Image.fromarray(render[::-1]) for render in renders]
         return [front, wrist.rotate(180)]
 
-    def step(self, velocity, spin):
-        action = [*velocity, 0, 0, spin, GRIPPER[self.gripper]]
+    def step(self, velocity):
+        action = [*velocity, GRIPPER[self.gripper]]
         self.obs, _, _, _ = self.sim.step(action[: self.sim.action_dim])
         self.success = bool(self.sim._check_success())
 
-    def move(self, delta, turn):
-        target, target_angle = self.tool() + delta, self.angle() + turn
+    def move(self, target):
         for _ in range(MAX_MOVE_STEPS):
-            error = target - self.tool()
-            angle_error = (target_angle - self.angle() + np.pi) % (2 * np.pi) - np.pi
-            if np.linalg.norm(error) < TOLERANCE and abs(angle_error) < TURN_TOLERANCE:
+            error = target - self.joints()
+            if np.abs(error).max() < TOLERANCE:
                 break
-            self.step(np.clip(error / METERS_PER_UNIT, -1, 1), np.clip(angle_error / RADIANS_PER_UNIT, -1, 1))
+            self.step(np.clip(error / RADIANS_PER_UNIT, -1, 1))
 
     def set_gripper(self, gripper):
         self.gripper = gripper
         for _ in range(GRIPPER_STEPS):
-            self.step([0, 0, 0], 0)
+            self.step([0] * JOINTS)
 
     def close(self):
         self.sim.close()
@@ -83,8 +90,9 @@ class Env:
 def describe(env, turn):
     x, y, z = 100 * env.tool()
     gripper = {"open": "open", "close": "closed"}[env.gripper]
+    joints = ", ".join(f"{angle:.1f}" for angle in np.degrees(env.joints()))
     return (
-        f"Action {turn}. Tool point: x={x:.1f} y={y:.1f} z={z:.1f} cm. "
+        f"Action {turn}. Joints: [{joints}] degrees. Tool point: x={x:.1f} y={y:.1f} z={z:.1f} cm. "
         f"Gripper {gripper}, width {100 * env.gripper_width():.1f} cm, angle {round(np.degrees(env.angle()))} degrees."
     )
 
@@ -93,5 +101,7 @@ def parse_action(text):
     action = json.loads(text.strip().rpartition("\n")[2])
     if action["gripper"] not in GRIPPER:
         raise ValueError(action["gripper"])
-    delta = np.array([action["dx"], action["dy"], action["dz"]], dtype=float) / 100
-    return delta, np.radians(action.get("turn", 0)), action["gripper"]
+    joints = np.radians(np.array(action["joints"], dtype=float))
+    if joints.shape != (JOINTS,) or not np.isfinite(joints).all():
+        raise ValueError(action["joints"])
+    return joints, action["gripper"]

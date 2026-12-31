@@ -83,7 +83,7 @@ def episode(seed, task, system, out, status):
             parsed = list(parser.parse_tokens(reply))
             turn["thinking"] = "".join(m.content.text for m in parsed if isinstance(m.content, Thinking))
             turn["answer"] = "".join(m.content.text for m in parsed if isinstance(m.content, Text))
-            delta, spin, gripper = parse_action(turn["answer"])
+            joints, gripper = parse_action(turn["answer"])
         except (ValueError, KeyError, TypeError) as error:
             turn["error"] = repr(error)
             break
@@ -91,7 +91,7 @@ def episode(seed, task, system, out, status):
         status.put((seed, f"action {number} moving", prompt.length, action))
         save(out, task, seed, system, turns, env.success)
         messages += parsed
-        env.move(delta, spin)
+        env.move(joints)
         env.set_gripper(gripper)
         if env.success:
             break

@@ -19,8 +19,8 @@ class FilmedEnv(Env):
         super().__init__(task, seed)
         del self.film[:-1]
 
-    def step(self, velocity, spin):
-        super().step(velocity, spin)
+    def step(self, velocity):
+        super().step(velocity)
         frame = Image.new("RGB", (2 * FRAME_SIZE, FRAME_SIZE))
         for column, image in enumerate(self.images(FRAME_SIZE)):
             frame.paste(image, (column * FRAME_SIZE, 0))
@@ -38,8 +38,8 @@ def rerun(folder):
             raise ValueError(f"{folder} differs from the recording at action {number}. Has env.py changed since the run, or was it on another machine?")
         turn["first_frame"] = len(env.film) - 1
         if "error" not in turn:
-            delta, spin, gripper = parse_action(turn["answer"])
-            env.move(delta, spin)
+            joints, gripper = parse_action(turn["answer"])
+            env.move(joints)
             env.set_gripper(gripper)
         turn["last_frame"] = len(env.film) - 1
     env.close()

@@ -2,28 +2,27 @@ name: eval
 
 on:
   push:
-    branches: [standard-prompts]
+    branches: [joint-angles]
     paths: [.github/workflows/eval.yml]
 
 jobs:
   eval:
     strategy:
       fail-fast: false
+      max-parallel: 8
       matrix:
-        prompt: [standard]
-        task: [NutAssemblyRound, NutAssemblySquare, PickPlaceMilk, PickPlaceCereal, PickPlaceCan, Door, Wipe]
-        episodes: [5]
-        include:
-          - {prompt: standard, task: Lift, episodes: 100}
-          - {prompt: standard, task: Stack, episodes: 100}
-          - {prompt: standard, task: PickPlaceBread, episodes: 100}
+        # "joints" is this branch. "standard" is the control: the same starts with hand moves, from the standard-prompts branch.
+        prompt: [joints, standard]
+        task: [Lift, Stack, NutAssemblyRound, NutAssemblySquare, PickPlaceMilk, PickPlaceBread, PickPlaceCereal, PickPlaceCan, Door, Wipe]
     runs-on: ubuntu-latest
     timeout-minutes: 350
     env:
-      EPISODES: ${{ matrix.episodes }}
+      EPISODES: 10
       TINKER_API_KEY: ${{ secrets.TINKER_API_KEY }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ matrix.prompt == 'standard' && 'afbf65c88994d51708bf9aa59dcec7821731e424' || github.sha }}
       - uses: astral-sh/setup-uv@v6
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq libegl1 libgl1 ffmpeg
       - run: uv run agent.py ${{ matrix.prompt }} runs/${{ matrix.task }} $EPISODES --task ${{ matrix.task }}

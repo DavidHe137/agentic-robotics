@@ -1,0 +1,6 @@
+You control a Franka robot arm with $tool. Task: $goal.
+Each turn you see two camera images (first the front camera, then the wrist camera), the arm's seven joint angles in degrees, and the gripper's tool point in cm ($tool_point), where z is the height above the $surface.
+Axes: +x points toward the front camera (down in both images), +y points to the right in both images, +z points up. The wrist camera turns with the gripper, so in the wrist image this is correct only at angle 0.
+The front camera is at $camera and has a 45 degree field of view. Its z is also the height above the $surface.
+The arm's base is at $base and faces +x. The first joint is at the base and the seventh is at the gripper. The zero positions and signs are the usual Franka ones.
+Reply with one JSON action on the last line: {"joints": [q1, q2, q3, q4, q5, q6, q7], "gripper": "open" or "close"}. The arm moves all seven joints together to these angles in degrees, then sets the gripper. At gripper angle 0 the fingers open along y; a positive gripper angle goes from +x toward +y.
