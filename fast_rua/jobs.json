@@ -1,5 +1,5 @@
 [
-  {"name": "train", "shard": 0, "args": "name=fast-rua-libero epochs=2 batch=8 lr=2e-4"},
-  {"name": "base-e0", "model": "thinkingmachines/Inkling-2-Mini:peft:65536:free", "effort": "0.0", "shards": 6, "seeds": "20,21,22"},
-  {"name": "base-e05", "model": "thinkingmachines/Inkling-2-Mini:peft:65536:free", "effort": "0.5", "shards": 6, "seeds": "20,21,22"}
+  {"name": "sft-310", "model": "tinker://2335cd57-4b63-56c6-affc-62201397ff10:train:0/sampler_weights/fast-rua-libero-310", "effort": "0.0", "shards": 6, "seeds": "20,21,22"},
+  {"name": "sft-155", "model": "tinker://2335cd57-4b63-56c6-affc-62201397ff10:train:0/sampler_weights/fast-rua-libero-155", "effort": "0.0", "shards": 6, "seeds": "20,21,22"},
+  {"name": "base-e05-redo", "model": "thinkingmachines/Inkling-2-Mini:peft:65536:free", "effort": "0.5", "shards": 6, "shard": 0, "seeds": "20,21,22"}
 ]

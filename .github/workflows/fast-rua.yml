@@ -12,7 +12,7 @@ jobs:
       - uses: actions/checkout@v4
       - id: p
         run: |
-          echo "jobs=$(jq -c '[.[] | if .shards then . as $j | range(.shards) | $j + {shard: .} else . end]' fast_rua/jobs.json)" >> "$GITHUB_OUTPUT"
+          echo "jobs=$(jq -c '[.[] | if .shards and .shard == null then . as $j | range(.shards) | $j + {shard: .} else . end]' fast_rua/jobs.json)" >> "$GITHUB_OUTPUT"
   run:
     needs: plan
     strategy:

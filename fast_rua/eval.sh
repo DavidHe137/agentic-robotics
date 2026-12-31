@@ -7,7 +7,8 @@ OUT=$W/out/$1; mkdir -p "$OUT"
 cd "$W"
 hv/bin/python sam3_cpu.py --checkpoint sam3.pt --cache-images 64 > "$OUT/sam3.log" 2>&1 &
 "$TK" -W ignore "$HERE/gateway.py" 48710 "$2" "$3" > "$OUT/gateway.log" 2>&1 &
-for i in $(seq 60); do sleep 5; grep -q listening "$OUT/sam3.log" && grep -q ready "$OUT/gateway.log" && break; done
+for i in $(seq 480); do sleep 5; grep -q listening "$OUT/sam3.log" && grep -q ready "$OUT/gateway.log" && break; done
+grep -q listening "$OUT/sam3.log" && grep -q ready "$OUT/gateway.log" || exit 1
 export H OUT W OPENAI_API_KEY=x PYTHONPATH=$H/src
 episode() {
   cd "$H"
