@@ -2,7 +2,7 @@ name: eval
 
 on:
   push:
-    branches: [standard-prompts]
+    branches: [cursor-tool]
     paths: [.github/workflows/eval.yml]
 
 jobs:
@@ -10,13 +10,13 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        prompt: [standard]
+        prompt: [cursor]
         task: [NutAssemblyRound, NutAssemblySquare, PickPlaceMilk, PickPlaceCereal, PickPlaceCan, Door, Wipe]
         episodes: [5]
         include:
-          - {prompt: standard, task: Lift, episodes: 100}
-          - {prompt: standard, task: Stack, episodes: 100}
-          - {prompt: standard, task: PickPlaceBread, episodes: 100}
+          - {prompt: cursor, task: Lift, episodes: 100}
+          - {prompt: cursor, task: Stack, episodes: 100}
+          - {prompt: cursor, task: PickPlaceBread, episodes: 100}
     runs-on: ubuntu-latest
     timeout-minutes: 350
     env:

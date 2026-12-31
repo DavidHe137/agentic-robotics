@@ -17,7 +17,7 @@ from tml_renderers.chat import MessageList, Text, Thinking
 from tml_renderers.tinker import token_spans_to_tinker_model_input
 
 from env import TASKS, Env, describe, parse_action
-from record import describe_run, load_prompt, save
+from record import describe_run, has_cursor, load_prompt, save
 from replay import replay
 
 MODEL = "thinkingmachines/Inkling-2-Mini:peft:65536:free"
@@ -57,13 +57,15 @@ def episode(seed, task, system, out, status):
     renderer = renderers.Inkling2(EFFORT)
     params = tinker.SamplingParams(max_tokens=MAX_TOKENS, temperature=TEMPERATURE, stop=renderer.stop())
     sampler = model()
-    env = Env(task, seed)
+    cursor = has_cursor(system)
+    env = Env(task, seed, cursor)
     messages = system_message(system)
     turns = []
     action = ""
+    looked = False
     for number in itertools.count(1):
         images, observation = env.images(IMAGE_SIZE), describe(env, number)
-        messages += user_message(images, observation)
+        messages += user_message(images[1:] if looked else images, observation)
         for name, image in zip(["front", "wrist"], images):
             image.save(out / f"{number}_{name}.jpg", quality=JPEG_QUALITY)
 
@@ -83,7 +85,7 @@ def episode(seed, task, system, out, status):
             parsed = list(parser.parse_tokens(reply))
             turn["thinking"] = "".join(m.content.text for m in parsed if isinstance(m.content, Thinking))
             turn["answer"] = "".join(m.content.text for m in parsed if isinstance(m.content, Text))
-            delta, spin, gripper = parse_action(turn["answer"])
+            command = parse_action(turn["answer"], cursor)
         except (ValueError, KeyError, TypeError) as error:
             turn["error"] = repr(error)
             break
@@ -91,8 +93,8 @@ def episode(seed, task, system, out, status):
         status.put((seed, f"action {number} moving", prompt.length, action))
         save(out, task, seed, system, turns, env.success)
         messages += parsed
-        env.move(delta, spin)
-        env.set_gripper(gripper)
+        env.act(command)
+        looked = "cursor" in command
         if env.success:
             break
     env.close()

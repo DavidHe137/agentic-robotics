@@ -8,15 +8,16 @@ from pathlib import Path
 from PIL import Image
 
 from env import Env, describe, parse_action
+from record import has_cursor
 
 FRAME_SIZE = 480
 JPEG_QUALITY = 85
 
 
 class FilmedEnv(Env):
-    def __init__(self, task, seed):
+    def __init__(self, task, seed, cursor):
         self.film = []
-        super().__init__(task, seed)
+        super().__init__(task, seed, cursor)
         del self.film[:-1]
 
     def step(self, velocity, spin):
@@ -31,16 +32,14 @@ class FilmedEnv(Env):
 
 def rerun(folder):
     record = json.loads((folder / "episode.json").read_text())
-    env = FilmedEnv(record["task"], record["seed"])
+    env = FilmedEnv(record["task"], record["seed"], has_cursor(record["system"]))
     record["fps"] = env.sim.control_freq
     for number, turn in enumerate(record["turns"], 1):
         if describe(env, number) != turn["observation"]:
             raise ValueError(f"{folder} differs from the recording at action {number}. Has env.py changed since the run, or was it on another machine?")
         turn["first_frame"] = len(env.film) - 1
         if "error" not in turn:
-            delta, spin, gripper = parse_action(turn["answer"])
-            env.move(delta, spin)
-            env.set_gripper(gripper)
+            env.act(parse_action(turn["answer"], bool(env.cursor)))
         turn["last_frame"] = len(env.film) - 1
     env.close()
     return record, env.film

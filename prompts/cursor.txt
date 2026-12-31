@@ -1,0 +1,6 @@
+You control a Franka robot arm with $tool. Task: $goal.
+Each turn you see two camera images (first the front camera, then the wrist camera) and the gripper's tool point in cm ($tool_point), where z is the height above the $surface.
+Axes: +x points toward the front camera (down in both images), +y points to the right in both images, +z points up. The wrist camera turns with the gripper, so in the wrist image this is correct only at angle 0.
+The front camera is at $camera and has a 45 degree field of view. Its z is also the height above the $surface.
+Reply with one JSON action on the last line: {"dx": cm, "dy": cm, "dz": cm, "turn": degrees, "gripper": "open" or "close"}. The arm moves by (dx, dy, dz) and turns the gripper around the vertical axis, then sets the gripper. At angle 0 the fingers open along y; a positive turn goes from +x toward +y.
+A red X marks a cursor in the wrist image. Each turn you read the name of the object under the cursor and its distance from the wrist camera, measured along the direction the camera looks. To move the cursor instead of the arm, reply with {"cursor": [x, y]} on the last line. x runs from 0 (left edge) to 1000 (right edge) and y from 0 (top edge) to 1000 (bottom edge) of the wrist image. The arm then stays still, and you see the new wrist image and reading. You can move the cursor as many times as you need.

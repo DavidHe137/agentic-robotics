@@ -4,7 +4,7 @@ import time
 from pathlib import Path
 
 from env import Env, describe, parse_action
-from record import describe_run, load_prompt, save
+from record import describe_run, has_cursor, load_prompt, save
 
 SETTINGS = {"model": "claude-opus-5-6", "player": "one Claude Code subagent per episode", "max_turns": 38}
 IMAGE_SIZE = 1024
@@ -13,12 +13,11 @@ JPEG_QUALITY = 95
 
 def act(env, turn):
     try:
-        delta, spin, gripper = parse_action(turn["answer"])
+        action = parse_action(turn["answer"], bool(env.cursor))
     except (ValueError, KeyError, TypeError) as error:
         turn["error"] = repr(error)
         return
-    env.move(delta, spin)
-    env.set_gripper(gripper)
+    env.act(action)
 
 
 def finish(folder, seed, turns, success):
@@ -42,7 +41,7 @@ def main():
         print(system)
     else:
         turns = json.loads((folder / "episode.json").read_text())["turns"]
-    env = Env(task, seed)
+    env = Env(task, seed, has_cursor(system))
     for turn in turns:
         act(env, turn)
     if command == "act":

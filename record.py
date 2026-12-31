@@ -13,6 +13,10 @@ def load_prompt(name, task):
     return Template(text).substitute(TASKS[task])
 
 
+def has_cursor(system):
+    return '"cursor"' in system
+
+
 def transcript(record):
     lines = [record["system"]]
     for number, turn in enumerate(record["turns"], 1):
