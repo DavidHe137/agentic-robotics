@@ -1,0 +1,57 @@
+name: fast-rua
+on:
+  push:
+    branches: [exp/fast-rua-sft]
+    paths: [fast_rua/jobs.json]
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      jobs: ${{ steps.p.outputs.jobs }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: p
+        run: echo "jobs=$(jq -c '[.[] | if .shards then . as $j | range(.shards) | $j + {shard: .} else . end]' fast_rua/jobs.json)" >> "$GITHUB_OUTPUT"
+  run:
+    needs: plan
+    strategy:
+      fail-fast: false
+      matrix:
+        job: ${{ fromJSON(needs.plan.outputs.jobs) }}
+    name: ${{ matrix.job.name }}-${{ matrix.job.shard }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env:
+      TINKER_API_KEY: ${{ secrets.TINKER_API_KEY }}
+      W: /home/runner/w
+      TK: /home/runner/tk/bin/python
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: uv venv -q -p 3.12 /home/runner/tk && uv pip install -q -p $TK tinker==0.43.0 tinker-cookbook==0.9.0 tml-renderers==0.5.3 pillow
+      - if: matrix.job.shards
+        run: sudo apt-get install -y -qq libegl1 libgl1 libgles2 > /dev/null && time bash fast_rua/setup_eval.sh && df -h / && free -g
+      - if: matrix.job.shards
+        run: timeout 330m bash fast_rua/eval.sh "${{ matrix.job.name }}" "${{ matrix.job.model }}" "${{ matrix.job.effort }}" "${{ matrix.job.shard }}" "${{ matrix.job.shards }}" "${{ matrix.job.seeds }}"
+      - if: ${{ !matrix.job.shards }}
+        run: |
+          mkdir -p data && cd data
+          B=https://huggingface.co/datasets/Haodong082399/Fast-RUA-SFT-Action/resolve/main
+          for f in train.index.jsonl train.jsonl; do curl -sSL --retry 5 -o $f $B/$f; done
+          for i in 0 1 2 3; do curl -sSL --retry 5 $B/images_shards/images_0$i.tar | tar -x; done
+      - if: ${{ !matrix.job.shards }}
+        run: $TK -W ignore fast_rua/train.py data=$PWD/data ${{ matrix.job.args }}
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.job.name }}-${{ matrix.job.shard }}
+          path: |
+            train_log.jsonl
+            /home/runner/w/out/*/results.jsonl
+            /home/runner/w/out/*/*.log
+            /home/runner/w/out/*/episodes/*/result.json
+            /home/runner/w/out/*/episodes/*/transcript.json
+            /home/runner/w/out/*/episodes/*/events.jsonl
