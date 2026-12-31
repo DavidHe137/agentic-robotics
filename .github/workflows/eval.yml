@@ -1,4 +1,4 @@
-name: eval
+name: eval  # Run 2: the cursor reading is fixed
 
 on:
   push:
